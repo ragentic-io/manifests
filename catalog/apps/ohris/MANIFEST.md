@@ -12,7 +12,7 @@ categories: ["business"]
 | | |
 | --- | --- |
 | Categories | Business & CRM |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `b6dcc923bb7ca9d806de3e99312ff71ac5442d5193553c73615a1e8c933425b5` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

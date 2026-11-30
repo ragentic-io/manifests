@@ -12,7 +12,7 @@ categories: ["open-data"]
 | | |
 | --- | --- |
 | Categories | Open data & government |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `1d6fa8cb2e6bf5c4289bb227f6e921f02bac5ad31b336bfae4c9c65a49062d98` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://opendata.aemet.es/opendata` |
 | Credential | — |
 | Connection test | — |

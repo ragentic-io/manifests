@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_greip.io_img_xapp-icon-180.png.
 | | |
 | --- | --- |
 | Categories | Security & identity, Maps & location |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `ced0336594bf2de96740ab4fdf4441ca20ff9bc0fdd0d45d21268cb5fc504dec` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

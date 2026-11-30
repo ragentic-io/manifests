@@ -14,7 +14,7 @@ Autodesk Platform Services Object Storage Service: buckets and objects, includin
 | | |
 | --- | --- |
 | Categories | Cloud & infrastructure |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `42de38a1da160d941d7ae08131cff6008e8117a0307db9ca710b557d482066ae` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://developer.api.autodesk.com` |
 | Credential | — |
 | Connection test | — |

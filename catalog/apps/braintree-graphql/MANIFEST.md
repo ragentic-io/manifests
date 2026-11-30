@@ -12,7 +12,7 @@ categories: ["finance", "ecommerce"]
 | | |
 | --- | --- |
 | Categories | Finance & payments, E-commerce |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `31e7f0b9db8caccc02191e8c54ee2f1bce56be1eb3fed36923a5e99e53d8f3d0` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://payments.braintree-api.com/graphql` |
 | Credential | — |
 | Connection test | — |

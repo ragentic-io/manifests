@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_res.cloudinary.com_dnutsfp7d_im
 | | |
 | --- | --- |
 | Categories | Security & identity |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `a3fd8b743961818960341b8635a7bc6de7c7a1a6fd738766eece4bc81430fb29` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

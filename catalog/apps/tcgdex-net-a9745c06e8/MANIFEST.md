@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_tcgdex.net_apple-touch-icon.png
 | | |
 | --- | --- |
 | Categories | Media & entertainment |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `da04d7e781c80f6525b9ac09312fd17719341a543a2d6b0045c5e4429832438c` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

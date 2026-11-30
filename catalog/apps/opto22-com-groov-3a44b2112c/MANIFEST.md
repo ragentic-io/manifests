@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_twitter.com_opto22_profile_imag
 | | |
 | --- | --- |
 | Categories | IoT & smart home |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `907d3cae8bbd6953b72ddc41927e0816317e6a1e81d915a7e9c657b8c09990de` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

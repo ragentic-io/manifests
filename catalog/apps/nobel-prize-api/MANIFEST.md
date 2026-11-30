@@ -12,7 +12,7 @@ categories: ["open-data"]
 | | |
 | --- | --- |
 | Categories | Open data & government |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `2e5b478e4f8fd07467cfd1a4f3acefc5c46ae7499bbe9b9d42fbc483090f70ef` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://api.nobelprize.org/2.1` |
 | Credential | — |
 | Connection test | — |

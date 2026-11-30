@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_www.pinecone.io_images_pinecone
 | | |
 | --- | --- |
 | Categories | AI & language, Cloud & infrastructure |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `0d992e37a02875c12d6e524e39533599d7175f0ada624c38fe44138f5e0b380d` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

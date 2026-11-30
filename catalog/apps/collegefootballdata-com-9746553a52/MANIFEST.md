@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_collegefootballdata.com_Logo.pn
 | | |
 | --- | --- |
 | Categories | Open data & government |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `5261ba2677a6077fcdad238db5952c8c4eb688d57752a2b3a25b8ae7fa0ca586` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

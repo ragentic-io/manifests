@@ -13,7 +13,7 @@ logo: "https://enode.com/favicon.ico"
 | | |
 | --- | --- |
 | Categories | IoT & smart home |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `daa7714ce1fe3d0611bd372f5d4e6af09b03808a98818015d7ec67ec3cb97e8a` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

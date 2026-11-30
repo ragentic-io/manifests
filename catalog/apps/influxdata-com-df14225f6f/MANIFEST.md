@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_www.influxdata.com_wp-content_u
 | | |
 | --- | --- |
 | Categories | Data & analytics, IoT & smart home |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `c6339d0ff80af52e15e189d2d3b4e479af80811711d57711fcfc476e978d1155` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

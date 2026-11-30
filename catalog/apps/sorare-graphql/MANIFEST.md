@@ -13,7 +13,7 @@ logo: "https://sorare.com/favicon.ico"
 | | |
 | --- | --- |
 | Categories | Media & entertainment |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `35ddb28e6fae0d749dbd4c469af88d41409d187bcf2dfaed09f2109d7e9f700a` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

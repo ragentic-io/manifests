@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_portfoliooptimizer.io_assets_im
 | | |
 | --- | --- |
 | Categories | Finance & payments |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `e6342b86bb352e816860ef03d76efce4b07bca41057ce99ec3de61d1ccd7737d` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

@@ -12,7 +12,7 @@ categories: ["finance"]
 | | |
 | --- | --- |
 | Categories | Finance & payments |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `d5fe926898e7023daaf814354e479bcb15d6703320bb9d68553be76ee0489336` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://api.mainnet.aptoslabs.com/v1/graphql` |
 | Credential | — |
 | Connection test | — |

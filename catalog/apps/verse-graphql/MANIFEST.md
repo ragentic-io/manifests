@@ -13,7 +13,7 @@ logo: "https://verse.works/favicon.ico"
 | | |
 | --- | --- |
 | Categories | Finance & payments |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `d17608f781f96444cde56795bffa0a40b28a6bdcb444fcdfc8ef50e56e2888d5` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

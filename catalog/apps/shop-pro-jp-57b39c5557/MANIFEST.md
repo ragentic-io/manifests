@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_static-www.shop-pro.jp_img_cms_
 | | |
 | --- | --- |
 | Categories | E-commerce |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `b2575cbf5b74b1e64d35f4978e6ebdb94c8faf8c7063763b4a485e91cc573286` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

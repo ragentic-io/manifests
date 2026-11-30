@@ -12,7 +12,7 @@ categories: ["ecommerce"]
 | | |
 | --- | --- |
 | Categories | E-commerce |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `a0ddee35ac45bd22911c2e5554ecb9d60f402db047bc49e9e92907a8c6f6af94` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://sellingpartnerapi-na.amazon.com` |
 | Credential | — |
 | Connection test | — |

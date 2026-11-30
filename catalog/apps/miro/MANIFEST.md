@@ -14,7 +14,7 @@ Connect Miro with an independent Ragentic integration through Miro's REST API v2
 | | |
 | --- | --- |
 | Categories | Productivity & collaboration |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `cd0101afaa59c878bc973b01612b0d8afa157e9962eb8330cefc5dadbce90ad6` in `bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://api.miro.com/` |
 | Credential | static_bearer |
 | Connection test | GET `https://api.miro.com/v1/oauth-token` |

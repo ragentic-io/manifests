@@ -13,7 +13,7 @@ logo: "https://platform.opentargets.org/favicon.png"
 | | |
 | --- | --- |
 | Categories | Health & science |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `2dc4d54a48ddd390c0d377ed7897fac5a471b270d8ba46214ba7d466e54e1f1d` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

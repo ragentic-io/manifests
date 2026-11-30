@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `3da464821bc82eae4fcc3970f8d0e42d0657463f4f3b0d01fb2b87389e476cb5` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://api.resend.com` |
 | Credential | — |
 | Connection test | — |

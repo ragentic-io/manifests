@@ -12,7 +12,7 @@ categories: ["productivity"]
 | | |
 | --- | --- |
 | Categories | Productivity & collaboration |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `3ffc8c1ff9f003ad9c850084ccdc5b6ba3e0e6f4ffc6a3cea9e90f1ae61c0f21` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://api.canva.com/rest` |
 | Credential | — |
 | Connection test | — |

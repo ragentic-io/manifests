@@ -12,7 +12,7 @@ categories: ["media", "education"]
 | | |
 | --- | --- |
 | Categories | Media & entertainment, Education |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `1b2ea2f5ac431642e7ec19fa1b08c17d7ba1b3504ab5356dfe67d5732eacadbc` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://rickandmortyapi.com/graphql` |
 | Credential | — |
 | Connection test | — |

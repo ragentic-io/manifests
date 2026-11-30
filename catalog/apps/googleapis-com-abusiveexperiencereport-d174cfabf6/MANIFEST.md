@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_www.google.com_images_branding_
 | | |
 | --- | --- |
 | Categories | Data & analytics, Media & entertainment |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `ffdd7a47670d97067d2b6893f13c627f70def46bdac4f239622f6a44c5f422fa` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

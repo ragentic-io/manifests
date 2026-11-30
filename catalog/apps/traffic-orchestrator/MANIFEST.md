@@ -12,7 +12,7 @@ categories: ["finance"]
 | | |
 | --- | --- |
 | Categories | Finance & payments |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `6b099ce7198c8b556219e49bc0405a5d04703ef3d97bf551b0ed97570c9ea371` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://api.trafficorchestrator.com/api/v1` |
 | Credential | — |
 | Connection test | — |

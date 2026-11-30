@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `3f6036cd5e1f9be027976372e792edcd94e65aa7e96a8fa6cc08293841153fd0` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://app.loops.so/api` |
 | Credential | — |
 | Connection test | — |

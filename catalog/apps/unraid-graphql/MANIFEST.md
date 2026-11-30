@@ -12,7 +12,7 @@ categories: ["iot", "cloud"]
 | | |
 | --- | --- |
 | Categories | IoT & smart home, Cloud & infrastructure |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `5c969eebb8480c2fc5697da63e49b000da67588fdeb5396a58641673e79ec97b` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

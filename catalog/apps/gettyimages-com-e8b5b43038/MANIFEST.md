@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/http_developers.gettyimages.com_image
 | | |
 | --- | --- |
 | Categories | Media & entertainment |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `297cb4ca31abcc0310091949330d65ba3df61c789e288921ec0dea221988d2e4` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `ccf58d52a110d853765ec2b660f2a0757cbcfbacbf17c2085b50f4053f66705b` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://backend.botconversa.com.br/api/v1/webhook` |
 | Credential | — |
 | Connection test | — |

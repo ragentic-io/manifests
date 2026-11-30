@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `16ee9b2ddeb66ce8d0a96be2a1ee591011c70b8b6c758431ed5a8b9d02e6cb1d` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://app.metricool.com/api` |
 | Credential | — |
 | Connection test | — |

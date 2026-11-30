@@ -12,7 +12,7 @@ categories: ["social-media"]
 | | |
 | --- | --- |
 | Categories | Social media |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `29d865b5a6d6fbb5d5ba7bc3176d46ff1d2a8930e7be91c9f1f6f9f328413d79` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://api.twittershots.com` |
 | Credential | — |
 | Connection test | — |

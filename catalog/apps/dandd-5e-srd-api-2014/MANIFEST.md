@@ -12,7 +12,7 @@ categories: ["media"]
 | | |
 | --- | --- |
 | Categories | Media & entertainment |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `685d9ebf59c82fc3e0ca6005d4ec4ef6cdbb534d301a0da6bf6e55e43b541b2d` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://www.dnd5eapi.co` |
 | Credential | — |
 | Connection test | — |

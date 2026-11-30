@@ -12,7 +12,7 @@ categories: ["media"]
 | | |
 | --- | --- |
 | Categories | Media & entertainment |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `06a8d376b9cd85490f6d052fb630bbb1f31c317148a33acd4036259ca060f5a7` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://api.livetennisapi.com/api/public/v1` |
 | Credential | — |
 | Connection test | — |

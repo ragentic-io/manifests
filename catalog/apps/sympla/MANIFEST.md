@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `b45cb197bc2bc4540bd4923c8ba2f288cce6d16ee2b8269a7cb4c9193e553065` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://api.sympla.com.br/public` |
 | Credential | — |
 | Connection test | — |

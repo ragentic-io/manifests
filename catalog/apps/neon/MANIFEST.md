@@ -12,7 +12,7 @@ categories: ["cloud"]
 | | |
 | --- | --- |
 | Categories | Cloud & infrastructure |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `cb68f9a9f2cf57d4ee470d5dc85fc2ad6c475475c41440aabc797ff090256ecb` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://console.neon.tech/api/v2` |
 | Credential | — |
 | Connection test | — |

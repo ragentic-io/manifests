@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_cloudrf.com_wp-content_uploads_
 | | |
 | --- | --- |
 | Categories | Communication, Maps & location |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `1475e9bc8725b6619dcfbfc7be6c5243eb0a063ae55a1c9d26dfce4c44316223` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

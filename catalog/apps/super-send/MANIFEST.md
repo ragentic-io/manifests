@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `1b1b3a72683472e8183afd7366233316058961c8c607f94367fbc6070e0f752f` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://api.supersend.io/v2` |
 | Credential | — |
 | Connection test | — |

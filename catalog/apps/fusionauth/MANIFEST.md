@@ -12,7 +12,7 @@ categories: ["security"]
 | | |
 | --- | --- |
 | Categories | Security & identity |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `ca5c8b3fcb75e6b99a83ec3d20badabf3ffff0cbbb1ab8f8d8cf038f0158f00c` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://sandbox.fusionauth.io` |
 | Credential | — |
 | Connection test | — |

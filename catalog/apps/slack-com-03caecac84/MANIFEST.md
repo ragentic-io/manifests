@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/http_static.tumblr.com_wvuzcz9_LlKncf
 | | |
 | --- | --- |
 | Categories | Communication, Productivity & collaboration |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `040ec5732772d6f4eb99bc8d5d22b77bedc9cd208782253eaea9443e13aa9f9e` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

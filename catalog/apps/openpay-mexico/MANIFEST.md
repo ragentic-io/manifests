@@ -12,7 +12,7 @@ categories: ["finance"]
 | | |
 | --- | --- |
 | Categories | Finance & payments |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `148907045c374686ebba9bd2bc9bb4ed4994a5b74a9279c90e5b848b2589b218` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://sandbox-api.openpay.mx/v1/{merchantId}` |
 | Credential | — |
 | Connection test | — |

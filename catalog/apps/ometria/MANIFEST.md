@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `ad22add2851d7cc5d7452b307582a12f7adb7d13d690bc5e73c2dd4e52aaad5d` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://api.ometria.com/v2` |
 | Credential | — |
 | Connection test | — |

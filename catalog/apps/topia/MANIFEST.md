@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `fff12fe580375375de8239b7d586d786612289f22e1c0860a3f5ef12737cdf8d` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://api.topia.io/api/` |
 | Credential | — |
 | Connection test | — |

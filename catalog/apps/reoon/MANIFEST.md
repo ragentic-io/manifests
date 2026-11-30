@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `540062b26ec213c622893d9bbab644a84baace8fe26666f4801c4403677561d8` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://emailverifier.reoon.com/api/v1` |
 | Credential | — |
 | Connection test | — |

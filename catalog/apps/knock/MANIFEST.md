@@ -12,7 +12,7 @@ categories: ["communication"]
 | | |
 | --- | --- |
 | Categories | Communication |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `a4b3a95a893fa8f9251829f00c3c107bab6fcef5fa9e2010760472327b7c036d` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://api.knock.app` |
 | Credential | — |
 | Connection test | — |

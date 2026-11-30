@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `1f0d9b4c558fe4380abc73d00d40e04617de8b220ceebabb675c77d168e96aa0` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://public-api.luma.com` |
 | Credential | — |
 | Connection test | — |

@@ -12,7 +12,7 @@ categories: ["social-media"]
 | | |
 | --- | --- |
 | Categories | Social media |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `46ed9e20ae3d5790d33af7adfde09f55c5fd467704a65975b5a90b91a658ba58` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://api.postproxy.dev` |
 | Credential | — |
 | Connection test | — |

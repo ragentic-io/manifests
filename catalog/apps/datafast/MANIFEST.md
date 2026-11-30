@@ -12,7 +12,7 @@ categories: ["analytics"]
 | | |
 | --- | --- |
 | Categories | Data & analytics |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `d365c33280632f20af69ecaeb74ab869d2f5be504fcd7430139f3afa6f536bd0` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://datafa.st/api/v1` |
 | Credential | — |
 | Connection test | — |

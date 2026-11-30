@@ -12,7 +12,7 @@ categories: ["social-media"]
 | | |
 | --- | --- |
 | Categories | Social media |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `c70b83d0037927b5f635aff60a6098ad3a40c0209268e84dc41e34f3690ebab3` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://connect.shoutout.social` |
 | Credential | — |
 | Connection test | — |

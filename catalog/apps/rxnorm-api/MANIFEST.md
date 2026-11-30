@@ -12,7 +12,7 @@ categories: ["health"]
 | | |
 | --- | --- |
 | Categories | Health & science |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `bd643de96c7f02b11e754f992b9bf14ddf3d5fc08eb5b4fc56a10b20d9f46f2c` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://rxnav.nlm.nih.gov/REST` |
 | Credential | — |
 | Connection test | — |

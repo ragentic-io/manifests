@@ -12,7 +12,7 @@ categories: ["business"]
 | | |
 | --- | --- |
 | Categories | Business & CRM |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `9f4ba15e6b91a8a8378001b21da97eca0bc1d87a2c23fcae059df18deb954ab2` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://{subdomain}.nationbuilder.com` |
 | Credential | — |
 | Connection test | — |

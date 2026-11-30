@@ -12,7 +12,7 @@ categories: ["analytics"]
 | | |
 | --- | --- |
 | Categories | Data & analytics |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `6228bc72ad450e223cad364468247b1a673fdd5dfb5ca797d6ffa6c47d5f66bb` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://api.turso.tech` |
 | Credential | — |
 | Connection test | — |

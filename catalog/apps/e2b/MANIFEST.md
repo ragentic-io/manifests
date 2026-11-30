@@ -12,7 +12,7 @@ categories: ["ai"]
 | | |
 | --- | --- |
 | Categories | AI & language |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `52fa26a55e0c367834772e07b1c970940de2073c33a5dd4cbdce1629750d2e7c` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://api.e2b.app` |
 | Credential | — |
 | Connection test | — |

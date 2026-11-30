@@ -12,7 +12,7 @@ categories: ["open-data"]
 | | |
 | --- | --- |
 | Categories | Open data & government |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `6335133d788770c8d99515f758fbc5dda61e2c2daf306827af968521dcdcced9` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://api.tidesandcurrents.noaa.gov/api/prod` |
 | Credential | — |
 | Connection test | — |

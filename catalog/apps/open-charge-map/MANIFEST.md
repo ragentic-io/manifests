@@ -12,7 +12,7 @@ categories: ["location"]
 | | |
 | --- | --- |
 | Categories | Maps & location |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `0a6c8b1d4d295752b327f99bfe620fcaac238daf9ac79f1e37eb229155d06a46` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://api.openchargemap.io/v3` |
 | Credential | — |
 | Connection test | — |

@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `f90305134822cc2146efc0210ecfdc28a0550c85dc1da3c2c842edeceed52b46` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://app.emailchef.com` |
 | Credential | — |
 | Connection test | — |

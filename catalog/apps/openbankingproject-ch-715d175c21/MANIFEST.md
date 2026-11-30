@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_openbankingproject-ch.github.io
 | | |
 | --- | --- |
 | Categories | Finance & payments |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `36dfdbd0bdc05918efd408f9bf8b498a6427e53072ba2fbe347282f57caaa94d` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

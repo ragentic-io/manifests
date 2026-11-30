@@ -12,7 +12,7 @@ categories: ["ai"]
 | | |
 | --- | --- |
 | Categories | AI & language |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `818fff474e37ac8b3299ec26ad09ca07e9542b4b83eab441e8dee68e04154d06` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://rundossier.com/api/v1` |
 | Credential | — |
 | Connection test | — |

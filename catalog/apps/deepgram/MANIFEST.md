@@ -12,7 +12,7 @@ categories: ["ai"]
 | | |
 | --- | --- |
 | Categories | AI & language |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `23cca268a4db880e18cadd802a8865bc6d259cb275b24581a4180f6666b206d2` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://api.deepgram.com` |
 | Credential | — |
 | Connection test | — |

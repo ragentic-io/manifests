@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `6e970cb85b2e97de530904758d1eee8af18aeb9dd04ecc6efc944d8ad1d77bfc` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://api.mailrith.com` |
 | Credential | — |
 | Connection test | — |

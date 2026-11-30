@@ -12,7 +12,7 @@ categories: ["finance", "social-media"]
 | | |
 | --- | --- |
 | Categories | Finance & payments, Social media |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `b387716f0aff7e51b7efd29650efd0782a869ad9c16c953111d59f123025cc0e` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://hub.snapshot.org/graphql` |
 | Credential | — |
 | Connection test | — |

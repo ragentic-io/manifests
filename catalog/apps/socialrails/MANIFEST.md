@@ -12,7 +12,7 @@ categories: ["social-media"]
 | | |
 | --- | --- |
 | Categories | Social media |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `8832922c832d05e34cbb9abd33ccff7a1491effa1f3b890e159a876dac9ccbed` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://socialrails.com/api/v1` |
 | Credential | — |
 | Connection test | — |

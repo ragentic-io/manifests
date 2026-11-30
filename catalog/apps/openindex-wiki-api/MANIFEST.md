@@ -12,7 +12,7 @@ categories: ["analytics"]
 | | |
 | --- | --- |
 | Categories | Data & analytics |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `bba3ca73ed736dc410d29866cee7586a48a2a24c23a5b1f0179d38b2d5a72177` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://www.openindex.ai/api/v1` |
 | Credential | — |
 | Connection test | — |

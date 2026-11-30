@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `ee49cf968b8f25e42faecf848169e7214ba3a450118ed4d16daf0b27a7ae3390` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://mandrillapp.com/api/1.4` |
 | Credential | — |
 | Connection test | — |

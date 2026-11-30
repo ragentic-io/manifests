@@ -12,7 +12,7 @@ categories: ["ecommerce"]
 | | |
 | --- | --- |
 | Categories | E-commerce |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `2b290d024aacb3cdc219a6726c6337f76242a9ec848030a0c349d222a91ce471` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://api.medusajs.com` |
 | Credential | — |
 | Connection test | — |

@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `bd4b20ef0dc218ec77677fd0ebcdb5219a7a6b9684c491a6f9e39016bee2797f` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://api.apify.com` |
 | Credential | — |
 | Connection test | — |

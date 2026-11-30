@@ -12,7 +12,7 @@ categories: ["ai"]
 | | |
 | --- | --- |
 | Categories | AI & language |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `d6e5b060d2f144ccb036e11c09c5250ac1fb46d16ef68756b880a3078b6d1198` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://api.replicate.com/v1` |
 | Credential | — |
 | Connection test | — |

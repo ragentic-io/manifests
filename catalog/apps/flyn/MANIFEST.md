@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `55de82bf6ecac05e625048efc8f6994dea9e633dbdfda00d31f6c41308206925` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://www.flyn.to` |
 | Credential | — |
 | Connection test | — |

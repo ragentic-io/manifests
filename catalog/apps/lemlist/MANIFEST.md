@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `9f6ec5a3deb0170c28e22fae42cab8ff59895afac2373290ca00909a9fc38267` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://api.lemlist.com/api` |
 | Credential | — |
 | Connection test | — |

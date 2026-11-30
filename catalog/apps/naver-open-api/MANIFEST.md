@@ -12,7 +12,7 @@ categories: ["software-development"]
 | | |
 | --- | --- |
 | Categories | Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `2b5d19dfe2616ff63db63a7578108b310d9d7c4e46d59706bda847932d94e9ba` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://openapi.naver.com` |
 | Credential | — |
 | Connection test | — |

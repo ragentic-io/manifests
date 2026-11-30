@@ -12,7 +12,7 @@ categories: ["ai"]
 | | |
 | --- | --- |
 | Categories | AI & language |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `d3a3bdd88a559f68cfcbe83ad3c907aa4ef633d3c37ff0ac9d6c3b462c95b416` in `browse-bundles/`, expires 2027-02-28 19:21 UTC |
 | Endpoint | `https://openrouter.ai/api/v1` |
 | Credential | — |
 | Connection test | — |
