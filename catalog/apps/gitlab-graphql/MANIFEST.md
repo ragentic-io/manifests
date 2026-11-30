@@ -12,7 +12,7 @@ categories: ["software-development"]
 | | |
 | --- | --- |
 | Categories | Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `bf44c79b030fc70e9ccad4ff2cf3c5043df83d0f6b375ac9c606e28f8353608d` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://gitlab.com/api/graphql` |
 | Credential | — |
 | Connection test | — |

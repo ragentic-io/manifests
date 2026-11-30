@@ -12,7 +12,7 @@ categories: ["analytics"]
 | | |
 | --- | --- |
 | Categories | Data & analytics |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `e9ed44afab344e038692e7f6d186a3b44cbcf0659ebb543ae5f494e0f9cf58d8` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

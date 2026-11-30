@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_twitter.com_languagetoolorg_pro
 | | |
 | --- | --- |
 | Categories | AI & language |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `2dc108441b4a67a844a24635c5b5b3e683c4aaef19085d1c996fdceb2036107c` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

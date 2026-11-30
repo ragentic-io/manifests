@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_twitter.com_paylocity_profile_i
 | | |
 | --- | --- |
 | Categories | Business & CRM, Finance & payments |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `0ff958b12dd5ad5711dea95522eca80f01ca2728147ce9653f146a3be3ac3def` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

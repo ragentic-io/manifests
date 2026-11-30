@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_www.klarna.com_static_img_socia
 | | |
 | --- | --- |
 | Categories | E-commerce |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `8e608027f774ae8e355de64f113aac9c3eb1083ed2d7eea13eaf9ec7b0f0c5f8` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

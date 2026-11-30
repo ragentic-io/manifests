@@ -12,7 +12,7 @@ categories: ["media", "open-data"]
 | | |
 | --- | --- |
 | Categories | Media & entertainment, Open data & government |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `492ca9b3badb9abfb88b1f297cf19f5e248aced2699ebcd3baddaebebb9a7993` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://api.tcgdex.net/v2/graphql` |
 | Credential | — |
 | Connection test | — |

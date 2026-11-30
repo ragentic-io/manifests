@@ -12,7 +12,7 @@ categories: ["location"]
 | | |
 | --- | --- |
 | Categories | Maps & location |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `8aee99f65676a48e21eb604a957da5ee67882c0243dd933e81f574d738a3898f` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://api.opencagedata.com/geocode/v1` |
 | Credential | — |
 | Connection test | — |

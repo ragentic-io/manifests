@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `e326134595786e9ee8160c4288568328e961b19a0eccd470b1fb8be7d93b9c8d` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://api.omnisend.com/v3` |
 | Credential | — |
 | Connection test | — |

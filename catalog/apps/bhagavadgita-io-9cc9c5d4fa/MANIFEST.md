@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_bhagavadgita.io_static_images_r
 | | |
 | --- | --- |
 | Categories | Open data & government |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `537d0b44c1c8ae81c82bebd89c3d281ea46394b1775ddf98178335955777df9b` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

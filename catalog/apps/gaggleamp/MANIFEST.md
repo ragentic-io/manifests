@@ -12,7 +12,7 @@ categories: ["social-media"]
 | | |
 | --- | --- |
 | Categories | Social media |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `23a15ee12765a326be5470fb3314d16485feff4b8ed79fac3a700b1026930de7` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://secure6.gaggleamp.com/api/v1` |
 | Credential | — |
 | Connection test | — |

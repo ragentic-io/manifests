@@ -12,7 +12,7 @@ categories: ["analytics"]
 | | |
 | --- | --- |
 | Categories | Data & analytics |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `5c6728bb0500a7c9e8a8106568defb7789be427f789065f395e4ce1e76234331` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://documentation-resources.huwise.com/api/explore/v2.1` |
 | Credential | — |
 | Connection test | — |

@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `79d10feea50d4744170ef4cc48913223ca041a1b660dc534c94d47db27268d4d` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://www.eventbriteapi.com/v3` |
 | Credential | — |
 | Connection test | — |

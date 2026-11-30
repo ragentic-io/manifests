@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `1c6bcbdf565d43c5cc1ef43d6f03d2cc99c9f0bc72180ecbcd30cd0baca9ec51` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://gathr.com` |
 | Credential | — |
 | Connection test | — |

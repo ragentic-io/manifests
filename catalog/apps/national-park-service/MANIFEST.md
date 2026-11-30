@@ -12,7 +12,7 @@ categories: ["open-data"]
 | | |
 | --- | --- |
 | Categories | Open data & government |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `a9ca4473b372014ab15c7c5f1d9831666ce90b8e2a50a85a51d2901772926dc9` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://developer.nps.gov/api/v1` |
 | Credential | — |
 | Connection test | — |

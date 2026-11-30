@@ -12,7 +12,7 @@ categories: ["open-data", "education"]
 | | |
 | --- | --- |
 | Categories | Open data & government, Education |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `4757d0c6d7c4d2fc8f5befd9adbff55805d8cd98d51d1b7fd376fd56aa82ce73` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://swapi-graphql.netlify.app/graphql` |
 | Credential | — |
 | Connection test | — |

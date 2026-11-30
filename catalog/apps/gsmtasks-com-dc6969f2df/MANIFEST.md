@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_gsmtasks.com_wp-content_uploads
 | | |
 | --- | --- |
 | Categories | Productivity & collaboration, Travel & transport |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `ba4d0bb1e9f76dabc49221362c548f0022168ecc5427ac2097ddc6b128ec99c1` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

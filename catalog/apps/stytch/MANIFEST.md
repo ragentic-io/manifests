@@ -12,7 +12,7 @@ categories: ["security"]
 | | |
 | --- | --- |
 | Categories | Security & identity |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `dca7dba7b62b98fb1f234ecde69ab63feb443765ea44447ef0226ebefcf61dde` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://api.stytch.com` |
 | Credential | — |
 | Connection test | — |

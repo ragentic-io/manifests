@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `834f3c51a9367d02cd1cbbd672e08212d206ff94c0c8bb3c6f859d9e974ffdff` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://api.sendfox.com` |
 | Credential | — |
 | Connection test | — |

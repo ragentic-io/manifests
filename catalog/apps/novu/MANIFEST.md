@@ -12,7 +12,7 @@ categories: ["communication"]
 | | |
 | --- | --- |
 | Categories | Communication |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `5f2a73932f2cab90fe1278a6ffecc19e4b7bdc0235eca38faa164f192554cb19` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://api.novu.co` |
 | Credential | — |
 | Connection test | — |

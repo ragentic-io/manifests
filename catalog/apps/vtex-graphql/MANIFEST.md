@@ -13,7 +13,7 @@ logo: "https://www.vtex.com/favicon.ico"
 | | |
 | --- | --- |
 | Categories | E-commerce |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `056a447a9defa20f54d49c38683d0e04e34c6db02d890bf53c0d4ab842fb923b` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

@@ -12,7 +12,7 @@ categories: ["finance", "software-development"]
 | | |
 | --- | --- |
 | Categories | Finance & payments, Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `a0fd4cf47844f2020048771c0359e27ebd103acd2f44f91702f075baf8b5347e` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://graphql.mainnet.sui.io/graphql` |
 | Credential | — |
 | Connection test | — |

@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_facecheck.id_img_favicon.svg"
 | | |
 | --- | --- |
 | Categories | Security & identity, AI & language |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `e4fa2d927fd16c94732d5bdd975617e40767da9f8a796426164c204e74e724c7` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

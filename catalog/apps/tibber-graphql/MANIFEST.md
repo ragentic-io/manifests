@@ -12,7 +12,7 @@ categories: ["iot"]
 | | |
 | --- | --- |
 | Categories | IoT & smart home |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `240951e77bb54ab2f6534a6e8712a664733d7bf68bc6b9d206440c7a43e913ed` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://api.tibber.com/v1-beta/gql` |
 | Credential | — |
 | Connection test | — |

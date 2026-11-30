@@ -12,7 +12,7 @@ categories: ["software-development"]
 | | |
 | --- | --- |
 | Categories | Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `24533a3883e4e138206344ef31d7c888e067b25968ddb9c2556d46ca9ad463f4` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://api.pagerduty.com` |
 | Credential | — |
 | Connection test | — |

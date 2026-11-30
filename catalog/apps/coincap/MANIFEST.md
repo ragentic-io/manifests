@@ -12,7 +12,7 @@ categories: ["finance"]
 | | |
 | --- | --- |
 | Categories | Finance & payments |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `327f641b5093bb97c4b04b85d6a11e6c7e8d6eb821b37eeb0f3bdd95cc5e6425` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://rest.coincap.io/v3` |
 | Credential | — |
 | Connection test | — |

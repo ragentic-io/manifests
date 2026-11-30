@@ -12,7 +12,7 @@ categories: ["ai"]
 | | |
 | --- | --- |
 | Categories | AI & language |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `8081e69cdefc5708e96efeadd55bb1ecbd127bc221c840aa2078f661f5a4f913` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://api.braintrust.dev` |
 | Credential | — |
 | Connection test | — |

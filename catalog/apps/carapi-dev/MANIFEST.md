@@ -12,7 +12,7 @@ categories: ["analytics"]
 | | |
 | --- | --- |
 | Categories | Data & analytics |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `be6ec7248854bff93e43832f2a7e0623eb6ba8a4e8620dafdaad3e4e24408c79` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://api.carapi.dev/v1` |
 | Credential | — |
 | Connection test | — |

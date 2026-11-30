@@ -12,7 +12,7 @@ categories: ["communication"]
 | | |
 | --- | --- |
 | Categories | Communication |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `1bb6981ad7711888372c7f904b868f3ea549d5efbf742f78ca64b779f856ca2f` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://api.mailchannels.net/tx/v1` |
 | Credential | — |
 | Connection test | — |

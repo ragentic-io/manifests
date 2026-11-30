@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `764d58d5b2ace293ac4f8f88e3b323e43954c594ec925ef9d0aae1545cd31fdf` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://lead-api.lead-metrics.com/api/v1` |
 | Credential | — |
 | Connection test | — |

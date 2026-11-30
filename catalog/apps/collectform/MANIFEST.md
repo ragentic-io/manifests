@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `930b8b5c8ef5918a3effb2533a20c6e84555ea463725bc0cd8dfd3632af16adf` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://api.collectform.com` |
 | Credential | — |
 | Connection test | — |

@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `01ddf9cef1c6d2dc0f6dc56c1413cd1d85195d660cb90e95052b0c264856e7cd` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://app.outreachbin.com/api/v1` |
 | Credential | — |
 | Connection test | — |

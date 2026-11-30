@@ -12,7 +12,7 @@ categories: ["social-media"]
 | | |
 | --- | --- |
 | Categories | Social media |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `db6cfa2d5817b33d7e577756284a1f638ca79db1afe0a30a3c3fa67329975acc` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://api.lens.xyz/graphql` |
 | Credential | — |
 | Connection test | — |

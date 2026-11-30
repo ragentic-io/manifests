@@ -12,7 +12,7 @@ categories: ["open-data"]
 | | |
 | --- | --- |
 | Categories | Open data & government |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `dd40d3fca3b81788adeaaf32bc03679634a9a3a9cf8b12661d9d62f330dbc1ee` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://api.weather.gov` |
 | Credential | — |
 | Connection test | — |

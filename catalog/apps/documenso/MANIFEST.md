@@ -12,7 +12,7 @@ categories: ["productivity"]
 | | |
 | --- | --- |
 | Categories | Productivity & collaboration |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `833e77c4a28d20c8d6a0c2d44b3d34dcaf499588ecfb101149e4289137b16b03` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://app.documenso.com/api/v2` |
 | Credential | — |
 | Connection test | — |

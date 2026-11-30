@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_api.configcat.com_resources_con
 | | |
 | --- | --- |
 | Categories | Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `861cea88f12eed25614cf0666de95b85f67d081da85e9fd46dae33bd0e958100` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

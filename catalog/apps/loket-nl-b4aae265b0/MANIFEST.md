@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_developer.loket-acc.nl_logo.png
 | | |
 | --- | --- |
 | Categories | Business & CRM, Finance & payments |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `dd44652ea466c49090e61ed4cdbe89c6499c29cc5e6344d91e5c6f97e83d81e2` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

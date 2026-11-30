@@ -12,7 +12,7 @@ categories: ["media"]
 | | |
 | --- | --- |
 | Categories | Media & entertainment |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `92c66bc12340bac08f895de9ff9b6bdbda722a605b8663790be0c20cbf842093` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://openlibrary.org` |
 | Credential | — |
 | Connection test | — |

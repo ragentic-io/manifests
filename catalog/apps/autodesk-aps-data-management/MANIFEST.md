@@ -14,7 +14,7 @@ Connect an Autodesk account with an independent Ragentic integration: hubs, proj
 | | |
 | --- | --- |
 | Categories | Cloud & infrastructure, Productivity & collaboration |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `c88ae55d2a411dd94fc6f6be59c6444247f3597604099baa94ddcbc02f3f63d8` in `bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://developer.api.autodesk.com` |
 | Credential | oauth2_authorization_code |
 | Connection test | GET `https://api.userprofile.autodesk.com/userinfo` |

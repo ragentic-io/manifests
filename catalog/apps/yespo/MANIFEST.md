@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `52bb0ca6e9b141d2fa909c1f9262d0672c14b56987612a2e0c5e1ac76c7eb6a1` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://yespo.io` |
 | Credential | — |
 | Connection test | — |

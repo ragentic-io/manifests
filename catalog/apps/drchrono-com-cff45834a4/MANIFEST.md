@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_www.drchrono.com_site_media_ima
 | | |
 | --- | --- |
 | Categories | Health & science, Business & CRM |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `dea8c5ceab54f6ee53bb9bf2e64cd2c874efbfe89966f9b91ce186fd8cc06052` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

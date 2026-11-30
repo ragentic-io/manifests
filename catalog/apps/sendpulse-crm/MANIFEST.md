@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `7bf6da38c9b208a3234e1acb4caf4cad5b841dda8ab961268c4a1c0ae34ce9aa` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://api.sendpulse.com/crm/v1` |
 | Credential | — |
 | Connection test | — |

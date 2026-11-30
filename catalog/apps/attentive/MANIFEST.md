@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `91ccbd9f34a82aa84caf8a1a3b6b2269f3823fb5a3522c1451388b32e8005c92` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://api.attentivemobile.com/` |
 | Credential | — |
 | Connection test | — |

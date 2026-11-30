@@ -12,7 +12,7 @@ categories: ["ecommerce"]
 | | |
 | --- | --- |
 | Categories | E-commerce |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `8a1f8dc6d09b956e2111c848fa8beda7d14a51a960b6365f7453dcb598f1b9db` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://api.lazada.sg/rest` |
 | Credential | — |
 | Connection test | — |

@@ -12,7 +12,7 @@ categories: ["analytics"]
 | | |
 | --- | --- |
 | Categories | Data & analytics |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `483cb379ac5b0aae315a10e4b05fdec8a07c528c267f1d5771819994581296a9` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://api.openf1.org/v1` |
 | Credential | — |
 | Connection test | — |

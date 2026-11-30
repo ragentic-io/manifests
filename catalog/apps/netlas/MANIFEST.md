@@ -12,7 +12,7 @@ categories: ["security"]
 | | |
 | --- | --- |
 | Categories | Security & identity |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `bfc445ce72fdf2f549565dbccb079e31995d80a9d2a456e1285bcd3d916e2e56` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://app.netlas.io` |
 | Credential | — |
 | Connection test | — |

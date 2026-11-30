@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `22178156e2e3438d2d7ad063a5e91a6cfa316c47a406e9e0a3df2ab170c35144` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://heb.mesereser.com/Services` |
 | Credential | — |
 | Connection test | — |

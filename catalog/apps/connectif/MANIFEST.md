@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `2b0eead3df02221934a964b6a93955b0215d41d3e36c116b4fb9c1c6a7b43802` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://api.connectif.cloud` |
 | Credential | — |
 | Connection test | — |

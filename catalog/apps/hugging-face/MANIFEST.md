@@ -12,7 +12,7 @@ categories: ["ai"]
 | | |
 | --- | --- |
 | Categories | AI & language |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `36fc956ae9434e24047c3f87f24e8e20ab248d8d507fafa7d0ecc515cda6d4d7` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://huggingface.co` |
 | Credential | — |
 | Connection test | — |

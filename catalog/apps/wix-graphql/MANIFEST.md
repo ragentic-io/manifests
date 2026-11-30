@@ -12,7 +12,7 @@ categories: ["ecommerce", "business"]
 | | |
 | --- | --- |
 | Categories | E-commerce, Business & CRM |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `df7ecb30c11e6cd4e83123bf2895e63861a317db583670d07b6452709bf55b97` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://www.wixapis.com/graphql/alpha` |
 | Credential | — |
 | Connection test | — |

@@ -12,7 +12,7 @@ categories: ["finance"]
 | | |
 | --- | --- |
 | Categories | Finance & payments |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `e48bf4c7c1bea94b3151038fd34cb24c4edd99c843ba0e2332aebb958e1a1405` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://trustmrr.com/api/v1` |
 | Credential | — |
 | Connection test | — |

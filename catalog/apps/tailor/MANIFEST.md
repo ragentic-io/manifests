@@ -12,7 +12,7 @@ categories: ["media"]
 | | |
 | --- | --- |
 | Categories | Media & entertainment |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `177d198a7fb33357725fbb68e54d09b63cb815441d17ec49f284b135e2f30251` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://app.tailor.video/api/v1` |
 | Credential | — |
 | Connection test | — |

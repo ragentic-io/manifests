@@ -12,7 +12,7 @@ categories: ["open-data"]
 | | |
 | --- | --- |
 | Categories | Open data & government |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `d8ea06a259c7431b7a4e4ab484398e9d06fd7ecc7926d734626f005e979fe44d` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://vpic.nhtsa.dot.gov/api` |
 | Credential | — |
 | Connection test | — |

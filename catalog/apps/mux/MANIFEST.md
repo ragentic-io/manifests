@@ -12,7 +12,7 @@ categories: ["media"]
 | | |
 | --- | --- |
 | Categories | Media & entertainment |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `a3cfd66181126dbd6818f7896edfd3ac6beceaabab889447110dcfb7e1d51e86` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://api.mux.com` |
 | Credential | — |
 | Connection test | — |

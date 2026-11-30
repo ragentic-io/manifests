@@ -12,7 +12,7 @@ categories: ["social-media"]
 | | |
 | --- | --- |
 | Categories | Social media |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `f8833a4e240c8f370d3f05c3e52ae0759301a44ea1bf841d19cfa9ac6e8cc6ae` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://api.pinterest.com/v5` |
 | Credential | — |
 | Connection test | — |

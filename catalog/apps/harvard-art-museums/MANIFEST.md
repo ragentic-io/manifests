@@ -12,7 +12,7 @@ categories: ["analytics"]
 | | |
 | --- | --- |
 | Categories | Data & analytics |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `126e5c31e5ddb3c625b1b1cae8ddd79a546f64bd1622655ee8f48ee7d5c4b619` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://api.harvardartmuseums.org` |
 | Credential | — |
 | Connection test | — |

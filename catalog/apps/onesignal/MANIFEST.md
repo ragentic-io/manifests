@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `502ad3bd9510c1b235ff3ee1e781ac03e4f99e047918f501443133cdeb210368` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://onesignal.com/api/v1` |
 | Credential | — |
 | Connection test | — |

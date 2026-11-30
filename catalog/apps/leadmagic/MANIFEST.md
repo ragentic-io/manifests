@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `63a46a6256fd0d41a1d7d3ed49c72b8665b8e83cb87febf76e9efb8312431216` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://api.leadmagic.io` |
 | Credential | — |
 | Connection test | — |

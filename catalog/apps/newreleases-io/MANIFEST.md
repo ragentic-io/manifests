@@ -12,7 +12,7 @@ categories: ["software-development"]
 | | |
 | --- | --- |
 | Categories | Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `ff9e24445ad29dd81b850eb291721a8c50af611d37f9a98658df33ad032cbde0` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://api.newreleases.io/v1` |
 | Credential | — |
 | Connection test | — |

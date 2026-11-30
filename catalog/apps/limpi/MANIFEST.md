@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `4bda93bf719ccfbaeb357947d4d46392d3c71f7ec49a6ebfe0e842c1b9070fc8` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://limpiaudit.com/api/v1` |
 | Credential | — |
 | Connection test | — |

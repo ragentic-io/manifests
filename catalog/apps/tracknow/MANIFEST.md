@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `b42fe5710c08b82759af2b1236e55c5c371caa40e2011f6ac98a4a5bd0171d17` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://apiv2.tracknow.io` |
 | Credential | — |
 | Connection test | — |

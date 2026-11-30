@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_maif.github.io_otoroshi_assets_
 | | |
 | --- | --- |
 | Categories | Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `c215e139d60362ee770c731505f02fc82bf8ba58c164e6ab69535c9778f8f152` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

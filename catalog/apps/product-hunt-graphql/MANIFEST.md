@@ -12,7 +12,7 @@ categories: ["social-media", "marketing"]
 | | |
 | --- | --- |
 | Categories | Social media, Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `9500ee9cad71669a7a1439be83eaa5eae0145be7ac4c946c19aff5eb1ed7d4ad` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://api.producthunt.com/v2/api/graphql` |
 | Credential | — |
 | Connection test | — |

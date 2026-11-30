@@ -12,7 +12,7 @@ categories: ["ecommerce"]
 | | |
 | --- | --- |
 | Categories | E-commerce |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `1c36a48339b54cf793c31a2634c0c8a08c4aaf705fe79d5f85d0e100cc8dbd5a` in `browse-bundles/`, expires 2027-02-28 01:56 UTC |
 | Endpoint | `https://api.opensea.io` |
 | Credential | — |
 | Connection test | — |
