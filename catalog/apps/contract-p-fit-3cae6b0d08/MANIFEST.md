@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_apis.guru_assets_images_no-logo
 | | |
 | --- | --- |
 | Categories | AI & language |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `f275324f6f5c93f14f1b3d3521f97ad246df129d6cca757409f149e30da11ca6` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

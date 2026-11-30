@@ -12,7 +12,7 @@ categories: ["ecommerce"]
 | | |
 | --- | --- |
 | Categories | E-commerce |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `42be0d65220d23ba305dc4519bc4f3f7b243fdc8990274e1df955c85e85f7a00` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://admin.sandbox.vouchery.app` |
 | Credential | — |
 | Connection test | — |

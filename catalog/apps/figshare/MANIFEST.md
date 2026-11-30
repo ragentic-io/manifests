@@ -14,7 +14,7 @@ Connect to Figshare with an independent Ragentic integration. Not affiliated wit
 | | |
 | --- | --- |
 | Categories | Open data & government, Health & science |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `562343f4dbbcc6aeeb0decbfb66d46ed420a964a1ec66eec6a274fdec2007b33` in `bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://api.figshare.com/v2` |
 | Credential | api_key_header (`Authorization` 'token') |
 | Connection test | GET `https://api.figshare.com/v2/account` |

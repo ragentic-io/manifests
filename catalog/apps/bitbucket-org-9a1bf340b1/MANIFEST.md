@@ -14,7 +14,7 @@ Connect Bitbucket Cloud's REST API 2.0 with an Atlassian API token. Lists your r
 | | |
 | --- | --- |
 | Categories | Software development, Productivity & collaboration |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `9e606a42f75066bb52e62ebaf946c71e5fcfa6a522a2eba1bd0f2f5f31f45582` in `bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://api.bitbucket.org/2.0` |
 | Credential | basic |
 | Connection test | GET `https://api.bitbucket.org/2.0/user` |

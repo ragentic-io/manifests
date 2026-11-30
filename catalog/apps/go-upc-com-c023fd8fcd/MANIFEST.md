@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_go-upc.com_img_favicon.png"
 | | |
 | --- | --- |
 | Categories | E-commerce |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `0330f5f2078390fb1a1357ef9cceacd4f22ed328bef18b15299125df551f097c` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_interactivebrokers.com_images_w
 | | |
 | --- | --- |
 | Categories | Finance & payments |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `ca9623b4f17937b29ab7b4560bb14c49b15000b3e45511d008eaa7d20b402f3b` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

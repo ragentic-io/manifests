@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_developers.journy.io_developers
 | | |
 | --- | --- |
 | Categories | Data & analytics, Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `748810e1c929b0ab3ac0ba5449f828d668b927023e0cd5254dc35c8acfb5e4de` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

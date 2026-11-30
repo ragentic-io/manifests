@@ -12,7 +12,7 @@ categories: ["productivity", "media"]
 | | |
 | --- | --- |
 | Categories | Productivity & collaboration, Media & entertainment |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `3b9244edc188c4addf9b6222ad5b81197d191d1a015a03a51dc54daa680af36f` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://api.dropboxapi.com` |
 | Credential | — |
 | Connection test | — |

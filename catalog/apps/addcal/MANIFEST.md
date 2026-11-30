@@ -12,7 +12,7 @@ categories: ["productivity"]
 | | |
 | --- | --- |
 | Categories | Productivity & collaboration |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `7eab4be3d4be701749df52ccf6449ec8a5a455b744329a54060763003551bc87` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://addcal.co` |
 | Credential | — |
 | Connection test | — |

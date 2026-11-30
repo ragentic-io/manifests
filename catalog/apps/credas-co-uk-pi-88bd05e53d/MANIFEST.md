@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_www_credas_co_uk_wp-content_upl
 | | |
 | --- | --- |
 | Categories | Security & identity, Finance & payments |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `4268ae8ef2ad608a204cbfc18f38cb5e97317296179a4d7f240e7566e3f5ca26` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

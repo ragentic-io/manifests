@@ -12,7 +12,7 @@ categories: ["finance"]
 | | |
 | --- | --- |
 | Categories | Finance & payments |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `7a53f83977dced2487c2640f952fd3aeb091a9866249ec2c5a307233b4b73697` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://paper-api.alpaca.markets` |
 | Credential | — |
 | Connection test | — |

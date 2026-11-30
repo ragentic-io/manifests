@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_static.redeal.se_APIDefinitions
 | | |
 | --- | --- |
 | Categories | Data & analytics |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `7c63dbda5975a3c045bb70930cec3d563146d568510579c609fccc3b6b81217c` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

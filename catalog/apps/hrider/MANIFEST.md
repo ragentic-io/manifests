@@ -12,7 +12,7 @@ categories: ["business"]
 | | |
 | --- | --- |
 | Categories | Business & CRM |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `cf3d1240398e5a90b2acc92b75c591efae35c3a24e635711025b52def2ae1195` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://dev.hrider.net` |
 | Credential | — |
 | Connection test | — |

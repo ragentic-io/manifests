@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_www.fire.com_wp-content_uploads
 | | |
 | --- | --- |
 | Categories | Finance & payments |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `3345e8adbf44adffac5fe4d08e0d375d3fcfd8ceec345b71af7b6139fb9be287` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

@@ -12,7 +12,7 @@ categories: ["software-development"]
 | | |
 | --- | --- |
 | Categories | Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `7c18dc317a53992dff890dfe0e4ca254404dda01daebeab8fb5e75a6cf29a9fa` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://cloud.activepieces.com/api` |
 | Credential | — |
 | Connection test | — |

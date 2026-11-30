@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_twitter.com_GameSparksltd_profi
 | | |
 | --- | --- |
 | Categories | Software development, Media & entertainment |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `264d69bb15b1e37d1b09ad497ca7d02cab574a810f46d353c47ced567fdc1900` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

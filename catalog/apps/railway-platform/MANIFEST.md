@@ -15,7 +15,7 @@ Independent integration for Railway API. Not affiliated with or endorsed by Rail
 | | |
 | --- | --- |
 | Categories | Cloud & infrastructure, Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `6cd11ec5e0260fef832ccb182f902203a872b2dd220727ab213acc040e98b590` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://backboard.railway.com/graphql/v2` |
 | Credential | static_bearer |
 | Connection test | `https://backboard.railway.com/graphql/v2` |

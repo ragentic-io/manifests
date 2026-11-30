@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_www.healthcare.gov_images_logo.
 | | |
 | --- | --- |
 | Categories | Open data & government |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `5648cbb528daa7d5e75376e6a1b4e8a23fc5f48ab3b63d0827b946ed5bc90cac` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

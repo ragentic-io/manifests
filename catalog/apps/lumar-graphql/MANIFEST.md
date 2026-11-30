@@ -13,7 +13,7 @@ logo: "https://www.lumar.io/wp-content/themes/lumar/favicon-32x32.png"
 | | |
 | --- | --- |
 | Categories | Marketing, Data & analytics |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `ea0285474127e9a838429c90067f0b5faf46ffa587ca60ee81517618783f8a79` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

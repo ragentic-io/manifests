@@ -14,7 +14,7 @@ Independent connector for Gitea.com. Not affiliated with or endorsed by Gitea.
 | | |
 | --- | --- |
 | Categories | Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `55a8c517dcd71f3d20bd35cb85c7123a34bc9b93cdf5dbdf478326704d448e61` in `bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://gitea.com/api/v1` |
 | Credential | api_key_header (`Authorization` 'token') |
 | Connection test | GET `https://gitea.com/api/v1/user` |

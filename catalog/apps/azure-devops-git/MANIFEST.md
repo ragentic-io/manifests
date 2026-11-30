@@ -14,7 +14,7 @@ Connect Azure DevOps Services Git repositories (dev.azure.com REST 7.1) with a p
 | | |
 | --- | --- |
 | Categories | Software development, Productivity & collaboration |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `91ed4c2ade8d7c50a6a111053d9a3c7d05fc62859b990968f360ee5dcc91aa59` in `bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://dev.azure.com` |
 | Credential | basic |
 | Connection test | GET `https://dev.azure.com/{value}/_apis/connectionData` |

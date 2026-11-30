@@ -12,7 +12,7 @@ categories: ["media"]
 | | |
 | --- | --- |
 | Categories | Media & entertainment |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `baeb18c39cdf3ccda0d81dd242f3a2455761426e09b0d9405c3338dd20e68e01` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://api.collegefootballdata.com/` |
 | Credential | — |
 | Connection test | — |

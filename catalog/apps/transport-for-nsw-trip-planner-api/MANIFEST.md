@@ -12,7 +12,7 @@ categories: ["ecommerce", "travel"]
 | | |
 | --- | --- |
 | Categories | E-commerce, Travel & transport |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `0caab466f37da4af8ead2eaf0ce4ebc38438b81f5f36c1148fbc359dac59fecd` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://api.transport.nsw.gov.au/v1/tp` |
 | Credential | — |
 | Connection test | — |

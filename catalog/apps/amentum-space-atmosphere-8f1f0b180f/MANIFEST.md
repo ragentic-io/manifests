@@ -13,7 +13,7 @@ logo: "https://www.amentum.io/static/img/favicon-32x32.png"
 | | |
 | --- | --- |
 | Categories | Maps & location |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `4f2e4e1c8151d5d944e7f52a246116153b189711378d85e8d7c900242b649dfa` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

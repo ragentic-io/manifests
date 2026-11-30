@@ -14,7 +14,7 @@ Connect an Autodesk account with an independent Ragentic integration: translate 
 | | |
 | --- | --- |
 | Categories | Cloud & infrastructure, Media & entertainment |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `34381e3fea8b7da2c8607a71a262fb2a6728519d5930d6137ad9d8060d577b43` in `bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://developer.api.autodesk.com` |
 | Credential | oauth2_authorization_code |
 | Connection test | GET `https://api.userprofile.autodesk.com/userinfo` |

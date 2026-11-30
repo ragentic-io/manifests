@@ -12,7 +12,7 @@ categories: ["analytics"]
 | | |
 | --- | --- |
 | Categories | Data & analytics |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `c5c4b065145fd003510da2d41f639a7c9644b87ed3697748c1c6ebae9075443d` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://api.gbif.org/v1/` |
 | Credential | — |
 | Connection test | — |

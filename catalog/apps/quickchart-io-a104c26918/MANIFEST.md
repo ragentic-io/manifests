@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_quickchart.io_android-chrome-51
 | | |
 | --- | --- |
 | Categories | Software development, Data & analytics |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `06cbde60f39cb0d01d3334ac01d5e0e5c9dee6e6d99dd0ca38769d48a7653e4d` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/_images_apple.svg"
 | | |
 | --- | --- |
 | Categories | Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `6f2688a7e1ed87dba8e0ef85c87142e33822135e3c9368a060482e3c4724bd21` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

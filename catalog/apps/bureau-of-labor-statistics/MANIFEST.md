@@ -12,7 +12,7 @@ categories: ["open-data"]
 | | |
 | --- | --- |
 | Categories | Open data & government |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `23d7f6260861824edf4688a283f13f0e8551d59de41969463fc23710ce97ac2b` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://api.bls.gov` |
 | Credential | — |
 | Connection test | — |

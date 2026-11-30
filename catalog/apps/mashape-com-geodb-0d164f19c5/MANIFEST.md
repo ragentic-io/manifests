@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_wirefreethought.github.io_geodb
 | | |
 | --- | --- |
 | Categories | Software development, Maps & location |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `6d27f4d2ad14c5179727f27c2e747e36708a497d6c6962c135e3ba915a1d845e` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

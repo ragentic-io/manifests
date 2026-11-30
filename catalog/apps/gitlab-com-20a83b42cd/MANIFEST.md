@@ -14,7 +14,7 @@ Connect GitLab.com's REST API v4 with a personal access token. Lists your reposi
 | | |
 | --- | --- |
 | Categories | Software development, Productivity & collaboration |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `84fcdb21190c2ccb8261e605fc2ba639f805fd37c2e3c7356b6efc8092841470` in `bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://gitlab.com` |
 | Credential | static_bearer |
 | Connection test | GET `https://gitlab.com/api/v4/user` |

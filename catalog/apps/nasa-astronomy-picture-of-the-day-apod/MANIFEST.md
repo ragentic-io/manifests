@@ -12,7 +12,7 @@ categories: ["media"]
 | | |
 | --- | --- |
 | Categories | Media & entertainment |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `eb635020b4dff9874197d786f3aefd490adc0117835a07fdde50d2b5750d8ff8` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://science.nasa.gov/wp-json/wp/v2` |
 | Credential | — |
 | Connection test | — |

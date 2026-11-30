@@ -12,7 +12,7 @@ categories: ["analytics"]
 | | |
 | --- | --- |
 | Categories | Data & analytics |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `8bc6e4bb68d568502ad06d7d343ca2855e6f554ccf2b53d7bd637a85eb6ffb63` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://api.openweathermap.org` |
 | Credential | — |
 | Connection test | — |

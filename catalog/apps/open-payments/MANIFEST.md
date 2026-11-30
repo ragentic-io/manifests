@@ -12,7 +12,7 @@ categories: ["finance"]
 | | |
 | --- | --- |
 | Categories | Finance & payments |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `d83255428f94e741793a9fb8a301656d7b26c6b662812df40a971ba692057cc8` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://api.openbankingplatform.com` |
 | Credential | — |
 | Connection test | — |

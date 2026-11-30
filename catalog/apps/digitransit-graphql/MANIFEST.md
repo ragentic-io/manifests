@@ -12,7 +12,7 @@ categories: ["travel", "location"]
 | | |
 | --- | --- |
 | Categories | Travel & transport, Maps & location |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `3186f8d02c1e2530a08f857f49a2a58d82c853a6812a00ccbb891e3a4e231baa` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://api.digitransit.fi/routing/v2/hsl/gtfs/v1` |
 | Credential | — |
 | Connection test | — |

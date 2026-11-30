@@ -12,7 +12,7 @@ categories: ["analytics"]
 | | |
 | --- | --- |
 | Categories | Data & analytics |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `f45df7171224975e3551eaa64091255ad2d28b9fcf58acb6c3c424dc71cb17e3` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://api.openaire.eu/graph` |
 | Credential | — |
 | Connection test | — |

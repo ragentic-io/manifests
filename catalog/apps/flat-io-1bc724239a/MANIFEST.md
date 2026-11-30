@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_flat.io_img_logo-flat.svg"
 | | |
 | --- | --- |
 | Categories | Media & entertainment, Productivity & collaboration |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `a2bc10aa7fe5c8db6ed06a4c1a89504e9a251b5221168f5d923e706ef052f9d8` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

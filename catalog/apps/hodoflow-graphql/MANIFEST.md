@@ -13,7 +13,7 @@ logo: "https://hodoflow.com/favicon.ico"
 | | |
 | --- | --- |
 | Categories | Business & CRM |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `802f7a0be14145d3754e9ea6f9a52fc320d7ea2ee85d6f96fbf014d9f9687430` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_www.rudder.io_wp-content_upload
 | | |
 | --- | --- |
 | Categories | Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `7776d32eb69c8b36b98754db814ccecb62c8054b7665b9f12c0236a8a0130bfd` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_www.urlbox.io_logos_logo4.png"
 | | |
 | --- | --- |
 | Categories | Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `00f8e31133550da44bede951bf693950bfa2ac1afa9b54d28f920bd0e43fae2a` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

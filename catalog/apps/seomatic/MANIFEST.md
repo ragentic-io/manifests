@@ -12,7 +12,7 @@ categories: ["analytics"]
 | | |
 | --- | --- |
 | Categories | Data & analytics |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `0a867d0ded5ac7d430234d6cf2727ae113c598d7d02cdf871cd64e872399d2ae` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://app.seomatic.ai/api/v1` |
 | Credential | — |
 | Connection test | — |

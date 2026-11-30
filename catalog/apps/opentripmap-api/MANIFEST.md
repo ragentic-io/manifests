@@ -12,7 +12,7 @@ categories: ["travel"]
 | | |
 | --- | --- |
 | Categories | Travel & transport |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `9d04526ca9c14238da5e97bc229368fe35228869c86d00c919e0248d351ceb46` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://api.opentripmap.com/0.1` |
 | Credential | — |
 | Connection test | — |

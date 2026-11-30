@@ -12,7 +12,7 @@ categories: ["location"]
 | | |
 | --- | --- |
 | Categories | Maps & location |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `a53794ad941d4e205ddeff4ab46ebf321dd8dc2fe22ca4bd1b5bc95853adce4c` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://www.onemap.gov.sg` |
 | Credential | — |
 | Connection test | — |

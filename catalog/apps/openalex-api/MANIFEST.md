@@ -12,7 +12,7 @@ categories: ["analytics"]
 | | |
 | --- | --- |
 | Categories | Data & analytics |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `65581289a851288d537b0abecdd98912845db1354314b3e90a8bb6e3d94782cb` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://api.openalex.org` |
 | Credential | — |
 | Connection test | — |

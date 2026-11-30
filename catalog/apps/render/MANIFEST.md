@@ -12,7 +12,7 @@ categories: ["cloud"]
 | | |
 | --- | --- |
 | Categories | Cloud & infrastructure |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `9a005b51a2508bee8fd79d69603a6a59b29448c1226524f016d274e38d30bb6d` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://api.render.com/v1` |
 | Credential | — |
 | Connection test | — |

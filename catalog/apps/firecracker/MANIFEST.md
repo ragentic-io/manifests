@@ -14,7 +14,7 @@ Firecracker's microVM API (Swagger 2.0, release v1.18.0): machine config, boot s
 | | |
 | --- | --- |
 | Categories | Cloud & infrastructure, Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `e43678290ece1546bf09b4e87a4564d2d01dcb9063f504709ac4508d2dd3f504` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | — |
 | Credential | none |
 | Connection test | — |

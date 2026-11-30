@@ -12,7 +12,7 @@ categories: ["social-media"]
 | | |
 | --- | --- |
 | Categories | Social media |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `8db64182d00e2e8934b82c6b9aefb1d3f4f6b4853f0802f9f530e4890f46be5c` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://api.woopsocial.com/v1` |
 | Credential | — |
 | Connection test | — |

@@ -12,7 +12,7 @@ categories: ["social-media"]
 | | |
 | --- | --- |
 | Categories | Social media |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `9abe72f143d4460ef63c4cbf6da7f02c4b2bb8957b05eab98f5b1b77a783bf61` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://hacker-news.firebaseio.com/v0` |
 | Credential | — |
 | Connection test | — |

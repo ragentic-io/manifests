@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `4d4995457aeb1fb08bfa61158e1e00943612222432631f66b33a78cd9cea5d6f` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://backend.genpage.ai` |
 | Credential | — |
 | Connection test | — |

@@ -12,7 +12,7 @@ categories: ["business"]
 | | |
 | --- | --- |
 | Categories | Business & CRM |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `a165bf46e176d173f345feedc1447044e297cfa08f355dec40708b7b16d81721` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://api.infusionsoft.com/crm` |
 | Credential | — |
 | Connection test | — |

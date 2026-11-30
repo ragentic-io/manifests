@@ -12,7 +12,7 @@ categories: ["productivity"]
 | | |
 | --- | --- |
 | Categories | Productivity & collaboration |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `08fad1b5cea0eb6ad71217dd3a62c7ced124e2a05bd5a30da771cb7dbf2b624c` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://docs.superhuman.com/apis/v1` |
 | Credential | — |
 | Connection test | — |

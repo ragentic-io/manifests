@@ -12,7 +12,7 @@ categories: ["finance"]
 | | |
 | --- | --- |
 | Categories | Finance & payments |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `ed4e0c2b68018d6f1fc383be9e146edd0f395d8a29f3139cdd243301e82d1b93` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://data.sec.gov` |
 | Credential | — |
 | Connection test | — |

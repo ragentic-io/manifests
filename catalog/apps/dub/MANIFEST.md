@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `9dd905fcf3762c29edebe4a561e1e676c94fcb9df888224e046730e6e100cb58` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://api.dub.co` |
 | Credential | — |
 | Connection test | — |

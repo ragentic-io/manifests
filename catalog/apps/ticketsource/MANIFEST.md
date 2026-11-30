@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `01a6d980e8fd54d2000b80f8c8df96e629a795ca3152c0d7335f59276931da57` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://api.ticketsource.io` |
 | Credential | — |
 | Connection test | — |

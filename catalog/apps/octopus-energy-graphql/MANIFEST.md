@@ -12,7 +12,7 @@ categories: ["iot", "business"]
 | | |
 | --- | --- |
 | Categories | IoT & smart home, Business & CRM |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `ab1ace994f635994b19f1d4adb53a4ffd8ffb3f6afa06a04c9b901c2a89f0583` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://api.octopus.energy/v1/graphql/` |
 | Credential | — |
 | Connection test | — |

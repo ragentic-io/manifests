@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_static.codat.io_public_branding
 | | |
 | --- | --- |
 | Categories | Finance & payments |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `9338f4c92a13bde131974effb3a41de027f1377460d8cfae0ebdf767651efd4a` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

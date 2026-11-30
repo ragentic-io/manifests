@@ -12,7 +12,7 @@ categories: ["finance"]
 | | |
 | --- | --- |
 | Categories | Finance & payments |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `c8a0c11d1490999aef7ffcf555f8e58d330efa3b08ee65f7b99d06e1d1606ad5` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://sandbox-api.paddle.com` |
 | Credential | — |
 | Connection test | — |

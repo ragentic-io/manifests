@@ -12,7 +12,7 @@ categories: ["analytics"]
 | | |
 | --- | --- |
 | Categories | Data & analytics |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `73da3f1e2dfb2144556e618e95ba02ffed495af628ce7b4863c45ba3a4a7ec17` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://api.graphjson.com` |
 | Credential | — |
 | Connection test | — |

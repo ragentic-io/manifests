@@ -12,7 +12,7 @@ categories: ["ecommerce", "travel"]
 | | |
 | --- | --- |
 | Categories | E-commerce, Travel & transport |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `79614a9c670ede7449e846cb2fcc007ba0048d72c9f115306c67c186b72d985d` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://api.goshippo.com` |
 | Credential | — |
 | Connection test | — |

@@ -12,7 +12,7 @@ categories: ["software-development"]
 | | |
 | --- | --- |
 | Categories | Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `63a3f9e777d9a09302aad79fc32747566dcfa73e52e93db274607c2d27aac6c3` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://api.inngest.com/v2` |
 | Credential | — |
 | Connection test | — |

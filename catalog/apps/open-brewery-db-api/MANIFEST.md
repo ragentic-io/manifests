@@ -12,7 +12,7 @@ categories: ["analytics"]
 | | |
 | --- | --- |
 | Categories | Data & analytics |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `cf9516677f52c63a124de3930f3ca8164c543fc73f90309565196ed968de20d3` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://api.openbrewerydb.org` |
 | Credential | — |
 | Connection test | — |

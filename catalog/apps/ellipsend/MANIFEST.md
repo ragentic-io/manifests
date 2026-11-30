@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `ed3422416a21c7868618ad47f541fccb696bf38a7a7b939a7868f051af22525b` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://api.ellipsend.com/v1` |
 | Credential | — |
 | Connection test | — |

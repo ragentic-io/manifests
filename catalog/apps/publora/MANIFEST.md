@@ -12,7 +12,7 @@ categories: ["social-media"]
 | | |
 | --- | --- |
 | Categories | Social media |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `d7f150fdbcda0e9cf8573fbfe077d3fe15835f242f963ea151f370ed5d6e1bd0` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://api.publora.com/api/v1` |
 | Credential | — |
 | Connection test | — |

@@ -14,7 +14,7 @@ Connect GitHub's REST API (api.github.com) with a personal access token. Lists y
 | | |
 | --- | --- |
 | Categories | Software development, Productivity & collaboration |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `97bdb568d337e4910764cb880f829a0423043b71c1568d8c2f71377df77a8b4f` in `bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://api.github.com` |
 | Credential | static_bearer |
 | Connection test | GET `https://api.github.com/user` |

@@ -12,7 +12,7 @@ categories: ["business"]
 | | |
 | --- | --- |
 | Categories | Business & CRM |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `022ba0a544254b216abcecc315ffb4ca555c2baddcacbffd4f67492e7f525c56` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://api.usertour.io` |
 | Credential | — |
 | Connection test | — |

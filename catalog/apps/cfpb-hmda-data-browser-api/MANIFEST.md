@@ -12,7 +12,7 @@ categories: ["open-data"]
 | | |
 | --- | --- |
 | Categories | Open data & government |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `87e92e8ad064c10ad425a9ce229a7997084e68b7da71ebc7c1be94aa31ad64e9` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://ffiec.cfpb.gov/v2/data-browser-api` |
 | Credential | — |
 | Connection test | — |

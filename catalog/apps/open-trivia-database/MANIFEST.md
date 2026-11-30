@@ -12,7 +12,7 @@ categories: ["education"]
 | | |
 | --- | --- |
 | Categories | Education |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `607e2659c86abcc46ca9c7bdb7a3eb2c61be503e24cc90c5f5d2cf5f7cf77300` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://opentdb.com` |
 | Credential | — |
 | Connection test | — |

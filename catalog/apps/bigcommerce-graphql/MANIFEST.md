@@ -13,7 +13,7 @@ logo: "https://www.bigcommerce.com/mm/icons/favicon-96x96.png"
 | | |
 | --- | --- |
 | Categories | E-commerce |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `6c40ffe6a4784a30a7c18c0311de538c84f7d757e57a4f403012a7694fdbb68f` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://store-example.mybigcommerce.com/graphql` |
 | Credential | static_bearer |
 | Connection test | `https://store-example.mybigcommerce.com/graphql` |

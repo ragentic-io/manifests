@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `ffb9f5f248818e06584031ba55c375e1bd4cda0ab97178ba606a891abb07c49a` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://api.sendgrid.com` |
 | Credential | — |
 | Connection test | — |

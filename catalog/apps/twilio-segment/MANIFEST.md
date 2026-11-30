@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `06c65782f5bec47fa905f64c786c177d1d05f60f47e4d3ad8af65f4dcc7731d1` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://api.segmentapis.com` |
 | Credential | — |
 | Connection test | — |

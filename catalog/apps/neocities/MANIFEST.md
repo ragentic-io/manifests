@@ -12,7 +12,7 @@ categories: ["cloud"]
 | | |
 | --- | --- |
 | Categories | Cloud & infrastructure |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `1423329f512a7e49ca6e084a6f3b25f8b9467e0f1ec7ca61f47f79b3c5dcf6cc` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://neocities.org` |
 | Credential | — |
 | Connection test | — |

@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `a2f45a6ac6e3cd1a3976b717c490dcd1d019ce385bddb539f566df511fcdf852` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://openpagerank.keywordseverywhere.com` |
 | Credential | — |
 | Connection test | — |

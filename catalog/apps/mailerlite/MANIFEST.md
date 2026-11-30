@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `b84657e8e35eb21ce97ea455bf12cd1ac15896699c1828f1e8917f3526635116` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://connect.mailerlite.com/api` |
 | Credential | — |
 | Connection test | — |

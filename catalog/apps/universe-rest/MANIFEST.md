@@ -12,7 +12,7 @@ categories: ["travel"]
 | | |
 | --- | --- |
 | Categories | Travel & transport |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `7ec8cdba973b46aa467ff0c27e9f4b7b2fb664542448434028f51df822edb6a9` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://www.universe.com` |
 | Credential | — |
 | Connection test | — |

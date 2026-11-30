@@ -12,7 +12,7 @@ categories: ["open-data"]
 | | |
 | --- | --- |
 | Categories | Open data & government |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `15cf850547887cb702e3116b8f0ef9f70b5174a131cacb54546f91f9cb58d748` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://api.bart.gov/api` |
 | Credential | — |
 | Connection test | — |

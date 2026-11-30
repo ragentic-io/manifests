@@ -12,7 +12,7 @@ categories: ["health"]
 | | |
 | --- | --- |
 | Categories | Health & science |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `231dc11daf19e00b06682bcfaaf32ea2fb6d4d38062a05f9d1433a85fc438805` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://api.nal.usda.gov/fdc` |
 | Credential | — |
 | Connection test | — |

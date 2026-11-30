@@ -12,7 +12,7 @@ categories: ["business"]
 | | |
 | --- | --- |
 | Categories | Business & CRM |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `c3cf83c5a84df9986fefd95834d0d4ed6a9d021f89803b8ac65a08b3d44a41fc` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://developer.gadjian.com/v1` |
 | Credential | — |
 | Connection test | — |

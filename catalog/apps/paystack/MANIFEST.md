@@ -12,7 +12,7 @@ categories: ["finance"]
 | | |
 | --- | --- |
 | Categories | Finance & payments |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `0aa1aaa432209720b29f85b262676240be7b65c1dda34ce88cfbe91623ff2d76` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://api.paystack.co` |
 | Credential | — |
 | Connection test | — |

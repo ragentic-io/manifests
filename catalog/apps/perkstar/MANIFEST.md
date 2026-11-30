@@ -12,7 +12,7 @@ categories: ["ecommerce"]
 | | |
 | --- | --- |
 | Categories | E-commerce |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `280a9e39ab6c9e41961175eb2d0cd638d65e30b8c5eefadca1a072599f432dd7` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://dashboard.perkstar.co.uk/api/v1` |
 | Credential | — |
 | Connection test | — |

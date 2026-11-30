@@ -12,7 +12,7 @@ categories: ["communication"]
 | | |
 | --- | --- |
 | Categories | Communication |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `0acac50dfcef7f1bd6b490cbc06926f28dcabcfb79b71c2ea2d0d7b776d26fc9` in `browse-bundles/`, expires 2027-02-28 02:20 UTC |
 | Endpoint | `https://public-api.vibescm.com` |
 | Credential | — |
 | Connection test | — |
