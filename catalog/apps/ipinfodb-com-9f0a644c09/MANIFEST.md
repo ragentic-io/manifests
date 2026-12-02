@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_twitter.com_ipinfodb_profile_im
 | | |
 | --- | --- |
 | Categories | Maps & location |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `77bf351b095742b3a603c19c8e3928f9d1214e68ccea8027d311e492d55bbbb4` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

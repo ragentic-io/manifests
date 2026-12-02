@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_twitter.com_NPR_profile_image.j
 | | |
 | --- | --- |
 | Categories | Media & entertainment |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `bca8ec41b546bb3441f4e4186f9d1bf6855005f73eb84cc33666f31a4795bf54` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

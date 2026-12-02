@@ -12,7 +12,7 @@ categories: ["open-data", "location"]
 | | |
 | --- | --- |
 | Categories | Open data & government, Maps & location |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `cf5a32bd779a1c3047e16bf088a2b2497c111c9d1110523062e150d532aaa3f4` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://countries.trevorblades.com/` |
 | Credential | — |
 | Connection test | — |

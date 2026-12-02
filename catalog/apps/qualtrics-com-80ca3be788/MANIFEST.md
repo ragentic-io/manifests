@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_qualtrics.com_apple-touch-icon.
 | | |
 | --- | --- |
 | Categories | Productivity & collaboration |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `c4b933165afaed045a7671e84b5adee8ff0cb9bc033d079c3c4045b78df2ff37` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

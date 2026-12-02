@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `d50b38f5a2fcfb991803172ad611f25a17c3d24d90492af72a7da980c8ae2554` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://api.getresponse.com/v3` |
 | Credential | — |
 | Connection test | — |

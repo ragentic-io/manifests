@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_logo-core_clearbit_com_spotify.
 | | |
 | --- | --- |
 | Categories | Media & entertainment |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `acd2a9e3ab24d0792fde5d9f51801ce1d38df0b9f3cf0732ea57ee244eb54195` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

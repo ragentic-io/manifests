@@ -12,7 +12,7 @@ categories: ["travel", "location"]
 | | |
 | --- | --- |
 | Categories | Travel & transport, Maps & location |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `ff83fc4a5311d6cd6d8d0e6fd490ba2835a671f46e898be6fbc9d88900c0a145` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://api.entur.io/journey-planner/v3/graphql` |
 | Credential | — |
 | Connection test | — |

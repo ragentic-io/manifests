@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_n140.meraki.com_images_cisco-me
 | | |
 | --- | --- |
 | Categories | IoT & smart home, Cloud & infrastructure |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `dc505fda8c3c91ce319f8b609498fa50bac317fef26fb7fe3e0b30a8d2e961fa` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

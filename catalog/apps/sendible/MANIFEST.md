@@ -12,7 +12,7 @@ categories: ["social-media"]
 | | |
 | --- | --- |
 | Categories | Social media |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `97ff811b4429888aa9aafc08b6d493cbc64413d96b0ee340e04b12e4208d95e6` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://api.sendible.com` |
 | Credential | — |
 | Connection test | — |

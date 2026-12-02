@@ -12,7 +12,7 @@ categories: ["media"]
 | | |
 | --- | --- |
 | Categories | Media & entertainment |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `7af1bbe8fee85baaa7a2ccf8069196f5c577005578f1a1969d74a0db7ba72ea9` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://graphql.anilist.co` |
 | Credential | — |
 | Connection test | — |

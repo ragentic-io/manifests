@@ -12,7 +12,7 @@ categories: ["finance"]
 | | |
 | --- | --- |
 | Categories | Finance & payments |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `e2f4e30bf9ea1dbd99e523a181878005d4b629e6242022c06640eda694af7c77` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://api.polar.sh` |
 | Credential | — |
 | Connection test | — |

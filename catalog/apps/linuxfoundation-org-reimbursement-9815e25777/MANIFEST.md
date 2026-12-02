@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_linuxfoundation_org_wp-content_
 | | |
 | --- | --- |
 | Categories | Finance & payments |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `aee6b67e00ec2b6b94387f40dbfbb831f9aeaacad6b1c3e953581fb7c8f3af43` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

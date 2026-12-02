@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `e7554cc00763f1016c8c77b6b61ae42f29ef03748d8f32a86a0f275a529dd8ad` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://api.beehiiv.com/v2` |
 | Credential | — |
 | Connection test | — |

@@ -13,7 +13,7 @@ logo: "https://developer.ebay.com/favicon.ico"
 | | |
 | --- | --- |
 | Categories | E-commerce |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `3dc215f2c79ce134c2cc1c84bd1e006e1edd6fe49850b2047b4c76cbcebbce82` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

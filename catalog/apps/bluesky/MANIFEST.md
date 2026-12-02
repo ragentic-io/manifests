@@ -14,7 +14,7 @@ Connect to Bluesky (AT Protocol) with an independent Ragentic integration: read 
 | | |
 | --- | --- |
 | Categories | Social media, Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `2586da748736c5bb72301ed9ce1479c63be06a604da96a922c52cc01d7278f3f` in `bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://bsky.social` |
 | Credential | atproto_session |
 | Connection test | GET `https://bsky.social/xrpc/com.atproto.server.getSession` |

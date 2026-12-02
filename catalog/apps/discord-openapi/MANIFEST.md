@@ -12,7 +12,7 @@ categories: ["social-media", "communication"]
 | | |
 | --- | --- |
 | Categories | Social media, Communication |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `ddb51a4d81a7cd7c2afe5d9701f9a801cc5b162245cd63fd1b59618f69d5d1bc` in `bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://discord.com/api/v10` |
 | Credential | api_key_header (`Authorization` 'Bot') |
 | Connection test | GET `https://discord.com/api/v10/users/@me` |

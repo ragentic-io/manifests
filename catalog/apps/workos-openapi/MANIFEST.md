@@ -14,7 +14,7 @@ Independent connector for WorkOS API. Not affiliated with or endorsed by WorkOS.
 | | |
 | --- | --- |
 | Categories | Security & identity, Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `d60e130b2a4ab3e2c287f1021374413c2f040195c48b9dfa0348b389b357ca6d` in `bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://api.workos.com` |
 | Credential | static_bearer |
 | Connection test | GET `https://api.workos.com/organizations` |

@@ -12,7 +12,7 @@ categories: ["finance", "business"]
 | | |
 | --- | --- |
 | Categories | Finance & payments, Business & CRM |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `23bd75be776dbe62fe8a97200f4da51983fba991ffca943d277e1bb48600542c` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://{account}.mocoapp.com/api/v1` |
 | Credential | — |
 | Connection test | — |

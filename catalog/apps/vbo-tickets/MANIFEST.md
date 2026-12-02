@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `f42487e47c2cdf56355d9e7107d696c5341ec5b4fb935c8d77868d49d04bfb0a` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://eventmanager.vbotickets.com` |
 | Credential | — |
 | Connection test | — |

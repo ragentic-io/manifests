@@ -12,7 +12,7 @@ categories: ["cloud"]
 | | |
 | --- | --- |
 | Categories | Cloud & infrastructure |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `1b3689de14a1d818a9c3d66cfca0bc424c8996e96982dded303f84d0a5149f5e` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://arweave.net/graphql` |
 | Credential | — |
 | Connection test | — |

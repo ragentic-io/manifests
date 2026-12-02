@@ -12,7 +12,7 @@ categories: ["analytics"]
 | | |
 | --- | --- |
 | Categories | Data & analytics |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `d8d8eed6919113869b78f43302b81185b40f803ded396e225e08d890c1abcf2f` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://api.openrouteservice.org` |
 | Credential | — |
 | Connection test | — |

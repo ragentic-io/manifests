@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `969a5a0654e0ed6513195a70ada189aee3777837167290dde73419f2e9c70913` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://campaigns.zoho.com/api/v1.1` |
 | Credential | — |
 | Connection test | — |

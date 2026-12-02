@@ -12,7 +12,7 @@ categories: ["productivity", "media"]
 | | |
 | --- | --- |
 | Categories | Productivity & collaboration, Media & entertainment |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `8d9549ac42d14b4c3f80df4454462e87034c756482fb0de5c6708669241ee43c` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://your-site.com/api/v1` |
 | Credential | — |
 | Connection test | — |

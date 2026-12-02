@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_www.combell.com_build_website_i
 | | |
 | --- | --- |
 | Categories | Cloud & infrastructure |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `4edeed0cdd417d5ef2fadf90f86069a73dd54438b8bb19fb71f7f7d14a695514` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

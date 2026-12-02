@@ -14,7 +14,7 @@ Independent integration for Flagsmith Management API. Not affiliated with or end
 | | |
 | --- | --- |
 | Categories | Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `7c6c77b335c0c7434e1de7d2b4b130da28285fcf705cbfaaa4ec402624cc1266` in `bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://api.flagsmith.com` |
 | Credential | api_key_header (`Authorization` 'Api-Key') |
 | Connection test | GET `https://api.flagsmith.com/api/v1/organisations/` |

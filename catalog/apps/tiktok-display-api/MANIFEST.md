@@ -12,7 +12,7 @@ categories: ["social-media"]
 | | |
 | --- | --- |
 | Categories | Social media |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `cf95b9f644d7b8bff67ac08cab6f34c86afc213b0167310370eca85e7c4bd12e` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://open.tiktokapis.com/v2` |
 | Credential | — |
 | Connection test | — |

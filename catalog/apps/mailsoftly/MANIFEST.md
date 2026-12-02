@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `15e39670b726982625cf3dd9c45912aafb5db262305918a71dd5fd1a9630f35b` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://app.mailsoftly.com` |
 | Credential | — |
 | Connection test | — |

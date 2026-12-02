@@ -13,7 +13,7 @@ logo: "https://monday.com/favicon.ico"
 | | |
 | --- | --- |
 | Categories | Productivity & collaboration |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `bea570d64d1ca9696385a8b870c56bc89d7e96d6ec49281f3f7cf10371f5b292` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://api.monday.com/v2` |
 | Credential | api_key_header (`Authorization`) |
 | Connection test | `https://api.monday.com/v2` |

@@ -12,7 +12,7 @@ categories: ["finance"]
 | | |
 | --- | --- |
 | Categories | Finance & payments |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `e4843fbf63ecd789e2864b3f87a133915f4008301bf9e6ea21d443920274eb9d` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://app.moderntreasury.com` |
 | Credential | — |
 | Connection test | — |

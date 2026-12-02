@@ -12,7 +12,7 @@ categories: ["health", "open-data"]
 | | |
 | --- | --- |
 | Categories | Health & science, Open data & government |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `5a93aab8b0537a760e9125aa9d874062279e6f3a859190304f37d00e2fbcd68e` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://dgidb.org/api/graphql` |
 | Credential | — |
 | Connection test | — |

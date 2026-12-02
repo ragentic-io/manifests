@@ -13,7 +13,7 @@ logo: "https://developers.sap.com/favicon.ico"
 | | |
 | --- | --- |
 | Categories | Software development, Business & CRM |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `768cf5ace57e77244f4019a7b50aa8688bb6452aa9e68540451fa06165598c3c` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

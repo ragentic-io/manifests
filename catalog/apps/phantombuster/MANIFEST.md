@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `3967cb0cc315276cfbf29949ec34b9f24ac518e321f8848c66e558b069e6d882` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://api.phantombuster.com/api/v2` |
 | Credential | — |
 | Connection test | — |

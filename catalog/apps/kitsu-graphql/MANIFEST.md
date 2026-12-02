@@ -12,7 +12,7 @@ categories: ["media"]
 | | |
 | --- | --- |
 | Categories | Media & entertainment |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `96cea803060a1cb7c8cdfbd30137887a316b8c193a24fe74b3564803cb5211cb` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://kitsu.app/api/graphql` |
 | Credential | — |
 | Connection test | — |

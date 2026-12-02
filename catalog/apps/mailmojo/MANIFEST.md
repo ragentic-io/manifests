@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `3027971b408b1979ee7f6960a8fd5184be5e06b66e8a3b3a7b600a8404dc86cb` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://api.mailmojo.no` |
 | Credential | — |
 | Connection test | — |

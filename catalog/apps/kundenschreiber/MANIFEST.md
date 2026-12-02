@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `9712bed9f952cf5c7f79678caf510112f1edc30d69ea89d66184b5c1923e23e2` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://api.kundenschreiber.de/functions/v1/public-api/v1` |
 | Credential | — |
 | Connection test | — |

@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `af2fac5891adc3a1139d245d2a70fb52fb418552d08abc8c2bc785f810a40c54` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://app.homedrop.io/api/1.1/wf` |
 | Credential | — |
 | Connection test | — |

@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_advicement.io_images_logo_Advic
 | | |
 | --- | --- |
 | Categories | AI & language, Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `022591b6273cbcd2e7e3fdb04354d718ac355cacad2b0755489568961724022d` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

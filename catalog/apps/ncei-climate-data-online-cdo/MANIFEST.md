@@ -12,7 +12,7 @@ categories: ["open-data"]
 | | |
 | --- | --- |
 | Categories | Open data & government |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `8de8dd9207aef140a56aa5df14d4395ae1def0978d9c5023777ce95777ed489b` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://www.ncei.noaa.gov/cdo-web/api/v2` |
 | Credential | — |
 | Connection test | — |

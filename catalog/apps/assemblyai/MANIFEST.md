@@ -12,7 +12,7 @@ categories: ["ai"]
 | | |
 | --- | --- |
 | Categories | AI & language |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `71b978e9203ceaa0a27f4c032e6a495e0ee3918eec96ab7582a4a705413c1935` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://api.assemblyai.com` |
 | Credential | — |
 | Connection test | — |

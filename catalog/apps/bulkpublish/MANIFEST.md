@@ -12,7 +12,7 @@ categories: ["social-media"]
 | | |
 | --- | --- |
 | Categories | Social media |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `8abf26bbcbec91b6d664862b94e58956c82d941a9010ee32be76be1fa0f2d5e6` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://app.bulkpublish.com` |
 | Credential | — |
 | Connection test | — |

@@ -12,7 +12,7 @@ categories: ["software-development"]
 | | |
 | --- | --- |
 | Categories | Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `733c7e581345e71e9110d3bb08bfeb7f216e7a5bdb32551142eb65dba5468361` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://graphql.buildkite.com/v1` |
 | Credential | — |
 | Connection test | — |

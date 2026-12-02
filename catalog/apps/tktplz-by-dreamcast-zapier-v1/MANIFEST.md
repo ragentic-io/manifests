@@ -12,7 +12,7 @@ categories: ["travel"]
 | | |
 | --- | --- |
 | Categories | Travel & transport |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `996e6f21d33c3d352ae69663dce4da88c03fe8fa3e21aaea0e18cc9e28c9bab9` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://staging-diy-reg.godreamcast.com` |
 | Credential | — |
 | Connection test | — |

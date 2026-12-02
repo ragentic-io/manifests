@@ -12,7 +12,7 @@ categories: ["business"]
 | | |
 | --- | --- |
 | Categories | Business & CRM |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `5df1864678c49f7a366338b86d18c6b0183989067c4531ea591831d1ec120536` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://api.climbo.com` |
 | Credential | — |
 | Connection test | — |

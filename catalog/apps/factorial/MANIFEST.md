@@ -12,7 +12,7 @@ categories: ["business"]
 | | |
 | --- | --- |
 | Categories | Business & CRM |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `2fdc316e889f3a2bff6182d115ec990c1c600de7ef2dd8caab9a63b7d6ba67eb` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://api.factorialhr.com` |
 | Credential | — |
 | Connection test | — |

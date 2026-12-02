@@ -12,7 +12,7 @@ categories: ["media", "open-data"]
 | | |
 | --- | --- |
 | Categories | Media & entertainment, Open data & government |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `b4d49902b841c3e21f59bf3d6e38d42d93970e21473c6fe50978a2a613cb2a83` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://graphql.pokeapi.co/v1beta2` |
 | Credential | — |
 | Connection test | — |

@@ -12,7 +12,7 @@ categories: ["location"]
 | | |
 | --- | --- |
 | Categories | Maps & location |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `5b3f467a68f245c1f49c429a003bfc92e1bac23ee8406c97df39db4bf62027fe` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://nominatim.openstreetmap.org` |
 | Credential | — |
 | Connection test | — |

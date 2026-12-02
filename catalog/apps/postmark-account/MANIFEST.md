@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `3b7ed1a7e29ea1edc834ad2ffb85e82f47c3e1a42292e01dd0d0580bd15bf502` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://api.postmarkapp.com` |
 | Credential | — |
 | Connection test | — |

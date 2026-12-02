@@ -12,7 +12,7 @@ categories: ["analytics"]
 | | |
 | --- | --- |
 | Categories | Data & analytics |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `0a790ea33a8c137c3c61647e84c8c2aa92b40269b25f009ddbed5048bfdbfe61` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://us.posthog.com` |
 | Credential | — |
 | Connection test | — |

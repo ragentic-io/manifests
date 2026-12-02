@@ -12,7 +12,7 @@ categories: ["ecommerce", "business"]
 | | |
 | --- | --- |
 | Categories | E-commerce, Business & CRM |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `3439b1263e65ed989f3df2ac37df4effa087a23ebac47080e9f8c8476f43c2f1` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://graphql.sdk.akeneo.cloud` |
 | Credential | — |
 | Connection test | — |

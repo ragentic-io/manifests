@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `daa5c0d414abb21e6d2337e27f2fc9cd0117a2878f6216ff6b3a674556f37f1f` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://api.paved.com` |
 | Credential | — |
 | Connection test | — |

@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_www.neutrinoapi.com_img_NEUTRIN
 | | |
 | --- | --- |
 | Categories | Communication, Maps & location, AI & language |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `b7a5083d606469ec52ce9b335c3b6971f5fa748374f4b41f24abf959977b62c0` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

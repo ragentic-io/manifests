@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `6539e72181fcd7f3e2ff897bd4b953197539e1220ae95ff876e5d9206addfeec` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://www.billetweb.fr` |
 | Credential | — |
 | Connection test | — |

@@ -13,7 +13,7 @@ logo: "https://hashnode.com/favicon.ico"
 | | |
 | --- | --- |
 | Categories | Media & entertainment, Social media |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `9935a7dba6cf468a6342b5b6e4f9471ecfc6fd36997a4c5bcf7f3464701d53bd` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

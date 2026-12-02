@@ -12,7 +12,7 @@ categories: ["cloud"]
 | | |
 | --- | --- |
 | Categories | Cloud & infrastructure |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `05c5672dff6e3f9b61ddd480bcad40c0a064bb0c605d85c8c55743af77847efc` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://{hostname}` |
 | Credential | — |
 | Connection test | — |

@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `0a9eebb49388104b877ecd8492d3f64e784d2369f74a529cfa9e09bb47a92b70` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://api.churchpool.com` |
 | Credential | — |
 | Connection test | — |

@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `bb7cd978945b47e60ef7a40b9ff3a1213c1fc6c67b0dba0ad7007e7920681822` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://api.getblueshift.com` |
 | Credential | — |
 | Connection test | — |

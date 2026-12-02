@@ -12,7 +12,7 @@ categories: ["cloud"]
 | | |
 | --- | --- |
 | Categories | Cloud & infrastructure |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `0a6f9071ab24e275db8b4bdda2bb6537e18a89bb7bca5e2ff7474b1592dd7398` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://demo.openitcockpit.io` |
 | Credential | — |
 | Connection test | — |

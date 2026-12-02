@@ -12,7 +12,7 @@ categories: ["health"]
 | | |
 | --- | --- |
 | Categories | Health & science |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `b829ffa6fd3b8ef4d871a77c3cce957a2b5d01c1f8946d34ddfd3a50998cc5da` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://api.ncbi.nlm.nih.gov/datasets/v2` |
 | Credential | — |
 | Connection test | — |

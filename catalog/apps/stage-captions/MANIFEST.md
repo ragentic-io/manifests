@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `7eb0fab9660e6d7af7d602eac2264d8671d9e045a38854cff74eb73e52b6f634` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://api.stagecaptions.io` |
 | Credential | — |
 | Connection test | — |

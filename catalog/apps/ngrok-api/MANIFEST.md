@@ -12,7 +12,7 @@ categories: ["cloud"]
 | | |
 | --- | --- |
 | Categories | Cloud & infrastructure |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `c5edde1f59a8ebb18c537090ada37549562414c40ad6c9ecb9d8c9d667f207ca` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://api.ngrok.com` |
 | Credential | — |
 | Connection test | — |

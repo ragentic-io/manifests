@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `56447cb5a54c2ed9187ad65c7b9389dd58b57072a2e8059d1101ae5e6ab5cae7` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://api.adrapid.com/v1/api` |
 | Credential | — |
 | Connection test | — |

@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `53eeaa71750aac307782293ca49c1ed7420df2cfd09f8d4d2e4b74aeed1bc4fe` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://app.thegoodapi.com` |
 | Credential | — |
 | Connection test | — |

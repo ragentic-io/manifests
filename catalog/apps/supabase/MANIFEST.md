@@ -12,7 +12,7 @@ categories: ["cloud"]
 | | |
 | --- | --- |
 | Categories | Cloud & infrastructure |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `d1c9867c4e9f57bd2ef4fd6e813e1a1dd546b012b1169d3304ce02194cb96179` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://api.supabase.com` |
 | Credential | — |
 | Connection test | — |

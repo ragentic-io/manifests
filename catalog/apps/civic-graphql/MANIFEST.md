@@ -12,7 +12,7 @@ categories: ["health", "open-data"]
 | | |
 | --- | --- |
 | Categories | Health & science, Open data & government |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `cf96f2e10422eb0c477a1ae9532359c8d17a44f2d91fc3fe9b82e9d22a15b247` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://civicdb.org/api/graphql` |
 | Credential | — |
 | Connection test | — |

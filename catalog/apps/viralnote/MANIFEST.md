@@ -12,7 +12,7 @@ categories: ["social-media"]
 | | |
 | --- | --- |
 | Categories | Social media |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `dc1cf4599c141746a4f6cd5293d430f4efb6e341f1f47b92c41ed45b9bbf29ea` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://dashboard.viralnote.app/api/v1` |
 | Credential | — |
 | Connection test | — |

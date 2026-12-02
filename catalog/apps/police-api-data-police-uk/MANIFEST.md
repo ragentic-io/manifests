@@ -12,7 +12,7 @@ categories: ["open-data"]
 | | |
 | --- | --- |
 | Categories | Open data & government |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `81c2595c6804567916ef3de9f447709ccc70ea5c3b5a12fedf0fd90bc80a0776` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://data.police.uk/api` |
 | Credential | — |
 | Connection test | — |

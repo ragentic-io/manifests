@@ -12,7 +12,7 @@ categories: ["analytics"]
 | | |
 | --- | --- |
 | Categories | Data & analytics |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `c5c452c6dad2240af8d2b9c99f1834216d223f27e6aff6963743b46d9f9cfd59` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://world.openfoodfacts.org` |
 | Credential | — |
 | Connection test | — |

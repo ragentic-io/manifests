@@ -12,7 +12,7 @@ categories: ["health"]
 | | |
 | --- | --- |
 | Categories | Health & science |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `0a25ad57ff6675ba4873dd6fed32eaed8c0a458ffe4e7ac6dd95a7ac55dc2014` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://api.fda.gov` |
 | Credential | — |
 | Connection test | — |

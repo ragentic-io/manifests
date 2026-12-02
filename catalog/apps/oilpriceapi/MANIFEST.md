@@ -12,7 +12,7 @@ categories: ["finance"]
 | | |
 | --- | --- |
 | Categories | Finance & payments |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `90d54a81173fc4cb6ec421fe280608406bdb9b5bc828eaac736e7916d4721416` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://api.oilpriceapi.com` |
 | Credential | — |
 | Connection test | — |

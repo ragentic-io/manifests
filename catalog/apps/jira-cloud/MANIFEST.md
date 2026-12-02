@@ -12,7 +12,7 @@ categories: ["productivity"]
 | | |
 | --- | --- |
 | Categories | Productivity & collaboration |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `35f248e1db08eb29caabc4d62d9cb5f0e46e7f652c90996fb4271484a8b2af44` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://your-domain.atlassian.net` |
 | Credential | — |
 | Connection test | — |

@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `ec139194ee4cb8d047ecd7af2b62929c076a84a5750102c00b5f07c7e3b65580` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://api.agendaforge.app` |
 | Credential | — |
 | Connection test | — |

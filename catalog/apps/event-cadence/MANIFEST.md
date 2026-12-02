@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `19abc1668a7043cb1d9f8617037c3f3e3d216ec3d6d487c97b93535676f869f8` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://webhookconnect.eventcadence.com/connect` |
 | Credential | — |
 | Connection test | — |

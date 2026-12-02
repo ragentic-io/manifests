@@ -12,7 +12,7 @@ categories: ["social-media"]
 | | |
 | --- | --- |
 | Categories | Social media |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `92e59372f59e155bd7314868ec4ef2c3b615bd33e06c1d5f1e9f155151328014` in `browse-bundles/`, expires 2027-03-02 02:40 UTC |
 | Endpoint | `https://api.beta.agorapulse.com` |
 | Credential | — |
 | Connection test | — |
