@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_pdfgeneratorapi_com_assets_web_
 | | |
 | --- | --- |
 | Categories | Productivity & collaboration |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `5e5d213cfbf57394583b860c38dae8e3d0101715616d5fb2774f96a95c23212b` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

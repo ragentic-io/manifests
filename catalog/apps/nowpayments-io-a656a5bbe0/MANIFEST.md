@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_pbs.twimg.com_profile_images_13
 | | |
 | --- | --- |
 | Categories | Finance & payments |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `fc491154c4f683bf7aa5350ca63feef7a654c187488c31e4d6e83e5077bb44f7` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

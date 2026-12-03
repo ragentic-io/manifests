@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_twitter_com_ablyrealtime_profil
 | | |
 | --- | --- |
 | Categories | Cloud & infrastructure |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `b54d284e0d8e1f8d6433321e9587cac37e37b91c5440fcab0b65242d9d5c9c10` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

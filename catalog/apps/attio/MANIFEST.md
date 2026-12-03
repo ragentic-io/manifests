@@ -12,7 +12,7 @@ categories: ["business"]
 | | |
 | --- | --- |
 | Categories | Business & CRM |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `f3a088898fca00fc7777cd834a0350c77d59a3fc9b25093958fe868381868066` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://api.attio.com` |
 | Credential | — |
 | Connection test | — |

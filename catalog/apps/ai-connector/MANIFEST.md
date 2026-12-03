@@ -12,7 +12,7 @@ categories: ["ai"]
 | | |
 | --- | --- |
 | Categories | AI & language |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `09a22302b3d7e2ab0f6963a7079c28b1149e95104f2fc1f46774429a4ef9b867` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://api.mysaas.site` |
 | Credential | — |
 | Connection test | — |

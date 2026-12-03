@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_github.com_open-policy-agent_op
 | | |
 | --- | --- |
 | Categories | Security & identity, Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `a5de8e55ad6d6f29a8e6b42c45ab769e2b01305bca1bd9eaf88474317b1a1c31` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

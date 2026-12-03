@@ -12,7 +12,7 @@ categories: ["ai", "communication"]
 | | |
 | --- | --- |
 | Categories | AI & language, Communication |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `95b8806252b2aacc8349bf03965e78c43ba3880f4cecc03794c955590b900f7e` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

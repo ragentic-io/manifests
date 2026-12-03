@@ -14,7 +14,7 @@ Connect to Chatwoot Cloud with an independent Ragentic integration. Self-hosted 
 | | |
 | --- | --- |
 | Categories | Business & CRM, Communication |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `9fa584ea9a02e0cef17be78630b7d41d9f596ef184921fae315b8ad8c7562be9` in `bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://app.chatwoot.com` |
 | Credential | static_bearer |
 | Connection test | GET `https://app.chatwoot.com/api/v1/profile` |

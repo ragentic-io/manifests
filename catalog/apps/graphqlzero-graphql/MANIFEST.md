@@ -12,7 +12,7 @@ categories: ["software-development", "education"]
 | | |
 | --- | --- |
 | Categories | Software development, Education |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `ef5a57dc03f65a2b4dbb9009901b201513e05c7c7a9b599e395cbb5bed4e9707` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://graphqlzero.almansi.me/api` |
 | Credential | — |
 | Connection test | — |

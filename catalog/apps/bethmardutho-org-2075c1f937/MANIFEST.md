@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_bethmardutho.org_wp-content_upl
 | | |
 | --- | --- |
 | Categories | Education, Open data & government |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `5d87dd9f465cbdeb7098e97f3d5f927608e44abfe5492cd52599bc6772e6d037` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

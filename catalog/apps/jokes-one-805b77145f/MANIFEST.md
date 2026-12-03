@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_jokes.one_branding_smile_magent
 | | |
 | --- | --- |
 | Categories | Media & entertainment |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `e049d39a320878bcf954d959b8db897131edff520fc6aed429bb6915d1860f6f` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

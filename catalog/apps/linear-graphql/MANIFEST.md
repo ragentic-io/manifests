@@ -14,7 +14,7 @@ Independent connection to Linear. Not affiliated with or endorsed by Linear.
 | | |
 | --- | --- |
 | Categories | Productivity & collaboration, Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `555e2566e5bd3fd584e958cf848cc157f7e69752323277350aa2a97ac24ddbea` in `bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://api.linear.app/graphql` |
 | Credential | api_key_header (`Authorization`) |
 | Connection test | `https://api.linear.app/graphql` |

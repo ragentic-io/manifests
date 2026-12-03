@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_meilisearch.com_apple-touch-ico
 | | |
 | --- | --- |
 | Categories | Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `2b247e8aa24bf06124fd7d0efe8fd37faf36ba48304836da5a47f4ef60c5c4c0` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

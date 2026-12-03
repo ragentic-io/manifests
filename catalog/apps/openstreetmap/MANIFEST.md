@@ -12,7 +12,7 @@ categories: ["location"]
 | | |
 | --- | --- |
 | Categories | Maps & location |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `6e717670b8f9b84acf16a93093f04f5f6e5175c84b4bd42dc7bc652a7be025f7` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://api.openstreetmap.org/api/0.6` |
 | Credential | — |
 | Connection test | — |

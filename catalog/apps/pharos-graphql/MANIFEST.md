@@ -12,7 +12,7 @@ categories: ["health", "open-data"]
 | | |
 | --- | --- |
 | Categories | Health & science, Open data & government |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `7bfc7e39fef0378b820e32ee47649aca7212838f8ce9c1ee381527c77c8b2737` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://pharos-api.ncats.io/graphql` |
 | Credential | — |
 | Connection test | — |

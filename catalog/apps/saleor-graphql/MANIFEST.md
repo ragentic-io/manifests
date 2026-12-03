@@ -13,7 +13,7 @@ logo: "https://saleor.io/favicon.ico"
 | | |
 | --- | --- |
 | Categories | E-commerce |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `85046d17fe71c83d8dd454fa7e04ddfa702ca9a2c42652c3f1a5b92e0d771952` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://example.saleor.cloud/graphql/` |
 | Credential | static_bearer |
 | Connection test | `https://example.saleor.cloud/graphql/` |

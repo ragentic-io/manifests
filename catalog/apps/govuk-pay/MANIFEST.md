@@ -14,7 +14,7 @@ Connect to GOV.UK Pay with an independent Ragentic integration. Not affiliated w
 | | |
 | --- | --- |
 | Categories | Finance & payments, Open data & government |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `5d32901b76314938d1fc9056076613971263aac3562f45372fcff42c365be46d` in `bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://publicapi.payments.service.gov.uk` |
 | Credential | static_bearer |
 | Connection test | GET `https://publicapi.payments.service.gov.uk/v1/payments` |

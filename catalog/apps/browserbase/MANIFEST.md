@@ -12,7 +12,7 @@ categories: ["ai"]
 | | |
 | --- | --- |
 | Categories | AI & language |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `8e05cb90ac811640ff856962c93f508bf2ff0cdde0e74866ae4bcacb593c47b2` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://api.browserbase.com` |
 | Credential | — |
 | Connection test | — |

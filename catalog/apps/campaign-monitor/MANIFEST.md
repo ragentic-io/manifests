@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `41f4401772ede0a69720017df8981187b6efee97fa4201fbe2122524225a7582` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://api.createsend.com/api/v3.3` |
 | Credential | — |
 | Connection test | — |

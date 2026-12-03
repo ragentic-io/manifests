@@ -12,7 +12,7 @@ categories: ["open-data", "education"]
 | | |
 | --- | --- |
 | Categories | Open data & government, Education |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `608619415158eb55eefa6173d0a3648dfc96522097633681ef9e496b1ba08aa3` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://spacex-production.up.railway.app/` |
 | Credential | — |
 | Connection test | — |

@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_cenit.io_images_logo.png"
 | | |
 | --- | --- |
 | Categories | Software development, Business & CRM |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `6fae8fca23971c9bd690a5afb8f6c075639c0ddae2b98f83da1aac60ac7209bc` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

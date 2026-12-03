@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `8ce20f73dbe523ec1685b9d5a4bba81827433b2ea78b0d5520cfe04397ae3654` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://wiza.co` |
 | Credential | — |
 | Connection test | — |

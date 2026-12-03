@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `0330f7000f7a0f1c9e68cbd3430bbc4946bbebdc3ebc764931ab5273f9c95d91` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://api.mailjet.com` |
 | Credential | — |
 | Connection test | — |

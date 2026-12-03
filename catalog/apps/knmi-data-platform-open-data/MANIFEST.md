@@ -12,7 +12,7 @@ categories: ["open-data"]
 | | |
 | --- | --- |
 | Categories | Open data & government |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `d9f597b72227c16d4cde286832c6f642c7dc004fd93c9f09a13ee936e56fc232` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://api.dataplatform.knmi.nl/open-data` |
 | Credential | — |
 | Connection test | — |

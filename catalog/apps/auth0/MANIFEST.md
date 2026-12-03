@@ -12,7 +12,7 @@ categories: ["security"]
 | | |
 | --- | --- |
 | Categories | Security & identity |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `334a77d77e04c72a764f0bac034ea6707beb1443aa6e07041d2e07754d8892c7` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://{tenantDomain}/api/v2` |
 | Credential | — |
 | Connection test | — |

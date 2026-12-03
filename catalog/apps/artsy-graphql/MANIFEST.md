@@ -12,7 +12,7 @@ categories: ["media"]
 | | |
 | --- | --- |
 | Categories | Media & entertainment |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `93bb7411b5f062f6f0cc55b29e538759ecaec577e807c7b341c35d7dd808a570` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://metaphysics-production.artsy.net/v2` |
 | Credential | — |
 | Connection test | — |

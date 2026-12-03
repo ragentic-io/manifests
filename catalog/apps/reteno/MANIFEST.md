@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `3d1cefaee77a263ff18d4e7d9e60b083d104b9248696e6499585dc773751258d` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://api.reteno.com` |
 | Credential | — |
 | Connection test | — |

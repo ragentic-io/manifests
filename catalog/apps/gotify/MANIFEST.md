@@ -12,7 +12,7 @@ categories: ["communication"]
 | | |
 | --- | --- |
 | Categories | Communication |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `4d9044e9f30bb18cbcabd8259efcac29a68eaefa86deca0e9a25bd1bbae4c038` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://localhost` |
 | Credential | — |
 | Connection test | — |

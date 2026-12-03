@@ -14,7 +14,7 @@ Connect Figma and FigJam with an independent Ragentic integration through Figma'
 | | |
 | --- | --- |
 | Categories | Productivity & collaboration, Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `3d68383d0dc4f65efd586d1e2b1eea18a87c84b1830fef7b77f347fbbd8113ac` in `bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://api.figma.com` |
 | Credential | api_key_header (`X-Figma-Token`) |
 | Connection test | GET `https://api.figma.com/v1/me` |

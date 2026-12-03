@@ -12,7 +12,7 @@ categories: ["business"]
 | | |
 | --- | --- |
 | Categories | Business & CRM |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `a8ec33961f95281a008031a79728448f1765b85f1306d81acc76dcb92f3c3fab` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://api.happily.ai/prod` |
 | Credential | — |
 | Connection test | — |

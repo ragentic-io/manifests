@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `58f71d268d15b19fe9f24ef4b0e1ccd88f250587b07cda53b0600978da95b4d6` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://api.emailoctopus.com` |
 | Credential | — |
 | Connection test | — |

@@ -12,7 +12,7 @@ categories: ["ecommerce"]
 | | |
 | --- | --- |
 | Categories | E-commerce |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `3e0820eeccc9a7209f278d045ba5c8beea525f49909d2ee0e3cda3c7a84bad7f` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://api.ebay.com{basePath}` |
 | Credential | — |
 | Connection test | — |

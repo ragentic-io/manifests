@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_isbndb.com_sites_default_files_
 | | |
 | --- | --- |
 | Categories | Open data & government |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `1bd4116bc609326d54a8deed9686eff589eced6c7b57750d6e6e3c941188a6e5` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `becf2b1702735945674490a0dd6dd90509b5f95c5e3183f98a80f88c3333eab8` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://api.peopledatalabs.com` |
 | Credential | — |
 | Connection test | — |

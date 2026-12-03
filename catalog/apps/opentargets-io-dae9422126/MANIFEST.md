@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_www.targetvalidation.org_imgs_l
 | | |
 | --- | --- |
 | Categories | Open data & government |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `b31ff9bdcec1e341b4e8e23892018d7502743ee1957b424e598189006c6e9026` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

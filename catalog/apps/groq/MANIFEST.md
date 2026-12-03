@@ -12,7 +12,7 @@ categories: ["ai"]
 | | |
 | --- | --- |
 | Categories | AI & language |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `2326945017c1b2dcea5301fb89f8f7a403a004a35b820deb583d5837cecd51b4` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://api.groq.com/openai/v1` |
 | Credential | — |
 | Connection test | — |

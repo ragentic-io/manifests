@@ -12,7 +12,7 @@ categories: ["software-development"]
 | | |
 | --- | --- |
 | Categories | Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `15344b72921341931919cb5011ee1d68d4abc3e7226bf3c5038dc332b4fa4a97` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://sourcegraph.com/.api/graphql` |
 | Credential | — |
 | Connection test | — |

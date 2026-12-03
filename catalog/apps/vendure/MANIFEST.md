@@ -13,7 +13,7 @@ logo: "https://vendure.io/favicon.ico"
 | | |
 | --- | --- |
 | Categories | E-commerce |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `20dce58328926d50d598c0d3d7518b2b87b8e7d138452a78237383919dcff8db` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

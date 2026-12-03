@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `9ff8021e99ee20f26064c5afa5abe26ea1cc6aba121522b0cc70369ab1d35677` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://api.mailgraf.com` |
 | Credential | — |
 | Connection test | — |

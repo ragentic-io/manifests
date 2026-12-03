@@ -12,7 +12,7 @@ categories: ["analytics"]
 | | |
 | --- | --- |
 | Categories | Data & analytics |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `e6aec37d95dc898cf2f04175a8075a9831ec5ced0c80ef9db94e78df1cc667a7` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://api.ocr.space` |
 | Credential | — |
 | Connection test | — |

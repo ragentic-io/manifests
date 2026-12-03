@@ -12,7 +12,7 @@ categories: ["ai"]
 | | |
 | --- | --- |
 | Categories | AI & language |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `7e050110fc2273e8ff88242e02c2d029c9e142c377ecc9ae490db148afcae867` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://api.exa.ai` |
 | Credential | — |
 | Connection test | — |

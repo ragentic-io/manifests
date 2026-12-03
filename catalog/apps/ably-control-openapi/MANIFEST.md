@@ -14,7 +14,7 @@ Independent connector for Ably Control API. Not affiliated with or endorsed by A
 | | |
 | --- | --- |
 | Categories | Communication, Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `7f045a0a305213c293ef9fd9e6f925ef1cf2e2980c9e3d6bf374de347a223617` in `bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://control.ably.net/v1` |
 | Credential | static_bearer |
 | Connection test | GET `https://control.ably.net/v1/me` |

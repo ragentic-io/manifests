@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_www.moderatecontent.com_img_mdr
 | | |
 | --- | --- |
 | Categories | AI & language, Media & entertainment |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `5907d7b0bb8f61ed9b3765a97f46b9a8dbe270c969d774a739e96a55ea0471e1` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `d09d1c281c6041a4df0848da913c98ea1937bc648ade94c63784a78a48ff0433` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://api.manyreach.com` |
 | Credential | — |
 | Connection test | — |

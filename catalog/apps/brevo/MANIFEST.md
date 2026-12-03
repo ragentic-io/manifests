@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `37d98468fd355849a315fa4d7d2c6ace455486b4286e21df9744691d230093cd` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://api.brevo.com/v3` |
 | Credential | — |
 | Connection test | — |

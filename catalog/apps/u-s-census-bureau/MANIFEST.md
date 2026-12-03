@@ -12,7 +12,7 @@ categories: ["open-data"]
 | | |
 | --- | --- |
 | Categories | Open data & government |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `4610bc6f20d2a8db08cc2cd3d661fcea631e09301da4e5ffcfcaf403c149f83d` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://api.census.gov` |
 | Credential | — |
 | Connection test | — |

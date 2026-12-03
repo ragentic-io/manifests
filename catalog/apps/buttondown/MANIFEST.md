@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `485b9d8c0a53acde9a530dae001006e8d12a99073f376685610fb1615f147c0f` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://api.buttondown.com/v1` |
 | Credential | — |
 | Connection test | — |

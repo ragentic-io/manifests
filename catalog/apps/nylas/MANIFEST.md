@@ -12,7 +12,7 @@ categories: ["communication"]
 | | |
 | --- | --- |
 | Categories | Communication |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `94044a9083269ddffd2cd42c99eef4683e86ec7e668a983ab812a1dcab39c156` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://api.us.nylas.com` |
 | Credential | — |
 | Connection test | — |

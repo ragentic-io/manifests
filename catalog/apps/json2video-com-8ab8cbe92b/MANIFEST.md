@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_json2video.com_images_json2vide
 | | |
 | --- | --- |
 | Categories | Media & entertainment |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `a5209f07e4e371b2d6b87b9aa2b5b6a42d3bcf3319d38491fea08e55af9cb016` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

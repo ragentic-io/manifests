@@ -12,7 +12,7 @@ categories: ["health"]
 | | |
 | --- | --- |
 | Categories | Health & science |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `1eaf7a7fdd61526c2e06c3af32366402a0d0ee267a8021bfa35cfb730b4322b5` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://api.openhealthhub.com/OpenHealthhub/fhir/4` |
 | Credential | — |
 | Connection test | — |

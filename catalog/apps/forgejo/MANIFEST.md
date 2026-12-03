@@ -14,7 +14,7 @@ Connect Codeberg, the Forgejo-hosted forge, through Forgejo's API v1 with an acc
 | | |
 | --- | --- |
 | Categories | Software development, Productivity & collaboration |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `ea988c92f808fbf233826f0aafc263322d12401d966595fa5161ebdb269b5b1b` in `bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://codeberg.org/api/v1` |
 | Credential | api_key_header (`Authorization` 'token') |
 | Connection test | GET `https://codeberg.org/api/v1/user` |

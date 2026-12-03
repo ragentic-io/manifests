@@ -14,7 +14,7 @@ Connect GitHub's GraphQL API (api.github.com/graphql) with a personal access tok
 | | |
 | --- | --- |
 | Categories | Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `51bc2d606bb25b33aa7159ad978097f6fcaa851ed37758121f252b07310b0bdb` in `bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://api.github.com/graphql` |
 | Credential | static_bearer |
 | Connection test | `https://api.github.com/graphql` |

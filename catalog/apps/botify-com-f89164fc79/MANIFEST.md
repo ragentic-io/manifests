@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_static.botify.com_images_logos_
 | | |
 | --- | --- |
 | Categories | Data & analytics, Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `f3ec7884e9a72158198dbaa7084130d811b73bfa768bacf3b558eda0d14a5d3c` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

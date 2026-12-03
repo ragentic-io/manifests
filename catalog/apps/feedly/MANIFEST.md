@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `a9e111f4c96c8d38dbbfe56615bedd345706afc5ec29aed0389fb4f8712d25f8` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://api.feedly.com/v3` |
 | Credential | — |
 | Connection test | — |

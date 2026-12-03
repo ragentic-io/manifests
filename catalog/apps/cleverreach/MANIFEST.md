@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `3fe572b3f820b21c503f0f2bebd4367567d0cf39ac46961792fa1981daaf4a7c` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://rest.cleverreach.com` |
 | Credential | — |
 | Connection test | — |

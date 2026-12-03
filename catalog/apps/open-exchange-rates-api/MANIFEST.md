@@ -12,7 +12,7 @@ categories: ["finance"]
 | | |
 | --- | --- |
 | Categories | Finance & payments |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `2da2958bc81745d084c4ae9f60c24e9c559ab2bcc9450f575a0b55f4314fb346` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://openexchangerates.org/api` |
 | Credential | — |
 | Connection test | — |

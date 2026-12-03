@@ -12,7 +12,7 @@ categories: ["social-media"]
 | | |
 | --- | --- |
 | Categories | Social media |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `beab66f5488b52691bffc5cbbe9a5b04f9fb436c9f6e23470b2b4ff1ed53d2b0` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://platform.hootsuite.com` |
 | Credential | — |
 | Connection test | — |

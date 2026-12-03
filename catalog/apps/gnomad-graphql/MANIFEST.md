@@ -12,7 +12,7 @@ categories: ["health", "open-data"]
 | | |
 | --- | --- |
 | Categories | Health & science, Open data & government |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `20967ed0bcb4479490eaf5c7082fc46ac48471be58370cfd60c4a0445cdb0d6c` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://gnomad.broadinstitute.org/api` |
 | Credential | — |
 | Connection test | — |

@@ -12,7 +12,7 @@ categories: ["ecommerce"]
 | | |
 | --- | --- |
 | Categories | E-commerce |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `f574086b3148ba9d89a649cadfac54b76d9843885a4393cdba7b85392c158758` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://{shop}.myshopify.com/api/2026-10/graphql.json` |
 | Credential | — |
 | Connection test | — |

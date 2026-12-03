@@ -12,7 +12,7 @@ categories: ["software-development"]
 | | |
 | --- | --- |
 | Categories | Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `6391f87d781ee16387a8e3792dd2a27a61c56c47db8268edb1c4d33a8458b8d3` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://apigeeregistry.googleapis.com` |
 | Credential | — |
 | Connection test | — |

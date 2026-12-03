@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `6d490b7a22a6a3e087c3b404cc96fef49d4aa4c56dc13551368f8b72ea3439d7` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://api.communigator.co.uk` |
 | Credential | — |
 | Connection test | — |

@@ -12,7 +12,7 @@ categories: ["security"]
 | | |
 | --- | --- |
 | Categories | Security & identity |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `b2924907d08752632fa5c50363a62b17814cd28ced5bc89dc06ebe83cab0d3ac` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://www.onyphe.io/api/v2` |
 | Credential | — |
 | Connection test | — |

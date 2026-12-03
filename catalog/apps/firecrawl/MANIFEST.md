@@ -12,7 +12,7 @@ categories: ["ai"]
 | | |
 | --- | --- |
 | Categories | AI & language |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `d32c34292b24470f330e5263b74b8be0fd857dd0877593efc0f8132d95e3f70e` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://api.firecrawl.dev/v2` |
 | Credential | — |
 | Connection test | — |

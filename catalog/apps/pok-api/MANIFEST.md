@@ -12,7 +12,7 @@ categories: ["media"]
 | | |
 | --- | --- |
 | Categories | Media & entertainment |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `61f5851beba1a90ced25b045abf884181065c9e8e978dea5c8aa2a0f5901a09f` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://pokeapi.co` |
 | Credential | — |
 | Connection test | — |

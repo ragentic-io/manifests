@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `ae2ed7ae7becf9efe3384126fbe7a12bfeee4cb2d86918617b8fd6233306600e` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://preview.api.upcontent.com` |
 | Credential | — |
 | Connection test | — |

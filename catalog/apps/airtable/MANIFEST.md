@@ -12,7 +12,7 @@ categories: ["analytics"]
 | | |
 | --- | --- |
 | Categories | Data & analytics |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `4e7fdeba6b2514ce0aa36e874369e20a443cf475647c3a2812de81e83776d34c` in `browse-bundles/`, expires 2027-03-03 07:29 UTC |
 | Endpoint | `https://api.airtable.com` |
 | Credential | — |
 | Connection test | — |
