@@ -45324,7 +45324,7 @@
                   "x-code-samples": [
                     {
                       "lang": "Shell",
-                      "source": "curl -H \"Content-Type: application/json\" \\\n    -H \"Authorization: Bearer $TOKEN\" \\\n    -X POST -d '{\n      \"region\": \"us-east\",\n      \"label\": \"balancer12345\",\n      \"client_conn_throttle\": 0,\n      \"configs\": [\n        {\n          \"port\": 443,\n          \"protocol\": \"https\",\n          \"algorithm\": \"roundrobin\",\n          \"stickiness\": \"http_cookie\",\n          \"check\": \"http_body\",\n          \"check_interval\": 90,\n          \"check_timeout\": 10,\n          \"check_attempts\": 3,\n          \"check_path\": \"/test\",\n          \"check_body\": \"it works\",\n          \"check_passive\": true,\n          \"proxy_protocol\": \"none\",\n          \"cipher_suite\": \"recommended\",\n          \"ssl_cert\": \"-----BEGIN CERTIFICATE-----\\nCERTIFICATE_INFORMATION\\n-----END CERTIFICATE-----\",\n          \"ssl_key\": \"-----BEGIN PRIVATE KEY-----\\nPRIVATE_KEY_INFORMATION\\n-----END PRIVATE KEY-----\",\n          \"nodes\": [\n            {\n              \"address\": \"192.168.210.120:80\",\n              \"label\": \"node1\",\n              \"weight\": 50,\n              \"mode\": \"accept\"\n            },\n            {\n              \"address\": \"192.168.210.122:81\",\n              \"label\": \"node2\",\n              \"weight\": 50,\n              \"mode\": \"accept\"\n            }\n          ]\n        }\n      ]\n    }' \\\n    https://api.linode.com/v4/nodebalancers\n"
+                      "source": "curl -H \"Content-Type: application/json\" \\\n    -H \"Authorization: Bearer $TOKEN\" \\\n    -X POST -d '{\n      \"region\": \"us-east\",\n      \"label\": \"balancer12345\",\n      \"client_conn_throttle\": 0,\n      \"configs\": [\n        {\n          \"port\": 443,\n          \"protocol\": \"https\",\n          \"algorithm\": \"roundrobin\",\n          \"stickiness\": \"http_cookie\",\n          \"check\": \"http_body\",\n          \"check_interval\": 90,\n          \"check_timeout\": 10,\n          \"check_attempts\": 3,\n          \"check_path\": \"/test\",\n          \"check_body\": \"it works\",\n          \"check_passive\": true,\n          \"proxy_protocol\": \"none\",\n          \"cipher_suite\": \"recommended\",\n          \"ssl_cert\": \"-----BEGIN CERTIFICATE-----\\nCERTIFICATE_INFORMATION\\n-----END CERTIFICATE-----\",\n          \"ssl_key\": \"<example key omitted>\",\n          \"nodes\": [\n            {\n              \"address\": \"192.168.210.120:80\",\n              \"label\": \"node1\",\n              \"weight\": 50,\n              \"mode\": \"accept\"\n            },\n            {\n              \"address\": \"192.168.210.122:81\",\n              \"label\": \"node2\",\n              \"weight\": 50,\n              \"mode\": \"accept\"\n            }\n          ]\n        }\n      ]\n    }' \\\n    https://api.linode.com/v4/nodebalancers\n"
                     },
                     {
                       "lang": "CLI",
@@ -45626,11 +45626,11 @@
                   "x-code-samples": [
                     {
                       "lang": "Shell",
-                      "source": "curl -H \"Content-Type: application/json\" \\\n    -H \"Authorization: Bearer $TOKEN\" \\\n    -X POST -d '{\n      \"port\": 443,\n      \"protocol\": \"https\",\n      \"algorithm\": \"roundrobin\",\n      \"stickiness\": \"http_cookie\",\n      \"check\": \"http_body\",\n      \"check_interval\": 90,\n      \"check_timeout\": 10,\n      \"check_attempts\": 3,\n      \"check_path\": \"/test\",\n      \"check_body\": \"it works\",\n      \"check_passive\": true,\n      \"proxy_protocol\": \"none\",\n      \"ssl_cert\": \"-----BEGIN CERTIFICATE-----\\nCERTIFICATE_INFORMATION\\n-----END CERTIFICATE-----\",\n      \"ssl_key\": \"-----BEGIN PRIVATE KEY-----\\nPRIVATE_KEY_INFORMATION\\n-----END PRIVATE KEY-----\",\n      \"cipher_suite\": \"recommended\"\n    }' \\\n    https://api.linode.com/v4/nodebalancers/12345/configs\n"
+                      "source": "See the provider documentation for the authenticated request format."
                     },
                     {
                       "lang": "CLI",
-                      "source": "linode-cli nodebalancers config-create 12345 \\\n  --port 443 \\\n  --protocol https \\\n  --algorithm roundrobin \\\n  --stickiness http_cookie \\\n  --check http_body \\\n  --check_interval 90 \\\n  --check_timeout 10 \\\n  --check_attempts 3 \\\n  --check_path \"/test\" \\\n  --check_body \"it works\" \\\n  --check_passive true \\\n  --proxy_protocol \"none\" \\\n  --ssl_cert \"-----BEGIN CERTIFICATE-----\n              CERTIFICATE_INFORMATION\n              -----END CERTIFICATE-----\" \\\n  --ssl_key \"-----BEGIN PRIVATE KEY-----\n             PRIVATE_KEY_INFORMATION\n             -----END PRIVATE KEY-----\" \\\n  --cipher_suite recommended\n"
+                      "source": "linode-cli nodebalancers config-create 12345 \\\n  --port 443 \\\n  --protocol https \\\n  --algorithm roundrobin \\\n  --stickiness http_cookie \\\n  --check http_body \\\n  --check_interval 90 \\\n  --check_timeout 10 \\\n  --check_attempts 3 \\\n  --check_path \"/test\" \\\n  --check_body \"it works\" \\\n  --check_passive true \\\n  --proxy_protocol \"none\" \\\n  --ssl_cert \"-----BEGIN CERTIFICATE-----\n              CERTIFICATE_INFORMATION\n              -----END CERTIFICATE-----\" \\\n  --ssl_key \"<example key omitted>\" \\\n  --cipher_suite recommended\n"
                     }
                   ],
                   "x-linode-cli-action": "config-create",
@@ -45795,11 +45795,11 @@
                   "x-code-samples": [
                     {
                       "lang": "Shell",
-                      "source": "curl -H \"Content-Type: application/json\" \\\n    -H \"Authorization: Bearer $TOKEN\" \\\n    -X PUT -d '{\n      \"port\": 443,\n      \"protocol\": \"https\",\n      \"algorithm\": \"roundrobin\",\n      \"stickiness\": \"http_cookie\",\n      \"check\": \"http_body\",\n      \"check_interval\": 90,\n      \"check_timeout\": 10,\n      \"check_attempts\": 3,\n      \"check_path\": \"/test\",\n      \"check_body\": \"it works\",\n      \"check_passive\": true,\n      \"proxy_protocol\": \"none\",\n      \"ssl_cert\": \"-----BEGIN CERTIFICATE-----\\nCERTIFICATE_INFORMATION\\n-----END CERTIFICATE-----\",\n      \"ssl_key\": \"-----BEGIN PRIVATE KEY-----\\nPRIVATE_KEY_INFORMATION\\n-----END PRIVATE KEY-----\",\n      \"cipher_suite\": \"recommended\"\n    }' \\\n    https://api.linode.com/v4/nodebalancers/12345/configs/4567\n"
+                      "source": "curl -H \"Content-Type: application/json\" \\\n    -H \"Authorization: Bearer $TOKEN\" \\\n    -X PUT -d '{\n      \"port\": 443,\n      \"protocol\": \"https\",\n      \"algorithm\": \"roundrobin\",\n      \"stickiness\": \"http_cookie\",\n      \"check\": \"http_body\",\n      \"check_interval\": 90,\n      \"check_timeout\": 10,\n      \"check_attempts\": 3,\n      \"check_path\": \"/test\",\n      \"check_body\": \"it works\",\n      \"check_passive\": true,\n      \"proxy_protocol\": \"none\",\n      \"ssl_cert\": \"-----BEGIN CERTIFICATE-----\\nCERTIFICATE_INFORMATION\\n-----END CERTIFICATE-----\",\n      \"ssl_key\": \"<example key omitted>\",\n      \"cipher_suite\": \"recommended\"\n    }' \\\n    https://api.linode.com/v4/nodebalancers/12345/configs/4567\n"
                     },
                     {
                       "lang": "CLI",
-                      "source": "linode-cli nodebalancers config-update \\\n  12345 4567 \\\n  --port 443 \\\n  --protocol https \\\n  --algorithm roundrobin \\\n  --stickiness http_cookie \\\n  --check http_body \\\n  --check_interval 90 \\\n  --check_timeout 10 \\\n  --check_attempts 3 \\\n  --check_path \"/test\" \\\n  --check_body \"it works\" \\\n  --check_passive true \\\n  --proxy_protocol \"none\" \\\n  --ssl_cert \"-----BEGIN CERTIFICATE-----\n              CERTIFICATE_INFORMATION\n              -----END CERTIFICATE-----\" \\\n  --ssl_key \"-----BEGIN PRIVATE KEY-----\n             PRIVATE_KEY_INFORMATION\n             -----END PRIVATE KEY-----\" \\\n  --cipher_suite recommended\n"
+                      "source": "See the provider documentation for the authenticated request format."
                     }
                   ],
                   "x-linode-cli-action": "config-update",
@@ -46248,11 +46248,11 @@
                   "x-code-samples": [
                     {
                       "lang": "Shell",
-                      "source": "curl -H \"Content-Type: application/json\" \\\n    -H \"Authorization: Bearer $TOKEN\" \\\n    -X POST -d '{\n      \"port\": 1234,\n      \"protocol\": \"https\",\n      \"algorithm\": \"roundrobin\",\n      \"stickiness\": \"http_cookie\",\n      \"check\": \"http_body\",\n      \"check_interval\": 90,\n      \"check_timeout\": 10,\n      \"check_attempts\": 3,\n      \"check_path\": \"/test\",\n      \"check_body\": \"it works\",\n      \"check_passive\": true,\n      \"proxy_protocol\": \"none\",\n      \"cipher_suite\": \"recommended\",\n      \"ssl_cert\": \"-----BEGIN CERTIFICATE-----\\nCERTIFICATE_INFORMATION\\n-----END CERTIFICATE-----\",\n      \"ssl_key\": \"-----BEGIN PRIVATE KEY-----\\nPRIVATE_KEY_INFORMATION\\n-----END PRIVATE KEY-----\",\n      \"nodes\": [\n        {\n          \"id\": 54321,\n          \"address\": \"192.168.210.120:80\",\n          \"label\": \"node1\",\n          \"weight\": 50,\n          \"mode\": \"accept\"\n        },\n        {\n          \"address\": \"192.168.210.122:81\",\n          \"label\": \"node2\",\n          \"weight\": 50,\n          \"mode\": \"accept\"\n        }\n      ]\n    }' \\\n    https://api.linode.com/v4/nodebalancers/12345/configs/4567/rebuild\n"
+                      "source": "curl -H \"Content-Type: application/json\" \\\n    -H \"Authorization: Bearer $TOKEN\" \\\n    -X POST -d '{\n      \"port\": 1234,\n      \"protocol\": \"https\",\n      \"algorithm\": \"roundrobin\",\n      \"stickiness\": \"http_cookie\",\n      \"check\": \"http_body\",\n      \"check_interval\": 90,\n      \"check_timeout\": 10,\n      \"check_attempts\": 3,\n      \"check_path\": \"/test\",\n      \"check_body\": \"it works\",\n      \"check_passive\": true,\n      \"proxy_protocol\": \"none\",\n      \"cipher_suite\": \"recommended\",\n      \"ssl_cert\": \"-----BEGIN CERTIFICATE-----\\nCERTIFICATE_INFORMATION\\n-----END CERTIFICATE-----\",\n      \"ssl_key\": \"<example key omitted>\",\n      \"nodes\": [\n        {\n          \"id\": 54321,\n          \"address\": \"192.168.210.120:80\",\n          \"label\": \"node1\",\n          \"weight\": 50,\n          \"mode\": \"accept\"\n        },\n        {\n          \"address\": \"192.168.210.122:81\",\n          \"label\": \"node2\",\n          \"weight\": 50,\n          \"mode\": \"accept\"\n        }\n      ]\n    }' \\\n    https://api.linode.com/v4/nodebalancers/12345/configs/4567/rebuild\n"
                     },
                     {
                       "lang": "CLI",
-                      "source": "linode-cli nodebalancers config-rebuild \\\n  12345 4567 \\\n  --port 443 \\\n  --protocol https \\\n  --algorithm roundrobin \\\n  --stickiness http_cookie \\\n  --check http_body \\\n  --check_interval 90 \\\n  --check_timeout 10 \\\n  --check_attempts 3 \\\n  --check_path \"/test\" \\\n  --check_body \"it works\" \\\n  --check_passive true \\\n  --proxy_protocol \"none\" \\\n  --ssl_cert \"-----BEGIN CERTIFICATE-----\n              CERTIFICATE_INFORMATION\n              -----END CERTIFICATE-----\" \\\n  --ssl_key \"-----BEGIN PRIVATE KEY-----\n             PRIVATE_KEY_INFORMATION\n             -----END PRIVATE KEY-----\" \\\n  --cipher_suite recommended \\\n  --nodes '{\"address\":\"192.168.210.120:80\",\"label\":\"node1\",\"weight\":50,\"mode\":\"accept\"}' \\\n  --nodes '{\"address\":\"192.168.210.122:80\",\"label\":\"node2\",\"weight\":50,\"mode\":\"accept\"}'\n"
+                      "source": "See the provider documentation for the authenticated request format."
                     }
                   ],
                   "x-linode-cli-action": "config-rebuild",
@@ -47398,11 +47398,11 @@
                   "x-code-samples": [
                     {
                       "lang": "Shell",
-                      "source": "curl -H \"Content-Type: application/json\" \\\n    -H \"Authorization: Bearer $TOKEN\" \\\n    -X POST -d '{\n        \"certificate\": \"-----BEGIN CERTIFICATE-----\\nCERTIFICATE_INFORMATION\\n-----END CERTIFICATE-----\",\n        \"private_key\": \"-----BEGIN PRIVATE KEY-----\\nPRIVATE_KEY_INFORMATION\\n-----END PRIVATE KEY-----\"\n      }' \\\n    https://api.linode.com/v4/object-storage/buckets/us-east-1/example-bucket/ssl\n"
+                      "source": "curl -H \"Content-Type: application/json\" \\\n    -H \"Authorization: Bearer $TOKEN\" \\\n    -X POST -d '{\n        \"certificate\": \"-----BEGIN CERTIFICATE-----\\nCERTIFICATE_INFORMATION\\n-----END CERTIFICATE-----\",\n        \"private_key\": \"<example key omitted>\"\n      }' \\\n    https://api.linode.com/v4/object-storage/buckets/us-east-1/example-bucket/ssl\n"
                     },
                     {
                       "lang": "CLI",
-                      "source": "linode-cli object-storage ssl-upload \\\n  us-east-1 example-bucket \\\n  --certificate \"-----BEGIN CERTIFICATE-----\n                 CERTIFICATE_INFORMATION\n                 -----END CERTIFICATE-----\" \\\n  --private_key \"-----BEGIN PRIVATE KEY-----\n                 PRIVATE_KEY_INFORMATION\n                 -----END PRIVATE KEY-----\"\n"
+                      "source": "See the provider documentation for the authenticated request format."
                     }
                   ],
                   "x-linode-cli-action": "ssl-upload"
@@ -51414,6 +51414,7 @@
   "provenance": {
     "fetched_at": "2026-10-29T18:59:42.527403Z",
     "license": null,
+    "normalized_sha256": "5c33bb4343d21d1bb97b9574cf0353a40cad3efc9ecc8a8fa295a8f977fb458d",
     "origins": [
       {
         "converter": {
@@ -51425,6 +51426,7 @@
         "version": "3.0"
       }
     ],
+    "sample_credentials_removed": true,
     "sha256": "f8de7e6d551673a8871009982b3936674a9a54ff56c9439ead5282986cb1bfbd",
     "source_id": "linode.com",
     "source_updated": "2023-03-06T09:58:04.581Z",

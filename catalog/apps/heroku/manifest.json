@@ -1,0 +1,146 @@
+{
+  "a2ui": {},
+  "app": "heroku",
+  "graph": {
+    "edges": [
+      {
+        "from": "heroku",
+        "kind": "EXPOSES",
+        "to": "operation:get:/apps"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "heroku",
+        "kind": "application"
+      },
+      {
+        "deprecated": false,
+        "id": "operation:get:/apps",
+        "kind": "operation",
+        "method": "get",
+        "name": "ListApps",
+        "parameters": [
+          {
+            "default": "application/vnd.heroku+json; version=3",
+            "in": "header",
+            "name": "Accept",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/apps",
+        "pointer": "#/paths/~1apps/get",
+        "responses": [
+          {
+            "status": "200"
+          }
+        ],
+        "safe": true,
+        "security": [
+          {
+            "credential": []
+          }
+        ],
+        "summary": "List applications visible to the authenticated Heroku account."
+      }
+    ]
+  },
+  "kind": "bundle",
+  "manifest": {
+    "apiVersion": "ragentic.dev/v1",
+    "kind": "ConnectorTemplate",
+    "metadata": {
+      "labels": {
+        "audience": "developer",
+        "capability.read": "true",
+        "category": "cloud"
+      },
+      "name": "heroku"
+    },
+    "spec": {
+      "base": {
+        "endpoint": "https://api.heroku.com",
+        "protocol": "openapi",
+        "specification": {
+          "document": {
+            "components": {
+              "securitySchemes": {
+                "credential": {
+                  "scheme": "bearer",
+                  "type": "http"
+                }
+              }
+            },
+            "info": {
+              "title": "Heroku",
+              "version": "1"
+            },
+            "openapi": "3.0.3",
+            "paths": {
+              "/apps": {
+                "get": {
+                  "operationId": "ListApps",
+                  "parameters": [
+                    {
+                      "in": "header",
+                      "name": "Accept",
+                      "required": true,
+                      "schema": {
+                        "default": "application/vnd.heroku+json; version=3",
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "description": "Successful response"
+                    }
+                  },
+                  "security": [
+                    {
+                      "credential": []
+                    }
+                  ],
+                  "summary": "List applications visible to the authenticated Heroku account."
+                }
+              }
+            },
+            "servers": [
+              {
+                "url": "https://api.heroku.com"
+              }
+            ]
+          }
+        },
+        "type": "app"
+      },
+      "category": "app",
+      "connector": {},
+      "description": "List applications visible to the authenticated Heroku account.",
+      "status": "draft",
+      "title": "Heroku"
+    }
+  },
+  "protocol": "openapi",
+  "provenance": {
+    "normalization": "Ragentic-authored read-only interface summary from provider documentation. sha256 identifies the embedded definition.",
+    "origins": [
+      {
+        "format": "documentation",
+        "url": "https://devcenter.heroku.com/articles/platform-api-reference#app-list"
+      }
+    ],
+    "sha256": "5bd01ef47060bcda0c2e68529006230bdbcbcb88eafeb105120614e4371578f1",
+    "source_id": "heroku",
+    "url": "https://devcenter.heroku.com/articles/platform-api-reference#app-list"
+  },
+  "readiness": "discovered",
+  "review_required": {
+    "authentication": true,
+    "connection_test": true,
+    "setup_guide": true
+  },
+  "setup_verification": "not_live_verified",
+  "version": "1"
+}
