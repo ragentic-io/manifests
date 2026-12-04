@@ -6,8 +6,8 @@ defmodule Manifests.Items.Validate do
   - `manifests` hold only kinds an item may install: every ragentic kind except
     `Credential`, `Identity`, `Authority`, `Person`, `Middleware` and
     `ModelProvider`. No secret, credential or grant ever ships in an item.
-  - An Agent never carries `spec.model` or `spec.fallback`; every Agent has a
-    `models` entry and every `models` key is an Agent of the item.
+  - An Agent never carries `spec.model` or `spec.fallback`; an Agent uses either a
+    suggested tier in `models` or a per-turn `spec.modelAffinity` policy.
   - A suggested model has `tier` large | medium | small and optional `tools`,
     `vision` (booleans), `minContextTokens`, `why` and `examples`.
   - A Team's lead and members resolve inside the item (or the item names the
@@ -182,8 +182,17 @@ defmodule Manifests.Items.Validate do
 
     kind_errors =
       case kind do
-        "Agent" ->
+        "Agent" when is_map(spec) ->
           [
+            need(
+              not Map.has_key?(spec, "modelAffinity") or valid_affinity?(spec["modelAffinity"]),
+              "#{where}: invalid spec.modelAffinity selector, preferences or price ceiling"
+            ),
+            need(
+              not is_map(spec["modelAffinity"]) or not is_map(spec["ask"]) or
+                Enum.all?(~w(model fallback), &is_nil(spec["ask"][&1])),
+              "#{where}: modelAffinity conflicts with an ask model or fallback"
+            ),
             need(
               not Map.has_key?(spec, "model"),
               "#{where}: an Agent carries no spec.model (install maps its suggested tier)"
@@ -226,13 +235,37 @@ defmodule Manifests.Items.Validate do
 
   defp ref(_), do: "?"
 
+  defp valid_affinity?(%{} = policy) do
+    selector? = fn value -> is_binary(value) and byte_size(value) in 1..1024 end
+    preferred = Map.get(policy, "preferred", [])
+    cap = policy["maxUsdPerMillion"]
+
+    map_size(policy) > 0 and
+      Enum.all?(Map.keys(policy), &(&1 in ~w(required preferred maxUsdPerMillion))) and
+      (not Map.has_key?(policy, "required") or selector?.(policy["required"])) and
+      is_list(preferred) and length(preferred) <= 16 and Enum.all?(preferred, selector?) and
+      (not Map.has_key?(policy, "maxUsdPerMillion") or (is_number(cap) and cap > 0))
+  end
+
+  defp valid_affinity?(_), do: false
+
   defp model_errors(manifests, models) do
-    agents = manifests |> Items.agents() |> Enum.map(&get_in(&1, ["metadata", "name"]))
+    docs = Items.agents(manifests)
+    agents = Enum.map(docs, &get_in(&1, ["metadata", "name"]))
 
     missing =
-      for a <- agents,
-          not Map.has_key?(models, a),
-          do: "models: Agent #{a} has no suggested model"
+      for doc <- docs,
+          name = get_in(doc, ["metadata", "name"]),
+          not match?(%{"spec" => %{"modelAffinity" => %{}}}, doc),
+          not Map.has_key?(models, name),
+          do: "models: Agent #{name} has no suggested model"
+
+    conflicts =
+      for doc <- docs,
+          name = get_in(doc, ["metadata", "name"]),
+          match?(%{"spec" => %{"modelAffinity" => %{}}}, doc),
+          Map.has_key?(models, name),
+          do: "models: Agent #{name} already declares modelAffinity"
 
     extra = for {k, _} <- models, k not in agents, do: "models: #{k} is not an Agent of the item"
 
@@ -262,7 +295,7 @@ defmodule Manifests.Items.Validate do
         end
       end)
 
-    missing ++ extra ++ shape
+    missing ++ conflicts ++ extra ++ shape
   end
 
   defp examples?(nil), do: true

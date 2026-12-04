@@ -20,6 +20,27 @@ defmodule Manifests.ItemsTest do
       assert Validate.check(payload(), categories: ["ai"]) == []
     end
 
+    test "an Agent can publish a per-turn policy without a tier suggestion" do
+      source = payload()
+      [agent] = source["manifests"]
+      policy = %{"required" => "tools=true", "maxUsdPerMillion" => 0.06}
+      agent = put_in(agent, ["spec", "modelAffinity"], policy)
+      item = %{source | "manifests" => [agent], "models" => %{}}
+      assert Validate.check(item, categories: ["ai"]) == []
+
+      assert Enum.any?(
+               Validate.check(%{item | "models" => source["models"]}),
+               &String.contains?(&1, "already declares modelAffinity")
+             )
+
+      invalid = put_in(agent, ["spec", "modelAffinity", "maxUsdPerMillion"], 0)
+
+      assert Enum.any?(
+               Validate.check(%{item | "manifests" => [invalid]}),
+               &String.contains?(&1, "invalid spec.modelAffinity")
+             )
+    end
+
     test "an Agent with spec.model, a forbidden kind, a missing models entry and a secret are refused" do
       [agent] = payload()["manifests"]
 
@@ -223,6 +244,30 @@ defmodule Manifests.ItemsTest do
       refute Map.has_key?(spec, "model") or Map.has_key?(spec, "fallback")
       assert p["item"]["kind"] == "Agent"
       assert p["models"]["designer"]["examples"] == %{"anthropic" => ["claude-opus-5-5"]}
+
+      policy_yaml =
+        String.replace(
+          yaml,
+          "model: claude-max/opus, fallback: [x/y]",
+          "modelAffinity: {maxUsdPerMillion: 0.06}"
+        )
+
+      policy_item =
+        RagenticExamples.payload(
+          Map.delete(entry, "models"),
+          policy_yaml,
+          cfg,
+          examples,
+          String.duplicate("a", 40)
+        )
+
+      assert policy_item["models"] == %{}
+
+      assert [%{"spec" => %{"modelAffinity" => %{"maxUsdPerMillion" => 0.06}}}] =
+               policy_item["manifests"]
+
+      assert Validate.check(Map.put(policy_item, "version", "1.0.0"), categories: ["ai"]) == []
+
       assert p["item"]["params"]["workspace"]["default"] == "ops"
 
       assert_raise RuntimeError, ~r/holds ModelProvider/, fn ->

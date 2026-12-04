@@ -66,8 +66,7 @@ PR. Building an entry does not promote it.
 
 An item is a preconfigured Ragentic manifest or bundle of manifests. `item`
 records the browsable kind, title, description, categories, publisher,
-provides/requires, and install parameters. `models` suggests a tier for each
-Agent; Ragentic maps the tier to a provider during installation. `provenance`
+provides/requires, and install parameters. `models` suggests a tier that Ragentic maps to a provider during installation. For per-turn selection, set the Agent’s `spec.modelAffinity` and omit its tier entry. `provenance`
 and `rights` record origin and reuse terms. Items cannot ship credentials or
 other secrets. Item ids share a namespace with application ids.
 

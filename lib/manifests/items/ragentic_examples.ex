@@ -86,16 +86,18 @@ defmodule Manifests.Items.RagenticExamples do
           "#{entry["path"]}: holds #{Enum.join(Enum.uniq(forbidden), ", ")}; list it in strip or keep the file out"
         )
 
-    agents = docs |> Items.agents() |> Enum.map(& &1["metadata"]["name"])
-
     models =
-      Map.new(agents, fn name ->
-        spec =
+      for agent <- Items.agents(docs),
+          name = agent["metadata"]["name"],
+          not is_map(get_in(agent, ["spec", "modelAffinity"])) or
+            not is_nil(get_in(entry, ["models", name])),
+          into: %{} do
+        suggestion =
           get_in(entry, ["models", name]) ||
             raise("#{entry["path"]}: no tier for Agent #{name} in items.json")
 
-        {name, Importer.model(spec, examples)}
-      end)
+        {name, Importer.model(suggestion, examples)}
+      end
 
     item =
       %{
