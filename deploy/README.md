@@ -97,6 +97,8 @@ one commit from a local checkout; `Manifests.Catalog.backfill/3` replays catalog
 commits to retain older versions in the registry database. Both use the same
 plain JSON digest checks.
 
+Before upgrading an existing registry, back up its database. The migration keeps historical signing metadata and makes those fields optional for Git imports. After importing new rows, a downgrade to a release that requires signing metadata needs the pre-upgrade backup. To import an older catalog in the new format, rebuild its sources and commit the generated JSON at a new revision.
+
 `manifests-ci` runs CI and image builds. `manifests-deploy` runs the deployment
 job with permission to patch `deploy/manifests` and read pod status in namespace
 `manifests`. The runner configuration lives in `deploy/k8s/ci-runners.yaml`.
