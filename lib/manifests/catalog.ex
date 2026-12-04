@@ -12,7 +12,7 @@ defmodule Manifests.Catalog do
     )
   end
 
-  @doc "Import a full commit from a local checkout of a GitHub catalog repository."
+  @doc "Import a full commit from a local checkout of a catalog repository."
   def import_git(repo, commit, prefix \\ "catalog", opts \\ []) do
     cond do
       !is_binary(commit) or !Regex.match?(~r/\A[0-9a-f]{40}\z/, commit) ->

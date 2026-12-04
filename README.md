@@ -16,10 +16,10 @@ readiness.
 
 ## Git catalog format
 
-A source is a GitHub repository, a full 40-character commit SHA, and an optional
+A source is a Git repository, a full 40-character commit SHA, and an optional
 catalog directory prefix. For this repository, use
 `https://github.com/ragentic-io/manifests`, the SHA of a reviewed commit, and
-`catalog`. A branch or tag name is not a source revision. The commit binds all
+`catalog`. A branch or tag name is not a source revision. Ragentic reads public GitHub sources over HTTPS and can read another host through an operator-configured local Git mirror. The commit binds all
 indexes, source classes, and objects at one revision.
 
 Under the prefix, `index.json`, `browse-index.json`, and `items-index.json` are
@@ -120,3 +120,7 @@ Maintainers review source and generated files in a PR. Once merged, CI can
 build the registry image from that commit. Deployment is controlled separately;
 see the [operator runbook](deploy/README.md). No key fetch, signing workflow,
 or generated follow-up commit is needed.
+
+Existing registry databases retain historical signature fields. Git imports use the commit and the SHA-256 of the stored bytes. Back up the database before upgrading if you need to roll back to a signed release.
+
+The registry code is licensed under [PolyForm Noncommercial 1.0.0](LICENSE). Each application records the provenance and rights for its upstream definition.

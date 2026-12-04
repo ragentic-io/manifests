@@ -189,7 +189,7 @@ defmodule ManifestsWeb.ManifestLive do
   defp latest_release(assigns) do
     assigns.versions
     |> Enum.filter(&(&1.version == assigns.manifest.latest_version))
-    |> Enum.min_by(& &1.not_before, DateTime, fn -> nil end)
+    |> Enum.min_by(& &1.inserted_at, DateTime, fn -> nil end)
   end
 
   defp ago(dt) do
@@ -264,7 +264,7 @@ defmodule ManifestsWeb.ManifestLive do
                 value={"sha256:" <> v.digest}
                 selected={@requested != "latest" and v.digest == @version.digest}
               >
-                {v.version} · {date(v.not_before)} · {String.slice(v.digest, 0, 8)}
+                {v.version} · {date(v.inserted_at)} · {String.slice(v.digest, 0, 8)}
               </option>
             </select>
           </form>
@@ -288,7 +288,7 @@ defmodule ManifestsWeb.ManifestLive do
         <.icon name="hero-clock" class="size-5" />
         <span>
           You're viewing <span class="font-mono">{@version.version}</span>, imported {date(
-            @version.not_before
+            @version.inserted_at
           )}.
           The latest is <span class="font-mono">{@manifest.latest_version}</span>.
         </span>
@@ -373,14 +373,14 @@ defmodule ManifestsWeb.ManifestLive do
         <div class="stat">
           <div class="stat-title">Latest version first imported</div>
           <div id="latest-release" class="stat-value text-2xl">
-            {if @release, do: date(@release.not_before), else: "—"}
+            {if @release, do: date(@release.inserted_at), else: "—"}
           </div>
           <div :if={@release} class="stat-desc">
             <.link
               patch={link_to(@manifest.id, %{"version" => "latest"})}
               class="link link-hover font-mono"
             >{@manifest.latest_version}</.link>
-            · {ago(@release.not_before)}
+            · {ago(@release.inserted_at)}
           </div>
         </div>
       </div>
@@ -454,7 +454,7 @@ defmodule ManifestsWeb.ManifestLive do
         <div class="card card-border bg-base-100">
           <div class="card-body gap-2 p-4 text-sm">
             <h2 class="font-semibold">Git content</h2>
-            <p class="text-base-content/70">Imported {date(@version.not_before)}</p>
+            <p class="text-base-content/70">Imported {date(@version.inserted_at)}</p>
             <p
               class="break-all font-mono text-xs text-base-content/60"
               title="SHA-256 of the exact bundle file bytes"
@@ -674,7 +674,7 @@ defmodule ManifestsWeb.ManifestLive do
                 class="badge badge-xs badge-primary ml-1"
               >latest</span>
             </td>
-            <td class="tabular-nums">{date(v.not_before)}</td>
+            <td class="tabular-nums">{date(v.inserted_at)}</td>
             <td class="text-xs">{v.catalog}</td>
             <td class="font-mono text-xs">{String.slice(v.commit || "", 0, 12)}</td>
             <td class="font-mono text-xs text-base-content/60" title={v.digest}>

@@ -32,14 +32,25 @@ defmodule Manifests.CatalogFixture do
         # #{app.id}
         """)
 
-        {catalog,
-         %{
-           "id" => app.id,
-           "version" => app.version,
-           "digest" => digest,
-           "title" => app[:title] || "App #{app.id}",
-           "protocol" => "openapi"
-         }}
+        entry = %{
+          "id" => app.id,
+          "version" => app.version,
+          "digest" => digest,
+          "title" => app[:title] || "App #{app.id}",
+          "protocol" => "openapi"
+        }
+
+        entry =
+          if catalog == "draft" do
+            Map.merge(entry, %{
+              "readiness" => payload["readiness"],
+              "setup_verification" => "unverified"
+            })
+          else
+            entry
+          end
+
+        {catalog, entry}
       end
 
     for {kind, file, catalog} <- [
@@ -61,7 +72,7 @@ defmodule Manifests.CatalogFixture do
       "app" => app.id,
       "version" => app.version,
       "protocol" => "openapi",
-      "readiness" => "definition_imported",
+      "readiness" => if(app[:catalog] == "draft", do: "discovered", else: "definition_imported"),
       "manifest" => %{
         "apiVersion" => "ragentic.io/v1",
         "kind" => "ConnectorTemplate",

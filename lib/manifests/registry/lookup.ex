@@ -39,7 +39,7 @@ defmodule Manifests.Registry.Lookup do
       nil ->
         Version
         |> Ash.Query.filter(manifest_id == ^manifest.id and version == ^version)
-        |> Ash.Query.sort(not_before: :desc)
+        |> Ash.Query.sort(last_sequence: :desc, inserted_at: :desc)
         |> Ash.Query.limit(1)
         |> Ash.read_one()
         |> found()

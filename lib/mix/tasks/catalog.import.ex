@@ -1,5 +1,5 @@
 defmodule Mix.Tasks.Catalog.Import do
-  @shortdoc "Rebuild catalog apps/ from the signed objects"
+  @shortdoc "Rebuild catalog apps/ from Git catalog objects"
   @moduledoc """
   Rebuild `apps/` from the Git indexes and bundles (keeping each application's
   categories from its current `MANIFEST.md`), then `CATALOG.md`.
@@ -55,13 +55,13 @@ defmodule Mix.Tasks.Catalog.Import do
 
   defp import_apps(c) do
     CLI.run(fn ->
-      {signed, order} = Catalog.built_state(c)
+      {built, order} = Catalog.built_state(c)
 
       # Python iterates the state dict in insertion order: published, then drafts.
       ids = Enum.uniq(Map.get(order, "published", []) ++ Map.get(order, "drafts", []))
 
       for app_id <- ids do
-        s = Map.fetch!(signed, app_id)
+        s = Map.fetch!(built, app_id)
         entry = s.entry
         current = Path.join([Catalog.apps_dir(c), app_id, "MANIFEST.md"])
 
@@ -81,11 +81,11 @@ defmodule Mix.Tasks.Catalog.Import do
 
         logo = Json.get(entry, "logo")
         pairs = if Py.truthy?(logo), do: pairs ++ [{"logo", logo}], else: pairs
-        Catalog.write_app(c, app_id, Catalog.built_payload(s), {:o, pairs}, signed)
+        Catalog.write_app(c, app_id, Catalog.built_payload(s), {:o, pairs}, built)
       end
 
-      Catalog.write!(Catalog.path(c, "CATALOG.md"), Docs.render_catalog(c, signed))
-      IO.puts("imported #{map_size(signed)} applications into apps/")
+      Catalog.write!(Catalog.path(c, "CATALOG.md"), Docs.render_catalog(c, built))
+      IO.puts("imported #{map_size(built)} applications into apps/")
     end)
   end
 end

@@ -90,7 +90,9 @@ defmodule ManifestsWeb.ApiTest do
     %{"labels" => labels} = json_response(get(build_conn(), "/api/v1/labels"), 200)
     assert %{"label" => "category:finance", "count" => 1} in labels["category"]
 
-    assert %{"latest" => "1.0.0", "versions" => [%{"version" => "1.0.0", "current_root" => true}]} =
+    commit = String.duplicate("0", 40)
+
+    assert %{"latest" => "1.0.0", "versions" => [%{"version" => "1.0.0", "commit" => ^commit}]} =
              json_response(get(build_conn(), "/api/v1/manifests/pay/versions"), 200)
   end
 end

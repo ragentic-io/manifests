@@ -22,6 +22,7 @@ defmodule Manifests.CatalogContentTest do
     assert {:ok, %{"entries" => [^entry]}} = Content.index(index, "index")
     assert {:ok, ^payload} = Content.bundle(bytes, entry, "bundle", "app")
     assert {:error, :invalid_bundle} = Content.bundle(bytes <> "\n", entry, "bundle", "app")
+
     assert {:error, :invalid_bundle} =
              Content.bundle(Content.encode(%{payload | "app" => "other"}), entry, "bundle", "app")
   end

@@ -86,9 +86,9 @@ defmodule ManifestsWeb.CatalogLiveTest do
     assert to =~ "version=latest"
   end
 
-  test "download counts and the latest release date update live", %{conn: conn} do
+  test "download counts and the first import date update live", %{conn: conn} do
     {:ok, view, html} = live(conn, ~p"/apps/pay?version=latest")
-    assert html =~ "Latest release"
+    assert html =~ "Latest version first imported"
 
     assert view |> element("#latest-release") |> render() =~
              Calendar.strftime(Date.utc_today(), "%Y-%m-%d")

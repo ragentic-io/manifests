@@ -73,8 +73,10 @@ defmodule ManifestsWeb.ItemsApiTest do
              json_response(get(build_conn(), "/api/v1/items/agency-team-design/versions"), 200)
 
     conn = get(build_conn(), "/api/v1/items/diagram-designer/bundle")
+
     assert %{"kind" => "item", "id" => "diagram-designer"} =
              Jason.decode!(response(conn, 200))
+
     assert json_response(get(build_conn(), "/api/v1/items/nope"), 404)
   end
 

@@ -257,16 +257,16 @@ defmodule Manifests.CatalogTools.Catalog do
     end
   end
 
-  def write_app(c, app_id, payload, listing, signed) do
+  def write_app(c, app_id, payload, listing, built) do
     folder = Path.join(apps_dir(c), app_id)
     File.mkdir_p!(folder)
     write!(Path.join(folder, "manifest.json"), Json.pretty(payload))
-    write!(Path.join(folder, "MANIFEST.md"), manifest_md(c, app_id, payload, listing, signed))
+    write!(Path.join(folder, "MANIFEST.md"), manifest_md(c, app_id, payload, listing, built))
   end
 
   @doc "The full text of an application's MANIFEST.md."
-  def manifest_md(c, app_id, payload, listing, signed),
-    do: front_matter(listing) <> Docs.render(c, app_id, payload, listing, signed)
+  def manifest_md(c, app_id, payload, listing, built),
+    do: front_matter(listing) <> Docs.render(c, app_id, payload, listing, built)
 
   # --- Derivations --------------------------------------------------------------
 
@@ -309,8 +309,8 @@ defmodule Manifests.CatalogTools.Catalog do
   end
 
   @doc "Reasons an application's generated objects differ from its sources."
-  def pending(app_id, payload, listing, signed, _now, _refresh) do
-    case Map.get(signed, app_id) do
+  def pending(app_id, payload, listing, built, _now, _refresh) do
+    case Map.get(built, app_id) do
       nil ->
         ["not built yet"]
 

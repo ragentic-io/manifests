@@ -58,7 +58,8 @@ defmodule Manifests.Catalog.Content do
          "protocol" => protocol
        })
        when kind in ["index", "browse_index"],
-       do: valid_identity?(id, version, digest, title) and protocol in ~w(openapi graphql asyncapi)
+       do:
+         valid_identity?(id, version, digest, title) and protocol in ~w(openapi graphql asyncapi)
 
   defp valid_entry?(_, _), do: false
 

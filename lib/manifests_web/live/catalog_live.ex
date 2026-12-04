@@ -195,7 +195,7 @@ defmodule ManifestsWeb.CatalogLive do
                 {Phoenix.HTML.Form.options_for_select(
                   [
                     {"Name", "name"},
-                    {"Recently signed", "updated"},
+                    {"Recently imported", "updated"},
                     {"Most operations", "operations"}
                   ],
                   @filters.sort || "name"

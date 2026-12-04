@@ -78,6 +78,7 @@ defmodule Manifests.CatalogImportTest do
 
   test "rejects an object whose exact bytes do not match its indexed digest", %{tmp_dir: tmp} do
     dir = catalog(tmp, "v1", [%{id: "pay", version: "1.0.0"}])
+
     %{"entries" => [%{"digest" => digest}]} =
       dir |> Path.join("index.json") |> File.read!() |> Jason.decode!()
 
@@ -108,6 +109,7 @@ defmodule Manifests.CatalogImportTest do
 
     assert byte_size(second) == 40
     assert {:error, :invalid_commit} = Catalog.import_git(repo, "main")
+
     assert {:ok, [{"index", %{new: 1}}, {"browse_index", %{new: 0}}, {"items_index", :missing}]} =
              Catalog.import_git(repo, second)
 

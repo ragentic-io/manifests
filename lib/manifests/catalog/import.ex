@@ -82,7 +82,6 @@ defmodule Manifests.Catalog.Import do
         sequence: sequence,
         body: body,
         entries: length(index["entries"]),
-        expires: far_future(),
         commit: opts[:commit]
       })
       |> Ash.create!()
@@ -141,8 +140,6 @@ defmodule Manifests.Catalog.Import do
     end)
   end
 
-  defp far_future, do: DateTime.from_unix!(253_402_300_799)
-
   defp known_digests(digests) do
     Version
     |> Ash.Query.filter_input(%{digest: %{in: digests}})
@@ -180,9 +177,6 @@ defmodule Manifests.Catalog.Import do
           credential: get_in(payload, ["setup", "credential", "type"]),
           bundle: body,
           operations: operations(payload),
-          signed_by: "git",
-          not_before: DateTime.utc_now(:second),
-          expires: far_future(),
           first_sequence: sequence,
           last_sequence: sequence,
           commit: opts[:commit]
@@ -244,6 +238,7 @@ defmodule Manifests.Catalog.Import do
          {:ok, index} <- Content.index(body, "items_index") |> or_skip(:invalid_index),
          true <- valid_item_objects?(source, index["entries"]) do
       sequence = sequence("items_index", opts)
+
       current =
         case Registry.latest_snapshot("items_index") do
           {:ok, %{sequence: s}} -> s
@@ -271,7 +266,6 @@ defmodule Manifests.Catalog.Import do
         sequence: sequence,
         body: body,
         entries: length(index["entries"]),
-        expires: far_future(),
         commit: opts[:commit]
       })
       |> Ash.create!()
@@ -340,9 +334,6 @@ defmodule Manifests.Catalog.Import do
           |> Enum.join(" ")
           |> String.downcase(),
         listed: fresh?,
-        signed_by: "git",
-        not_before: DateTime.utc_now(:second),
-        expires: far_future(),
         first_sequence: sequence,
         last_sequence: sequence,
         commit: opts[:commit]

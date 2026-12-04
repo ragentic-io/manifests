@@ -90,15 +90,19 @@ defmodule Manifests.ItemsTest do
       assert :ok = Build.run(c)
 
       index_bytes = c |> Catalog.path("items-index.json") |> File.read!()
+
       assert {:ok, %{"entries" => [entry]}} =
                Manifests.Catalog.Content.index(index_bytes, "items_index")
+
       assert %{"id" => "designer", "kind" => "Agent", "tiers" => ["large+tools"], "count" => 1} =
                entry
 
       bytes = c |> Items.bundle_path(entry["digest"]) |> File.read!()
       assert Manifests.Catalog.Content.digest(bytes) == entry["digest"]
+
       assert {:ok, %{"kind" => "item", "manifests" => [_]}} =
                Manifests.Catalog.Content.bundle(bytes, entry, "item", "id")
+
       assert %{errors: [], waiting: %{}} = Validate.run(c)
 
       assert :ok = Build.run(c)

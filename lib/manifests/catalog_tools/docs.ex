@@ -56,7 +56,7 @@ defmodule Manifests.CatalogTools.Docs do
   end
 
   @doc "The generated body of an application's MANIFEST.md (everything after the front matter)."
-  def render(c, app_id, payload, listing, signed) do
+  def render(c, app_id, payload, listing, built) do
     spec = payload |> Json.get("manifest") |> Py.py_or(%{}) |> Json.get("spec") |> Py.py_or(%{})
     base = spec |> Json.get("base") |> Py.py_or(%{})
     prov = payload |> Json.get("provenance") |> Py.py_or(%{})
@@ -64,7 +64,7 @@ defmodule Manifests.CatalogTools.Docs do
     rights = payload |> Json.get("rights") |> Py.py_or(%{})
     cred = setup |> Json.get("credential") |> Py.py_or(%{})
     probe = setup |> Json.get("probe") |> Py.py_or(%{})
-    s = Map.get(signed, app_id)
+    s = Map.get(built, app_id)
 
     current =
       s != nil and Catalog.same_payload?(s, payload) and
@@ -249,7 +249,7 @@ defmodule Manifests.CatalogTools.Docs do
   defp py_iter(obj), do: Json.keys(obj)
 
   @doc "CATALOG.md."
-  def render_catalog(c, signed) do
+  def render_catalog(c, built) do
     known = Catalog.categories(c)
 
     {rows, by_category} =
@@ -257,7 +257,7 @@ defmodule Manifests.CatalogTools.Docs do
       |> Catalog.app_ids()
       |> Catalog.pmap(fn app_id ->
         {payload, listing, _} = Catalog.load_app(c, app_id)
-        pending = Catalog.pending(app_id, payload, listing, signed, 0, 0)
+        pending = Catalog.pending(app_id, payload, listing, built, 0, 0)
 
         ops =
           payload
@@ -339,7 +339,7 @@ defmodule Manifests.CatalogTools.Docs do
   end
 
   @doc "Rewrite every MANIFEST.md body and CATALOG.md."
-  def regenerate(c, signed) do
+  def regenerate(c, built) do
     c
     |> Catalog.app_ids()
     |> Catalog.pmap(fn app_id ->
@@ -347,10 +347,10 @@ defmodule Manifests.CatalogTools.Docs do
 
       Catalog.write!(
         Path.join([Catalog.apps_dir(c), app_id, "MANIFEST.md"]),
-        Catalog.front_matter(listing) <> render(c, app_id, payload, listing, signed)
+        Catalog.front_matter(listing) <> render(c, app_id, payload, listing, built)
       )
     end)
 
-    Catalog.write!(Catalog.path(c, "CATALOG.md"), render_catalog(c, signed))
+    Catalog.write!(Catalog.path(c, "CATALOG.md"), render_catalog(c, built))
   end
 end

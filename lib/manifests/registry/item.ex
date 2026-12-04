@@ -39,9 +39,6 @@ defmodule Manifests.Registry.Item do
     :count,
     :logo,
     :listed,
-    :signed_by,
-    :not_before,
-    :expires,
     :first_sequence,
     :last_sequence,
     :commit,
@@ -77,9 +74,6 @@ defmodule Manifests.Registry.Item do
         :bundle,
         :search_text,
         :listed,
-        :signed_by,
-        :not_before,
-        :expires,
         :first_sequence,
         :last_sequence,
         :commit
@@ -152,7 +146,7 @@ defmodule Manifests.Registry.Item do
     read :for_item do
       argument :item_id, :string, allow_nil?: false
       filter expr(item_id == ^arg(:item_id))
-      prepare build(sort: [not_before: :desc], select: @summary)
+      prepare build(sort: [last_sequence: :desc, inserted_at: :desc], select: @summary)
     end
   end
 
@@ -178,14 +172,15 @@ defmodule Manifests.Registry.Item do
     attribute :logo, :string, public?: true
 
     attribute :bundle, :string,
+      constraints: [trim?: false],
       allow_nil?: false,
       description: "The item bundle file exactly as published."
 
     attribute :search_text, :string
     attribute :listed, :boolean, allow_nil?: false, default: false, public?: true
-    attribute :signed_by, :string, allow_nil?: false, public?: true
-    attribute :not_before, :utc_datetime, allow_nil?: false, public?: true
-    attribute :expires, :utc_datetime, allow_nil?: false, public?: true
+    attribute :signed_by, :string
+    attribute :not_before, :utc_datetime
+    attribute :expires, :utc_datetime
     attribute :first_sequence, :integer, allow_nil?: false, public?: true
     attribute :last_sequence, :integer, allow_nil?: false, public?: true
     attribute :commit, :string, public?: true

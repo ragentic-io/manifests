@@ -1,7 +1,7 @@
 defmodule Manifests.Registry.Snapshot do
   @moduledoc """
   A Git catalog index (`index` for published applications, `browse_index` for
-  drafts, `items_index` for items of any kind), kept byte for byte so `/v1/index.json` serves exactly what was signed.
+  drafts, `items_index` for items of any kind), kept byte for byte so `/v1/index.json` serves the bytes from the Git revision.
   """
   use Ash.Resource,
     otp_app: :manifests,
@@ -20,7 +20,7 @@ defmodule Manifests.Registry.Snapshot do
       upsert? true
       upsert_identity :sequence
       upsert_fields []
-      accept [:kind, :sequence, :body, :entries, :expires, :commit]
+      accept [:kind, :sequence, :body, :entries, :commit]
     end
 
     read :latest do
@@ -39,9 +39,9 @@ defmodule Manifests.Registry.Snapshot do
       constraints: [match: ~r/\A(index|browse_index|items_index)\z/]
 
     attribute :sequence, :integer, allow_nil?: false, public?: true
-    attribute :body, :string, allow_nil?: false
+    attribute :body, :string, allow_nil?: false, constraints: [trim?: false]
     attribute :entries, :integer, allow_nil?: false, public?: true
-    attribute :expires, :utc_datetime, allow_nil?: false, public?: true
+    attribute :expires, :utc_datetime
     attribute :commit, :string, public?: true
     create_timestamp :inserted_at, public?: true
   end

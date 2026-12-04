@@ -299,10 +299,19 @@ defmodule Manifests.Items.Validate do
         try do
           payload = Items.load(c, id)
           errors = check(payload, categories: categories, app_ids: app_ids)
-          errors = if payload["id"] == id, do: errors, else: errors ++ ["id differs from its folder"]
+
+          errors =
+            if payload["id"] == id, do: errors, else: errors ++ ["id differs from its folder"]
+
           listing = Path.join(Items.item_dir(c, id), "ITEM.md")
-          stale = if File.read(listing) == {:ok, Items.render_listing(payload)}, do: [], else: ["items/#{id}/ITEM.md"]
-          {id, Enum.map(errors, &"items/#{id}: #{&1}"), pending(payload, Map.get(built, id)), stale}
+
+          stale =
+            if File.read(listing) == {:ok, Items.render_listing(payload)},
+              do: [],
+              else: ["items/#{id}/ITEM.md"]
+
+          {id, Enum.map(errors, &"items/#{id}: #{&1}"), pending(payload, Map.get(built, id)),
+           stale}
         rescue
           e -> {id, ["items/#{id}: unreadable sources (#{Exception.message(e)})"], [], []}
         end
@@ -359,9 +368,12 @@ defmodule Manifests.Items.Validate do
           end
 
         case result do
-          {:ok, payload} -> {errors, Map.put(built, entry["id"], %{entry: entry, payload: payload})}
+          {:ok, payload} ->
+            {errors, Map.put(built, entry["id"], %{entry: entry, payload: payload})}
+
           {:error, _} ->
-            {errors ++ ["items-index.json: #{entry["id"]}@#{entry["version"]} has an invalid bundle"],
+            {errors ++
+               ["items-index.json: #{entry["id"]}@#{entry["version"]} has an invalid bundle"],
              Map.put(built, entry["id"], %{entry: entry, payload: nil})}
         end
       end)

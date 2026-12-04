@@ -122,9 +122,9 @@ defmodule Manifests.CatalogTools.Scaffold do
       end
 
     listing = {:o, [{"title", title}, {"catalog", "drafts"}, {"categories", categories}]}
-    {signed, _} = Catalog.built_state(c)
-    Catalog.write_app(c, app_id, payload, listing, signed)
-    Catalog.write!(Catalog.path(c, "CATALOG.md"), Docs.render_catalog(c, signed))
+    {built, _} = Catalog.built_state(c)
+    Catalog.write_app(c, app_id, payload, listing, built)
+    Catalog.write!(Catalog.path(c, "CATALOG.md"), Docs.render_catalog(c, built))
 
     IO.puts(
       "wrote apps/#{app_id}/manifest.json and MANIFEST.md (#{length(payload["graph"]["nodes"]) - 1} graph nodes)"

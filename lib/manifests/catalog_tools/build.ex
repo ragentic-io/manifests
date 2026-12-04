@@ -35,7 +35,8 @@ defmodule Manifests.CatalogTools.Build do
       end)
 
     groups =
-      Enum.reduce(apps, %{"published" => [], "drafts" => []}, fn {catalog, entry, bytes}, groups ->
+      Enum.reduce(apps, %{"published" => [], "drafts" => []}, fn {catalog, entry, bytes},
+                                                                 groups ->
         Map.update!(groups, catalog, &[{entry, bytes} | &1])
       end)
 
@@ -48,7 +49,11 @@ defmodule Manifests.CatalogTools.Build do
             Map.put(acc, "#{directory}/#{entry["digest"]}.json", bytes)
           end)
 
-        Map.put(files, index_file, Content.encode(%{"kind" => kind, "entries" => Enum.map(entries, &elem(&1, 0))}))
+        Map.put(
+          files,
+          index_file,
+          Content.encode(%{"kind" => kind, "entries" => Enum.map(entries, &elem(&1, 0))})
+        )
       end)
 
     categories = c |> Catalog.categories() |> Json.keys()
@@ -100,10 +105,12 @@ defmodule Manifests.CatalogTools.Build do
     File.rm(Catalog.path(c, "sources.json"))
     {state, _} = Catalog.built_state(c)
     Docs.regenerate(c, state)
+
     Enum.each(Items.ids(c), fn id ->
       listing = Path.join(Items.item_dir(c, id), "ITEM.md")
       File.write!(listing, Items.render_listing(Items.load(c, id)))
     end)
+
     IO.puts("built #{length(Catalog.app_ids(c))} apps and #{length(Items.ids(c))} items")
     :ok
   end
@@ -125,7 +132,8 @@ defmodule Manifests.CatalogTools.Build do
           !Map.has_key?(files, rel),
           do: rel
 
-    object_errors = mismatched ++ unexpected
+    legacy = if File.exists?(Catalog.path(c, "sources.json")), do: ["sources.json"], else: []
+    object_errors = mismatched ++ unexpected ++ legacy
 
     if object_errors != [] do
       report(object_errors)
@@ -177,9 +185,14 @@ defmodule Manifests.CatalogTools.Build do
 
   defp list_json(c, directory) do
     case File.ls(Catalog.path(c, directory)) do
-      {:ok, files} -> files
-      {:error, :enoent} -> []
-      {:error, reason} -> raise File.Error, action: "list", path: Catalog.path(c, directory), reason: reason
+      {:ok, files} ->
+        files
+
+      {:error, :enoent} ->
+        []
+
+      {:error, reason} ->
+        raise File.Error, action: "list", path: Catalog.path(c, directory), reason: reason
     end
   end
 

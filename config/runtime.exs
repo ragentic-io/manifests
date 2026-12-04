@@ -42,7 +42,8 @@ end
 
 if config_env() == :prod do
   config :manifests, :registry,
-    repository: System.get_env("MANIFESTS_CATALOG_REPOSITORY", "https://github.com/ragentic-io/manifests"),
+    repository:
+      System.get_env("MANIFESTS_CATALOG_REPOSITORY", "https://github.com/ragentic-io/manifests"),
     catalog_commit: System.get_env("MANIFESTS_CATALOG_COMMIT"),
     catalog_prefix: System.get_env("MANIFESTS_CATALOG_PREFIX", "catalog"),
     catalog_dir:
