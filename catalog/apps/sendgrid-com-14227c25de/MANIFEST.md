@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_user-images.githubusercontent.c
 | | |
 | --- | --- |
 | Categories | Communication, Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `6fe508e1c2aa92560df6d917ff759e964472c90d504fc9f30db5f8e014030f54` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

@@ -14,7 +14,7 @@ Independent connector for GrowthBook REST API. Not affiliated with or endorsed b
 | | |
 | --- | --- |
 | Categories | Software development, Data & analytics |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `fd56febf76acb08e4d33c6f693d85b00d1e41dcccf239e7a69436513c1825d7e` in `bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://api.growthbook.io/api` |
 | Credential | static_bearer |
 | Connection test | GET `https://api.growthbook.io/api/v1/settings` |

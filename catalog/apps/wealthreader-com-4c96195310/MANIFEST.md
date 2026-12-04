@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/______i_favicon.svg"
 | | |
 | --- | --- |
 | Categories | Finance & payments |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `5924f951f3508314afe1f45be8860c8678c0b47641890968caf5e3c4784b50a4` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

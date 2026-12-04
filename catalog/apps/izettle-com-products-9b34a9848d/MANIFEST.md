@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_cdn.izettle.com_favicons_favico
 | | |
 | --- | --- |
 | Categories | E-commerce |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `3c28777d913aead0daa0c32248b43cfca99aee7729334b585c117cd5d0122ee7` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

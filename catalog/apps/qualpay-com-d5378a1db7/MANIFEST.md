@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_twitter.com_qualpay_profile_ima
 | | |
 | --- | --- |
 | Categories | Finance & payments, E-commerce |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `4b8e35f49a942946dba1819593d87305993719b1b0bd3cecb5ddca9dd1e93425` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

@@ -13,7 +13,7 @@ logo: "https://www.pickware.com/app/themes/pickware-theme/dist/static/favicon/fa
 | | |
 | --- | --- |
 | Categories | E-commerce |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `8d78afb91e7b20b5e8e65282c929d1855a2a618b6e1d7a1e137c278ea1704b93` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

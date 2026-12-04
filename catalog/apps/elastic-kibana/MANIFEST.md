@@ -12,7 +12,7 @@ categories: ["software-development"]
 | | |
 | --- | --- |
 | Categories | Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `c8ca3932e6bbe72a37843bed3b2121a98d60d73dcf4b05091b973b6ea641c036` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://{kibana_url}` |
 | Credential | — |
 | Connection test | — |

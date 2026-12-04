@@ -14,7 +14,7 @@ Independent connector for the DigitalOcean API. Not affiliated with or endorsed 
 | | |
 | --- | --- |
 | Categories | Cloud & infrastructure |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `aa2ca45aea9dcd4f83dda5f34fd13290c3a5c44cdca9c68743d9e8c0b8302fec` in `bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://api.digitalocean.com` |
 | Credential | static_bearer |
 | Connection test | GET `https://api.digitalocean.com/v2/account` |

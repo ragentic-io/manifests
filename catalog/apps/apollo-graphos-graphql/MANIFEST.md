@@ -12,7 +12,7 @@ categories: ["software-development", "cloud"]
 | | |
 | --- | --- |
 | Categories | Software development, Cloud & infrastructure |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `2253b06a4871d85cdede480bdcccda6d7f87359d7a8adee9bd9c8e50fd78ed62` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://api.apollographql.com/api/graphql` |
 | Credential | — |
 | Connection test | — |

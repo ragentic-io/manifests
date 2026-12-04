@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_clickup.com_favicons_apple-touc
 | | |
 | --- | --- |
 | Categories | Productivity & collaboration |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `16f41ebc1ebeac2ef88b8f0e1cb9c21a998611112b4fb51be537dd455cf05ae7` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

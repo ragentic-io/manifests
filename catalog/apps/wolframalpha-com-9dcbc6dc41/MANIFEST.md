@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_www.wolframcdn.com_images_icons
 | | |
 | --- | --- |
 | Categories | AI & language |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `5b0d59f2fb6fea5b939086c20f54487cba2464fbc174c40830d1c3acd5e1b73e` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

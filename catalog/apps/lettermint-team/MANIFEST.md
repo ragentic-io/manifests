@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `37298ab0b6056cfc4d06ae2f2fdf0a37bdb51fcace5651de7d320ea922ac8611` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://api.lettermint.co/v1` |
 | Credential | — |
 | Connection test | — |

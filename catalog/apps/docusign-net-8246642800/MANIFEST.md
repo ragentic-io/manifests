@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_twitter.com_DocuSign_profile_im
 | | |
 | --- | --- |
 | Categories | Productivity & collaboration, Business & CRM |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `d92fb66502fa85c814ee54aa825a2632b9c9baa805d1fbe459c557ee24dc5369` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

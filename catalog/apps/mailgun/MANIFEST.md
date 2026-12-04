@@ -12,7 +12,7 @@ categories: ["communication"]
 | | |
 | --- | --- |
 | Categories | Communication |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `d60ac12cf58ab65406ec40bef0a90927bdb60ce87accd250151ab9638197c602` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://api.mailgun.net` |
 | Credential | — |
 | Connection test | — |

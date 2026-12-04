@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `a28bacc475588fe082386887c197c2376b5a131ded1c6d9f5f3f687d667764bc` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://api.temso.ai/v1` |
 | Credential | — |
 | Connection test | — |

@@ -12,7 +12,7 @@ categories: ["social-media"]
 | | |
 | --- | --- |
 | Categories | Social media |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `58c13f66e5d29e83e3727a24440d207e3a102eaca2741add074891fc2a3824b8` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://api.superx.so` |
 | Credential | — |
 | Connection test | — |

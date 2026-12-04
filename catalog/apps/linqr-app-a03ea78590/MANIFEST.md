@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_linqr.app_assets_apple-touch-ic
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `2b19007741d31c2ca5d81c7bfe428c8f93e1896246b43939b691e2faee7f4ab0` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

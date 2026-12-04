@@ -13,7 +13,7 @@ logo: "https://dagster.io/site-icons/favicon-light-32.png"
 | | |
 | --- | --- |
 | Categories | Data & analytics, Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `8615c384588b34a4c21e15bdbdaae7dc4684c9479d17628477895d336b87a901` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

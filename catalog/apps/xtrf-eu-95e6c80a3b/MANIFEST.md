@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_xtrf.eu_wp-content_uploads_2023
 | | |
 | --- | --- |
 | Categories | Business & CRM, AI & language |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `3d5b612dbbff339b01a23f1e8e1648f814f1c7600a8fc4d6dc79bcb4d3a1f404` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

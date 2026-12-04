@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_firmalyzer.com_static_img_apple
 | | |
 | --- | --- |
 | Categories | IoT & smart home, Security & identity |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `7b6c5d013c182f2106933df89d3a32c3d9d3b82d0ea34a9e2521f8c8a5237b1d` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

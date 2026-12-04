@@ -12,7 +12,7 @@ categories: ["media"]
 | | |
 | --- | --- |
 | Categories | Media & entertainment |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `81417a45a510a72d9aec8e35902ab5816058dba377fc12be17a192eb8517f520` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://api.opendota.com/api` |
 | Credential | — |
 | Connection test | — |

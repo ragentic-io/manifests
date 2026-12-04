@@ -14,7 +14,7 @@ Webflow Data API operations available to site API tokens, scoped by Webflow to t
 | | |
 | --- | --- |
 | Categories | Software development, Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `4e44ede475873850ac052ec5d87f1077803062acec5de2ea07fb7e126a86ae25` in `bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://api.webflow.com/v2` |
 | Credential | static_bearer |
 | Connection test | GET `https://api.webflow.com/v2/sites/{value}` |

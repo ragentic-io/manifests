@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_twitter.com_instagram_profile_i
 | | |
 | --- | --- |
 | Categories | Social media, Media & entertainment |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `7d10726870ec72229aca0668caf5f8182759bb2954ce1226cc1cd0a4a95be444` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

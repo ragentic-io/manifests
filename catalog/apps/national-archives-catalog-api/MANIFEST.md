@@ -12,7 +12,7 @@ categories: ["open-data"]
 | | |
 | --- | --- |
 | Categories | Open data & government |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `149da0080c04b6142c576471a7d0510f78dc14aa654b4e4440cd127c5c6dd452` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://catalog.archives.gov/api/v2/` |
 | Credential | — |
 | Connection test | — |

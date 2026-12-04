@@ -12,7 +12,7 @@ categories: ["cloud"]
 | | |
 | --- | --- |
 | Categories | Cloud & infrastructure |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `e91d7a0352f8b78352294cb2466a4ef087fd3b46e836ca5e1f8b8ff4097b6a29` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://api.machines.dev` |
 | Credential | — |
 | Connection test | — |

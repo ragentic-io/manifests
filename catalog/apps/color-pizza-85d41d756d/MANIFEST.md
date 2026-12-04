@@ -14,7 +14,7 @@ Independent integration for Color Name API. Not affiliated with or endorsed by C
 | | |
 | --- | --- |
 | Categories | Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `24557d9f3c7ca2e91e8db1af45dc6c9322976f7fbadf2ee28657e1fccae16abf` in `bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://api.color.pizza/` |
 | Credential | none |
 | Connection test | GET `https://api.color.pizza/` |

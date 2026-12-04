@@ -12,7 +12,7 @@ categories: ["ai"]
 | | |
 | --- | --- |
 | Categories | AI & language |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `fd78d9dfa2b0097961d2ccd3212e80002327e6a1872e83ca33d9aa86ea37b277` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://open.bigmodel.cn/api/` |
 | Credential | — |
 | Connection test | — |

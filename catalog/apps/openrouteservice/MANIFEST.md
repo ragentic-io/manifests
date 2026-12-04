@@ -12,7 +12,7 @@ categories: ["location"]
 | | |
 | --- | --- |
 | Categories | Maps & location |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `8ad58aa610bc74e386a34d61e09830f9e3ec6c82fe495c87800dc300c64d492a` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://api.heigit.org/openrouteservice` |
 | Credential | — |
 | Connection test | — |

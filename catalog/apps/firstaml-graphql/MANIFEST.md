@@ -13,7 +13,7 @@ logo: "https://www.firstaml.com/favicon.ico"
 | | |
 | --- | --- |
 | Categories | Finance & payments, Security & identity |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `688ec2d8cecdf746ac1d183ddc677c43e9fca1c94ac84de7e0b93beebf505803` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

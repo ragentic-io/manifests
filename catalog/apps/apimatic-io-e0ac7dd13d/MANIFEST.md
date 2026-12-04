@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_apimatic.io_img_theme_Convertro
 | | |
 | --- | --- |
 | Categories | Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `cd1138ff31778bc7610ee460eda06938141ee4b06baec27102f3dee4e5e877c2` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

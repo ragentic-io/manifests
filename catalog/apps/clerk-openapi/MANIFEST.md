@@ -14,7 +14,7 @@ Read-only Clerk Backend API operations for one Clerk application instance. Ragen
 | | |
 | --- | --- |
 | Categories | Security & identity, Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `b447ebb770284071e793ff1b095f552ca6216348aee2b90362312cf8ac2ca49e` in `bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://api.clerk.com/v1` |
 | Credential | static_bearer |
 | Connection test | GET `https://api.clerk.com/v1/instance` |

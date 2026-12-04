@@ -12,7 +12,7 @@ categories: ["open-data", "education"]
 | | |
 | --- | --- |
 | Categories | Open data & government, Education |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `190916f215e4c8aa28807a3e625073112cd5b77875e43039185d93953b317c10` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://portal.ehri-project.eu/api/graphql` |
 | Credential | — |
 | Connection test | — |

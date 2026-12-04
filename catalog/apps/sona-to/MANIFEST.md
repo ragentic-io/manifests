@@ -12,7 +12,7 @@ categories: ["social-media"]
 | | |
 | --- | --- |
 | Categories | Social media |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `574fee6b7f935f6ec703c77826667d9218116a4c42b80ea10dd22d3f973d5b95` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://api.sona.to/v1` |
 | Credential | — |
 | Connection test | — |

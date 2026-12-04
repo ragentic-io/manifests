@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_threatjammer.com_threatjammer-r
 | | |
 | --- | --- |
 | Categories | Security & identity |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `1cd43681e1d96772620088908dc9c92d6d86b7d03ff3c15753129ad85a08d2a4` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

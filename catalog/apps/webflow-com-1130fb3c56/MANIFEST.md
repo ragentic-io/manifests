@@ -13,7 +13,7 @@ logo: "https://api.apis.guru/v2/cache/logo/https_assets-global.website-files.com
 | | |
 | --- | --- |
 | Categories | AI & language, Productivity & collaboration |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `51a640a7cdcebac7085c8e1af0ad9b501b4994b6947359ad5ae4db2c76b8bd79` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

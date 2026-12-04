@@ -12,7 +12,7 @@ categories: ["cloud"]
 | | |
 | --- | --- |
 | Categories | Cloud & infrastructure |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `e2b81a8c5d2c9fdeb4f452e90e033182e8f4d592c53d80cb51c58f3e9cc0f71f` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://api.fly.io/graphql` |
 | Credential | — |
 | Connection test | — |

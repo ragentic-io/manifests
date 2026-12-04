@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `e9ec65f14ddcf44aff79371d2381c583a7d78f9b9e584ac5c4c3800a90539679` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://www.outrank.so/api/agent/v1` |
 | Credential | — |
 | Connection test | — |

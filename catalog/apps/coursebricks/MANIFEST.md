@@ -12,7 +12,7 @@ categories: ["education"]
 | | |
 | --- | --- |
 | Categories | Education |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `99a5aaeecc4e148dbc2847d96dc12113dab928c1443e3389c3b0b9c3b2a46c86` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://{subdomain}.coursebricks.app` |
 | Credential | — |
 | Connection test | — |

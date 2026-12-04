@@ -12,7 +12,7 @@ categories: ["media"]
 | | |
 | --- | --- |
 | Categories | Media & entertainment |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `337b260179851b3e6de5cac1b2935572941e80e8bed17ac4de1d399ced14dc5f` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://images-api.nasa.gov` |
 | Credential | — |
 | Connection test | — |

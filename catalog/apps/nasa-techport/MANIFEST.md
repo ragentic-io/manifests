@@ -12,7 +12,7 @@ categories: ["open-data"]
 | | |
 | --- | --- |
 | Categories | Open data & government |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `442aa2ab8bf2496599a1fd8a2371bd81522f1825eefe8fde9881c2a8c9acc106` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://techport.nasa.gov` |
 | Credential | — |
 | Connection test | — |

@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `6262e8e4615672374f1a68d715d11ff05066ca161c720c37d7daba5491dc5f1c` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://api.klicktipp.com` |
 | Credential | — |
 | Connection test | — |

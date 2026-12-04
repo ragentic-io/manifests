@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `f04e71b6d226a2e5584d72397b62eaf3fb7231e601390416a9c8715eb370ee22` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://api.moosend.com/v3` |
 | Credential | — |
 | Connection test | — |

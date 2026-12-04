@@ -13,7 +13,7 @@ logo: "https://app.opslevel.com/favicon.ico"
 | | |
 | --- | --- |
 | Categories | Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `76da4b3fab85e24fbd845ffbc76c8e6731c6ce8a4432457286bcb26e267bb96a` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |

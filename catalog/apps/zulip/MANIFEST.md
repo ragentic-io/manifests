@@ -12,7 +12,7 @@ categories: ["social-media"]
 | | |
 | --- | --- |
 | Categories | Social media |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `9aef724861efeac00b19ba9593558ee7439f186b1cffba31220c2d1cc6b29f47` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://chat.zulip.org/api/v1` |
 | Credential | — |
 | Connection test | — |

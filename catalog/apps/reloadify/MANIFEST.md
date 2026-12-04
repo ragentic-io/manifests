@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `dea4897d2e6363bb8015a1e691059ab03e54b1f64893c993d78ad934c84b1140` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://api.reloadify.com` |
 | Credential | — |
 | Connection test | — |

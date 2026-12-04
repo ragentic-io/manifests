@@ -12,7 +12,7 @@ categories: ["open-data"]
 | | |
 | --- | --- |
 | Categories | Open data & government |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `b8b6f794a8f64cb4db255ca97168ab21db9efd6fc61019c71e51d9b7802db539` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://www.consumerfinance.gov/data-research/consumer-complaints/search/api/v1/` |
 | Credential | — |
 | Connection test | — |

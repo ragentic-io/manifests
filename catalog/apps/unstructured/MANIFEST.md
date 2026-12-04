@@ -12,7 +12,7 @@ categories: ["ai"]
 | | |
 | --- | --- |
 | Categories | AI & language |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `78beb1766f0fc069f56e5be6af6a99e495ced77755308f3dd50ed27108645bc6` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://platform.unstructuredapp.io/` |
 | Credential | — |
 | Connection test | — |

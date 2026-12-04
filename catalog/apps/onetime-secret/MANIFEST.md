@@ -12,7 +12,7 @@ categories: ["security"]
 | | |
 | --- | --- |
 | Categories | Security & identity |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `9242dd61ab20d3371df968fbc14dd489842ccba5ef4a37b4bd8536a9230ec4cf` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://nz.onetimesecret.com` |
 | Credential | — |
 | Connection test | — |

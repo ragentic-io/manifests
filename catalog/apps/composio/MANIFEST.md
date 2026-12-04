@@ -12,7 +12,7 @@ categories: ["ai"]
 | | |
 | --- | --- |
 | Categories | AI & language |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `9c43aa98548d659385a886e48e2bbbe4bc0416edc66a28bda927c682ad5f7359` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://backend.composio.dev` |
 | Credential | — |
 | Connection test | — |

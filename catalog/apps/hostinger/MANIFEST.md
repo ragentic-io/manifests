@@ -12,7 +12,7 @@ categories: ["cloud"]
 | | |
 | --- | --- |
 | Categories | Cloud & infrastructure |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `cf5daaf6f4dd85d7f00a041fb90f4d375fe4036877812bd22788235acaaf3ec4` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://developers.hostinger.com` |
 | Credential | — |
 | Connection test | — |

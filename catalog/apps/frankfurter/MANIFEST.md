@@ -12,7 +12,7 @@ categories: ["finance"]
 | | |
 | --- | --- |
 | Categories | Finance & payments |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `af54ce1c90dfe452bbb1fc14e4aaa493284a534460fd49bba9fefd9703ee84c3` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://api.frankfurter.dev/v2` |
 | Credential | — |
 | Connection test | — |

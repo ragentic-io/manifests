@@ -12,7 +12,7 @@ categories: ["analytics"]
 | | |
 | --- | --- |
 | Categories | Data & analytics |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `8841171f3dc016aea678178fa49da5ef726a314c0ef551365cb1ed49adc345c8` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://{host}/{contextRoot}/{database}/{schema}/_/db-api/stable` |
 | Credential | — |
 | Connection test | — |

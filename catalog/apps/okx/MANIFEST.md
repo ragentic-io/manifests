@@ -12,7 +12,7 @@ categories: ["finance"]
 | | |
 | --- | --- |
 | Categories | Finance & payments |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `d8f8826240ed317c243fb4c5cab65a09a6d29f08832ce3148205dcf7e2f3b74b` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://openapi.okx.com` |
 | Credential | — |
 | Connection test | — |

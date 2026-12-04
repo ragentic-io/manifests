@@ -12,7 +12,7 @@ categories: ["social-media"]
 | | |
 | --- | --- |
 | Categories | Social media |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `3a486b5e76e3276c5a984d4838b6d8cac88a76e5e3392f8edb516fc23634b5f9` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://zernio.com/api` |
 | Credential | — |
 | Connection test | — |

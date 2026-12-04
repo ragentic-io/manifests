@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `62f30c0f94c067c898ffa6f7e3784953d9ce989b45c3ca7af656d5ff66fe0034` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://api.rasa.io/v2` |
 | Credential | — |
 | Connection test | — |

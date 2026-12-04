@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `7624343cb720ba88fea245274e9a62f96efa5aa3f4e8b9e901b119b8aedbb87c` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://virtserver.swaggerhub.com/withfriends/Zapier-Withfriends/1.0.0` |
 | Credential | — |
 | Connection test | — |

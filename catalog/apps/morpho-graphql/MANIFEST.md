@@ -12,7 +12,7 @@ categories: ["finance"]
 | | |
 | --- | --- |
 | Categories | Finance & payments |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `47e72db9bd8ba8c0a73d6cde7682c11b1d498611a848da4b8a251402455ad036` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://api.morpho.org/graphql` |
 | Credential | — |
 | Connection test | — |

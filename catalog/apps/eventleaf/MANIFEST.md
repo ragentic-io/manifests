@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `ff82d5b06ffc26dee439fd6523dba39b2c8155edef8e8d5514db53c440ebde74` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://api.eventleaf.com` |
 | Credential | — |
 | Connection test | — |

@@ -12,7 +12,7 @@ categories: ["analytics"]
 | | |
 | --- | --- |
 | Categories | Data & analytics |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `ffe5ec9ac9028c77d7c9c14d3e61b2d1022fbcfb19d653791a363ee99025ac1d` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://api.opencorporates.com/v0.4` |
 | Credential | — |
 | Connection test | — |

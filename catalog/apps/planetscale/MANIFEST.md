@@ -12,7 +12,7 @@ categories: ["cloud"]
 | | |
 | --- | --- |
 | Categories | Cloud & infrastructure |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `61c347718205b40eef87ea99c73f99230b2561698fac2e804c1a702597c8be2d` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://api.planetscale.com/v1` |
 | Credential | — |
 | Connection test | — |

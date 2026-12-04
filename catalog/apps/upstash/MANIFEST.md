@@ -12,7 +12,7 @@ categories: ["communication"]
 | | |
 | --- | --- |
 | Categories | Communication |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `6348a57d6a931031f561ee946fc8090d5ce312111780d3dd43bb1731d1261ad4` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://qstash-{region}.upstash.io` |
 | Credential | — |
 | Connection test | — |

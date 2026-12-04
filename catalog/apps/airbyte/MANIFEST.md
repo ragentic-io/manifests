@@ -12,7 +12,7 @@ categories: ["analytics"]
 | | |
 | --- | --- |
 | Categories | Data & analytics |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `2bf55d86b5a6db534e6c2c834d4ec99651d59178536da1dd042d69154f214dbb` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://api.airbyte.com/v1` |
 | Credential | — |
 | Connection test | — |

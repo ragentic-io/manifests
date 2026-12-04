@@ -12,7 +12,7 @@ categories: ["security"]
 | | |
 | --- | --- |
 | Categories | Security & identity |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `86a4e6a1faefebac2a1b16d563c23a9bab556959056e425112594c2de5c71dcd` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://api.oopspam.com/v1` |
 | Credential | — |
 | Connection test | — |

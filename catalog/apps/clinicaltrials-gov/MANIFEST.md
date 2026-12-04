@@ -12,7 +12,7 @@ categories: ["health"]
 | | |
 | --- | --- |
 | Categories | Health & science |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `ee67b2402cb69594bf1808d63ef90e80d3773fadade9707ad199a94eecb7a5e1` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://clinicaltrials.gov/api/v2` |
 | Credential | — |
 | Connection test | — |

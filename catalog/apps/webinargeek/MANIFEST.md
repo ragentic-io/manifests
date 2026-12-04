@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `382457c0c7d5bbcfc80473c3a4b5b697f46f3bb96f5c0e90abc950a4434dc5d7` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://app.webinargeek.com/api/v2` |
 | Credential | — |
 | Connection test | — |

@@ -12,7 +12,7 @@ categories: ["ai"]
 | | |
 | --- | --- |
 | Categories | AI & language |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `ef3528ed8359c03a91696f2797a5bba3597e1afc08a6238cf1c4d5c9051ad661` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://api.typesafe.ai` |
 | Credential | — |
 | Connection test | — |

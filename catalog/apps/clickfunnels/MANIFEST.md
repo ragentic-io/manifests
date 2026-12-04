@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `e46404a3f8858f624bd8f49cc2e1e2ef860b1ec6cca3a29ab931c070a2fadec9` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://{subdomain}.myclickfunnels.com/api/v2` |
 | Credential | — |
 | Connection test | — |

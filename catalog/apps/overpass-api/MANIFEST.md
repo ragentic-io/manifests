@@ -12,7 +12,7 @@ categories: ["location"]
 | | |
 | --- | --- |
 | Categories | Maps & location |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `35b8a5c1ca3025cef44992e4d2371b99d0b1202848d609fa79e8810e5f6273e8` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://overpass-api.de/api` |
 | Credential | — |
 | Connection test | — |

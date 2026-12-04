@@ -12,7 +12,7 @@ categories: ["health"]
 | | |
 | --- | --- |
 | Categories | Health & science |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `8b83835559b86a9aace60d1497b6c5fcc6368d69abae1fd27eb8165dd1a93a0d` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://{baseUrl}/v1` |
 | Credential | — |
 | Connection test | — |

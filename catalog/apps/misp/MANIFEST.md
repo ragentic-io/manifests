@@ -12,7 +12,7 @@ categories: ["security"]
 | | |
 | --- | --- |
 | Categories | Security & identity |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `d6d3a3a04b6eb7ce4c79ceba5864290cedc8484fa303621a39c0bb5bb0a576d5` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://misp.local` |
 | Credential | — |
 | Connection test | — |

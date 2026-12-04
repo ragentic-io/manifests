@@ -12,7 +12,7 @@ categories: ["business"]
 | | |
 | --- | --- |
 | Categories | Business & CRM |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `7bffde8ae16a0009e35b6cf69f30ada36f109be1b5b7e1c5a36c674a76400266` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://api.letsdeel.com/rest` |
 | Credential | — |
 | Connection test | — |

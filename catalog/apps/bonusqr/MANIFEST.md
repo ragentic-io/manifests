@@ -12,7 +12,7 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `0f3d2581f7ab811e986d7eed50bb3c4284b9fda1ebbd49614110ee61a31c8768` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://app.bonusqr.com/api` |
 | Credential | — |
 | Connection test | — |

@@ -12,7 +12,7 @@ categories: ["open-data"]
 | | |
 | --- | --- |
 | Categories | Open data & government |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `0749f5fbded14bb12d71a94f5e484479b1e8fcd2b37ae716371ccbf6283ec228` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://api.restcountries.com` |
 | Credential | — |
 | Connection test | — |

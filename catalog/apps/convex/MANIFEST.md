@@ -12,7 +12,7 @@ categories: ["software-development"]
 | | |
 | --- | --- |
 | Categories | Software development |
-| Signed bundle | Not signed yet: these sources are waiting for the signing job. |
+| Signed bundle | `b24a884b07cd40bf91a71657d631aa0897f2a4d3646fbfe21bc8bbeec76c5be1` in `browse-bundles/`, expires 2027-03-04 14:58 UTC |
 | Endpoint | `https://api.convex.dev/v1` |
 | Credential | — |
 | Connection test | — |
