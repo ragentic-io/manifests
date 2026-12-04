@@ -59,7 +59,7 @@ run `label.py check` to list them. Keep the set small: a filter with 40 values i
 ```sh
 python3 -I catalog/labels/label.py propose   # cheap model, cached, writes proposals.json + last-run.json
 python3 -I catalog/labels/label.py check     # validate proposals.json against the taxonomy
-python3 -I catalog/labels/label.py apply     # drafts: manifest.metadata.labels; published: resign.json
+python3 -I catalog/labels/label.py apply     # drafts: manifest.metadata.labels; published: review.json
 python3 -I -m unittest discover -s catalog/labels -p 'test_*.py'
 ```
 
@@ -68,11 +68,7 @@ the Ragentic agent `engineering/catalog-labeler` (model `claude-max/sonnet`) thr
 `ragentic call ask_agent`, so no provider key is in this repository. It retries transient
 failures, saves `cache.json` after every batch (an interrupted run resumes), and only asks
 about payloads whose digest changed. `last-run.json` reports tokens and cost.
-How labels reach signed index entries: [`../drafts/PUBLISHING.md`](../drafts/PUBLISHING.md#labels).
 
 ## Labels in the index
 
-`mix catalog.sign` (and `tools/catalog.py sign`) copies a bundle's `manifest.metadata.labels`
-into its index entry as `labels`, so clients filter and match on them from the signed index
-alone, without selecting each bundle. Ragentic's entry schema (`RagenticManifests.Entry`) keeps
-them; Ragentic before 2026-11-21 (#679) has no `labels` field.
+After reviewing proposed labels, update the source manifest and run `mix catalog.build`. Each generated index entry includes `manifest.metadata.labels`, so clients can filter before downloading a bundle. [Catalog guide](../README.md)

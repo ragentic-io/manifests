@@ -32,7 +32,7 @@ defmodule ManifestsWeb.ItemsApiTest do
     %{dir: tmp}
   end
 
-  test "the signed items index and bundles are served byte for byte", %{conn: conn, dir: dir} do
+  test "the plain items index and bundles are served byte for byte", %{conn: conn, dir: dir} do
     assert response(get(conn, "/v1/items-index.json"), 200) ==
              File.read!(Path.join(dir, "items-index.json"))
 
@@ -73,7 +73,8 @@ defmodule ManifestsWeb.ItemsApiTest do
              json_response(get(build_conn(), "/api/v1/items/agency-team-design/versions"), 200)
 
     conn = get(build_conn(), "/api/v1/items/diagram-designer/bundle")
-    assert %{"envelope" => _} = Jason.decode!(response(conn, 200))
+    assert %{"kind" => "item", "id" => "diagram-designer"} =
+             Jason.decode!(response(conn, 200))
     assert json_response(get(build_conn(), "/api/v1/items/nope"), 404)
   end
 

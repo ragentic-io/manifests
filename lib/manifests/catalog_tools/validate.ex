@@ -1,11 +1,9 @@
 defmodule Manifests.CatalogTools.Validate do
   @moduledoc """
-  `validate`: check every application's sources, the signed objects against the root
-  pinned in `registry.json`, and that the generated docs are current. Prints the same
-  report as `tools/catalog.py validate`.
+  Check an application's curated source and the deterministic Git catalog build.
   """
 
-  alias Manifests.CatalogTools.{Catalog, Docs, Error, Graph, Json, Py, Trust}
+  alias Manifests.CatalogTools.{Catalog, Graph, Json, Py}
 
   @id_re ~S"\A[a-z0-9][a-z0-9._-]{0,127}\z"
   @secret_re ~S"sk_live_[0-9A-Za-z]{16,}|gh[pousr]_[0-9A-Za-z]{30,}|xox[abpr]-[0-9A-Za-z-]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----"
@@ -59,8 +57,6 @@ defmodule Manifests.CatalogTools.Validate do
   defp resolve_msg(f) when is_function(f, 0), do: f.()
   defp resolve_msg(msg), do: msg
 
-  defp int?(v), do: is_integer(v) or is_boolean(v)
-
   defp do_check_app(c, app_id, payload, listing, need) do
     need.(valid_id?(app_id), "directory name must match [a-z0-9][a-z0-9._-]{0,127}")
 
@@ -73,9 +69,6 @@ defmodule Manifests.CatalogTools.Validate do
     get = &Json.get(payload, &1)
     need.(Json.get(payload, "app", app_id) == app_id, "`app` must equal the directory name")
     need.(Json.get(payload, "kind", "bundle") == "bundle", "`kind` must be \"bundle\"")
-
-    for k <- ~w(not_before expires),
-        do: need.(int?(Json.get(payload, k, 0)), "`#{k}` must be an integer (set by signing)")
 
     protocol = get.("protocol")
     protocols = Catalog.protocols()
@@ -306,265 +299,10 @@ defmodule Manifests.CatalogTools.Validate do
     end
   end
 
-  # --- Signed objects -------------------------------------------------------------
+  # --- Generated objects ---------------------------------------------------------
 
-  @doc "Errors verifying both indexes, every bundle they name and stray bundles."
-  def check_signed(c) do
-    cfg = Catalog.config(c)
-    root = Trust.b64d(Json.fetch!(cfg, "root"))
-
-    Enum.flat_map(Catalog.catalogs(), fn {catalog, {name, directory, kind}} ->
-      case Catalog.read_index(c, catalog) do
-        {nil, _} ->
-          ["#{name}: missing"]
-
-        {env, _} ->
-          with {:ok, data} <- Trust.open_envelope(env, root),
-               {:ok, index} <- decode(data) do
-            check_index(c, catalog, name, directory, kind, index, cfg, root)
-          else
-            {:error, _} ->
-              ["#{name}: signature does not verify against the root in registry.json"]
-          end
-      end
-    end)
-  end
-
-  defp decode(data) do
-    {:ok, Json.decode_bytes!(data)}
-  rescue
-    Error -> {:error, :json}
-  end
-
-  defp check_index(c, catalog, name, directory, kind, index, cfg, root) do
-    errors =
-      if Json.get(index, "kind") != kind or
-           Json.get(index, "registry") != Json.fetch!(cfg, "registry"),
-         do: ["#{name}: wrong kind or registry"],
-         else: []
-
-    entries = Json.fetch!(index, "entries")
-    ids = Enum.map(entries, &Json.plain(Json.fetch!(&1, "id")))
-
-    errors =
-      if length(ids) != length(Enum.uniq(ids)),
-        do: errors ++ ["#{name}: duplicate ids"],
-        else: errors
-
-    {errors, named} =
-      entries
-      |> Catalog.pmap(fn entry ->
-        path = Catalog.bundle_path(c, catalog, Json.fetch!(entry, "digest"))
-        file = Path.basename(path)
-        {file, check_bundle(path, "#{directory}/#{file}", entry, root)}
-      end)
-      |> Enum.reduce({errors, MapSet.new()}, fn {file, bundle_errors}, {errors, named} ->
-        {errors ++ bundle_errors, MapSet.put(named, file)}
-      end)
-
-    stray =
-      case File.ls(Catalog.path(c, directory)) do
-        {:ok, names} ->
-          names
-          |> Enum.filter(&String.ends_with?(&1, ".json"))
-          |> Enum.reject(&MapSet.member?(named, &1))
-
-        {:error, _} ->
-          []
-      end
-
-    errors ++ Enum.map(Enum.sort(stray), &"#{directory}/#{&1}: not named by #{name}")
-  end
-
-  defp check_bundle(path, label, entry, root) do
-    if File.exists?(path) do
-      wrapper = Catalog.read_json!(path)
-
-      case Trust.open_envelope(Json.fetch!(wrapper, "envelope"), root) do
-        {:error, _} ->
-          ["#{label}: bad signature"]
-
-        {:ok, data} ->
-          p = Json.decode_bytes!(data)
-
-          digest_error =
-            if Trust.sha256(data) != Json.fetch!(entry, "digest") or
-                 Json.get(wrapper, "chain") != [],
-               do: ["#{label}: digest or chain mismatch"],
-               else: []
-
-          app_error =
-            if not Json.eq?(Json.get(p, "app"), Json.fetch!(entry, "id")) or
-                 not Json.eq?(Json.get(p, "version"), Json.fetch!(entry, "version")),
-               do: ["#{label}: app or version differs from the index"],
-               else: []
-
-          digest_error ++ app_error
-      end
-    else
-      ["#{label}: missing for #{Py.str(Json.fetch!(entry, "id"))}"]
-    end
-  end
-
-  @doc "Plain-text files that differ from the signed sources.json (nil when it is absent)."
-  def check_sources(c) do
-    path = Catalog.path(c, "sources.json")
-
-    if File.exists?(path) do
-      root = c |> Catalog.config() |> Json.fetch!("root") |> Trust.b64d()
-
-      data =
-        case Trust.open_envelope(Catalog.read_json!(path), root) do
-          {:ok, data} -> data
-          {:error, reason} -> raise Error, "sources.json: #{reason}"
-        end
-
-      signed = data |> Json.decode_bytes!() |> Json.fetch!("files") |> Json.plain()
-      now = Catalog.source_files(c)
-
-      MapSet.new(Map.keys(signed) ++ Map.keys(now))
-      |> Enum.filter(&(Map.get(signed, &1) != Map.get(now, &1)))
-      |> Enum.sort()
-    end
-  end
-
-  # --- Command --------------------------------------------------------------------
-
-  @doc """
-  Run `validate`, printing the report. Returns `:ok` or `{:error, 1}` when anything
-  failed (the task exits with that status).
-  """
-  def run(c, opts \\ []) do
-    require_signed = Keyword.get(opts, :require_signed, false)
-    now = Keyword.get_lazy(opts, :now, fn -> System.system_time(:second) end)
-    cfg = Catalog.config(c)
-    refresh = Json.fetch!(cfg, "refresh_days") * 86_400
-    errors = check_signed(c)
-    {signed, _} = Catalog.signed_state(c)
-    ids = Catalog.app_ids(c)
-
-    {errors, waiting, stale_docs} =
-      ids
-      |> Catalog.pmap(&check_one(c, &1, signed, now, refresh))
-      |> Enum.reduce({errors, %{}, []}, fn {app_id, app_errors, reasons, stale?},
-                                           {errors, waiting, stale} ->
-        waiting = if reasons in [nil, []], do: waiting, else: Map.put(waiting, app_id, reasons)
-        {errors ++ app_errors, waiting, if(stale?, do: [app_id | stale], else: stale)}
-      end)
-
-    waiting =
-      signed
-      |> Map.keys()
-      |> Enum.reject(&(&1 in ids))
-      |> Enum.reduce(waiting, &Map.put(&2, &1, ["removed from apps/; will be unpublished"]))
-
-    stale_docs = Enum.reverse(stale_docs)
-    catalog_md = Catalog.path(c, "CATALOG.md")
-
-    stale_docs =
-      if not File.exists?(catalog_md) or
-           Catalog.read_text!(catalog_md) != Docs.render_catalog(c, signed),
-         do: stale_docs ++ ["CATALOG.md"],
-         else: stale_docs
-
-    errors =
-      if stale_docs != [] do
-        more = if length(stale_docs) > 10, do: " …", else: ""
-
-        errors ++
-          [
-            "generated docs are out of date for #{stale_docs |> Enum.take(10) |> Enum.join(", ")}" <>
-              "#{more}; run `python tools/catalog.py docs`"
-          ]
-      else
-        errors
-      end
-
-    changed = check_sources(c)
-    n_waiting = map_size(waiting)
-
-    IO.puts(
-      "#{length(ids)} applications, #{length(ids) - n_waiting} signed and current, #{n_waiting} waiting for signature"
-    )
-
-    waiting
-    |> Enum.sort_by(&elem(&1, 0))
-    |> Enum.take(50)
-    |> Enum.each(fn {app_id, reasons} ->
-      IO.puts("  pending  #{app_id}: #{Enum.join(reasons, "; ")}")
-    end)
-
-    if n_waiting > 50, do: IO.puts("  … and #{n_waiting - 50} more")
-
-    cond do
-      changed == nil ->
-        IO.puts("sources.json: not signed yet")
-
-      changed != [] ->
-        IO.puts("sources.json: #{length(changed)} plain-text files changed since signing")
-
-      true ->
-        :ok
-    end
-
-    errors =
-      if require_signed do
-        errors
-        |> then(
-          &if n_waiting > 0, do: &1 ++ ["#{n_waiting} applications are not signed"], else: &1
-        )
-        |> then(
-          &if changed == nil or changed != [],
-            do: &1 ++ ["sources.json does not cover the current plain-text files"],
-            else: &1
-        )
-      else
-        errors
-      end
-
-    Enum.each(errors, &IO.puts("ERROR #{&1}"))
-
-    if errors == [] do
-      IO.puts("ok")
-      :ok
-    else
-      {:error, 1}
-    end
-  end
-
-  # One application's {id, errors, pending reasons, stale docs?}.
-  defp check_one(c, app_id, signed, now, refresh) do
-    folder = Path.join(Catalog.apps_dir(c), app_id)
-
-    extra =
-      folder
-      |> File.ls!()
-      |> Enum.reject(&(&1 in ["manifest.json", "MANIFEST.md"]))
-      |> Enum.sort()
-
-    errors = if extra != [], do: ["apps/#{app_id}: unexpected files #{Py.repr(extra)}"], else: []
-
-    case load(c, app_id) do
-      {:error, msg} ->
-        {app_id, errors ++ ["apps/#{app_id}: #{msg}"], nil, false}
-
-      {:ok, {payload, listing, body}} ->
-        case check_app(c, app_id, payload, listing) do
-          [] ->
-            stale? = body != Docs.render(c, app_id, payload, listing, signed)
-
-            {app_id, errors, Catalog.pending(app_id, payload, listing, signed, now, refresh),
-             stale?}
-
-          problems ->
-            {app_id, errors ++ Enum.map(problems, &"apps/#{app_id}: #{&1}"), nil, false}
-        end
-    end
-  end
-
-  defp load(c, app_id) do
-    {:ok, Catalog.load_app(c, app_id)}
-  rescue
-    e in Error -> {:error, e.message}
+  @doc "Check that source files, plain JSON objects and generated listings agree."
+  def run(c, _opts \\ []) do
+    Manifests.CatalogTools.Build.check(c)
   end
 end

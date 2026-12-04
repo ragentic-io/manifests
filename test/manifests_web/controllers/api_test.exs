@@ -15,7 +15,7 @@ defmodule ManifestsWeb.ApiTest do
     %{dir: dir}
   end
 
-  test "legacy transport serves the signed bytes untouched", %{conn: conn, dir: dir} do
+  test "legacy transport serves plain Git bytes untouched", %{conn: conn, dir: dir} do
     assert response(get(conn, "/v1/index.json"), 200) == File.read!(Path.join(dir, "index.json"))
 
     assert response(get(conn, "/v1/browse-index.json"), 200) ==

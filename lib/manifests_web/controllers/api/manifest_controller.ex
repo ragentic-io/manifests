@@ -2,7 +2,7 @@ defmodule ManifestsWeb.Api.ManifestController do
   @moduledoc """
   Read API over the verified registry. Anything that returns a manifest must name
   its version (`?version=latest`, `?version=<version>` or `?version=sha256:<digest>`),
-  so a request always says which signed bundle it means.
+  so a request always says which Git bundle it means.
   """
   use ManifestsWeb, :controller
   alias Manifests.Registry
@@ -114,11 +114,6 @@ defmodule ManifestsWeb.Api.ManifestController do
       latest: v.digest == m.latest_digest,
       catalog: v.catalog,
       readiness: v.readiness,
-      signed_by: v.signed_by,
-      current_root: v.signed_by == Manifests.Catalog.root_key_id(),
-      not_before: v.not_before,
-      expires: v.expires,
-      sequence: v.last_sequence,
       commit: v.commit,
       url: url(conn, ~p"/apps/#{m.id}?#{[version: "sha256:" <> v.digest]}"),
       bundle: url(conn, ~p"/api/v1/manifests/#{m.id}/bundle?#{[version: "sha256:" <> v.digest]}")

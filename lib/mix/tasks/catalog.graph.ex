@@ -20,7 +20,7 @@ defmodule Mix.Tasks.Catalog.Graph do
     if ids == [], do: CLI.usage_error!(@usage, "the following arguments are required: ids")
 
     CLI.run(fn ->
-      {signed, _} = Catalog.signed_state(c)
+      {signed, _} = Catalog.built_state(c)
 
       # Generate in parallel; write and report in order, stopping at the first
       # application that can't be generated, like the Python loop.

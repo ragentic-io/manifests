@@ -1,9 +1,9 @@
 defmodule Manifests.Registry.Item do
   @moduledoc """
-  One signed item bundle: an Agent, a Team with its agents, Workflows, a Site, a
+  One item bundle: an Agent, a Team with its agents, Workflows, a Site, a
   Package — anything that is a ragentic manifest (docs/registry.md in ragentic).
   The bundle file is kept byte for byte so clients re-verify it; the metadata
-  is its signed items index entry. `listed` marks the versions the newest
+  is its Git items index entry. `listed` marks the versions the newest
   items index names (one per item id).
   """
   use Ash.Resource,
@@ -179,7 +179,7 @@ defmodule Manifests.Registry.Item do
 
     attribute :bundle, :string,
       allow_nil?: false,
-      description: "The signed item bundle file exactly as published."
+      description: "The item bundle file exactly as published."
 
     attribute :search_text, :string
     attribute :listed, :boolean, allow_nil?: false, default: false, public?: true

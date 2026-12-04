@@ -1,7 +1,7 @@
 defmodule Manifests.Items do
   @moduledoc """
   Items: anything that is a ragentic manifest, preconfigured — an Agent, a Team
-  with its agents, Workflows, a Site with its Pages, a Package — as one signed
+  with its agents, Workflows, a Site with its Pages, a Package — as one Git
   bundle (docs/registry.md in ragentic, section 1).
 
   Sources live in `catalog/items/<id>/`:
@@ -13,12 +13,11 @@ defmodule Manifests.Items do
     * `manifests.yaml` — the manifests, as multi-document YAML;
     * `ITEM.md` — the generated listing (`render_listing/1`).
 
-  Signed objects: `catalog/item-bundles/<digest>.json` (payload kind `item`) and
-  `catalog/items-index.json` (kind `items_index`, its own sequence), in the same
-  envelope as apps (`Manifests.CatalogTools.Trust`).
+  Generated objects: `catalog/item-bundles/<digest>.json` (payload kind `item`)
+  and `catalog/items-index.json` (kind `items_index`), both plain JSON.
   """
 
-  alias Manifests.CatalogTools.{Catalog, Json, Trust}
+  alias Manifests.CatalogTools.{Catalog, Json}
 
   @index "items-index.json"
   @bundles "item-bundles"
@@ -41,7 +40,7 @@ defmodule Manifests.Items do
   end
 
   @doc """
-  The unsigned payload of an item from its sources: `item.json` plus
+  The plain payload of an item from its sources: `item.json` plus
   `manifests` from `manifests.yaml`, with `kind: "item"`. Raises on unreadable
   sources (validate reports them).
   """
@@ -107,7 +106,7 @@ defmodule Manifests.Items do
 
   def tier_summary(_), do: nil
 
-  @doc "The items index entry of a payload signed under `digest` (nil fields omitted)."
+  @doc "The items index entry of a payload stored under `digest` (nil fields omitted)."
   def index_entry(payload, digest) do
     item = payload["item"] || %{}
 
@@ -137,28 +136,26 @@ defmodule Manifests.Items do
     |> Map.reject(fn {_, v} -> is_nil(v) end)
   end
 
-  ## Signed state
+  ## Generated state
 
   @doc """
-  The signed items index (decoded payload, unverified; `Manifests.Items.Validate`
-  verifies it) or nil when there is none.
+  The plain items index (decoded, unverified) or nil when there is none.
   """
   def read_index(c) do
     path = Catalog.path(c, @index)
 
     if File.exists?(path) do
-      env = path |> File.read!() |> JSON.decode!()
-      env["payload"] |> Trust.b64d() |> JSON.decode!()
+      path |> File.read!() |> JSON.decode!()
     end
   end
 
   def bundle_path(c, digest), do: Catalog.path(c, Path.join(@bundles, "#{digest}.json"))
 
-  @doc "The decoded payload of a signed item bundle on disk, or nil."
+  @doc "The decoded payload of a plain item bundle on disk, or nil."
   def bundle_payload(c, digest) do
     with {:ok, bytes} <- File.read(bundle_path(c, digest)),
-         %{"envelope" => %{"payload" => p}} <- JSON.decode!(bytes) do
-      p |> Trust.b64d() |> JSON.decode!()
+         {:ok, payload} <- JSON.decode(bytes) do
+      payload
     else
       _ -> nil
     end

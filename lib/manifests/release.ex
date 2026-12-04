@@ -17,7 +17,7 @@ defmodule Manifests.Release do
     {:ok, _, _} = Ecto.Migrator.with_repo(repo, &Ecto.Migrator.run(&1, :down, to: version))
   end
 
-  @doc "Import a signed catalog directory by hand (the boot loader does this for the baked one)."
+  @doc "Import a Git catalog directory by hand (the boot loader does this for the baked one)."
   def import_catalog(dir) do
     {:ok, _} = Application.ensure_all_started(@app)
     Manifests.Catalog.import_dir(dir) |> IO.inspect(label: "import")

@@ -1,14 +1,15 @@
 defmodule Manifests.CatalogTools.Catalog do
   @moduledoc """
   The catalog on disk: its sources (`apps/<id>/manifest.json` and `MANIFEST.md`), its
-  configuration (`registry.json`, `categories.json`) and its signed objects
-  (`index.json`, `browse-index.json`, `bundles/`, `browse-bundles/`, `sources.json`).
+  configuration (`registry.json`, `categories.json`) and its generated Git objects
+  (`index.json`, `browse-index.json`, `bundles/`, `browse-bundles/`).
 
   A port of the shared parts of `tools/catalog.py`. Every function takes the catalog
   struct, whose `root` is the catalog directory (`catalog/` in this repository).
   """
 
-  alias Manifests.CatalogTools.{Docs, Error, Json, Py, Trust}
+  alias Manifests.Catalog.Content
+  alias Manifests.CatalogTools.{Docs, Error, Json, Py}
 
   defstruct [:root]
 
@@ -115,7 +116,7 @@ defmodule Manifests.CatalogTools.Catalog do
       end,
       ordered: true,
       timeout: :infinity,
-      max_concurrency: System.schedulers_online()
+      max_concurrency: min(System.schedulers_online(), 2)
     )
     |> Stream.map(fn
       {:ok, {:ok, value}} -> value
@@ -127,16 +128,16 @@ defmodule Manifests.CatalogTools.Catalog do
     ts |> DateTime.from_unix!() |> Calendar.strftime("%Y-%m-%d %H:%M UTC")
   end
 
-  # --- Signed objects -----------------------------------------------------------
+  # --- Git objects --------------------------------------------------------------
 
-  @doc "`{envelope, index payload}` of a catalog's index, or `{nil, nil}`."
+  @doc "`{index, index}` of a catalog's plain JSON index, or `{nil, nil}`."
   def read_index(c, catalog) do
     {name, _, _} = catalog!(catalog)
     file = path(c, name)
 
     if File.exists?(file) do
-      env = read_json!(file)
-      {env, env |> Json.fetch!("payload") |> Trust.b64d() |> Json.decode_bytes!()}
+      index = read_json!(file)
+      {index, index}
     else
       {nil, nil}
     end
@@ -147,28 +148,25 @@ defmodule Manifests.CatalogTools.Catalog do
     path(c, Path.join(dir, "#{Py.str(digest)}.json"))
   end
 
-  @doc "The payload bytes of a bundle (not verified)."
+  @doc "The exact bytes of a bundle (not verified)."
   def bundle_data(c, catalog, digest) do
     c
     |> bundle_path(catalog, digest)
-    |> read_json!()
-    |> Json.fetch!("envelope")
-    |> Json.fetch!("payload")
-    |> Trust.b64d()
+    |> read_bytes!()
   end
 
   def bundle_payload(c, catalog, digest),
     do: c |> bundle_data(catalog, digest) |> Json.decode_bytes!()
 
   @doc """
-  `{state, order}`: id -> `%{catalog, entry, data, expires}` for every application
-  in a signed index, and catalog -> ids in index order.
+  `{state, order}`: id -> `%{catalog, entry, data}` for every application
+  in a generated index, and catalog -> ids in index order.
 
   The Python tool kept each decoded bundle payload; here a payload is kept as its
-  signed bytes (`data`), which are its canonical JSON, and decoded only when needed
-  (`signed_payload/1`, `same_payload?/2`). That keeps a full catalog in memory cheaply.
+  object bytes (`data`), which are canonical JSON, and decoded only when needed
+  (`built_payload/1`, `same_payload?/2`). That keeps a full catalog in memory cheaply.
   """
-  def signed_state(c) do
+  def built_state(c) do
     Enum.reduce(catalog_names(), {%{}, %{}}, fn catalog, {state, order} ->
       {_, index} = read_index(c, catalog)
       entries = Json.get(Py.py_or(index, %{}), "entries", [])
@@ -177,20 +175,21 @@ defmodule Manifests.CatalogTools.Catalog do
         pmap(entries, fn entry ->
           id = Json.fetch!(entry, "id")
           data = bundle_data(c, catalog, Json.fetch!(entry, "digest"))
-          expires = data |> Json.decode_bytes!() |> Json.get("expires", 0)
-          {id, %{catalog: catalog, entry: entry, data: data, expires: expires}}
+          {id, %{catalog: catalog, entry: entry, data: data}}
         end)
 
       {Map.merge(state, Map.new(loaded)), Map.put(order, catalog, Enum.map(loaded, &elem(&1, 0)))}
     end)
   end
 
-  @doc "The decoded payload of a signed application."
-  def signed_payload(s), do: Json.decode_bytes!(s.data)
+  @doc "The decoded payload of a generated application."
+  def built_payload(s), do: Json.decode_bytes!(s.data)
 
-  @doc "Python's `signed_payload == payload`, without decoding when the bytes already match."
+  @doc "Whether a generated bundle has the same source content, ignoring old signing times."
   def same_payload?(s, payload) do
-    Json.canonical(payload) == s.data or Json.eq?(signed_payload(s), payload)
+    old = s |> built_payload() |> Json.plain() |> Map.drop(~w(not_before expires))
+    current = payload |> Json.plain() |> Map.drop(~w(not_before expires))
+    old == current
   end
 
   # --- Sources ------------------------------------------------------------------
@@ -290,7 +289,7 @@ defmodule Manifests.CatalogTools.Catalog do
         do: Map.put(entry, "logo", Json.get(listing, "logo")),
         else: entry
 
-    # the bundle's signed labels (labels/TAXONOMY.md), so a client filters and matches on
+    # the bundle's reviewed labels (labels/TAXONOMY.md), so a client filters and matches on
     # them from the index alone: Ragentic offers an app on the Connect card for a need that
     # `provides` what its `provides` label says (RagenticManifests.Entry keeps them)
     entry =
@@ -309,11 +308,11 @@ defmodule Manifests.CatalogTools.Catalog do
     end
   end
 
-  @doc "Reasons an application's signed objects differ from its sources (empty when current)."
-  def pending(app_id, payload, listing, signed, now, refresh) do
+  @doc "Reasons an application's generated objects differ from its sources."
+  def pending(app_id, payload, listing, signed, _now, _refresh) do
     case Map.get(signed, app_id) do
       nil ->
-        ["not signed yet"]
+        ["not built yet"]
 
       s ->
         digest = Json.fetch!(s.entry, "digest")
@@ -323,8 +322,7 @@ defmodule Manifests.CatalogTools.Catalog do
           {s.catalog != Json.fetch!(listing, "catalog"),
            fn -> "moving from #{s.catalog} to #{Py.str(Json.get(listing, "catalog"))}" end},
           {not Json.eq?(s.entry, index_entry(app_id, payload, listing, digest)),
-           "listing changed"},
-          {s.expires - now < refresh, "bundle signature expires soon"}
+           "listing changed"}
         ]
         |> Enum.filter(&elem(&1, 0))
         |> Enum.map(fn
@@ -334,7 +332,7 @@ defmodule Manifests.CatalogTools.Catalog do
     end
   end
 
-  @doc "Path relative to the root -> SHA-256 of every plain-text file `sources.json` covers."
+  @doc "Path relative to the root -> SHA-256 of every curated plain-text source file."
   def source_files(c) do
     files =
       walk(apps_dir(c)) ++
@@ -342,7 +340,7 @@ defmodule Manifests.CatalogTools.Catalog do
         walk(path(c, "sources")) ++ [path(c, "CATALOG.md"), path(c, "categories.json")]
 
     for file <- files, File.exists?(file), into: %{} do
-      {Path.relative_to(file, c.root), Trust.sha256(read_bytes!(file))}
+      {Path.relative_to(file, c.root), Content.digest(read_bytes!(file))}
     end
   end
 

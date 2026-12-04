@@ -8,7 +8,8 @@ defmodule Manifests.CatalogTools.Scaffold do
   `http(s)://` and `file://` URLs are supported, as with Python's `urlopen`.
   """
 
-  alias Manifests.CatalogTools.{Catalog, Docs, Error, Graph, Json, Py, Trust, Validate, Yaml}
+  alias Manifests.Catalog.Content
+  alias Manifests.CatalogTools.{Catalog, Docs, Error, Graph, Json, Py, Validate, Yaml}
 
   @credentials ~w(none static_bearer api_key_header)
 
@@ -81,7 +82,7 @@ defmodule Manifests.CatalogTools.Scaffold do
             "version" => Py.str(Py.py_or(Json.get(doc, "openapi"), Json.get(doc, "swagger")))
           }
         ],
-        "sha256" => Trust.sha256(raw),
+        "sha256" => Content.digest(raw),
         "source_id" => app_id,
         "source_updated" => nil,
         "url" => url
@@ -121,7 +122,7 @@ defmodule Manifests.CatalogTools.Scaffold do
       end
 
     listing = {:o, [{"title", title}, {"catalog", "drafts"}, {"categories", categories}]}
-    {signed, _} = Catalog.signed_state(c)
+    {signed, _} = Catalog.built_state(c)
     Catalog.write_app(c, app_id, payload, listing, signed)
     Catalog.write!(Catalog.path(c, "CATALOG.md"), Docs.render_catalog(c, signed))
 

@@ -1,6 +1,6 @@
 defmodule Manifests.Registry.Version do
   @moduledoc """
-  One signed bundle of an application. The bundle file is kept byte for byte, so
+  One bundle of an application. The bundle file is kept byte for byte, so
   clients can re-verify it themselves; its digest is the SHA-256 of the payload.
 
   A version string can be signed more than once (each re-signing moves its
@@ -105,7 +105,7 @@ defmodule Manifests.Registry.Version do
 
     attribute :bundle, :string,
       allow_nil?: false,
-      description: "The signed bundle file exactly as published."
+      description: "The bundle file exactly as published."
 
     attribute :operations, {:array, :map},
       allow_nil?: false,

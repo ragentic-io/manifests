@@ -42,15 +42,14 @@ defmodule Manifests.CatalogImportTest do
   end
 
   test "keeps every version and resolves latest, a version, or a digest", %{tmp_dir: tmp} do
-    now = System.system_time(:second)
-
     {:ok, _} =
       Catalog.import_dir(
-        catalog(tmp, "a", [%{id: "pay", version: "1.0.0", not_before: now - 600}], sequence: 1)
+        catalog(tmp, "a", [%{id: "pay", version: "1.0.0"}]),
+        sequence: 1
       )
 
     {:ok, _} =
-      Catalog.import_dir(catalog(tmp, "b", [%{id: "pay", version: "1.1.0"}], sequence: 2))
+      Catalog.import_dir(catalog(tmp, "b", [%{id: "pay", version: "1.1.0"}]), sequence: 2)
 
     assert {:error, :version_required} = Lookup.resolve("pay", nil)
     assert {:ok, m, latest} = Lookup.resolve("pay", "latest")
@@ -66,10 +65,10 @@ defmodule Manifests.CatalogImportTest do
 
   test "an older index never rolls the listing back", %{tmp_dir: tmp} do
     {:ok, _} =
-      Catalog.import_dir(catalog(tmp, "new", [%{id: "pay", version: "2.0.0"}], sequence: 5))
+      Catalog.import_dir(catalog(tmp, "new", [%{id: "pay", version: "2.0.0"}]), sequence: 5)
 
     {:ok, _} =
-      Catalog.import_dir(catalog(tmp, "old", [%{id: "pay", version: "1.0.0"}], sequence: 3))
+      Catalog.import_dir(catalog(tmp, "old", [%{id: "pay", version: "1.0.0"}]), sequence: 3)
 
     assert Registry.get_manifest!("pay").latest_version == "2.0.0"
     assert {:ok, %{sequence: 5}} = Registry.latest_snapshot("index")
@@ -77,22 +76,65 @@ defmodule Manifests.CatalogImportTest do
     assert {:ok, _, %{version: "1.0.0"}} = Lookup.resolve("pay", "1.0.0")
   end
 
-  test "rejects a catalog signed by another key", %{tmp_dir: tmp} do
+  test "rejects an object whose exact bytes do not match its indexed digest", %{tmp_dir: tmp} do
     dir = catalog(tmp, "v1", [%{id: "pay", version: "1.0.0"}])
-    {other, _} = :crypto.generate_key(:eddsa, :ed25519)
+    %{"entries" => [%{"digest" => digest}]} =
+      dir |> Path.join("index.json") |> File.read!() |> Jason.decode!()
+
+    path = Path.join([dir, "bundles", "#{digest}.json"])
+    File.write!(path, File.read!(path) <> "\n")
 
     assert {:ok,
             [
-              {"index", :untrusted_index},
-              {"browse_index", :untrusted_index},
+              {"index", :invalid_bundle},
+              {"browse_index", %{new: 0}},
               {"items_index", :missing}
             ]} =
-             Manifests.Catalog.Import.run(Manifests.Catalog.Import.dir(dir),
-               root: other,
-               registry: "manifests.ragentic.io"
-             )
+             Catalog.import_dir(dir)
 
     assert {:error, _} = Registry.get_manifest("pay")
+  end
+
+  test "imports one full Git commit and retains earlier versions from history", %{tmp_dir: tmp} do
+    repo = Path.join(tmp, "repo")
+    File.mkdir_p!(repo)
+    {_, 0} = System.cmd("git", ["-C", repo, "init", "-q"])
+
+    catalog(repo, "catalog", [%{id: "pay", version: "1.0.0"}])
+    first = commit!(repo)
+
+    catalog(repo, "catalog", [%{id: "pay", version: "1.1.0"}])
+    second = commit!(repo)
+
+    assert byte_size(second) == 40
+    assert {:error, :invalid_commit} = Catalog.import_git(repo, "main")
+    assert {:ok, [{"index", %{new: 1}}, {"browse_index", %{new: 0}}, {"items_index", :missing}]} =
+             Catalog.import_git(repo, second)
+
+    assert {:ok, _, %{version: "1.1.0", commit: ^second}} = Lookup.resolve("pay", "latest")
+    assert :ok = Catalog.backfill(repo, "catalog", fn _ -> :ok end)
+    assert {:ok, _, %{version: "1.0.0", commit: ^first}} = Lookup.resolve("pay", "1.0.0")
+    assert {:ok, _, %{version: "1.1.0"}} = Lookup.resolve("pay", "latest")
+  end
+
+  defp commit!(repo) do
+    {_, 0} = System.cmd("git", ["-C", repo, "add", "catalog"])
+
+    {_, 0} =
+      System.cmd("git", [
+        "-C",
+        repo,
+        "-c",
+        "user.name=Catalog Fixture",
+        "-c",
+        "user.email=fixture@example.invalid",
+        "commit",
+        "-qm",
+        "fixture"
+      ])
+
+    {sha, 0} = System.cmd("git", ["-C", repo, "rev-parse", "HEAD"])
+    String.trim(sha)
   end
 
   defp ids(filters) do

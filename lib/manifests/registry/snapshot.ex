@@ -1,6 +1,6 @@
 defmodule Manifests.Registry.Snapshot do
   @moduledoc """
-  A signed catalog index (`index` for published applications, `browse_index` for
+  A Git catalog index (`index` for published applications, `browse_index` for
   drafts, `items_index` for items of any kind), kept byte for byte so `/v1/index.json` serves exactly what was signed.
   """
   use Ash.Resource,

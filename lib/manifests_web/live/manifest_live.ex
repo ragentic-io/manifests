@@ -138,7 +138,7 @@ defmodule ManifestsWeb.ManifestLive do
     manifest
     |> update_in(["spec", Access.key("base", %{}), Access.key("specification", %{})], fn
       %{"document" => _} = spec ->
-        Map.put(spec, "document", "… embedded definition, see the signed bundle …")
+        Map.put(spec, "document", "… embedded definition, see the Git bundle …")
 
       other ->
         other
@@ -183,13 +183,9 @@ defmodule ManifestsWeb.ManifestLive do
 
   defp latest?(assigns), do: assigns.version.digest == assigns.manifest.latest_digest
 
-  defp current_root?(version), do: version.signed_by == Manifests.Catalog.root_key_id()
-
-  defp expired?(version), do: DateTime.compare(version.expires, DateTime.utc_now()) == :lt
-
   defp date(dt), do: Calendar.strftime(dt, "%Y-%m-%d")
 
-  # When the latest version string was first signed; re-signings keep the date.
+  # The earliest import of the latest version string.
   defp latest_release(assigns) do
     assigns.versions
     |> Enum.filter(&(&1.version == assigns.manifest.latest_version))
@@ -275,7 +271,7 @@ defmodule ManifestsWeb.ManifestLive do
           <div class="flex items-center gap-1 rounded-field bg-base-200 px-2 py-1">
             <span
               class="min-w-0 flex-1 truncate font-mono text-xs"
-              title="Permalink to exactly this signed bundle"
+              title="Permalink to exactly this Git bundle"
             >
               {URI.decode(permalink(assigns))}
             </span>
@@ -291,7 +287,7 @@ defmodule ManifestsWeb.ManifestLive do
       <div :if={not latest?(assigns)} role="status" class="alert alert-warning alert-soft mt-4">
         <.icon name="hero-clock" class="size-5" />
         <span>
-          You're viewing <span class="font-mono">{@version.version}</span>, signed {date(
+          You're viewing <span class="font-mono">{@version.version}</span>, imported {date(
             @version.not_before
           )}.
           The latest is <span class="font-mono">{@manifest.latest_version}</span>.
@@ -329,7 +325,7 @@ defmodule ManifestsWeb.ManifestLive do
               }
               class="btn btn-sm"
             >
-              <.icon name="hero-arrow-down-tray" class="size-4" /> Signed bundle
+              <.icon name="hero-arrow-down-tray" class="size-4" /> Git bundle
             </a>
             <a
               href={~p"/api/v1/manifests/#{@manifest.id}?#{[version: "sha256:" <> @version.digest]}"}
@@ -375,7 +371,7 @@ defmodule ManifestsWeb.ManifestLive do
           </div>
         </div>
         <div class="stat">
-          <div class="stat-title">Latest release</div>
+          <div class="stat-title">Latest version first imported</div>
           <div id="latest-release" class="stat-value text-2xl">
             {if @release, do: date(@release.not_before), else: "—"}
           </div>
@@ -457,26 +453,11 @@ defmodule ManifestsWeb.ManifestLive do
       <aside class="space-y-4">
         <div class="card card-border bg-base-100">
           <div class="card-body gap-2 p-4 text-sm">
-            <h2 class="font-semibold">Signature</h2>
-            <p class="flex items-center gap-1.5">
-              <.icon
-                name={if current_root?(@version), do: "hero-check-badge", else: "hero-archive-box"}
-                class={[
-                  "size-4",
-                  if(current_root?(@version), do: "text-success", else: "text-base-content/60")
-                ]}
-              />
-              {if current_root?(@version),
-                do: "Signed by the current root",
-                else: "Signed by a retired root"}
-            </p>
-            <p class="text-base-content/70">
-              Valid {date(@version.not_before)} to {date(@version.expires)}
-              <span :if={expired?(@version)} class="badge badge-xs badge-ghost ml-1">expired</span>
-            </p>
+            <h2 class="font-semibold">Git content</h2>
+            <p class="text-base-content/70">Imported {date(@version.not_before)}</p>
             <p
               class="break-all font-mono text-xs text-base-content/60"
-              title="SHA-256 of the signed payload"
+              title="SHA-256 of the exact bundle file bytes"
             >
               sha256:{@version.digest}
             </p>
@@ -488,7 +469,7 @@ defmodule ManifestsWeb.ManifestLive do
 
         <div :if={@review != %{}} class="card card-border bg-base-100">
           <div class="card-body gap-2 p-4 text-sm">
-            <h2 class="font-semibold">Review before signing</h2>
+            <h2 class="font-semibold">Review before publishing</h2>
             <ul class="space-y-1.5">
               <li :for={{check, value} <- Enum.sort(@review)}>
                 <span class="flex items-center gap-2">
@@ -522,7 +503,7 @@ defmodule ManifestsWeb.ManifestLive do
     """
   end
 
-  # The same version string signed again (a renewal or re-key) is a separate bundle.
+  # The same version string may have different reviewed content in history.
   defp duplicate?(versions, v), do: Enum.count(versions, &(&1.version == v.version)) > 1
 
   defp pending?(value),
@@ -673,9 +654,9 @@ defmodule ManifestsWeb.ManifestLive do
         <thead>
           <tr>
             <th>Version</th>
-            <th>Signed</th>
-            <th>Expires</th>
-            <th>Status</th>
+            <th>Imported</th>
+            <th>Catalog</th>
+            <th>Commit</th>
             <th>Digest</th>
             <th class="sr-only">Links</th>
           </tr>
@@ -687,22 +668,15 @@ defmodule ManifestsWeb.ManifestLive do
                 patch={here(assigns, %{"version" => "sha256:" <> v.digest})}
                 class="link link-hover"
               >{v.version}</.link>
-              <span :if={duplicate?(@versions, v)} class="ml-1 text-xs text-base-content/50">re-signed</span>
+              <span :if={duplicate?(@versions, v)} class="ml-1 text-xs text-base-content/50">revised</span>
               <span
                 :if={v.digest == @manifest.latest_digest}
                 class="badge badge-xs badge-primary ml-1"
               >latest</span>
             </td>
             <td class="tabular-nums">{date(v.not_before)}</td>
-            <td class={["tabular-nums", expired?(v) && "text-base-content/50"]}>{date(v.expires)}</td>
-            <td>
-              <span class="text-xs">{v.catalog}</span>
-              <span
-                :if={!current_root?(v)}
-                class="badge badge-xs badge-ghost ml-1"
-                title="Signed before the root key rotation"
-              >retired root</span>
-            </td>
+            <td class="text-xs">{v.catalog}</td>
+            <td class="font-mono text-xs">{String.slice(v.commit || "", 0, 12)}</td>
             <td class="font-mono text-xs text-base-content/60" title={v.digest}>
               {String.slice(v.digest, 0, 12)}
             </td>

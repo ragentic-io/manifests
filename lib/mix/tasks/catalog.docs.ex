@@ -20,7 +20,7 @@ defmodule Mix.Tasks.Catalog.Docs do
       do: CLI.usage_error!(@usage, "unrecognized arguments: #{Enum.join(positional, " ")}")
 
     CLI.run(fn ->
-      {signed, _} = Catalog.signed_state(c)
+      {signed, _} = Catalog.built_state(c)
       Docs.regenerate(c, signed)
       IO.puts("wrote #{length(Catalog.app_ids(c))} MANIFEST.md files and CATALOG.md")
     end)

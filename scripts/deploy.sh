@@ -91,7 +91,7 @@ else
   fi
 fi
 
-# Readiness already waits for a signed index; this checks that the public name
+# Readiness already waits for a catalog index; this checks that the public name
 # serves this commit's index (not an older pod's, nor a rolled-back catalog)
 # and that the API resolves a published manifest.
 say "smoke"

@@ -1,6 +1,6 @@
 defmodule Manifests.Analytics.DownloadDay do
   @moduledoc """
-  How many times one signed bundle was served on one UTC day. Incremented by
+  How many times one bundle was served on one UTC day. Incremented by
   `Manifests.Analytics.record/2`; weeks and years are rolled up from these rows.
   """
   use Ash.Resource,

@@ -1,12 +1,12 @@
 defmodule ManifestsWeb.Api.ItemController do
   @moduledoc """
   Read API over verified items of any kind (Agents, Teams, Workflows, Sites,
-  Packages, …). Rows are only written after their signatures check out.
+  Packages, …). Rows are written after their Git object digests check out.
 
       GET /api/v1/items?q=&kind=&category=&publisher=&tier=&limit=&offset=
       GET /api/v1/items/:id              the listed version, its manifests and models
       GET /api/v1/items/:id/versions
-      GET /api/v1/items/:id/bundle       the signed bundle, byte for byte
+      GET /api/v1/items/:id/bundle       the plain bundle, byte for byte
   """
   use ManifestsWeb, :controller
   alias Manifests.Catalog.Import
@@ -103,11 +103,6 @@ defmodule ManifestsWeb.Api.ItemController do
       version: i.version,
       digest: i.digest,
       listed: i.listed,
-      signed_by: i.signed_by,
-      not_before: i.not_before,
-      expires: i.expires,
-      first_sequence: i.first_sequence,
-      last_sequence: i.last_sequence,
       commit: i.commit
     }
   end

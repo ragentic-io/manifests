@@ -1,10 +1,9 @@
 # Continuous deployment: every commit on main that passes CI rolls out to
 # manifests.ragentic.io (deploy/README.md "Pipeline").
 #
-#   CI       ci.yml on the push to main (or dispatched by sign.yml for its
-#            signing commit, which a GITHUB_TOKEN push would not start)
-#   build    the image, with CATALOG_COMMIT = the last commit that changed
-#            catalog/index.json → ghcr.io/ragentic-io/ragentic-manifests:main-<sha12>,
+#   CI       ci.yml on the push to main
+#   build    the image, with CATALOG_COMMIT = the reviewed source commit
+#            → ghcr.io/ragentic-io/ragentic-manifests:main-<sha12>,
 #            its layer cache at ghcr.io/ragentic-io/ragentic-manifests:buildcache
 #   deploy   from the in-cluster runner "manifests-deploy" (ragentic's
 #            k8s/ci/runner.yaml): scripts/deploy.sh mirrors the image into
@@ -48,7 +47,7 @@ env:
 
 jobs:
   build:
-    # only CI runs of main itself (a push, or sign.yml's dispatch) that passed;
+    # only CI runs of main itself that passed;
     # a pull request's CI never deploys
     if: >-
       github.event_name == 'workflow_dispatch'
@@ -64,22 +63,17 @@ jobs:
       image: ${{ steps.tag.outputs.image }}
       sha: ${{ steps.tag.outputs.sha }}
     steps:
-      # full history (trees, no blobs) to find the commit of catalog/index.json
       - uses: actions/checkout@v4
         with:
           ref: ${{ github.event.workflow_run.head_sha || inputs.ref }}
-          fetch-depth: 0
-          filter: blob:none
       - id: tag
         run: |
           sha=$(git rev-parse HEAD)
-          catalog=$(git log -1 --format=%H -- catalog/index.json)
           {
             echo "sha=$sha"
-            echo "catalog=$catalog"
             echo "image=${IMAGE}:main-${sha::12}"
           } >> "$GITHUB_OUTPUT"
-          echo "commit ${sha::12}, catalog from ${catalog::12}"
+          echo "commit ${sha::12}"
       # The runner's docker is dind in a k3s pod: its bridge is MTU 1500 over a
       # 1450 flannel pod network, so large TLS responses (builds.hex.pm, deb)
       # stall and `mix local.hex` times out. Buildkit and the build's RUN steps
@@ -97,7 +91,7 @@ jobs:
         with:
           context: .
           push: true
-          build-args: CATALOG_COMMIT=${{ steps.tag.outputs.catalog }}
+          build-args: CATALOG_COMMIT=${{ steps.tag.outputs.sha }}
           network: host
           allow: network.host
           tags: ${{ steps.tag.outputs.image }}
@@ -107,7 +101,7 @@ jobs:
       - name: check the image
         run: |
           docker run --rm --entrypoint sh "${{ steps.tag.outputs.image }}" -c \
-            'test -x /app/bin/manifests && test -s /app/catalog/index.json && test "$MANIFESTS_CATALOG_COMMIT" = "${{ steps.tag.outputs.catalog }}"'
+            'test -x /app/bin/manifests && test -s /app/catalog/index.json && test "$MANIFESTS_CATALOG_COMMIT" = "${{ steps.tag.outputs.sha }}"'
 
   deploy:
     needs: build

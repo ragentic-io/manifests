@@ -3,10 +3,10 @@ defmodule Manifests.ItemsTest do
 
   alias Manifests.{CatalogFixture, Items}
   alias Manifests.CatalogTools.Catalog
-  alias Manifests.Items.{AgencyAgents, AgencyRoles, Importer, RagenticExamples, Sign, Validate}
+  alias Manifests.Items.{AgencyAgents, AgencyRoles, Importer, RagenticExamples, Validate}
+  alias Manifests.CatalogTools.Build
 
   @moduletag :tmp_dir
-  @seed :crypto.hash(:sha256, "items test key")
   @fixture Path.expand("../fixtures/agency-mini", __DIR__)
 
   defp payload(overrides \\ %{}) do
@@ -78,61 +78,34 @@ defmodule Manifests.ItemsTest do
     end
   end
 
-  describe "sign" do
+  describe "build" do
     setup %{tmp_dir: tmp} do
-      File.write!(
-        Path.join(tmp, "registry.json"),
-        JSON.encode!(%{
-          "registry" => "manifests.ragentic.io",
-          "root" => Base.url_encode64(public(), padding: false),
-          "validity_days" => 90,
-          "refresh_days" => 21
-        })
-      )
-
       File.write!(Path.join(tmp, "categories.json"), ~s([{"id": "ai", "title": "AI"}]))
       Items.write!(Catalog.new(tmp), Map.put(payload(), "version", "1.0.0"))
       %{c: Catalog.new(tmp)}
     end
 
-    test "signs items into item-bundles/ and a verified items index, then nothing is pending", %{
-      c: c
-    } do
-      now = System.system_time(:second)
-      assert %{"designer" => ["not signed yet"]} = Validate.run(c, now: now).waiting
+    test "builds a plain item object and index with an exact byte digest", %{c: c} do
+      assert %{"designer" => ["not built yet"]} = Validate.run(c).waiting
+      assert :ok = Build.run(c)
 
-      plan = Sign.run(c, key: @seed, now: now)
-      assert Map.keys(plan) == ["designer"]
-
-      envelope = c |> Catalog.path("items-index.json") |> File.read!() |> JSON.decode!()
-
-      assert {:ok, %{"sequence" => 1, "entries" => [entry]}} =
-               Manifests.Trust.verify_index(envelope, public(), "manifests.ragentic.io", 0,
-                 catalog_kind: "items_index"
-               )
-
+      index_bytes = c |> Catalog.path("items-index.json") |> File.read!()
+      assert {:ok, %{"entries" => [entry]}} =
+               Manifests.Catalog.Content.index(index_bytes, "items_index")
       assert %{"id" => "designer", "kind" => "Agent", "tiers" => ["large+tools"], "count" => 1} =
                entry
 
-      bundle = c |> Items.bundle_path(entry["digest"]) |> File.read!() |> JSON.decode!()
-      expected = %{id: "designer", version: "1.0.0", digest: entry["digest"]}
-
+      bytes = c |> Items.bundle_path(entry["digest"]) |> File.read!()
+      assert Manifests.Catalog.Content.digest(bytes) == entry["digest"]
       assert {:ok, %{"kind" => "item", "manifests" => [_]}} =
-               Manifests.Trust.verify_item(bundle, public(), expected)
+               Manifests.Catalog.Content.bundle(bytes, entry, "item", "id")
+      assert %{errors: [], waiting: %{}} = Validate.run(c)
 
-      # an app-only consumer refuses the items index: the two never mix
-      assert {:error, :untrusted_index} =
-               Manifests.Trust.verify_index(envelope, public(), "manifests.ragentic.io", 0)
-
-      assert %{errors: [], waiting: waiting} = Validate.run(c, now: now)
-      assert waiting == %{}
-
-      # unchanged sources: re-signing changes nothing
-      assert Sign.run(c, key: @seed, now: now + 10) == %{}
+      assert :ok = Build.run(c)
+      assert File.read!(Catalog.path(c, "items-index.json")) == index_bytes
+      assert File.read!(Items.bundle_path(c, entry["digest"])) == bytes
     end
   end
-
-  defp public, do: elem(:crypto.generate_key(:eddsa, :ed25519, @seed), 0)
 
   describe "versions" do
     test "bump by what changed" do

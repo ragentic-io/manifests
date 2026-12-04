@@ -1,7 +1,7 @@
 defmodule Manifests.Registry.Lookup do
   @moduledoc """
   Resolves the `version` every manifest request must name: `latest`, a version
-  string (its newest signing), or `sha256:<digest>` for one exact signed bundle.
+  string (its newest reviewed content), or `sha256:<digest>` for one exact Git bundle.
   """
   require Ash.Query
   alias Manifests.Registry
@@ -56,7 +56,7 @@ defmodule Manifests.Registry.Lookup do
   defp found({:ok, %Version{} = v}), do: {:ok, v}
   defp found(_), do: {:error, :version_not_found}
 
-  @doc "Version history, newest signing first, without the bundle bodies."
+  @doc "Version history, newest import first, without the bundle bodies."
   def versions(id), do: Registry.versions_of!(id)
 
   @doc """

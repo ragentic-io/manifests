@@ -2,7 +2,7 @@ defmodule Manifests.Registry.Manifest do
   @moduledoc """
   One application in the catalog, with the listing metadata people search and
   filter by. `latest_version`/`latest_digest` point at the version the newest
-  signed index lists; older versions stay reachable through `versions`.
+  Git index lists; older versions stay reachable through `versions`.
   """
   use Ash.Resource,
     otp_app: :manifests,

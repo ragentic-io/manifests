@@ -1,7 +1,7 @@
 defmodule Manifests.Items.Validate do
   @moduledoc """
-  The rules an item must meet before it is signed (docs/registry.md, 1.1), and
-  the check of the signed items index and bundles against the pinned root.
+  The rules an item must meet before inclusion in the Git catalog, and checks
+  for the plain items index and bundles.
 
   - `manifests` hold only kinds an item may install: every ragentic kind except
     `Credential`, `Identity`, `Authority`, `Person`, `Middleware` and
@@ -15,7 +15,7 @@ defmodule Manifests.Items.Validate do
   - No credential-like strings anywhere.
   """
 
-  alias Manifests.CatalogTools.{Catalog, Json, Trust}
+  alias Manifests.CatalogTools.{Catalog, Json}
   alias Manifests.Items
 
   # the kinds of ragentic (Ragentic.Kind) and the old names apply still accepts
@@ -288,57 +288,31 @@ defmodule Manifests.Items.Validate do
 
   ## The catalog
 
-  @doc """
-  Check every item's sources and the signed items index: `%{errors: [...],
-  waiting: %{id => [reason]}, stale: [path]}`. `waiting` are items whose
-  sources differ from what is signed (the Sign workflow signs them).
-  """
-  def run(c, opts \\ []) do
-    now = Keyword.get_lazy(opts, :now, fn -> System.system_time(:second) end)
-    cfg = Catalog.config(c)
-    refresh = Json.fetch!(cfg, "refresh_days") * 86_400
+  @doc "Check curated item sources against plain JSON Git objects."
+  def run(c, _opts \\ []) do
     categories = c |> Catalog.categories() |> Json.keys()
     app_ids = Catalog.app_ids(c)
-    {signed_errors, signed} = check_signed(c, cfg, now)
+    {object_errors, built} = check_objects(c)
 
     results =
       for id <- Items.ids(c) do
         try do
           payload = Items.load(c, id)
           errors = check(payload, categories: categories, app_ids: app_ids)
-
-          errors =
-            errors ++
-              if(payload["id"] != id,
-                do: ["id #{payload["id"]} differs from its folder"],
-                else: []
-              )
-
-          errors = Enum.map(errors, &"items/#{id}: #{&1}")
-
+          errors = if payload["id"] == id, do: errors, else: errors ++ ["id differs from its folder"]
           listing = Path.join(Items.item_dir(c, id), "ITEM.md")
-
-          stale =
-            if File.exists?(listing) and File.read!(listing) == Items.render_listing(payload),
-              do: [],
-              else: ["items/#{id}/ITEM.md"]
-
-          {id, errors, pending(payload, Map.get(signed, id), now, refresh), stale}
+          stale = if File.read(listing) == {:ok, Items.render_listing(payload)}, do: [], else: ["items/#{id}/ITEM.md"]
+          {id, Enum.map(errors, &"items/#{id}: #{&1}"), pending(payload, Map.get(built, id)), stale}
         rescue
           e -> {id, ["items/#{id}: unreadable sources (#{Exception.message(e)})"], [], []}
         end
       end
 
     ids = Items.ids(c)
-
-    removed =
-      for {id, _} <- signed,
-          id not in ids,
-          into: %{},
-          do: {id, ["removed from items/; will be unpublished"]}
+    removed = for {id, _} <- built, id not in ids, into: %{}, do: {id, ["removed from items/"]}
 
     %{
-      errors: signed_errors ++ Enum.flat_map(results, &elem(&1, 1)),
+      errors: object_errors ++ Enum.flat_map(results, &elem(&1, 1)),
       waiting:
         results
         |> Enum.reject(fn {_, _, reasons, _} -> reasons == [] end)
@@ -348,90 +322,51 @@ defmodule Manifests.Items.Validate do
     }
   end
 
-  @doc "Print the items part of `mix catalog.validate`; `:ok` or `{:error, 1}`."
+  @doc "Print item validation results; return :ok or {:error, 1}."
   def report(c, opts \\ []) do
     %{errors: errors, waiting: waiting, stale: stale} = run(c, opts)
-    n = length(Items.ids(c))
-
-    IO.puts(
-      "#{n} items, #{n - map_size(waiting)} signed and current, #{map_size(waiting)} waiting for signature"
-    )
-
-    waiting
-    |> Enum.sort()
-    |> Enum.take(50)
-    |> Enum.each(fn {id, reasons} -> IO.puts("  pending  #{id}: #{Enum.join(reasons, "; ")}") end)
-
-    errors =
-      errors ++
-        if(stale != [],
-          do: [
-            "generated listings are out of date: #{Enum.join(Enum.take(stale, 10), ", ")}; re-run the importer or `mix catalog.items.docs`"
-          ],
-          else: []
-        ) ++
-        if(Keyword.get(opts, :require_signed) && map_size(waiting) > 0,
-          do: ["#{map_size(waiting)} items are not signed"],
-          else: []
-        )
-
+    errors = errors ++ Enum.map(stale, &"stale listing: #{&1}")
+    errors = errors ++ Enum.map(Map.keys(waiting), &"item differs from built catalog: #{&1}")
     Enum.each(errors, &IO.puts("ERROR #{&1}"))
-
-    if errors == [] do
-      IO.puts("items ok")
-      :ok
-    else
-      {:error, 1}
-    end
+    if errors == [], do: :ok, else: {:error, 1}
   end
 
-  @doc "Why an item needs signing (empty when its signed bundle is current)."
-  def pending(_payload, nil, _now, _refresh), do: ["not signed yet"]
+  @doc "Why an item's generated object differs from its sources."
+  def pending(_payload, nil), do: ["not built yet"]
 
-  def pending(payload, %{payload: signed}, now, refresh) do
+  def pending(payload, %{entry: entry, payload: built}) do
     cond do
-      signed == nil -> ["bundle missing"]
-      not Items.same?(signed, payload) -> ["sources changed"]
-      signed["expires"] - now < refresh -> ["signature expires soon"]
+      built == nil -> ["bundle missing or invalid"]
+      not Items.same?(built, payload) -> ["sources changed"]
+      Items.index_entry(payload, entry["digest"]) != entry -> ["listing changed"]
       true -> []
     end
   end
 
-  # Verify items-index.json and each bundle it names against the pinned root.
-  defp check_signed(c, cfg, now) do
+  defp check_objects(c) do
     path = Catalog.path(c, Items.index_file())
 
-    if File.exists?(path) do
-      root = cfg |> Json.fetch!("root") |> Trust.b64d()
-      registry = Json.fetch!(cfg, "registry")
-      envelope = path |> File.read!() |> JSON.decode!()
+    with {:ok, bytes} <- File.read(path),
+         {:ok, index} <- Manifests.Catalog.Content.index(bytes, "items_index") do
+      Enum.reduce(index["entries"], {[], %{}}, fn entry, {errors, built} ->
+        result =
+          with {:ok, body} <- File.read(Items.bundle_path(c, entry["digest"])),
+               {:ok, payload} <- Manifests.Catalog.Content.bundle(body, entry, "item", "id"),
+               true <- Items.index_entry(payload, entry["digest"]) == entry do
+            {:ok, payload}
+          else
+            _ -> {:error, :invalid_bundle}
+          end
 
-      case Manifests.Trust.verify_index(envelope, root, registry, 0,
-             now: now,
-             catalog_kind: "items_index"
-           ) do
-        {:ok, index} ->
-          Enum.reduce(index["entries"], {[], %{}}, fn entry, {errors, signed} ->
-            expected = %{id: entry["id"], version: entry["version"], digest: entry["digest"]}
-
-            with {:ok, bytes} <- File.read(Items.bundle_path(c, entry["digest"])),
-                 {:ok, payload} <-
-                   Manifests.Trust.verify_item(JSON.decode!(bytes), root, expected, now: now),
-                 true <- Items.index_entry(payload, entry["digest"]) == entry do
-              {errors, Map.put(signed, entry["id"], %{entry: entry, payload: payload})}
-            else
-              _ ->
-                {errors ++
-                   ["items-index.json: #{entry["id"]}@#{entry["version"]} does not verify"],
-                 Map.put(signed, entry["id"], %{entry: entry, payload: nil})}
-            end
-          end)
-
-        {:error, reason} ->
-          {["items-index.json: #{reason}"], %{}}
-      end
+        case result do
+          {:ok, payload} -> {errors, Map.put(built, entry["id"], %{entry: entry, payload: payload})}
+          {:error, _} ->
+            {errors ++ ["items-index.json: #{entry["id"]}@#{entry["version"]} has an invalid bundle"],
+             Map.put(built, entry["id"], %{entry: entry, payload: nil})}
+        end
+      end)
     else
-      {[], %{}}
+      _ -> {["items-index.json: missing or invalid"], %{}}
     end
   end
 end
