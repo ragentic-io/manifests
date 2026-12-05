@@ -14,7 +14,8 @@ Connect Azure DevOps Services Git repositories (dev.azure.com REST 7.1) with a p
 | | |
 | --- | --- |
 | Categories | Software development, Productivity & collaboration |
-| Git bundle | `6d9f496347f59bec2b42583fba1f81fdf68b0adf53901c217640cea537909ffd` in `bundles/` |
+| Filters | `domain=source-control` · `vendor=microsoft` · `ecosystem=git` · `provides=source-control` · `auth=basic` |
+| Git bundle | `00f666602e21f2ba40bcf16c88791fb77e37a48d26a57e1088ddb4a4347d2dd4` in `bundles/` |
 | Endpoint | `https://dev.azure.com` |
 | Credential | basic |
 | Connection test | GET `https://dev.azure.com/{value}/_apis/connectionData` |

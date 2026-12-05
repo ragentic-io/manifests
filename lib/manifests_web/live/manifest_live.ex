@@ -44,6 +44,9 @@ defmodule ManifestsWeb.ManifestLive do
            replace: true
          )}
 
+      {:error, :retired} ->
+        raise ManifestsWeb.ApplicationRetiredError
+
       {:error, :not_found} ->
         {:noreply,
          socket
@@ -256,7 +259,7 @@ defmodule ManifestsWeb.ManifestLive do
               class="text-xs font-semibold tracking-wide text-base-content/60 uppercase"
             >Version</label>
             <select id="version" name="version" class="select select-sm mt-1 w-full font-mono">
-              <option value="latest" selected={@requested == "latest"}>
+              <option :if={@manifest.listed} value="latest" selected={@requested == "latest"}>
                 latest ({@manifest.latest_version})
               </option>
               <option
@@ -284,7 +287,19 @@ defmodule ManifestsWeb.ManifestLive do
         </div>
       </header>
 
-      <div :if={not latest?(assigns)} role="status" class="alert alert-warning alert-soft mt-4">
+      <p
+        :if={not @manifest.listed}
+        id="application-retired"
+        role="status"
+        class="alert alert-warning alert-soft mt-4"
+      >
+        This application has been retired. You are viewing an archived version.
+      </p>
+      <div
+        :if={@manifest.listed and not latest?(assigns)}
+        role="status"
+        class="alert alert-warning alert-soft mt-4"
+      >
         <.icon name="hero-clock" class="size-5" />
         <span>
           You're viewing <span class="font-mono">{@version.version}</span>, imported {date(
@@ -370,7 +385,7 @@ defmodule ManifestsWeb.ManifestLive do
             {@version.version} · {String.slice(@version.digest, 0, 8)}
           </div>
         </div>
-        <div class="stat">
+        <div :if={@manifest.listed} class="stat">
           <div class="stat-title">Latest version first imported</div>
           <div id="latest-release" class="stat-value text-2xl">
             {if @release, do: date(@release.inserted_at), else: "—"}
@@ -670,7 +685,7 @@ defmodule ManifestsWeb.ManifestLive do
               >{v.version}</.link>
               <span :if={duplicate?(@versions, v)} class="ml-1 text-xs text-base-content/50">revised</span>
               <span
-                :if={v.digest == @manifest.latest_digest}
+                :if={@manifest.listed and v.digest == @manifest.latest_digest}
                 class="badge badge-xs badge-primary ml-1"
               >latest</span>
             </td>

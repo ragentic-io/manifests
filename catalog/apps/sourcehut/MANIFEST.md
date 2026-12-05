@@ -14,7 +14,8 @@ Read the authenticated account’s username using the profile read scope.
 | | |
 | --- | --- |
 | Categories | Software development |
-| Git bundle | `7b5101988deb581953fd71f63ebc27d20a1bfade6224e3184367067ee521e2ea` in `browse-bundles/` |
+| Filters | `domain=source-control` · `vendor=sourcehut` · `ecosystem=git` · `provides=source-control` · `auth=oauth2` |
+| Git bundle | `1268bb42bef58d06eeb9308b0f1e847a49aa41f278a90ca7611502550afd85f6` in `browse-bundles/` |
 | Endpoint | `https://git.sr.ht/query` |
 | Credential | — |
 | Connection test | — |
@@ -22,8 +23,14 @@ Read the authenticated account’s username using the profile read scope.
 | Source definition | https://docs.sourcehut.org/git.sr.ht/ |
 | Upstream | — |
 | Source SHA-256 | `1d00e96d11e9cf898ee7fb82f34dd7aba0c7771330ab4c5bbc536070aaf86a52` |
-| Source license | — |
+| Source license | PolyForm-Noncommercial-1.0.0 |
 | Fetched | — |
+
+## Rights
+
+SourceHut (Git) is identified by its product name. This catalog entry is maintained by Ragentic.
+
+Copyright: Ragentic. Independently authored interface description.
 
 ## Review checklist
 

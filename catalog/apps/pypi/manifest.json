@@ -1,0 +1,165 @@
+{
+  "a2ui": {},
+  "app": "pypi",
+  "graph": {
+    "edges": [
+      {
+        "from": "pypi",
+        "kind": "EXPOSES",
+        "to": "operation:get:/pypi/{project}/json"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "pypi",
+        "kind": "application"
+      },
+      {
+        "deprecated": false,
+        "id": "operation:get:/pypi/{project}/json",
+        "kind": "operation",
+        "method": "get",
+        "name": "GetProject",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "project",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/pypi/{project}/json",
+        "pointer": "#/paths/~1pypi~1{project}~1json/get",
+        "responses": [
+          {
+            "status": "200",
+            "type": "object"
+          }
+        ],
+        "safe": true,
+        "security": [],
+        "summary": "Read a Python project’s release metadata and distribution links."
+      }
+    ]
+  },
+  "kind": "bundle",
+  "manifest": {
+    "apiVersion": "ragentic.dev/v1",
+    "kind": "ConnectorTemplate",
+    "metadata": {
+      "labels": {
+        "audience": "developer",
+        "auth": "none",
+        "capability.read": "true",
+        "category": "software-development",
+        "domain": "package-management",
+        "ecosystem": "python",
+        "kind": "application",
+        "maturity": "draft",
+        "origin": "ragentic",
+        "protocol": "openapi",
+        "provides": "package-registry",
+        "vendor": "pypi"
+      },
+      "name": "pypi"
+    },
+    "spec": {
+      "base": {
+        "endpoint": "https://pypi.org",
+        "protocol": "openapi",
+        "specification": {
+          "document": {
+            "info": {
+              "title": "PyPI",
+              "version": "1"
+            },
+            "openapi": "3.0.3",
+            "paths": {
+              "/pypi/{project}/json": {
+                "get": {
+                  "operationId": "GetProject",
+                  "parameters": [
+                    {
+                      "in": "path",
+                      "name": "project",
+                      "required": true,
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "properties": {
+                              "info": {
+                                "type": "object"
+                              },
+                              "urls": {
+                                "items": {
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        }
+                      },
+                      "description": "Successful lookup"
+                    }
+                  },
+                  "summary": "Read a Python project’s release metadata and distribution links."
+                }
+              }
+            },
+            "servers": [
+              {
+                "url": "https://pypi.org"
+              }
+            ]
+          }
+        },
+        "type": "app"
+      },
+      "category": "app",
+      "connector": {},
+      "description": "Read a Python project’s release metadata and distribution links.",
+      "status": "draft",
+      "title": "PyPI"
+    }
+  },
+  "protocol": "openapi",
+  "provenance": {
+    "normalization": "Ragentic independently authored this read-only interface from the linked documentation. The digest covers the embedded definition.",
+    "origins": [
+      {
+        "format": "documentation",
+        "url": "https://docs.pypi.org/api/json/"
+      }
+    ],
+    "sha256": "3b1ab8243b002792b68019e77d50bcdf72da2b330da33d32b8a0b40b1eee3aa8",
+    "source_id": "pypi",
+    "url": "https://docs.pypi.org/api/json/"
+  },
+  "readiness": "discovered",
+  "review_required": {
+    "authentication": true,
+    "connection_test": true,
+    "setup_guide": true
+  },
+  "rights": {
+    "brand": {
+      "attribution": "PyPI is identified by its product name. This catalog entry is maintained by Ragentic."
+    },
+    "source": {
+      "attribution": "Ragentic",
+      "copyright_notice": "Ragentic. Independently authored interface description.",
+      "spdx": "PolyForm-Noncommercial-1.0.0"
+    }
+  },
+  "setup_verification": "not_live_verified",
+  "version": "1.0.0"
+}

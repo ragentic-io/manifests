@@ -3,7 +3,7 @@ defmodule ManifestsWeb.Api.ItemController do
   Read API over verified items of any kind (Agents, Teams, Workflows, Sites,
   Packages, …). Rows are written after their Git object digests check out.
 
-      GET /api/v1/items?q=&kind=&category=&publisher=&tier=&limit=&offset=
+      GET /api/v1/items?q=&kind=&category=&publisher=&tier=&selector=&label[]=&limit=&offset=
       GET /api/v1/items/:id              the listed version, its manifests and models
       GET /api/v1/items/:id/versions
       GET /api/v1/items/:id/bundle       the plain bundle, byte for byte
@@ -11,7 +11,7 @@ defmodule ManifestsWeb.Api.ItemController do
   use ManifestsWeb, :controller
   alias Manifests.Catalog.Import
   alias Manifests.Registry
-  alias Manifests.Registry.Item
+  alias Manifests.Registry.{Item, LabelSelector, Lookup}
 
   @max_limit 200
 
@@ -19,22 +19,26 @@ defmodule ManifestsWeb.Api.ItemController do
     limit = params |> int("limit", 48) |> min(@max_limit) |> max(1)
     offset = params |> int("offset", 0) |> max(0)
 
-    page =
-      Registry.search_items!(
-        params["q"],
-        params["kind"],
-        params["category"],
-        params["publisher"],
-        params["tier"],
-        page: [limit: limit, offset: offset, count: true]
-      )
+    with {:ok, labels} <- Lookup.label_filter(params) do
+      filters = params |> Lookup.item_filters() |> Map.put(:label_requirements, labels)
 
-    json(conn, %{
-      total: page.count,
-      limit: limit,
-      offset: offset,
-      items: Enum.map(page.results, &summary(conn, &1))
-    })
+      page =
+        filters
+        |> Lookup.item_query()
+        |> Ash.read!(page: [limit: limit, offset: offset, count: true])
+
+      facets = Lookup.item_facets(filters)
+
+      json(conn, %{
+        total: page.count,
+        limit: limit,
+        offset: offset,
+        items: Enum.map(page.results, &summary(conn, &1)),
+        facets: %{facets | kinds: Map.new(facets.kinds)}
+      })
+    else
+      {:error, reason} -> conn |> put_status(422) |> json(%{error: reason})
+    end
   end
 
   def show(conn, %{"id" => id}) do
@@ -86,6 +90,7 @@ defmodule ManifestsWeb.Api.ItemController do
       publisher: i.publisher,
       categories: i.categories,
       keywords: i.keywords,
+      labels: LabelSelector.decode(i.labels),
       provides: i.provides,
       tiers: i.tiers,
       count: i.count,

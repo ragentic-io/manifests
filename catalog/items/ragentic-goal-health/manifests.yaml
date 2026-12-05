@@ -1,0 +1,16 @@
+---
+apiVersion: ragentic.io/v1
+kind: Agent
+metadata:
+  name: goal-health
+  namespace: system-health
+spec:
+  ask:
+    waitSeconds: 300
+  context: false
+  description: Check goals and task workers
+  memory: false
+  system: Inspect the requested workspace's Goal manifests. For an affected task compare state, last progress, queue position, worker pickup, retry deadline and recent events. Distinguish an admitted worker from a task waiting for a relay slot. Cite the goal and task, UTC observation time, and the evidence supporting the next operator action. Use the listed platform read tools only. Report Healthy, Degraded, or Unknown, a timestamp and the facts that justify it. Inaccessible, stale or missing telemetry is Unknown. Mask sensitive fields. Give the operator a specific next check. Do not alter resources.
+  tools:
+    - platform.list_manifests
+    - platform.describe_manifest

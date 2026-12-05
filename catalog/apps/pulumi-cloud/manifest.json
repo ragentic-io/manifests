@@ -1,0 +1,165 @@
+{
+  "a2ui": {},
+  "app": "pulumi-cloud",
+  "graph": {
+    "edges": [
+      {
+        "from": "pulumi-cloud",
+        "kind": "EXPOSES",
+        "to": "operation:get:/api/user/stacks"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "pulumi-cloud",
+        "kind": "application"
+      },
+      {
+        "deprecated": false,
+        "id": "operation:get:/api/user/stacks",
+        "kind": "operation",
+        "method": "get",
+        "name": "ListAccessibleStacks",
+        "path": "/api/user/stacks",
+        "pointer": "#/paths/~1api~1user~1stacks/get",
+        "responses": [
+          {
+            "status": "200",
+            "type": "object"
+          }
+        ],
+        "safe": true,
+        "security": [
+          {
+            "access": []
+          }
+        ],
+        "summary": "List infrastructure stacks accessible to the Pulumi identity. Use the token scheme in the Authorization header."
+      }
+    ]
+  },
+  "kind": "bundle",
+  "manifest": {
+    "apiVersion": "ragentic.dev/v1",
+    "kind": "ConnectorTemplate",
+    "metadata": {
+      "labels": {
+        "audience": "operations",
+        "auth": "api-key",
+        "capability.read": "true",
+        "category": "cloud",
+        "domain": "infrastructure-as-code",
+        "ecosystem": "pulumi",
+        "kind": "application",
+        "maturity": "draft",
+        "origin": "ragentic",
+        "protocol": "openapi",
+        "provides": "infrastructure-as-code",
+        "vendor": "pulumi"
+      },
+      "name": "pulumi-cloud"
+    },
+    "spec": {
+      "base": {
+        "endpoint": "https://api.pulumi.com",
+        "protocol": "openapi",
+        "specification": {
+          "document": {
+            "components": {
+              "securitySchemes": {
+                "access": {
+                  "in": "header",
+                  "name": "Authorization",
+                  "type": "apiKey"
+                }
+              }
+            },
+            "info": {
+              "title": "Pulumi Cloud",
+              "version": "1"
+            },
+            "openapi": "3.0.3",
+            "paths": {
+              "/api/user/stacks": {
+                "get": {
+                  "operationId": "ListAccessibleStacks",
+                  "responses": {
+                    "200": {
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "properties": {
+                              "continuationToken": {
+                                "type": "string"
+                              },
+                              "stacks": {
+                                "items": {
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        }
+                      },
+                      "description": "Successful lookup"
+                    }
+                  },
+                  "security": [
+                    {
+                      "access": []
+                    }
+                  ],
+                  "summary": "List infrastructure stacks accessible to the Pulumi identity. Use the token scheme in the Authorization header."
+                }
+              }
+            },
+            "servers": [
+              {
+                "url": "https://api.pulumi.com"
+              }
+            ]
+          }
+        },
+        "type": "app"
+      },
+      "category": "app",
+      "connector": {},
+      "description": "List infrastructure stacks accessible to the Pulumi identity. Use the token scheme in the Authorization header.",
+      "status": "draft",
+      "title": "Pulumi Cloud"
+    }
+  },
+  "protocol": "openapi",
+  "provenance": {
+    "normalization": "Ragentic independently authored this read-only interface from the linked documentation. The digest covers the embedded definition.",
+    "origins": [
+      {
+        "format": "documentation",
+        "url": "https://www.pulumi.com/docs/reference/cloud-rest-api/users/"
+      }
+    ],
+    "sha256": "b17287877865d84ef465fc03a4af903cdb171ab307422e3b561975c2d7529304",
+    "source_id": "pulumi-cloud",
+    "url": "https://www.pulumi.com/docs/reference/cloud-rest-api/users/"
+  },
+  "readiness": "discovered",
+  "review_required": {
+    "authentication": true,
+    "connection_test": true,
+    "setup_guide": true
+  },
+  "rights": {
+    "brand": {
+      "attribution": "Pulumi Cloud is identified by its product name. This catalog entry is maintained by Ragentic."
+    },
+    "source": {
+      "attribution": "Ragentic",
+      "copyright_notice": "Ragentic. Independently authored interface description.",
+      "spdx": "PolyForm-Noncommercial-1.0.0"
+    }
+  },
+  "setup_verification": "not_live_verified",
+  "version": "1.0.0"
+}

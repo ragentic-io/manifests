@@ -12,7 +12,8 @@ categories: ["productivity"]
 | | |
 | --- | --- |
 | Categories | Productivity & collaboration |
-| Git bundle | `ccbd678193e495493b1212aeb3ba32e7ae7a34d80fbf250c87a09735cef7c913` in `browse-bundles/` |
+| Filters | `domain=collaboration` · `vendor=atlassian` · `provides=tickets` · `auth=basic` |
+| Git bundle | `685e157fcc27750432566828b6849fe1f7dd399dcd63ba466e405969efdd1911` in `browse-bundles/` |
 | Endpoint | `https://your-domain.atlassian.net` |
 | Credential | — |
 | Connection test | — |
@@ -22,6 +23,10 @@ categories: ["productivity"]
 | Source SHA-256 | `aa9f61ed0219f04406ab2c73c5a07a4aa48cb30bef01c54d79cd533a740f72fe` |
 | Source license | Apache 2.0 |
 | Fetched | 2026-11-18T18:35:35.590752+00:00 |
+
+## Rights
+
+Jira Cloud is identified by its product name.
 
 ## Review checklist
 

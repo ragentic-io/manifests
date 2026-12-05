@@ -14,7 +14,8 @@ Connect Bitbucket Cloud's REST API 2.0 with an Atlassian API token. Lists your r
 | | |
 | --- | --- |
 | Categories | Software development, Productivity & collaboration |
-| Git bundle | `174d0894667e445be5d2cb110f37ef78e49148f51d5c4436467460fae02b449c` in `bundles/` |
+| Filters | `domain=source-control` · `vendor=atlassian` · `ecosystem=git` · `provides=source-control` · `auth=basic` |
+| Git bundle | `dc6822f937eabc67fa2f85a3f32dd3049576fabb6eef0217920dd6afc115adf7` in `bundles/` |
 | Endpoint | `https://api.bitbucket.org/2.0` |
 | Credential | basic |
 | Connection test | GET `https://api.bitbucket.org/2.0/user` |

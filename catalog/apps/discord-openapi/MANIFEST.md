@@ -12,7 +12,8 @@ categories: ["social-media", "communication"]
 | | |
 | --- | --- |
 | Categories | Social media, Communication |
-| Git bundle | `5e77fd350a336abfd16cc133c779d40c52c162f3bfdcf0cd2b7348c30d921f5a` in `bundles/` |
+| Filters | `domain=collaboration` · `vendor=discord` · `provides=chat` · `auth=api-key` |
+| Git bundle | `dacf6664f2226167a0793625c0d5f92b232fcccffb7367a5da4474d27541d074` in `bundles/` |
 | Endpoint | `https://discord.com/api/v10` |
 | Credential | api_key_header (`Authorization` 'Bot') |
 | Connection test | GET `https://discord.com/api/v10/users/@me` |

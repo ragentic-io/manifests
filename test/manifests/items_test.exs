@@ -97,6 +97,113 @@ defmodule Manifests.ItemsTest do
       assert Enum.join(Validate.check(payload(), app_ids: ["designer"]), "\n") =~
                "already an application's"
     end
+
+    test "item labels use a flat string map" do
+      source = put_in(payload(), ["item", "labels"], %{"ragentic.io/domain" => "system-health"})
+      assert Validate.check(source) == []
+
+      invalid = put_in(source, ["item", "labels", "kind"], ["agent"])
+
+      assert "item.labels must be a flat map of up to 32 Kubernetes labels" in Validate.check(
+               invalid
+             )
+
+      overflow = Map.new(1..33, &{"label-#{&1}", "valid"})
+      invalid = put_in(source, ["item", "labels"], overflow)
+
+      assert "item.labels must be a flat map of up to 32 Kubernetes labels" in Validate.check(
+               invalid
+             )
+    end
+
+    test "provider templates accept only reviewed standalone provider definitions" do
+      c = Catalog.new(Path.expand("../../catalog", __DIR__))
+
+      for id <- ~w(openai-direct opencode-zen opencode-relay) do
+        template = Items.load(c, id)
+        assert Validate.check(template) == []
+
+        [provider] = template["manifests"]
+        assert provider["metadata"] == %{"name" => id}
+
+        for field <- ~w(credential headers command sandbox) do
+          modified = put_in(provider, ["spec", field], "unreviewed")
+
+          assert Enum.any?(
+                   Validate.check(%{template | "manifests" => [modified]}),
+                   &String.contains?(&1, "ModelProvider spec")
+                 )
+        end
+
+        bundled = put_in(payload(), ["manifests"], [hd(payload()["manifests"]), provider])
+
+        assert Enum.any?(
+                 Validate.check(bundled),
+                 &String.contains?(&1, "standalone ModelProvider item")
+               )
+      end
+
+      template = Items.load(c, "openai-direct")
+      [provider] = template["manifests"]
+
+      package = %{
+        "kind" => "Package",
+        "metadata" => %{"name" => "embedded-provider"},
+        "spec" => %{"manifests" => [provider]}
+      }
+
+      embedded =
+        template
+        |> put_in(["item", "kind"], "Package")
+        |> put_in(["manifests"], [package])
+
+      assert Enum.any?(
+               Validate.check(embedded),
+               &String.contains?(&1, "standalone ModelProvider item")
+             )
+    end
+
+    test "direct provider bases are canonical public HTTPS URLs" do
+      template = Items.load(Catalog.new(Path.expand("../../catalog", __DIR__)), "openai-direct")
+      [provider] = template["manifests"]
+
+      for endpoint <- [
+            "http://api.openai.com/v1",
+            "https://api.openai.com/v1/",
+            "https://api.openai.com:443/v1",
+            "https://api.openai.com./v1",
+            "https://Api.openai.com/v1",
+            "https://api.openai.com/v1?version=2",
+            "https://api.openai.com/v1#section",
+            "https://user@api.openai.com/v1",
+            "https://api.openai.com//v1",
+            "https://api.openai.com/root/./v1",
+            "https://api.openai.com/root/../v1",
+            "https://api.openai.com/root/%2e%2e/v1",
+            "https://localhost/v1",
+            "https://provider.localhost/v1",
+            "https://provider.internal/v1",
+            "https://other.example/v1",
+            "https://127.0.0.1/v1",
+            "https://10.0.0.10/v1",
+            "https://[::1]/v1"
+          ] do
+        modified = put_in(provider, ["spec", "baseUrl"], endpoint)
+
+        assert Enum.any?(
+                 Validate.check(%{template | "manifests" => [modified]}),
+                 &String.contains?(&1, "ModelProvider spec")
+               ),
+               "#{endpoint} should be rejected"
+      end
+
+      modified = put_in(provider, ["spec", "default"], "../model")
+
+      assert Enum.any?(
+               Validate.check(%{template | "manifests" => [modified]}),
+               &String.contains?(&1, "ModelProvider spec")
+             )
+    end
   end
 
   describe "build" do
@@ -129,6 +236,40 @@ defmodule Manifests.ItemsTest do
       assert :ok = Build.run(c)
       assert File.read!(Catalog.path(c, "items-index.json")) == index_bytes
       assert File.read!(Items.bundle_path(c, entry["digest"])) == bytes
+    end
+
+    test "publishes an additional public provider as an ordinary Git item", %{c: c} do
+      doc = %{
+        "apiVersion" => "ragentic.io/v1",
+        "kind" => "ModelProvider",
+        "metadata" => %{"name" => "groq-direct"},
+        "spec" => %{
+          "api" => "openai",
+          "baseUrl" => "https://api.groq.com/openai/v1",
+          "default" => "llama-3.3-70b-versatile"
+        }
+      }
+
+      template =
+        payload(%{
+          "id" => "groq-direct",
+          "version" => "1.0.0",
+          "item" => %{
+            "title" => "Groq API",
+            "kind" => "ModelProvider",
+            "description" => "A direct Groq API provider.",
+            "categories" => ["ai"],
+            "publisher" => "ragentic"
+          },
+          "manifests" => [doc],
+          "models" => %{}
+        })
+
+      Items.write!(c, template)
+      assert :ok = Build.run(c)
+      entry = Enum.find(Items.read_index(c)["entries"], &(&1["id"] == "groq-direct"))
+      assert entry["kind"] == "ModelProvider"
+      assert %{"manifests" => [^doc]} = Items.bundle_payload(c, entry["digest"])
     end
   end
 
@@ -176,16 +317,21 @@ defmodule Manifests.ItemsTest do
       assert %{"agents" => plan.agents, "teams" => plan.teams} == expected
     end
 
-    test "one Agent item per role and one Team item per division, tiers from the reviewed config" do
+    test "imports only selected roles and constructs a team from those roles" do
       cfg = AgencyAgents.config(Catalog.new(Path.expand("../../catalog", __DIR__)))
+
+      cfg =
+        put_in(cfg, ["roles"], %{
+          "engineering/engineering-frontend-developer.md" => %{"role" => "developer"},
+          "engineering/engineering-software-architect.md" => %{"role" => "architect"}
+        })
+
       examples = Importer.model_examples(Catalog.new(Path.expand("../../catalog", __DIR__)))
       items = AgencyAgents.payloads(fixture_files(), cfg, examples, String.duplicate("a", 40))
 
       assert Enum.map(items, & &1["id"]) == [
-               "agency-design-ui-designer",
                "agency-engineering-frontend-developer",
                "agency-engineering-software-architect",
-               "agency-team-design",
                "agency-team-engineering"
              ]
 
@@ -196,25 +342,47 @@ defmodule Manifests.ItemsTest do
                  "engineering-software-architect"
                ]
 
-      assert %{"tier" => "medium", "vision" => true} =
-               by_id["agency-design-ui-designer"]["models"]["design-ui-designer"]
+      frontend = by_id["agency-engineering-frontend-developer"]
+      assert frontend["item"]["labels"]["role"] == "developer"
+      assert [%{"spec" => spec}] = frontend["manifests"]
+      assert spec["tools"] == ["platform.code_context"]
+      refute spec["system"] =~ "on team engineering"
 
-      assert get_in(by_id["agency-engineering-frontend-developer"], [
-               "manifests",
-               Access.at(0),
-               "spec",
-               "tools"
-             ]) == ["graph", "context"]
-
-      team = by_id["agency-team-design"]
+      team = by_id["agency-team-engineering"]
       assert team["item"]["kind"] == "Team"
-      assert Enum.map(team["manifests"], & &1["kind"]) == ["Agent", "Agent", "Team"]
+      assert [lead, developer, %{"kind" => "Team"} = doc] = team["manifests"]
+      assert doc["spec"]["lead"] == lead["metadata"]["name"]
+      assert doc["spec"]["members"] == [developer["metadata"]["name"]]
       assert team["rights"]["license"] == "MIT"
+      assert team["rights"]["notice"] =~ "Copyright (c) 2025 AgentLand Contributors"
       assert Enum.all?(items, &(Validate.check(Map.put(&1, "version", "1.0.0")) == []))
+
+      assert_raise RuntimeError, ~r/selected role.*engineering-frontend-developer/, fn ->
+        files = Enum.reject(fixture_files(), fn {path, _} -> path =~ "frontend-developer" end)
+        AgencyAgents.payloads(files, cfg, examples, String.duplicate("a", 40))
+      end
     end
   end
 
   describe "ragentic examples" do
+    test "health checks are available as standalone agents and match their team members" do
+      c = Catalog.new(Path.expand("../../catalog", __DIR__))
+      team = Items.load(c, "ragentic-system-health")
+      assert Validate.check(team) == []
+      agents = Items.agents(team["manifests"])
+      assert length(agents) == 4
+
+      for agent <- agents do
+        name = agent["metadata"]["name"]
+        standalone = Items.load(c, "ragentic-#{name}")
+        assert standalone["manifests"] == [agent]
+        assert standalone["provenance"] == team["provenance"]
+        assert standalone["models"] == Map.take(team["models"], [name])
+        assert standalone["item"]["labels"]["role"] == name
+        assert Validate.check(standalone) == []
+      end
+    end
+
     test "drops the example's model, strips listed kinds and refuses unlisted forbidden ones" do
       yaml = """
       kind: ModelProvider

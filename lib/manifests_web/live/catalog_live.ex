@@ -22,7 +22,7 @@ defmodule ManifestsWeb.CatalogLive do
     page =
       params
       |> Map.get("page", "1")
-      |> Integer.parse()
+      |> then(&if(is_binary(&1), do: Integer.parse(&1), else: :error))
       |> case(
         do: (
           {n, _} when n > 0 -> n
@@ -30,10 +30,21 @@ defmodule ManifestsWeb.CatalogLive do
         )
       )
 
-    results =
-      Registry.search_manifests!(filters,
-        page: [limit: @per_page, offset: (page - 1) * @per_page, count: true]
-      )
+    {results, total, facets, label_error} =
+      case Lookup.label_filter(params) do
+        {:ok, labels} ->
+          filters = Map.put(filters, :label_requirements, labels)
+
+          result =
+            Registry.search_manifests!(filters,
+              page: [limit: @per_page, offset: (page - 1) * @per_page, count: true]
+            )
+
+          {result.results, result.count, order(Lookup.facets(filters)), nil}
+
+        {:error, reason} ->
+          {[], 0, [], reason}
+      end
 
     {:noreply,
      socket
@@ -41,10 +52,12 @@ defmodule ManifestsWeb.CatalogLive do
        page_title: title(filters),
        filters: filters,
        page: page,
-       pages: max(1, ceil(results.count / @per_page)),
-       total: results.count,
-       results: results.results,
-       facets: order(Lookup.facets(filters))
+       pages: max(1, ceil(total / @per_page)),
+       total: total,
+       results: results,
+       facets: facets,
+       label_error: label_error,
+       label_form: to_form(%{"selector" => filters.selector})
      )}
   end
 
@@ -52,6 +65,11 @@ defmodule ManifestsWeb.CatalogLive do
   def handle_event("search", %{"q" => q}, socket) do
     {:noreply,
      push_patch(socket, to: catalog_path(%{socket.assigns.filters | q: q}), replace: true)}
+  end
+
+  def handle_event("label-selector", %{"selector" => selector}, socket) do
+    {:noreply,
+     push_patch(socket, to: catalog_path(%{socket.assigns.filters | selector: selector}))}
   end
 
   def handle_event("sort", %{"sort" => sort}, socket) do
@@ -72,12 +90,14 @@ defmodule ManifestsWeb.CatalogLive do
       [
         q: filters[:q],
         labels: Enum.join(filters[:labels] || [], ","),
+        label: filters[:field_labels],
+        selector: filters[:selector],
         protocol: filters[:protocol],
         catalog: filters[:catalog],
         sort: filters[:sort],
         page: if(page > 1, do: page)
       ]
-      |> Enum.reject(fn {_, v} -> v in [nil, ""] end)
+      |> Enum.reject(fn {_, v} -> v in [nil, "", []] end)
 
     ~p"/?#{query}"
   end
@@ -165,6 +185,28 @@ defmodule ManifestsWeb.CatalogLive do
           </label>
         </form>
       </:search>
+
+      <.form
+        for={@label_form}
+        id="catalog-label-selector"
+        phx-submit="label-selector"
+        class="mb-4 flex items-end gap-2"
+      >
+        <.input
+          field={@label_form[:selector]}
+          type="text"
+          label="Label selector"
+          placeholder="category=finance,auth=bearer"
+          maxlength="1024"
+        />
+        <.button>Filter</.button>
+        <.link
+          :if={@filters.selector || @filters.field_labels != []}
+          patch={catalog_path(%{@filters | selector: nil, field_labels: []})}
+          class="px-2 py-2 text-sm underline"
+        >Clear selector</.link>
+      </.form>
+      <p :if={@label_error} role="alert" class="mb-4 text-error">{@label_error}</p>
 
       <div class="grid gap-6 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-8">
         <details id="filters" class="group/filters min-w-0 lg:hidden">

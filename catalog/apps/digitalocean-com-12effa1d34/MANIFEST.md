@@ -14,7 +14,8 @@ Independent connector for the DigitalOcean API. Not affiliated with or endorsed 
 | | |
 | --- | --- |
 | Categories | Cloud & infrastructure |
-| Git bundle | `c262f3ddcd9cc4a6b6d9d6198603a0dc38720c9c6f86b43a9b5749da73ce3368` in `bundles/` |
+| Filters | `domain=cloud-infrastructure` · `vendor=digitalocean` · `provides=cloud-infra` · `auth=bearer` |
+| Git bundle | `3a37ccff2eaa0be3aeb7bac2a0a44d4888b023923930de8149ecae6ea3842323` in `bundles/` |
 | Endpoint | `https://api.digitalocean.com` |
 | Credential | static_bearer |
 | Connection test | GET `https://api.digitalocean.com/v2/account` |

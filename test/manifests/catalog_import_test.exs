@@ -119,6 +119,52 @@ defmodule Manifests.CatalogImportTest do
     assert {:ok, _, %{version: "1.1.0"}} = Lookup.resolve("pay", "latest")
   end
 
+  test "refreshing a Git commit removes retired applications and items from lists and facets", %{
+    tmp_dir: tmp
+  } do
+    repo = Path.join(tmp, "repo")
+    File.mkdir_p!(repo)
+    {_, 0} = System.cmd("git", ["-C", repo, "init", "-q"])
+
+    keep = %{id: "pay", version: "1.0.0", labels: %{"vendor" => "stripe"}}
+    retired = %{id: "old", version: "1.0.0", labels: %{"vendor" => "retired"}}
+    kept_item = %{id: "engineering", version: "1.0.0", labels: %{"domain" => "engineering"}}
+    retired_item = %{id: "old-agent", version: "1.0.0", labels: %{"domain" => "retired"}}
+
+    catalog(repo, "catalog", [keep, retired])
+    |> CatalogFixture.write_items!([kept_item, retired_item])
+
+    first = commit!(repo)
+    assert {:ok, _} = Catalog.import_git(repo, first, "catalog", sequence: 1)
+    assert ids(%{labels: ["vendor:retired"]}) == ["old"]
+    assert {"vendor:retired", 1} in Lookup.facets(%{})["vendor"]
+    assert Lookup.item_facets(%{}).labels["domain"] == %{"engineering" => 1, "retired" => 1}
+
+    catalog(repo, "catalog", [keep])
+    |> CatalogFixture.write_items!([kept_item])
+
+    second = commit!(repo)
+    assert {:ok, _} = Catalog.import_git(repo, second, "catalog", sequence: 2)
+    assert {:ok, _} = Catalog.import_git(repo, first, "catalog", sequence: 1)
+
+    assert ids(%{}) == ["pay"]
+    assert ids(%{labels: ["vendor:retired"]}) == []
+    assert Lookup.facets(%{})["vendor"] == [{"vendor:stripe", 1}]
+
+    assert [%{item_id: "engineering"}] = %{} |> Lookup.item_query() |> Ash.read!(page: false)
+
+    assert [] =
+             %{label_requirements: [{:in, "domain", ["retired"]}]}
+             |> Lookup.item_query()
+             |> Ash.read!(page: false)
+
+    assert Lookup.item_facets(%{}).labels["domain"] == %{"engineering" => 1}
+    assert {:error, :retired} = Lookup.resolve("old", "latest")
+    assert {:ok, _, %{commit: ^first, digest: digest}} = Lookup.resolve("old", "1.0.0")
+    assert {:ok, _, %{digest: ^digest}} = Lookup.resolve("old", "sha256:" <> digest)
+    assert [%{listed: false, commit: ^first}] = Registry.item_versions!("old-agent")
+  end
+
   defp commit!(repo) do
     {_, 0} = System.cmd("git", ["-C", repo, "add", "catalog"])
 

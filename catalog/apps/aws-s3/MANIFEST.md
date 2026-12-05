@@ -14,7 +14,8 @@ List the authenticated account’s S3 buckets. Requests use AWS Signature Versio
 | | |
 | --- | --- |
 | Categories | Cloud & infrastructure |
-| Git bundle | `49bd1b23af4e924da66bbf1de8107ad0b19ad94d144582c81d3a641d815b3e79` in `browse-bundles/` |
+| Filters | `domain=cloud-infrastructure` · `vendor=amazon` · `provides=object-storage` · `auth=aws-sigv4` |
+| Git bundle | `7b536d2656a46edd7d628df65a9503ba6582ea2fe4ce9d6fe3b82b463ec7e026` in `browse-bundles/` |
 | Endpoint | `https://s3.amazonaws.com` |
 | Credential | — |
 | Connection test | — |
@@ -22,8 +23,14 @@ List the authenticated account’s S3 buckets. Requests use AWS Signature Versio
 | Source definition | https://docs.aws.amazon.com/AmazonS3/latest/API/API_ListBuckets.html |
 | Upstream | — |
 | Source SHA-256 | `deb2cfca16215e6aba065b6972f082e31528dba5707e7ce7f0290218fa6aed44` |
-| Source license | — |
+| Source license | PolyForm-Noncommercial-1.0.0 |
 | Fetched | — |
+
+## Rights
+
+Amazon Web Services (S3) is identified by its product name. This catalog entry is maintained by Ragentic.
+
+Copyright: Ragentic. Independently authored interface description.
 
 ## Review checklist
 

@@ -1,0 +1,170 @@
+{
+  "a2ui": {},
+  "app": "osv",
+  "graph": {
+    "edges": [
+      {
+        "from": "osv",
+        "kind": "EXPOSES",
+        "to": "operation:get:/v1/vulns/{id}"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "osv",
+        "kind": "application"
+      },
+      {
+        "deprecated": false,
+        "id": "operation:get:/v1/vulns/{id}",
+        "kind": "operation",
+        "method": "get",
+        "name": "GetAdvisory",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/v1/vulns/{id}",
+        "pointer": "#/paths/~1v1~1vulns~1{id}/get",
+        "responses": [
+          {
+            "status": "200",
+            "type": "object"
+          }
+        ],
+        "safe": true,
+        "security": [],
+        "summary": "Look up a published dependency advisory by ID to review affected package versions and remediation references."
+      }
+    ]
+  },
+  "kind": "bundle",
+  "manifest": {
+    "apiVersion": "ragentic.dev/v1",
+    "kind": "ConnectorTemplate",
+    "metadata": {
+      "labels": {
+        "audience": "developer",
+        "auth": "none",
+        "capability.read": "true",
+        "category": "security",
+        "domain": "supply-chain",
+        "kind": "application",
+        "maturity": "draft",
+        "origin": "ragentic",
+        "protocol": "openapi",
+        "provides": "dependency-advisories",
+        "vendor": "osv"
+      },
+      "name": "osv"
+    },
+    "spec": {
+      "base": {
+        "endpoint": "https://api.osv.dev",
+        "protocol": "openapi",
+        "specification": {
+          "document": {
+            "info": {
+              "title": "OSV.dev",
+              "version": "1"
+            },
+            "openapi": "3.0.3",
+            "paths": {
+              "/v1/vulns/{id}": {
+                "get": {
+                  "operationId": "GetAdvisory",
+                  "parameters": [
+                    {
+                      "in": "path",
+                      "name": "id",
+                      "required": true,
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "properties": {
+                              "affected": {
+                                "items": {
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              },
+                              "id": {
+                                "type": "string"
+                              },
+                              "references": {
+                                "items": {
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        }
+                      },
+                      "description": "Successful lookup"
+                    }
+                  },
+                  "summary": "Look up a published dependency advisory by ID to review affected package versions and remediation references."
+                }
+              }
+            },
+            "servers": [
+              {
+                "url": "https://api.osv.dev"
+              }
+            ]
+          }
+        },
+        "type": "app"
+      },
+      "category": "app",
+      "connector": {},
+      "description": "Look up a published dependency advisory by ID to review affected package versions and remediation references.",
+      "status": "draft",
+      "title": "OSV.dev"
+    }
+  },
+  "protocol": "openapi",
+  "provenance": {
+    "normalization": "Ragentic independently authored this read-only interface from the linked documentation. The digest covers the embedded definition.",
+    "origins": [
+      {
+        "format": "documentation",
+        "url": "https://google.github.io/osv.dev/get-v1-vulns/"
+      }
+    ],
+    "sha256": "4348ef3500beee2e0839ae2890c22dbafbf631cc102c0109ad635e4cce9212d4",
+    "source_id": "osv",
+    "url": "https://google.github.io/osv.dev/get-v1-vulns/"
+  },
+  "readiness": "discovered",
+  "review_required": {
+    "authentication": true,
+    "connection_test": true,
+    "setup_guide": true
+  },
+  "rights": {
+    "brand": {
+      "attribution": "OSV.dev is identified by its product name. This catalog entry is maintained by Ragentic."
+    },
+    "source": {
+      "attribution": "Ragentic",
+      "copyright_notice": "Ragentic. Independently authored interface description.",
+      "spdx": "PolyForm-Noncommercial-1.0.0"
+    }
+  },
+  "setup_verification": "not_live_verified",
+  "version": "1.0.0"
+}

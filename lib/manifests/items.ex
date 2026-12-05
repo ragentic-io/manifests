@@ -7,7 +7,7 @@ defmodule Manifests.Items do
   Sources live in `catalog/items/<id>/`:
 
     * `item.json` — everything but the manifests: `id`, `version`, `item`
-      (kind, title, description, categories, keywords, publisher, provides,
+      (kind, title, description, categories, labels, keywords, publisher, provides,
       requires, params), `models` (one suggested model per Agent), `provenance`
       and `rights`;
     * `manifests.yaml` — the manifests, as multi-document YAML;
@@ -18,6 +18,7 @@ defmodule Manifests.Items do
   """
 
   alias Manifests.CatalogTools.{Catalog, Json}
+  alias Manifests.Registry.LabelSelector
 
   @index "items-index.json"
   @bundles "item-bundles"
@@ -128,6 +129,7 @@ defmodule Manifests.Items do
       "publisher" => item["publisher"],
       "categories" => item["categories"] || [],
       "keywords" => item["keywords"] || [],
+      "labels" => item["labels"],
       "provides" => item["provides"] || [],
       "tiers" => tiers,
       "count" => length(payload["manifests"] || []),
@@ -203,12 +205,14 @@ defmodule Manifests.Items do
 
     provenance = payload["provenance"] || %{}
     rights = payload["rights"] || %{}
+    commit = if provenance["commit"], do: " at `#{provenance["commit"]}`", else: ""
 
     """
     ---
     title: #{JSON.encode!(item["title"])}
     kind: #{JSON.encode!(item["kind"])}
     categories: #{JSON.encode!(item["categories"] || [])}
+    labels: #{JSON.encode!(LabelSelector.sanitize(item["labels"]))}
     ---
     # #{item["title"]}
 
@@ -222,7 +226,7 @@ defmodule Manifests.Items do
     #{agents}
     ## Source
 
-    #{provenance["repository"]} `#{provenance["path"]}` at `#{provenance["commit"]}`. Licence: #{rights["license"]}#{if rights["attribution"], do: " (" <> rights["attribution"] <> ")", else: ""}.
+    #{provenance["repository"]} `#{provenance["path"]}`#{commit}. Licence: #{rights["license"]}#{if rights["attribution"], do: " (" <> rights["attribution"] <> ")", else: ""}.
 
     _Generated from item.json and manifests.yaml; do not edit._
     """

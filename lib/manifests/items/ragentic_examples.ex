@@ -1,15 +1,16 @@
 defmodule Manifests.Items.RagenticExamples do
   @moduledoc """
-  ragentic's own examples (`examples/*.yaml` in ragentic-io/ragentic) as items,
+  Ragentic's reviewed system-health example as individual Agents and a Team,
   read at a pinned ragentic commit (docs/registry.md, 3.2). The examples stay
   authored in ragentic, where their tests and docs live; this importer makes
   the items, configured by the reviewed `catalog/sources/ragentic-examples/items.json`.
 
   On import:
 
-    * an Agent's `spec.model` and `spec.fallback` are dropped (the example's
-      provider is DJ's, not the reader's): `models` carries the suggested tier;
+    * an Agent's `spec.model` and `spec.fallback` are dropped so the installer
+      can use its own provider. `models` carries the suggested tier;
     * a Team's `spec.spawn.model` is dropped for the same reason;
+    * an entry's `only` selects one or more named manifest documents;
     * kinds listed in an entry's `strip` are removed (credentials, model
       providers, chat bots wired to one machine); a file that still holds a
       kind no item may ship is refused;
@@ -24,45 +25,28 @@ defmodule Manifests.Items.RagenticExamples do
   def config_path(c), do: Catalog.path(c, "sources/ragentic-examples/items.json")
   def config(c), do: Importer.read_json!(config_path(c))
 
-  @doc "Import from a ragentic checkout (`:from`, required), at `:commit` when given."
+  @doc "Read the pinned commit from a Ragentic checkout (`:from`, required)."
   def run(c, opts) do
     from = Keyword.fetch!(opts, :from)
     cfg = config(c)
-    commit = opts[:commit] || Importer.git_commit(from) || cfg["commit"]
-    read = reader(from, opts[:commit])
+    commit = Importer.pinned_commit!(opts[:commit] || cfg["commit"])
     examples = Importer.model_examples(c)
 
-    {payloads, skipped} =
-      Enum.reduce(cfg["items"], {[], []}, fn entry, {ok, skipped} ->
-        case read.(entry["path"]) do
-          {:ok, bytes} -> {[payload(entry, bytes, cfg, examples, commit) | ok], skipped}
-          :error -> {ok, [entry["path"] | skipped]}
-        end
-      end)
+    files =
+      cfg["items"]
+      |> Enum.map(& &1["path"])
+      |> Enum.uniq()
+      |> Map.new(&{&1, Importer.git_file!(from, commit, &1)})
+
+    payloads =
+      for entry <- cfg["items"],
+          do: payload(entry, Map.fetch!(files, entry["path"]), cfg, examples, commit)
 
     ids = MapSet.new(cfg["items"], & &1["id"])
 
     c
-    |> Importer.write_all(Enum.reverse(payloads), &MapSet.member?(ids, &1))
-    |> Map.merge(%{commit: commit, skipped: Enum.reverse(skipped)})
-  end
-
-  defp reader(from, nil) do
-    fn path ->
-      case File.read(Path.join(from, path)) do
-        {:ok, bytes} -> {:ok, bytes}
-        _ -> :error
-      end
-    end
-  end
-
-  defp reader(from, commit) do
-    fn path ->
-      case System.cmd("git", ["-C", from, "show", "#{commit}:#{path}"], stderr_to_stdout: true) do
-        {bytes, 0} -> {:ok, bytes}
-        _ -> :error
-      end
-    end
+    |> Importer.write_all(payloads, &MapSet.member?(ids, &1))
+    |> Map.put(:commit, commit)
   end
 
   @doc "One item from an example file's bytes, without its version."
@@ -73,7 +57,13 @@ defmodule Manifests.Items.RagenticExamples do
       end)
 
     strip = entry["strip"] || []
-    docs = text |> Items.parse_yaml!() |> Enum.map(&clean(&1, strip)) |> Enum.reject(&is_nil/1)
+
+    docs =
+      text
+      |> Items.parse_yaml!()
+      |> select_docs(entry["only"])
+      |> Enum.map(&clean(&1, strip))
+      |> Enum.reject(&is_nil/1)
 
     forbidden =
       for d <- docs ++ Enum.flat_map(docs, &inner/1),
@@ -115,6 +105,7 @@ defmodule Manifests.Items.RagenticExamples do
         },
         "params" => params(entry, docs)
       }
+      |> Map.merge(Map.take(entry, ["labels"]))
 
     %{
       "kind" => "item",
@@ -128,8 +119,19 @@ defmodule Manifests.Items.RagenticExamples do
         "commit" => commit,
         "sha256" => Importer.sha256(bytes)
       },
-      "rights" => %{"license" => cfg["license"], "attribution" => "ragentic"}
+      "rights" =>
+        Map.merge(
+          %{"license" => cfg["license"], "attribution" => "Ragentic"},
+          cfg["rights"] || %{}
+        )
     }
+  end
+
+  defp select_docs(docs, nil), do: docs
+
+  defp select_docs(docs, names) do
+    by_name = Map.new(docs, &{get_in(&1, ["metadata", "name"]), &1})
+    Enum.map(names, &Map.fetch!(by_name, &1))
   end
 
   defp inner(%{"kind" => "Package", "spec" => %{"manifests" => m}}) when is_list(m), do: m

@@ -12,7 +12,8 @@ categories: ["finance"]
 | | |
 | --- | --- |
 | Categories | Finance & payments |
-| Git bundle | `b528b64cdff0532ba617cbef0c5461cf82c3c90c5a10c25d5bf5f5f95cdb42bb` in `bundles/` |
+| Filters | `domain=payments` · `vendor=stripe` · `provides=payments` · `auth=bearer` |
+| Git bundle | `14e18fcadc3c225bac82c3f655bcedd3b8de81de1a3daf654bfeb4e5e41bf609` in `bundles/` |
 | Endpoint | `https://api.stripe.com` |
 | Credential | static_bearer |
 | Connection test | GET `https://api.stripe.com/v1/account` |

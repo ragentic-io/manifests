@@ -6,15 +6,15 @@ defmodule Mix.Tasks.Catalog.Import do
 
       mix catalog.import [--root DIR]
 
-  With a source, import items of any kind instead (docs/registry.md in ragentic, 3):
+  With a source, refresh the reviewed items listed under `catalog/sources/`:
 
       mix catalog.import agency-agents [--from DIR] [--commit SHA]
       mix catalog.import ragentic-examples --from DIR [--commit SHA]
 
-  `agency-agents` reads a checkout of msitarzewski/agency-agents (`--from`) or
-  downloads the commit pinned in `catalog/sources/agency-agents/tiers.json`;
-  `ragentic-examples` reads a ragentic checkout, at `--commit` when given.
-  Both write `catalog/items/<id>/`, bumping versions by what changed.
+  `agency-agents` downloads the pinned upstream commit or reads it from a
+  checkout (`--from`). `ragentic-examples` reads a pinned commit from a Ragentic
+  checkout. Use `--commit` with a full SHA to review a different revision.
+  Both write `catalog/items/<id>/` and bump versions based on what changed.
   """
   use Mix.Task
 
@@ -48,7 +48,6 @@ defmodule Mix.Tasks.Catalog.Import do
       )
 
       Enum.each(r.removed, &IO.puts("  removed #{&1}"))
-      Enum.each(Map.get(r, :skipped, []), &IO.puts("  skipped #{&1}: not in the checkout"))
       :ok
     end)
   end

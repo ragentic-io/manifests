@@ -1,33 +1,30 @@
 # Ragentic manifests
 
-A Git-backed catalog of 50 developer platforms and a four-agent team for checking Ragentic system health. It covers source control, cloud infrastructure, hosting, payments, data and developer tools. The Phoenix registry serves a searchable directory and version history. [Browse the catalog](https://manifests.ragentic.io/) · [Platform inventory](catalog/curated-platforms.json) · [System health team](catalog/items/ragentic-system-health/ITEM.md)
+A Git-backed catalog of developer platforms, model providers, individual agents and teams. Find source control, cloud infrastructure, hosting, payments, package registries, CI and coding tools. Install an Agency Agents software team or use Ragentic’s health agents to inspect goals, providers and workflows. [Catalog directory](catalog/CATALOG.md) · [Public registry](https://manifests.ragentic.io/)
 
 ## Use the catalog
 
-In Ragentic, open **Manifest registries** at `/catalog/registries` and add a **Git repository** source.
+In Ragentic, open **Manifest registries** at `/catalog/registries` and add a **Git repository**. Set the repository to `https://github.com/ragentic-io/manifests`, the prefix to `catalog`, and the commit to the full 40-character SHA you reviewed. Ragentic checks each object’s SHA-256 against the index at that commit.
 
-| Setting | Value |
+| Find | Label selector |
 | --- | --- |
-| Repository | `https://github.com/ragentic-io/manifests` |
-| Commit | Full 40-character SHA of the revision you reviewed |
-| Prefix | `catalog` |
+| Git forges and review tools | `domain=source-control` |
+| Python package registries | `domain=package-management,ecosystem=python` |
+| OpenAI-compatible model providers | `kind=model-provider,protocol=openai` |
+| Individual Ragentic health agents | `kind=agent,domain=system-health` |
+| The Agency Agents software team | `kind=team,origin=agency-agents` |
 
-Ragentic reads the indexes and objects from that commit and checks each object's SHA-256 against the index. It can also read a repository through an operator-configured local Git mirror.
-
-Choose **Set up connection** for a published application and enter credentials in your Ragentic instance. Draft entries offer definition preview. The catalog contains 11 published applications and 39 drafts. [Application directory](catalog/CATALOG.md)
+Published applications offer connection setup. Drafts offer a definition preview. For an installable item, review its manifests, model choices and plan before applying. An organization admin can install a provider template and bind a credential locally or connect an OpenCode relay. [Platform inventory](catalog/curated-platforms.json) · [Item inventory](catalog/curated-items.json) · [Provider setup and agent sources](catalog/sources/README.md)
 
 ## Contribute
 
-Install Git, Elixir 1.20.4, Erlang/OTP 29.1.2, Make and a C compiler. Edit an application under `catalog/apps/` or an item under `catalog/items/`. Include the upstream definition's provenance and redistribution rights. For OpenAPI changes, regenerate the operation graph with `mix catalog.graph <id>`.
+Install Git, Elixir 1.20.4, Erlang/OTP 29.1.2, Python 3, Make and a C compiler. Add the reviewed source, provenance, rights and labels under `catalog/apps/` or `catalog/items/` and update its inventory. Run the checks and commit source and generated files together. [Contributor guide](catalog/README.md) · [Operator runbook](deploy/README.md)
 
 ```sh
 mix deps.get
 mix catalog.build
-mix catalog.build --check
-mix catalog.validate
+python3 scripts/check-curation.py
 mix precommit
 ```
 
-Commit the source and generated files together. The contributor guide covers new drafts, connection probes, model selection and promotion. The operator runbook covers importing and deploying a reviewed revision. [Catalog guide](catalog/README.md) · [Operator runbook](deploy/README.md)
-
-The registry code uses PolyForm Noncommercial 1.0.0. Each upstream definition retains its own rights and notices. [License](LICENSE)
+Ragentic’s code uses PolyForm Noncommercial 1.0.0. Upstream definitions retain their own licenses and notices. [License](LICENSE)

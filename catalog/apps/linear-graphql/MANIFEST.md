@@ -14,7 +14,8 @@ Independent connection to Linear. Not affiliated with or endorsed by Linear.
 | | |
 | --- | --- |
 | Categories | Productivity & collaboration, Software development |
-| Git bundle | `3787ab1debdfa6c6728cfdd481525bb1372b236e35126c49e10109a18860d254` in `bundles/` |
+| Filters | `domain=collaboration` · `vendor=linear` · `provides=tickets` · `auth=api-key` |
+| Git bundle | `d833100c49d464a0f2c39a4994653b3dc3f6f0a221bacfc05bccde6842a02cb5` in `bundles/` |
 | Endpoint | `https://api.linear.app/graphql` |
 | Credential | api_key_header (`Authorization`) |
 | Connection test | `https://api.linear.app/graphql` |

@@ -14,7 +14,8 @@ List projects visible on a self-hosted P4 Code Review server. Supply your own HT
 | | |
 | --- | --- |
 | Categories | Software development |
-| Git bundle | `0858423d9f15afdb358c8b5bae92edc69a940cfc3483c7b62825f32e9bfccc39` in `browse-bundles/` |
+| Filters | `domain=source-control` · `vendor=perforce` · `ecosystem=perforce` · `provides=source-control` · `auth=basic` |
+| Git bundle | `e1ebc38831f79936dce3ce040b0d828a5fcb1314c5d24b888c409d25c360eb03` in `browse-bundles/` |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |
@@ -22,8 +23,14 @@ List projects visible on a self-hosted P4 Code Review server. Supply your own HT
 | Source definition | https://help.perforce.com/helix-core/helix-swarm/swarm/2025.5/Content/Swarm/swarm-api-endpoint-projects.html |
 | Upstream | — |
 | Source SHA-256 | `b33ad22515c74911a4f266a34bf655116f41b0bacea90bf2cdccd5b48724df85` |
-| Source license | — |
+| Source license | PolyForm-Noncommercial-1.0.0 |
 | Fetched | — |
+
+## Rights
+
+Perforce P4 Code Review (Helix Swarm) is identified by its product name. This catalog entry is maintained by Ragentic.
+
+Copyright: Ragentic. Independently authored interface description.
 
 ## Review checklist
 

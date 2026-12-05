@@ -19,7 +19,8 @@ The [application directory](CATALOG.md) lists every application and its state.
 | `index.json`, `bundles/` | Published application index and objects |
 | `browse-index.json`, `browse-bundles/` | Draft application index and objects |
 | `items-index.json`, `item-bundles/` | Item index and objects |
-| `CATALOG.md` | Generated application directory |
+| `curated-platforms.json`, `curated-items.json` | Reviewed inventories for applications and installable manifest types |
+| `CATALOG.md` | Generated directory of applications and installable items |
 
 The three indexes are plain UTF-8 JSON objects with `kind` and `entries`.
 Entries include id, version, and lowercase SHA-256 digest. A bundle is plain
@@ -70,7 +71,9 @@ provides/requires, and install parameters. `models` suggests a tier that Ragenti
 and `rights` record origin and reuse terms. Items cannot ship credentials or
 other secrets. Item ids share a namespace with application ids.
 
-The first-party item is the system-health team. Edit its reviewed source under `items/ragentic-system-health/` and regenerate the catalog.
+Use `Agent` for a standalone role, `Team` for a group with declared members and `ModelProvider` for a provider template. The Agency Agents roles and team retain their MIT notice. Ragentic’s four health agents can be installed individually or together. The OpenAI and OpenCode templates use local credentials or a relay. The source guide lists the pinned inputs, refresh commands and per-provider setup. [Sources and setup](sources/README.md)
+
+Every entry carries filter labels. For example, `kind=team,domain=system-health` selects the health team and `domain=package-management,ecosystem=rust` selects the Rust package registry. Edit application labels in `manifest.metadata.labels` and installable labels in `item.labels`. [Label vocabulary](labels/TAXONOMY.md)
 
 ## Validation and publication
 
@@ -78,6 +81,7 @@ Run these from the repository root:
 
 ```sh
 mix catalog.build
+python3 scripts/check-curation.py
 mix catalog.build --check
 mix catalog.validate
 mix precommit
@@ -93,4 +97,4 @@ operator decision, documented in [the runbook](../deploy/README.md).
 
 ## Catalog scope
 
-The reviewed inventory contains 50 platforms in nine categories and one system-health team. Update the inventory when replacing a platform, then run `python3 scripts/check-curation.py` and `mix catalog.build --check`. New integrations enter the discovery catalog until someone verifies setup with the provider. [Platform list](curated-platforms.json)
+Keep at least 50 developer platforms. Add entries when they cover a distinct developer task, and record each application or installable item in its reviewed inventory. Remove retired entries from both source and inventory. The build prunes their generated objects. Agency Agents and Ragentic example refreshes import only the selected upstream roles and examples. A fresh Git import updates public listings and facets. New application integrations start as drafts until setup has been verified with the provider. [Platform list](curated-platforms.json) · [Item list](curated-items.json)

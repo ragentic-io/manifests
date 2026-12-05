@@ -12,7 +12,8 @@ categories: ["software-development"]
 | | |
 | --- | --- |
 | Categories | Software development |
-| Git bundle | `c14d1502979c244bb1e01bcc728d397d88cec874332bdce491111fab81a388aa` in `browse-bundles/` |
+| Filters | `domain=continuous-delivery` · `vendor=buildkite` · `provides=continuous-integration` · `auth=bearer` |
+| Git bundle | `67e33278a11a519793a0cd7da4a7920de2397821b38cc4a3167cfe5fffb3faf4` in `browse-bundles/` |
 | Endpoint | `https://graphql.buildkite.com/v1` |
 | Credential | — |
 | Connection test | — |
@@ -20,8 +21,12 @@ categories: ["software-development"]
 | Source definition | https://raw.githubusercontent.com/buildkite/cli/e9b25398fec8e76203895ac1d45f1698a626b39a/schema.graphql |
 | Upstream | buildkite/cli @ `e9b25398fec8` |
 | Source SHA-256 | `da841bfe580f0e1f32812ccdea1021bdd070f3e6deb4fad432cf27fef54f16b3` |
-| Source license | — |
+| Source license | MIT |
 | Fetched | 2026-11-18T19:16:21.231765+00:00 |
+
+## Rights
+
+Buildkite is identified by its product name.
 
 ## Review checklist
 

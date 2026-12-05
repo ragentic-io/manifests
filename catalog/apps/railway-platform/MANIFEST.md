@@ -15,7 +15,8 @@ Independent integration for Railway API. Not affiliated with or endorsed by Rail
 | | |
 | --- | --- |
 | Categories | Cloud & infrastructure, Software development |
-| Git bundle | `c9984683a9541b19af1416f0cde23bd66c5798510fe2b50fb166253e1a81726e` in `browse-bundles/` |
+| Filters | `domain=hosting` · `vendor=railway` · `provides=hosting` · `auth=bearer` |
+| Git bundle | `27c8c01e2d7da8f22f82b739d6179dd3da2fd05a04d524965538f86cd5dab7a7` in `browse-bundles/` |
 | Endpoint | `https://backboard.railway.com/graphql/v2` |
 | Credential | static_bearer |
 | Connection test | `https://backboard.railway.com/graphql/v2` |

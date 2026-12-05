@@ -67,7 +67,7 @@ defmodule Manifests.Registry.Manifest do
     read :search do
       description """
       Free-text search over id, title, endpoint, labels and operation names, narrowed
-      by labels (all must match), protocol and catalog.
+      by labels, protocol and catalog.
       """
 
       argument :filters, :map, default: %{}
@@ -127,6 +127,7 @@ defmodule Manifests.Registry.Manifest.Search do
     |> Ash.Query.filter(listed == true)
     |> text(filters[:q])
     |> labels(filters[:labels])
+    |> Manifests.Registry.LabelSelector.filter(filters[:label_requirements])
     |> eq(:protocol, filters[:protocol])
     |> eq(:catalog, filters[:catalog])
     |> Ash.Query.sort(sort(filters[:sort]))

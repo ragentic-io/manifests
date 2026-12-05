@@ -3,9 +3,9 @@ defmodule Manifests.Items.Validate do
   The rules an item must meet before inclusion in the Git catalog, and checks
   for the plain items index and bundles.
 
-  - `manifests` hold only kinds an item may install: every ragentic kind except
-    `Credential`, `Identity`, `Authority`, `Person`, `Middleware` and
-    `ModelProvider`. No secret, credential or grant ever ships in an item.
+  - `manifests` hold only kinds an item may install. A `ModelProvider` ships
+    only as a standalone template for a reviewed public API or a CLI relay.
+    No secret, credential or grant ever ships in an item.
   - An Agent never carries `spec.model` or `spec.fallback`; an Agent uses either a
     suggested tier in `models` or a per-turn `spec.modelAffinity` policy.
   - A suggested model has `tier` large | medium | small and optional `tools`,
@@ -17,14 +17,19 @@ defmodule Manifests.Items.Validate do
 
   alias Manifests.CatalogTools.{Catalog, Json}
   alias Manifests.Items
+  alias Manifests.Registry.LabelSelector
 
   # the kinds of ragentic (Ragentic.Kind) and the old names apply still accepts
   @kinds ~w(Agent Asset BlockTemplate Board Capability CatalogSource ChatBinding ChatBot
             Component Connector ConnectorTemplate Controller Definition Diagram Extractor
-            Glider Goal Index IndexProfile Model NeedleDataset NeedleModel Operator Package
+            Glider Goal Index IndexProfile Model ModelProvider NeedleDataset NeedleModel Operator Package
             Page Persona PlcSimulator Repository Route Rule Runtime Schema Site Stream Team
             TeamSource Term Tool Unit Workflow Workspace App DataConnector Pipeline)
-  @forbidden ~w(Credential Identity Authority Person Middleware ModelProvider)
+  @forbidden ~w(Credential Identity Authority Person Middleware)
+  @dns_label ~r/\A[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\z/
+  @reserved_suffixes ~w(local localhost internal invalid test example onion arpa)
+  @provider_segment ~r/\A[A-Za-z0-9_~.-]+\z/
+  @model_id ~r/\A[A-Za-z0-9][A-Za-z0-9._:-]{0,127}\z/
   @tiers ~w(large medium small)
   @id ~r/\A[a-z0-9][a-z0-9._-]{0,127}\z/
   @name ~r/\A[a-z0-9]([-a-z0-9.]{0,61}[a-z0-9])?\z/
@@ -32,10 +37,10 @@ defmodule Manifests.Items.Validate do
   @secret ~r/sk_live_[0-9A-Za-z]{16,}|sk-ant-[0-9A-Za-z_-]{20,}|sk-[A-Za-z0-9]{32,}|gh[pousr]_[0-9A-Za-z]{30,}|xox[abpr]-[0-9A-Za-z-]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----\s*[A-Za-z0-9+\/=]{64}/
 
   def kinds, do: @kinds
-  def forbidden_kinds, do: @forbidden
+  def forbidden_kinds, do: ["ModelProvider" | @forbidden]
   def tiers, do: @tiers
 
-  @doc "Problems with one item payload (empty when it may be signed)."
+  @doc "Problems with one item payload (empty when it may be published)."
   def check(payload, opts \\ []) do
     categories = Keyword.get(opts, :categories)
     app_ids = Keyword.get(opts, :app_ids, [])
@@ -116,6 +121,10 @@ defmodule Manifests.Items.Validate do
         strings?(item["keywords"] || [], 32, 64),
         "item.keywords: at most 32 strings of 64 bytes"
       ),
+      need(
+        labels?(item["labels"]),
+        "item.labels must be a flat map of up to 32 Kubernetes labels"
+      ),
       need(strings?(item["provides"] || [], 32, 256), "item.provides: at most 32 strings"),
       need(is_map(item["requires"] || %{}), "item.requires must be an object"),
       need(is_map(item["params"] || %{}), "item.params must be an object"),
@@ -141,6 +150,39 @@ defmodule Manifests.Items.Validate do
       is_list(list) and length(list) <= max and
         Enum.all?(list, &(is_binary(&1) and byte_size(&1) in 1..size))
 
+  defp labels?(nil), do: true
+
+  defp labels?(labels) when is_map(labels) and map_size(labels) <= 32 do
+    Enum.all?(labels, fn {key, value} ->
+      LabelSelector.key?(key) and LabelSelector.value?(value)
+    end)
+  end
+
+  defp labels?(_), do: false
+
+  defp manifest_errors([%{"kind" => "ModelProvider"} = provider], %{
+         "item" => %{"kind" => "ModelProvider"}
+       }) do
+    metadata = provider["metadata"]
+
+    [
+      need(
+        Enum.all?(Map.keys(provider), &(&1 in ~w(apiVersion kind metadata spec))) and
+          Map.get(provider, "apiVersion", "ragentic.io/v1") == "ragentic.io/v1",
+        "manifests[0]: ModelProvider must be a ragentic.io/v1 manifest"
+      ),
+      need(
+        is_map(metadata) and map_size(metadata) == 1 and is_binary(metadata["name"]) and
+          Regex.match?(@name, metadata["name"]),
+        "manifests[0]: ModelProvider metadata may only specify its name"
+      ),
+      need(
+        provider_spec?(provider["spec"]),
+        "manifests[0]: ModelProvider spec must be a reviewed public API or a CLI relay template"
+      )
+    ]
+  end
+
   defp manifest_errors(manifests, payload) do
     refs = Enum.map(manifests, &ref/1)
 
@@ -161,6 +203,65 @@ defmodule Manifests.Items.Validate do
       end)
   end
 
+  defp provider_spec?(%{"api" => "agent-cli", "relay" => true} = spec), do: map_size(spec) == 2
+
+  defp provider_spec?(%{"api" => "openai", "baseUrl" => base, "default" => default} = spec) do
+    Enum.all?(Map.keys(spec), &(&1 in ~w(api baseUrl default models))) and
+      provider_base?(base) and model_id?(default) and
+      provider_models?(Map.get(spec, "models", [default]), default)
+  end
+
+  defp provider_spec?(_), do: false
+
+  # Publication checks syntax offline. Ragentic approves and resolves destinations at runtime.
+  defp provider_base?(base) when is_binary(base) and byte_size(base) <= 2_048 do
+    case URI.new(base) do
+      {:ok,
+       %URI{
+         scheme: "https",
+         host: host,
+         userinfo: nil,
+         query: nil,
+         fragment: nil,
+         path: path
+       }}
+      when is_binary(host) and byte_size(host) <= 253 ->
+        base == "https://" <> host <> (path || "") and
+          provider_host?(host) and provider_path?(path)
+
+      _ ->
+        false
+    end
+  end
+
+  defp provider_base?(_), do: false
+
+  defp provider_host?(host) do
+    labels = String.split(host, ".")
+
+    length(labels) >= 2 and Enum.all?(labels, &Regex.match?(@dns_label, &1)) and
+      not String.contains?(host, "--") and List.last(labels) not in @reserved_suffixes and
+      :inet.parse_address(String.to_charlist(host)) == {:error, :einval}
+  end
+
+  defp provider_path?(path) when path in [nil, ""], do: true
+
+  defp provider_path?("/" <> path) do
+    path
+    |> String.split("/")
+    |> Enum.all?(&(&1 not in [".", ".."] and Regex.match?(@provider_segment, &1)))
+  end
+
+  defp provider_path?(_), do: false
+
+  defp provider_models?(models, default) when is_list(models) and length(models) in 1..32 do
+    default in models and Enum.all?(models, &model_id?/1) and Enum.uniq(models) == models
+  end
+
+  defp provider_models?(_, _), do: false
+
+  defp model_id?(model), do: is_binary(model) and Regex.match?(@model_id, model)
+
   defp doc_errors(doc, where, agent_names, requires_items?) when is_map(doc) do
     kind = doc["kind"]
     meta = doc["metadata"]
@@ -170,7 +271,7 @@ defmodule Manifests.Items.Validate do
       need(is_binary(kind), "#{where}: kind is required"),
       need(
         kind not in @forbidden,
-        "#{where}: kind #{kind} never ships in an item (credentials, identities and model providers are the installer's)"
+        "#{where}: kind #{kind} never ships in an item"
       ),
       need(kind in @forbidden or kind in @kinds, "#{where}: unknown kind #{inspect(kind)}"),
       need(
@@ -182,6 +283,9 @@ defmodule Manifests.Items.Validate do
 
     kind_errors =
       case kind do
+        "ModelProvider" ->
+          ["#{where}: ModelProvider may only ship as a standalone ModelProvider item"]
+
         "Agent" when is_map(spec) ->
           [
             need(

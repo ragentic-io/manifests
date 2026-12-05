@@ -14,7 +14,8 @@ List projects visible to the caller on the configured Gerrit server. Gerrit pref
 | | |
 | --- | --- |
 | Categories | Software development |
-| Git bundle | `63009bd4a831dac66a7ce5e895541e9692fb2a6a4d596b3bdfd7eae4cec6a6ea` in `browse-bundles/` |
+| Filters | `domain=source-control` · `vendor=gerrit` · `ecosystem=git` · `provides=source-control` · `auth=none` |
+| Git bundle | `10de7260f9bdc46f8da7d04e53333c38de29fbcc8ddbbf88069ed72f052798f4` in `browse-bundles/` |
 | Endpoint | `https://gerrit-review.googlesource.com` |
 | Credential | — |
 | Connection test | — |
@@ -22,8 +23,14 @@ List projects visible to the caller on the configured Gerrit server. Gerrit pref
 | Source definition | https://gerrit-review.googlesource.com/Documentation/rest-api-projects.html#list-projects |
 | Upstream | — |
 | Source SHA-256 | `c7c751559b729f07803a56e371fbec2664402c48ae82996483ade6cf976fa618` |
-| Source license | — |
+| Source license | PolyForm-Noncommercial-1.0.0 |
 | Fetched | — |
+
+## Rights
+
+Gerrit Code Review is identified by its product name. This catalog entry is maintained by Ragentic.
+
+Copyright: Ragentic. Independently authored interface description.
 
 ## Review checklist
 

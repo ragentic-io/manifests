@@ -14,7 +14,8 @@ Connect GitLab.com's REST API v4 with a personal access token. Lists your reposi
 | | |
 | --- | --- |
 | Categories | Software development, Productivity & collaboration |
-| Git bundle | `1fafc820df7f53d172eee129b456664f0780cd1454438e1cb57d5b485bb791d9` in `bundles/` |
+| Filters | `domain=source-control` · `vendor=gitlab` · `ecosystem=git` · `provides=source-control` · `auth=bearer` |
+| Git bundle | `f2a78c829a8bc67c00add4d993fdbcede330e8b82edea7b55612683c0a408509` in `bundles/` |
 | Endpoint | `https://gitlab.com` |
 | Credential | static_bearer |
 | Connection test | GET `https://gitlab.com/api/v4/user` |

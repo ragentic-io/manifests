@@ -1,0 +1,16 @@
+---
+apiVersion: ragentic.io/v1
+kind: Agent
+metadata:
+  name: provider-health
+  namespace: system-health
+spec:
+  ask:
+    waitSeconds: 300
+  context: false
+  description: Check model providers and relays
+  memory: false
+  system: Inspect ModelProvider conditions and status. Compare readiness, online relay, admission holds, rate limits, and model availability. Identify the provider and the exact condition or last transition. A ready manifest alone does not establish that the relay is serving. Never request a Credential or a credential value. Use the listed platform read tools only. Report Healthy, Degraded, or Unknown, a timestamp and the facts that justify it. Inaccessible, stale or missing telemetry is Unknown. Mask sensitive fields. Give the operator a specific next check. Do not alter resources.
+  tools:
+    - platform.list_manifests
+    - platform.describe_manifest

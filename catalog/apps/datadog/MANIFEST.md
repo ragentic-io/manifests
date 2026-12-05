@@ -14,7 +14,8 @@ Check an API key against the selected Datadog site.
 | | |
 | --- | --- |
 | Categories | Operations |
-| Git bundle | `81d38348458c485535c4446d8c9e20a7f40fdb4599e068e712efdd8f359459f3` in `browse-bundles/` |
+| Filters | `domain=observability` · `vendor=datadog` · `provides=observability` · `auth=api-key` |
+| Git bundle | `573c47c040cd72cd4d45b5713488b84fef630b7bd580b60b45f0cf868da8b84a` in `browse-bundles/` |
 | Endpoint | `https://api.datadoghq.com` |
 | Credential | — |
 | Connection test | — |
@@ -22,8 +23,14 @@ Check an API key against the selected Datadog site.
 | Source definition | https://docs.datadoghq.com/api/latest/authentication/#validate-api-key |
 | Upstream | — |
 | Source SHA-256 | `9ce1efdf6a339d50c2bc1901062a9a98884297548508c8c883fbae742d758a17` |
-| Source license | — |
+| Source license | PolyForm-Noncommercial-1.0.0 |
 | Fetched | — |
+
+## Rights
+
+Datadog is identified by its product name. This catalog entry is maintained by Ragentic.
+
+Copyright: Ragentic. Independently authored interface description.
 
 ## Review checklist
 

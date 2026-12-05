@@ -1,0 +1,164 @@
+{
+  "a2ui": {},
+  "app": "read-the-docs",
+  "graph": {
+    "edges": [
+      {
+        "from": "read-the-docs",
+        "kind": "EXPOSES",
+        "to": "operation:get:/api/v3/projects/"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "read-the-docs",
+        "kind": "application"
+      },
+      {
+        "deprecated": false,
+        "id": "operation:get:/api/v3/projects/",
+        "kind": "operation",
+        "method": "get",
+        "name": "ListProjects",
+        "path": "/api/v3/projects/",
+        "pointer": "#/paths/~1api~1v3~1projects~1/get",
+        "responses": [
+          {
+            "status": "200",
+            "type": "object"
+          }
+        ],
+        "safe": true,
+        "security": [
+          {
+            "access": []
+          }
+        ],
+        "summary": "List documentation projects visible to a Read the Docs account. Use the Token scheme in the Authorization header."
+      }
+    ]
+  },
+  "kind": "bundle",
+  "manifest": {
+    "apiVersion": "ragentic.dev/v1",
+    "kind": "ConnectorTemplate",
+    "metadata": {
+      "labels": {
+        "audience": "developer",
+        "auth": "api-key",
+        "capability.read": "true",
+        "category": "software-development",
+        "domain": "documentation",
+        "kind": "application",
+        "maturity": "draft",
+        "origin": "ragentic",
+        "protocol": "openapi",
+        "provides": "documentation",
+        "vendor": "readthedocs"
+      },
+      "name": "read-the-docs"
+    },
+    "spec": {
+      "base": {
+        "endpoint": "https://app.readthedocs.org",
+        "protocol": "openapi",
+        "specification": {
+          "document": {
+            "components": {
+              "securitySchemes": {
+                "access": {
+                  "in": "header",
+                  "name": "Authorization",
+                  "type": "apiKey"
+                }
+              }
+            },
+            "info": {
+              "title": "Read the Docs",
+              "version": "1"
+            },
+            "openapi": "3.0.3",
+            "paths": {
+              "/api/v3/projects/": {
+                "get": {
+                  "operationId": "ListProjects",
+                  "responses": {
+                    "200": {
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "properties": {
+                              "count": {
+                                "type": "integer"
+                              },
+                              "results": {
+                                "items": {
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        }
+                      },
+                      "description": "Successful lookup"
+                    }
+                  },
+                  "security": [
+                    {
+                      "access": []
+                    }
+                  ],
+                  "summary": "List documentation projects visible to a Read the Docs account. Use the Token scheme in the Authorization header."
+                }
+              }
+            },
+            "servers": [
+              {
+                "url": "https://app.readthedocs.org"
+              }
+            ]
+          }
+        },
+        "type": "app"
+      },
+      "category": "app",
+      "connector": {},
+      "description": "List documentation projects visible to a Read the Docs account. Use the Token scheme in the Authorization header.",
+      "status": "draft",
+      "title": "Read the Docs"
+    }
+  },
+  "protocol": "openapi",
+  "provenance": {
+    "normalization": "Ragentic independently authored this read-only interface from the linked documentation. The digest covers the embedded definition.",
+    "origins": [
+      {
+        "format": "documentation",
+        "url": "https://docs.readthedocs.com/platform/stable/api/v3.html"
+      }
+    ],
+    "sha256": "39763d9a1fdf9987249615a1bab05d06aca3e821c73ad8e718221582ad2115e5",
+    "source_id": "read-the-docs",
+    "url": "https://docs.readthedocs.com/platform/stable/api/v3.html"
+  },
+  "readiness": "discovered",
+  "review_required": {
+    "authentication": true,
+    "connection_test": true,
+    "setup_guide": true
+  },
+  "rights": {
+    "brand": {
+      "attribution": "Read the Docs is identified by its product name. This catalog entry is maintained by Ragentic."
+    },
+    "source": {
+      "attribution": "Ragentic",
+      "copyright_notice": "Ragentic. Independently authored interface description.",
+      "spdx": "PolyForm-Noncommercial-1.0.0"
+    }
+  },
+  "setup_verification": "not_live_verified",
+  "version": "1.0.0"
+}

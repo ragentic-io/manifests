@@ -14,7 +14,8 @@ Read a transaction report within a date range using an authorized merchant accou
 | | |
 | --- | --- |
 | Categories | Finance & payments |
-| Git bundle | `5338de1ed0d5645348312aeb845c72b6db7503078f8bf9263ca9aa551f6121d8` in `browse-bundles/` |
+| Filters | `domain=payments` · `vendor=paypal` · `provides=payments` · `auth=bearer` |
+| Git bundle | `1fdc9dce14a9805d157dfaa999587593ce79fce280fcc576e03ab6f388c0ee7d` in `browse-bundles/` |
 | Endpoint | `https://api-m.paypal.com` |
 | Credential | — |
 | Connection test | — |
@@ -22,8 +23,14 @@ Read a transaction report within a date range using an authorized merchant accou
 | Source definition | https://developer.paypal.com/docs/api/transaction-search/v1/ |
 | Upstream | — |
 | Source SHA-256 | `48b889ada95e540c3cf1dc69ff8c91416985bb9d28e0d2ff81129e14766cc0f3` |
-| Source license | — |
+| Source license | PolyForm-Noncommercial-1.0.0 |
 | Fetched | — |
+
+## Rights
+
+PayPal is identified by its product name. This catalog entry is maintained by Ragentic.
+
+Copyright: Ragentic. Independently authored interface description.
 
 ## Review checklist
 

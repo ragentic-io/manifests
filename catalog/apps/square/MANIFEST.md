@@ -14,7 +14,8 @@ List locations for the authenticated merchant.
 | | |
 | --- | --- |
 | Categories | Finance & payments |
-| Git bundle | `7e531f6aa2462d4b73fb12b7d7aba142dffb75c717d3329e23500fb5e4abfc88` in `browse-bundles/` |
+| Filters | `domain=payments` · `vendor=square` · `provides=payments` · `auth=bearer` |
+| Git bundle | `3f0b4b79e86432ae480245d7191e65ac960d46b27c39c97c339637f05255f36c` in `browse-bundles/` |
 | Endpoint | `https://connect.squareup.com` |
 | Credential | — |
 | Connection test | — |
@@ -22,8 +23,14 @@ List locations for the authenticated merchant.
 | Source definition | https://developer.squareup.com/reference/square/locations-api/list-locations |
 | Upstream | — |
 | Source SHA-256 | `9625c845989638db656d473d2b90ab015bab5f1c3a40896a7ddfd3a58dc4ee90` |
-| Source license | — |
+| Source license | PolyForm-Noncommercial-1.0.0 |
 | Fetched | — |
+
+## Rights
+
+Square is identified by its product name. This catalog entry is maintained by Ragentic.
+
+Copyright: Ragentic. Independently authored interface description.
 
 ## Review checklist
 

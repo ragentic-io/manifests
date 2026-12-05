@@ -14,7 +14,8 @@ Search projects visible to the authenticated principal.
 | | |
 | --- | --- |
 | Categories | Cloud & infrastructure |
-| Git bundle | `51e3d21460710ac0b0709a24d3ce5e7561812bd281268a2210505e4799476f08` in `browse-bundles/` |
+| Filters | `domain=cloud-infrastructure` · `vendor=google` · `provides=cloud-infra` · `auth=bearer` |
+| Git bundle | `68f82ebdd7a6eeb4240a836a81367a3d3b4c18d02f3ab1f165d7404d4980b9df` in `browse-bundles/` |
 | Endpoint | `https://cloudresourcemanager.googleapis.com` |
 | Credential | — |
 | Connection test | — |
@@ -22,8 +23,14 @@ Search projects visible to the authenticated principal.
 | Source definition | https://cloud.google.com/resource-manager/reference/rest/v3/projects/search |
 | Upstream | — |
 | Source SHA-256 | `c8110c9e99f728f0423ccee72998454231e38525307fcf5c0660a6d5e7bfc811` |
-| Source license | — |
+| Source license | PolyForm-Noncommercial-1.0.0 |
 | Fetched | — |
+
+## Rights
+
+Google Cloud (Resource Manager) is identified by its product name. This catalog entry is maintained by Ragentic.
+
+Copyright: Ragentic. Independently authored interface description.
 
 ## Review checklist
 

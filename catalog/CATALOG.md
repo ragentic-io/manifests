@@ -2,7 +2,25 @@
 
 # Catalog
 
-50 applications: 11 published and 39 drafts. Drafts can be browsed but not connected until reviewed and published.
+77 applications and 13 installable items. 11 applications offer connection setup. The 66 drafts offer definition previews.
+
+## Installable items
+
+| Item | Kind | Domain | Origin |
+| --- | --- | --- | --- |
+| [Code Reviewer](items/agency-engineering-code-reviewer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Frontend Developer](items/agency-engineering-frontend-developer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Software Architect](items/agency-engineering-software-architect/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Technical Writer](items/agency-engineering-technical-writer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Agency software delivery team](items/agency-team-engineering/ITEM.md) | Team | software-engineering | agency-agents |
+| [OpenAI API](items/openai-direct/ITEM.md) | ModelProvider | model-serving | ragentic |
+| [OpenCode CLI relay](items/opencode-relay/ITEM.md) | ModelProvider | model-serving | ragentic |
+| [OpenCode Console (Zen)](items/opencode-zen/ITEM.md) | ModelProvider | model-serving | ragentic |
+| [Goal and task health](items/ragentic-goal-health/ITEM.md) | Agent | system-health | ragentic |
+| [System health lead](items/ragentic-health-lead/ITEM.md) | Agent | system-health | ragentic |
+| [Model provider health](items/ragentic-provider-health/ITEM.md) | Agent | system-health | ragentic |
+| [Ragentic system health](items/ragentic-system-health/ITEM.md) | Team | system-health | ragentic |
+| [Workflow run health](items/ragentic-workflow-health/ITEM.md) | Agent | system-health | ragentic |
 
 ## Categories
 
@@ -10,38 +28,17 @@ An application can have up to four categories. They are defined in [categories.j
 
 | Id | Category | Published | Drafts |
 | --- | --- | --- | --- |
-| `ai` | AI & language | 0 | 1 |
-| `analytics` | Data & analytics | 0 | 0 |
-| `business` | Business & CRM | 0 | 0 |
-| `cloud` | Cloud & infrastructure | 1 | 16 |
-| `communication` | Communication | 1 | 2 |
-| `ecommerce` | E-commerce | 0 | 1 |
-| `education` | Education | 0 | 0 |
+| `ai` | AI & language | 0 | 5 |
+| `analytics` | Data & analytics | 0 | 4 |
+| `cloud` | Cloud & infrastructure | 1 | 19 |
+| `communication` | Communication | 1 | 0 |
 | `finance` | Finance & payments | 1 | 5 |
-| `health` | Health & science | 0 | 0 |
-| `iot` | IoT & smart home | 0 | 0 |
-| `location` | Maps & location | 0 | 0 |
 | `marketing` | Marketing | 0 | 1 |
-| `media` | Media & entertainment | 0 | 0 |
-| `open-data` | Open data & government | 0 | 0 |
 | `productivity` | Productivity & collaboration | 6 | 2 |
-| `security` | Security & identity | 1 | 1 |
+| `security` | Security & identity | 1 | 2 |
 | `social-media` | Social media | 1 | 0 |
-| `software-development` | Software development | 8 | 14 |
-| `travel` | Travel & transport | 0 | 0 |
-| `diagrams` | Diagrams | 0 | 0 |
-| `engineering` | Engineering | 0 | 0 |
-| `design` | Design | 0 | 0 |
-| `product` | Product | 0 | 0 |
-| `sales` | Sales | 0 | 0 |
-| `support` | Support | 0 | 0 |
-| `testing` | Testing | 0 | 0 |
-| `operations` | Operations | 0 | 2 |
-| `industrial` | Industrial | 0 | 0 |
-| `devices` | Devices | 0 | 0 |
-| `home` | Home | 0 | 0 |
-| `examples` | Examples | 0 | 0 |
-| `research` | Research | 0 | 0 |
+| `software-development` | Software development | 8 | 25 |
+| `operations` | Operations | 0 | 6 |
 
 ## Published (11)
 
@@ -59,46 +56,73 @@ An application can have up to four categories. They are defined in [categories.j
 | [Connection to Linear](apps/linear-graphql/MANIFEST.md) | `linear-graphql` | productivity, software-development | graphql | 8397645bc0a4+query-mutation.1 | 574 | `reviewed_publication_user_test_required` | built |
 | [Connection to Stripe](apps/stripe-openapi/MANIFEST.md) | `stripe-openapi` | finance | openapi | 2026-09-30.endive | 612 | `definition_imported` | built |
 
-## Drafts (39)
+## Drafts (66)
 
 | Application | Id | Categories | Protocol | Version | Operations | Readiness | Build |
 | --- | --- | --- | --- | --- | --- | --- | --- |
-| [Account API](apps/adyen-com-accountservice-c646f56f31/MANIFEST.md) | `adyen-com-accountservice-c646f56f31` | finance | openapi | 6 | 20 | `discovered` | built |
-| [Auth0](apps/auth0/MANIFEST.md) | `auth0` | security | openapi | 2.0 | 490 | `discovered` | built |
+| [Adyen Management API](apps/adyen/MANIFEST.md) | `adyen` | finance | openapi | 1.0.0 | 1 | `discovered` | built |
+| [Claude API](apps/anthropic/MANIFEST.md) | `anthropic` | ai | openapi | 1.0.0 | 1 | `discovered` | built |
+| [Argo CD](apps/argocd/MANIFEST.md) | `argocd` | cloud | openapi | 1.0.0 | 1 | `discovered` | built |
+| [Auth0 Management API](apps/auth0/MANIFEST.md) | `auth0` | security | openapi | 1.0.0 | 1 | `discovered` | built |
 | [Amazon Web Services (S3)](apps/aws-s3/MANIFEST.md) | `aws-s3` | cloud | openapi | 1 | 1 | `discovered` | built |
 | [Microsoft Azure (Resource Manager)](apps/azure-resource-manager/MANIFEST.md) | `azure-resource-manager` | cloud | openapi | 1 | 1 | `discovered` | built |
-| [Braintree (PayPal)](apps/braintree-graphql/MANIFEST.md) | `braintree-graphql` | finance, ecommerce | graphql | 2026-11-18-snapshot | 143 | `discovered` | built |
+| [Bitrise](apps/bitrise/MANIFEST.md) | `bitrise` | software-development | openapi | 1.0.0 | 1 | `discovered` | built |
+| [Braintree GraphQL](apps/braintree-graphql/MANIFEST.md) | `braintree-graphql` | finance | graphql | 1.0.0 | 1 | `discovered` | built |
 | [Buildkite](apps/buildkite-graphql/MANIFEST.md) | `buildkite-graphql` | software-development | graphql | 2026-11-18-snapshot | 107 | `discovered` | built |
 | [CircleCI REST API](apps/circleci-com-63cac92d73/MANIFEST.md) | `circleci-com-63cac92d73` | software-development | openapi | v1 | 22 | `discovered` | built |
 | [Cloudflare](apps/cloudflare/MANIFEST.md) | `cloudflare` | cloud | openapi | 1 | 1 | `discovered` | built |
+| [Codecov](apps/codecov/MANIFEST.md) | `codecov` | software-development | openapi | 1.0.0 | 1 | `discovered` | built |
+| [crates.io](apps/crates-io/MANIFEST.md) | `crates-io` | software-development | openapi | 1.0.0 | 1 | `discovered` | built |
 | [Datadog](apps/datadog/MANIFEST.md) | `datadog` | operations | openapi | 1 | 1 | `discovered` | built |
 | [Docker Hub](apps/docker-hub/MANIFEST.md) | `docker-hub` | software-development | openapi | 1 | 1 | `discovered` | built |
-| [Elastic (Kibana)](apps/elastic-kibana/MANIFEST.md) | `elastic-kibana` | software-development | openapi | 1 | 773 | `discovered` | built |
+| [Elastic Kibana](apps/elastic-kibana/MANIFEST.md) | `elastic-kibana` | operations | openapi | 1.0.0 | 1 | `discovered` | built |
+| [Fastly](apps/fastly/MANIFEST.md) | `fastly` | cloud | openapi | 1.0.0 | 1 | `discovered` | built |
 | [Fly.io](apps/fly-io/MANIFEST.md) | `fly-io` | cloud | openapi | 1.0 | 104 | `discovered` | built |
 | [Gerrit Code Review](apps/gerrit/MANIFEST.md) | `gerrit` | software-development | openapi | 1 | 1 | `discovered` | built |
-| [Postman API](apps/getpostman-com-03c9f8ed78/MANIFEST.md) | `getpostman-com-03c9f8ed78` | software-development | openapi | 1.20.0 | 57 | `discovered` | built |
+| [Postman API](apps/getpostman-com-03c9f8ed78/MANIFEST.md) | `getpostman-com-03c9f8ed78` | software-development | openapi | 1.0.0 | 1 | `discovered` | built |
+| [GitHub Copilot](apps/github-copilot/MANIFEST.md) | `github-copilot` | ai, software-development | openapi | 1.0.0 | 1 | `discovered` | built |
+| [GitHub Packages](apps/github-packages/MANIFEST.md) | `github-packages` | software-development | openapi | 1.0.0 | 1 | `discovered` | built |
+| [Go Module Index](apps/go-module-index/MANIFEST.md) | `go-module-index` | software-development | openapi | 1.0.0 | 1 | `discovered` | built |
 | [Google Cloud (Resource Manager)](apps/google-cloud-resource-manager/MANIFEST.md) | `google-cloud-resource-manager` | cloud | openapi | 1 | 1 | `discovered` | built |
-| [Grafana](apps/grafana/MANIFEST.md) | `grafana` | software-development | openapi | 0.0.1 | 314 | `discovered` | built |
+| [Grafana](apps/grafana/MANIFEST.md) | `grafana` | operations | openapi | 1.0.0 | 1 | `discovered` | built |
+| [HCP Terraform](apps/hcp-terraform/MANIFEST.md) | `hcp-terraform` | cloud | openapi | 1.0.0 | 1 | `discovered` | built |
 | [Heroku](apps/heroku/MANIFEST.md) | `heroku` | cloud | openapi | 1 | 1 | `discovered` | built |
-| [Hetzner Cloud API](apps/hetzner-cloud-009314bf88/MANIFEST.md) | `hetzner-cloud-009314bf88` | cloud | openapi | 1.0.0 | 144 | `discovered` | built |
+| [Hetzner Cloud](apps/hetzner-cloud-009314bf88/MANIFEST.md) | `hetzner-cloud-009314bf88` | cloud | openapi | 1.0.0 | 1 | `discovered` | built |
+| [Hex.pm](apps/hex-pm/MANIFEST.md) | `hex-pm` | software-development | openapi | 1.0.0 | 1 | `discovered` | built |
+| [Honeycomb](apps/honeycomb/MANIFEST.md) | `honeycomb` | operations | openapi | 1.0.0 | 1 | `discovered` | built |
+| [Hugging Face Hub](apps/hugging-face-hub/MANIFEST.md) | `hugging-face-hub` | ai | openapi | 1.0.0 | 1 | `discovered` | built |
 | [Jira Cloud](apps/jira-cloud/MANIFEST.md) | `jira-cloud` | productivity | openapi | 1001.0.0-SNAPSHOT-e92d688328ae175f94e88e52762c76ef7566d5c3 | 630 | `discovered` | built |
-| [Kubernetes](apps/kubernetes-io-6c0e3bccbd/MANIFEST.md) | `kubernetes-io-6c0e3bccbd` | cloud, software-development | openapi | unversioned | 833 | `discovered` | built |
-| [Linode API](apps/linode-com-8d975483fd/MANIFEST.md) | `linode-com-8d975483fd` | cloud | openapi | 4.145.0 | 350 | `discovered` | built |
-| [Neon](apps/neon/MANIFEST.md) | `neon` | cloud | openapi | v2 | 195 | `discovered` | built |
-| [Netlify's API documentation](apps/netlify-com-28ad9919fb/MANIFEST.md) | `netlify-com-28ad9919fb` | cloud, software-development | openapi | 2.15.0 | 120 | `discovered` | built |
-| [OpenAI API](apps/openai-com-bb438e1309/MANIFEST.md) | `openai-com-bb438e1309` | ai | openapi | 1.2.0 | 28 | `discovered` | built |
-| [Paddle](apps/paddle/MANIFEST.md) | `paddle` | finance | openapi | 1.0 | 126 | `discovered` | built |
-| [PagerDuty](apps/pagerduty/MANIFEST.md) | `pagerduty` | software-development | openapi | 2.0.0 | 473 | `discovered` | built |
+| [Kubernetes](apps/kubernetes-io-6c0e3bccbd/MANIFEST.md) | `kubernetes-io-6c0e3bccbd` | cloud | openapi | 1.0.0 | 1 | `discovered` | built |
+| [LaunchDarkly](apps/launchdarkly/MANIFEST.md) | `launchdarkly` | software-development | openapi | 1.0.0 | 1 | `discovered` | built |
+| [Akamai Cloud (Linode)](apps/linode-com-8d975483fd/MANIFEST.md) | `linode-com-8d975483fd` | cloud | openapi | 1.0.0 | 1 | `discovered` | built |
+| [Maven Central](apps/maven-central/MANIFEST.md) | `maven-central` | software-development | openapi | 1.0.0 | 1 | `discovered` | built |
+| [Neon](apps/neon/MANIFEST.md) | `neon` | analytics | openapi | 1.0.0 | 1 | `discovered` | built |
+| [Netlify](apps/netlify-com-28ad9919fb/MANIFEST.md) | `netlify-com-28ad9919fb` | cloud | openapi | 1.0.0 | 1 | `discovered` | built |
+| [npm registry](apps/npm/MANIFEST.md) | `npm` | software-development | openapi | 1.0.0 | 1 | `discovered` | built |
+| [NuGet.org](apps/nuget/MANIFEST.md) | `nuget` | software-development | openapi | 1.0.0 | 1 | `discovered` | built |
+| [OpenAI API](apps/openai-com-bb438e1309/MANIFEST.md) | `openai-com-bb438e1309` | ai | openapi | 1.0.0 | 1 | `discovered` | built |
+| [OpenRouter](apps/openrouter/MANIFEST.md) | `openrouter` | ai | openapi | 1.0.0 | 1 | `discovered` | built |
+| [OSV.dev](apps/osv/MANIFEST.md) | `osv` | security, software-development | openapi | 1.0.0 | 1 | `discovered` | built |
+| [Packagist](apps/packagist/MANIFEST.md) | `packagist` | software-development | openapi | 1.0.0 | 1 | `discovered` | built |
+| [Paddle Billing](apps/paddle/MANIFEST.md) | `paddle` | finance | openapi | 1.0.0 | 1 | `discovered` | built |
+| [PagerDuty](apps/pagerduty/MANIFEST.md) | `pagerduty` | operations | openapi | 1.0.0 | 1 | `discovered` | built |
 | [PayPal](apps/paypal/MANIFEST.md) | `paypal` | finance | openapi | 1 | 1 | `discovered` | built |
 | [Perforce P4 Code Review (Helix Swarm)](apps/perforce-p4-code-review/MANIFEST.md) | `perforce-p4-code-review` | software-development | openapi | 1 | 1 | `discovered` | built |
-| [PlanetScale](apps/planetscale/MANIFEST.md) | `planetscale` | cloud | openapi | v1 | 298 | `discovered` | built |
+| [PlanetScale](apps/planetscale/MANIFEST.md) | `planetscale` | analytics | openapi | 1.0.0 | 1 | `discovered` | built |
+| [Pulumi Cloud](apps/pulumi-cloud/MANIFEST.md) | `pulumi-cloud` | cloud | openapi | 1.0.0 | 1 | `discovered` | built |
+| [PyPI](apps/pypi/MANIFEST.md) | `pypi` | software-development | openapi | 1.0.0 | 1 | `discovered` | built |
 | [Railway Public GraphQL API](apps/railway-platform/MANIFEST.md) | `railway-platform` | cloud, software-development | graphql | 2026-10-29-snapshot | 391 | `discovered` | built |
-| [Render](apps/render/MANIFEST.md) | `render` | cloud | openapi | 1.0.0 | 264 | `discovered` | built |
+| [Read the Docs](apps/read-the-docs/MANIFEST.md) | `read-the-docs` | software-development | openapi | 1.0.0 | 1 | `discovered` | built |
+| [Render](apps/render/MANIFEST.md) | `render` | cloud | openapi | 1.0.0 | 1 | `discovered` | built |
+| [RubyGems.org](apps/rubygems/MANIFEST.md) | `rubygems` | software-development | openapi | 1.0.0 | 1 | `discovered` | built |
 | [SendGrid](apps/sendgrid/MANIFEST.md) | `sendgrid` | marketing | openapi | 1.0.0 | 3 | `discovered` | built |
 | [Sentry](apps/sentry/MANIFEST.md) | `sentry` | operations | openapi | 1 | 1 | `discovered` | built |
-| [Slack Web API](apps/slack-com-03caecac84/MANIFEST.md) | `slack-com-03caecac84` | communication, productivity | openapi | 1.7.0 | 174 | `discovered` | built |
+| [Slack Web API](apps/slack-com-03caecac84/MANIFEST.md) | `slack-com-03caecac84` | productivity | openapi | 1.0.0 | 1 | `discovered` | built |
+| [SonarQube Cloud](apps/sonarqube-cloud/MANIFEST.md) | `sonarqube-cloud` | software-development | openapi | 1.0.0 | 1 | `discovered` | built |
 | [SourceHut (Git)](apps/sourcehut/MANIFEST.md) | `sourcehut` | software-development | graphql | 1 | 1 | `discovered` | built |
 | [Square](apps/square/MANIFEST.md) | `square` | finance | openapi | 1 | 1 | `discovered` | built |
-| [Supabase](apps/supabase/MANIFEST.md) | `supabase` | cloud | openapi | 1.0.0 | 172 | `discovered` | built |
-| [Upstash](apps/upstash/MANIFEST.md) | `upstash` | communication | openapi | 2.0.0 | 43 | `discovered` | built |
-| [Vercel API](apps/vercel-com-9baad27eab/MANIFEST.md) | `vercel-com-9baad27eab` | cloud, software-development | openapi | 0.0.1 | 113 | `discovered` | built |
+| [Supabase](apps/supabase/MANIFEST.md) | `supabase` | analytics | openapi | 1.0.0 | 1 | `discovered` | built |
+| [Tailscale](apps/tailscale/MANIFEST.md) | `tailscale` | cloud | openapi | 1.0.0 | 1 | `discovered` | built |
+| [Upstash QStash](apps/upstash/MANIFEST.md) | `upstash` | analytics | openapi | 1.0.0 | 1 | `discovered` | built |
+| [HashiCorp Vault](apps/vault/MANIFEST.md) | `vault` | cloud | openapi | 1.0.0 | 1 | `discovered` | built |
+| [Vercel](apps/vercel-com-9baad27eab/MANIFEST.md) | `vercel-com-9baad27eab` | cloud | openapi | 1.0.0 | 1 | `discovered` | built |

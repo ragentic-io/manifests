@@ -12,7 +12,8 @@ categories: ["cloud"]
 | | |
 | --- | --- |
 | Categories | Cloud & infrastructure |
-| Git bundle | `99f61c2811d84634b039788847add098363199ad53ef80949822c0c801f2a3a7` in `browse-bundles/` |
+| Filters | `domain=hosting` · `vendor=fly` · `provides=hosting` · `auth=bearer` |
+| Git bundle | `a53734f0c596e54b7032ded305369692fd748271707a3e2e88463df8d7f5a639` in `browse-bundles/` |
 | Endpoint | `https://api.machines.dev` |
 | Credential | — |
 | Connection test | — |
@@ -22,6 +23,10 @@ categories: ["cloud"]
 | Source SHA-256 | `c600000d45eb715b0329d44510bdce4d0eb45a39c0a4ed97c4961c73f9809109` |
 | Source license | Apache 2.0 |
 | Fetched | 2026-11-18T18:35:49.665246+00:00 |
+
+## Rights
+
+Fly.io is identified by its product name.
 
 ## Review checklist
 

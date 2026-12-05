@@ -14,7 +14,8 @@ Connect GitHub's REST API (api.github.com) with a personal access token. Lists y
 | | |
 | --- | --- |
 | Categories | Software development, Productivity & collaboration |
-| Git bundle | `2a91b34e59a395cf6b88025d4e9e073d58d7337bb4a3c37365a7546b1675a9c8` in `bundles/` |
+| Filters | `domain=source-control` · `vendor=github` · `ecosystem=git` · `provides=source-control` · `auth=bearer` |
+| Git bundle | `533a7106311cd114477b55ed9c5022c2554d1351baf151a43a66ef02eee4a489` in `bundles/` |
 | Endpoint | `https://api.github.com` |
 | Credential | static_bearer |
 | Connection test | GET `https://api.github.com/user` |

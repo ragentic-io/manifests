@@ -14,7 +14,8 @@ Read-only Clerk Backend API operations for one Clerk application instance. Ragen
 | | |
 | --- | --- |
 | Categories | Security & identity, Software development |
-| Git bundle | `807436a54450b9907108a6ec89455d55747f41469e26c208cd604ad3e03a2fe1` in `bundles/` |
+| Filters | `domain=identity` · `vendor=clerk` · `provides=identity` · `auth=bearer` |
+| Git bundle | `29740ab0c265dec51bb96f9937e8a6178d8ca96be8156858e67c238b30296eeb` in `bundles/` |
 | Endpoint | `https://api.clerk.com/v1` |
 | Credential | static_bearer |
 | Connection test | GET `https://api.clerk.com/v1/instance` |

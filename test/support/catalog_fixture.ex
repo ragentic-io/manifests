@@ -50,6 +50,7 @@ defmodule Manifests.CatalogFixture do
             entry
           end
 
+        entry = if app[:labels], do: Map.put(entry, "labels", app.labels), else: entry
         {catalog, entry}
       end
 
@@ -76,7 +77,7 @@ defmodule Manifests.CatalogFixture do
       "manifest" => %{
         "apiVersion" => "ragentic.io/v1",
         "kind" => "ConnectorTemplate",
-        "metadata" => %{"name" => app.id},
+        "metadata" => %{"name" => app.id, "labels" => app[:labels] || %{}},
         "spec" => %{
           "base" => %{"endpoint" => "https://api.#{app.id}.example", "protocol" => "openapi"}
         }
@@ -158,5 +159,6 @@ defmodule Manifests.CatalogFixture do
       "provenance" => %{},
       "rights" => %{"license" => "MIT"}
     }
+    |> then(&if(item[:labels], do: put_in(&1, ["item", "labels"], item.labels), else: &1))
   end
 end

@@ -14,7 +14,8 @@ Connect Codeberg, the Forgejo-hosted forge, through Forgejo's API v1 with an acc
 | | |
 | --- | --- |
 | Categories | Software development, Productivity & collaboration |
-| Git bundle | `6017826d824874dc7fa3ddb1560c32b8a1cb28ca4320894aa785107a1b436f17` in `bundles/` |
+| Filters | `domain=source-control` · `vendor=forgejo` · `ecosystem=git` · `provides=source-control` · `auth=api-key` |
+| Git bundle | `7654d9b5f4e0a59a45c1eed946b335d496ef056631998a65489f0fdb0b37084c` in `bundles/` |
 | Endpoint | `https://codeberg.org/api/v1` |
 | Credential | api_key_header (`Authorization` 'token') |
 | Connection test | GET `https://codeberg.org/api/v1/user` |

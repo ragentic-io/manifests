@@ -58,6 +58,29 @@ defmodule ManifestsWeb.ApiTest do
              "version_not_found"
   end
 
+  test "retired applications require an explicit historical version or digest", %{
+    dir: dir,
+    conn: conn
+  } do
+    {:ok, _, version} = Manifests.Registry.Lookup.resolve("pay", "latest")
+    CatalogFixture.write!(dir, [%{id: "tube", version: "2.0.0", catalog: "draft"}])
+    assert {:ok, _} = Catalog.import_dir(dir, sequence: 2)
+
+    assert %{"error" => "not_found"} =
+             json_response(get(conn, "/api/v1/manifests/pay?version=latest"), 404)
+
+    assert %{"error" => "not_found"} =
+             json_response(get(build_conn(), "/api/v1/manifests/pay/bundle?version=latest"), 404)
+
+    assert %{"manifest" => %{"listed" => false}, "version" => %{"latest" => false}} =
+             json_response(get(build_conn(), "/api/v1/manifests/pay?version=1.0.0"), 200)
+
+    assert response(
+             get(build_conn(), "/api/v1/manifests/pay/bundle?version=sha256:#{version.digest}"),
+             200
+           ) == version.bundle
+  end
+
   test "every bundle served is a download, whichever route served it", %{conn: conn} do
     Phoenix.PubSub.subscribe(Manifests.PubSub, Manifests.Analytics.topic("pay"))
     {:ok, _, version} = Manifests.Registry.Lookup.resolve("pay", "latest")

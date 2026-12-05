@@ -14,7 +14,8 @@ Read the status of the supplied user API token.
 | | |
 | --- | --- |
 | Categories | Cloud & infrastructure |
-| Git bundle | `e10d5385c1452705899ae4c06321a9fb03d90f2901b4186ad61d32a7c45dca4a` in `browse-bundles/` |
+| Filters | `domain=cloud-infrastructure` · `vendor=cloudflare` · `provides=cloud-infra` · `auth=bearer` |
+| Git bundle | `6c303bbef28c111af3befc6b4519f789e9507e55c6c46564beb58e079bc36e65` in `browse-bundles/` |
 | Endpoint | `https://api.cloudflare.com/client/v4` |
 | Credential | — |
 | Connection test | — |
@@ -22,8 +23,14 @@ Read the status of the supplied user API token.
 | Source definition | https://developers.cloudflare.com/api/resources/user/subresources/tokens/methods/verify/ |
 | Upstream | — |
 | Source SHA-256 | `94f3918740b4998d4393e8a40d41661a7c60765cf34dd29f67a4956796d83b34` |
-| Source license | — |
+| Source license | PolyForm-Noncommercial-1.0.0 |
 | Fetched | — |
+
+## Rights
+
+Cloudflare is identified by its product name. This catalog entry is maintained by Ragentic.
+
+Copyright: Ragentic. Independently authored interface description.
 
 ## Review checklist
 

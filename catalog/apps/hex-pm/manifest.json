@@ -1,0 +1,168 @@
+{
+  "a2ui": {},
+  "app": "hex-pm",
+  "graph": {
+    "edges": [
+      {
+        "from": "hex-pm",
+        "kind": "EXPOSES",
+        "to": "operation:get:/packages/{name}"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "hex-pm",
+        "kind": "application"
+      },
+      {
+        "deprecated": false,
+        "id": "operation:get:/packages/{name}",
+        "kind": "operation",
+        "method": "get",
+        "name": "GetPackage",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "name",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/packages/{name}",
+        "pointer": "#/paths/~1packages~1{name}/get",
+        "responses": [
+          {
+            "status": "200",
+            "type": "object"
+          }
+        ],
+        "safe": true,
+        "security": [],
+        "summary": "Read a public Hex package’s releases and metadata for Elixir or Erlang."
+      }
+    ]
+  },
+  "kind": "bundle",
+  "manifest": {
+    "apiVersion": "ragentic.dev/v1",
+    "kind": "ConnectorTemplate",
+    "metadata": {
+      "labels": {
+        "audience": "developer",
+        "auth": "none",
+        "capability.read": "true",
+        "category": "software-development",
+        "domain": "package-management",
+        "ecosystem": "beam",
+        "kind": "application",
+        "maturity": "draft",
+        "origin": "ragentic",
+        "protocol": "openapi",
+        "provides": "package-registry",
+        "vendor": "hex"
+      },
+      "name": "hex-pm"
+    },
+    "spec": {
+      "base": {
+        "endpoint": "https://hex.pm/api",
+        "protocol": "openapi",
+        "specification": {
+          "document": {
+            "info": {
+              "title": "Hex.pm",
+              "version": "1"
+            },
+            "openapi": "3.0.3",
+            "paths": {
+              "/packages/{name}": {
+                "get": {
+                  "operationId": "GetPackage",
+                  "parameters": [
+                    {
+                      "in": "path",
+                      "name": "name",
+                      "required": true,
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "properties": {
+                              "meta": {
+                                "type": "object"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "releases": {
+                                "items": {
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        }
+                      },
+                      "description": "Successful lookup"
+                    }
+                  },
+                  "summary": "Read a public Hex package’s releases and metadata for Elixir or Erlang."
+                }
+              }
+            },
+            "servers": [
+              {
+                "url": "https://hex.pm/api"
+              }
+            ]
+          }
+        },
+        "type": "app"
+      },
+      "category": "app",
+      "connector": {},
+      "description": "Read a public Hex package’s releases and metadata for Elixir or Erlang.",
+      "status": "draft",
+      "title": "Hex.pm"
+    }
+  },
+  "protocol": "openapi",
+  "provenance": {
+    "normalization": "Ragentic independently authored this read-only interface from the linked documentation. The digest covers the embedded definition.",
+    "origins": [
+      {
+        "format": "documentation",
+        "url": "https://hexpm.docs.apiary.io/#reference/packages/package/get"
+      }
+    ],
+    "sha256": "01f2e1f944fac49c4322fc1de8033eb75bfa1eb99cb451bcf36b5c3b83463d0a",
+    "source_id": "hex-pm",
+    "url": "https://hexpm.docs.apiary.io/#reference/packages/package/get"
+  },
+  "readiness": "discovered",
+  "review_required": {
+    "authentication": true,
+    "connection_test": true,
+    "setup_guide": true
+  },
+  "rights": {
+    "brand": {
+      "attribution": "Hex.pm is identified by its product name. This catalog entry is maintained by Ragentic."
+    },
+    "source": {
+      "attribution": "Ragentic",
+      "copyright_notice": "Ragentic. Independently authored interface description.",
+      "spdx": "PolyForm-Noncommercial-1.0.0"
+    }
+  },
+  "setup_verification": "not_live_verified",
+  "version": "1.0.0"
+}

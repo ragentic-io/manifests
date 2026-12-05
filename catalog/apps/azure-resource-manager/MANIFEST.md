@@ -14,7 +14,8 @@ List subscriptions visible to the authenticated tenant.
 | | |
 | --- | --- |
 | Categories | Cloud & infrastructure |
-| Git bundle | `4c7c3cebcb50ef8f3a1e29eafc2392aa930ffa740c431e8cca59a99ae811aac6` in `browse-bundles/` |
+| Filters | `domain=cloud-infrastructure` · `vendor=microsoft` · `provides=cloud-infra` · `auth=bearer` |
+| Git bundle | `e254dfbe819d01cae6e92e460fcecad1e4f6ef1b37f03579374bbb48aff0c120` in `browse-bundles/` |
 | Endpoint | `https://management.azure.com` |
 | Credential | — |
 | Connection test | — |
@@ -22,8 +23,14 @@ List subscriptions visible to the authenticated tenant.
 | Source definition | https://learn.microsoft.com/en-us/rest/api/resources/subscriptions/list?view=rest-resources-2022-12-01 |
 | Upstream | — |
 | Source SHA-256 | `c785bc9a42b7d01df447cd5b29b4a80ad9b97b312b7c3476dc3abe8d761c1df2` |
-| Source license | — |
+| Source license | PolyForm-Noncommercial-1.0.0 |
 | Fetched | — |
+
+## Rights
+
+Microsoft Azure (Resource Manager) is identified by its product name. This catalog entry is maintained by Ragentic.
+
+Copyright: Ragentic. Independently authored interface description.
 
 ## Review checklist
 

@@ -1,0 +1,180 @@
+{
+  "a2ui": {},
+  "app": "crates-io",
+  "graph": {
+    "edges": [
+      {
+        "from": "crates-io",
+        "kind": "EXPOSES",
+        "to": "operation:get:/api/v1/crates"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "crates-io",
+        "kind": "application"
+      },
+      {
+        "deprecated": false,
+        "id": "operation:get:/api/v1/crates",
+        "kind": "operation",
+        "method": "get",
+        "name": "SearchCrates",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "q",
+            "required": false,
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "per_page",
+            "required": false,
+            "type": "integer"
+          }
+        ],
+        "path": "/api/v1/crates",
+        "pointer": "#/paths/~1api~1v1~1crates/get",
+        "responses": [
+          {
+            "status": "200",
+            "type": "object"
+          }
+        ],
+        "safe": true,
+        "security": [],
+        "summary": "Find Rust crates by name or description. Send a User-Agent that identifies the client."
+      }
+    ]
+  },
+  "kind": "bundle",
+  "manifest": {
+    "apiVersion": "ragentic.dev/v1",
+    "kind": "ConnectorTemplate",
+    "metadata": {
+      "labels": {
+        "audience": "developer",
+        "auth": "none",
+        "capability.read": "true",
+        "capability.search": "true",
+        "category": "software-development",
+        "domain": "package-management",
+        "ecosystem": "rust",
+        "kind": "application",
+        "maturity": "draft",
+        "origin": "ragentic",
+        "protocol": "openapi",
+        "provides": "package-registry",
+        "vendor": "rust"
+      },
+      "name": "crates-io"
+    },
+    "spec": {
+      "base": {
+        "endpoint": "https://crates.io",
+        "protocol": "openapi",
+        "specification": {
+          "document": {
+            "info": {
+              "title": "crates.io",
+              "version": "1"
+            },
+            "openapi": "3.0.3",
+            "paths": {
+              "/api/v1/crates": {
+                "get": {
+                  "operationId": "SearchCrates",
+                  "parameters": [
+                    {
+                      "in": "query",
+                      "name": "q",
+                      "required": false,
+                      "schema": {
+                        "type": "string"
+                      }
+                    },
+                    {
+                      "in": "query",
+                      "name": "per_page",
+                      "required": false,
+                      "schema": {
+                        "type": "integer"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "properties": {
+                              "crates": {
+                                "items": {
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              },
+                              "meta": {
+                                "type": "object"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        }
+                      },
+                      "description": "Successful lookup"
+                    }
+                  },
+                  "summary": "Find Rust crates by name or description. Send a User-Agent that identifies the client."
+                }
+              }
+            },
+            "servers": [
+              {
+                "url": "https://crates.io"
+              }
+            ]
+          }
+        },
+        "type": "app"
+      },
+      "category": "app",
+      "connector": {},
+      "description": "Find Rust crates by name or description. Send a User-Agent that identifies the client.",
+      "status": "draft",
+      "title": "crates.io"
+    }
+  },
+  "protocol": "openapi",
+  "provenance": {
+    "normalization": "Ragentic independently authored this read-only interface from the linked documentation. The digest covers the embedded definition.",
+    "origins": [
+      {
+        "format": "documentation",
+        "url": "https://doc.rust-lang.org/cargo/reference/registry-web-api.html#search"
+      }
+    ],
+    "sha256": "c603cecc20efb7cbb24d50338c9c5c1319f326a5314940d8893fbdfb0bc43ab2",
+    "source_id": "crates-io",
+    "url": "https://doc.rust-lang.org/cargo/reference/registry-web-api.html#search"
+  },
+  "readiness": "discovered",
+  "review_required": {
+    "authentication": true,
+    "connection_test": true,
+    "setup_guide": true
+  },
+  "rights": {
+    "brand": {
+      "attribution": "crates.io is identified by its product name. This catalog entry is maintained by Ragentic."
+    },
+    "source": {
+      "attribution": "Ragentic",
+      "copyright_notice": "Ragentic. Independently authored interface description.",
+      "spdx": "PolyForm-Noncommercial-1.0.0"
+    }
+  },
+  "setup_verification": "not_live_verified",
+  "version": "1.0.0"
+}

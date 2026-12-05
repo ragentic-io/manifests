@@ -14,7 +14,8 @@ List applications visible to the authenticated Heroku account.
 | | |
 | --- | --- |
 | Categories | Cloud & infrastructure |
-| Git bundle | `d8bd6d2ea72ae2801c1f25c3bde8973261f5816d4c4ec9974d896fa9078692e4` in `browse-bundles/` |
+| Filters | `domain=hosting` · `vendor=heroku` · `provides=hosting` · `auth=bearer` |
+| Git bundle | `292a474f8405498c152f2f85b399ff7f2ebfc668fea6146e37e216cfae2af6fb` in `browse-bundles/` |
 | Endpoint | `https://api.heroku.com` |
 | Credential | — |
 | Connection test | — |
@@ -22,8 +23,14 @@ List applications visible to the authenticated Heroku account.
 | Source definition | https://devcenter.heroku.com/articles/platform-api-reference#app-list |
 | Upstream | — |
 | Source SHA-256 | `5bd01ef47060bcda0c2e68529006230bdbcbcb88eafeb105120614e4371578f1` |
-| Source license | — |
+| Source license | PolyForm-Noncommercial-1.0.0 |
 | Fetched | — |
+
+## Rights
+
+Heroku is identified by its product name. This catalog entry is maintained by Ragentic.
+
+Copyright: Ragentic. Independently authored interface description.
 
 ## Review checklist
 

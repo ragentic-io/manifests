@@ -1,0 +1,164 @@
+{
+  "a2ui": {},
+  "app": "honeycomb",
+  "graph": {
+    "edges": [
+      {
+        "from": "honeycomb",
+        "kind": "EXPOSES",
+        "to": "operation:get:/1/datasets"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "honeycomb",
+        "kind": "application"
+      },
+      {
+        "deprecated": false,
+        "id": "operation:get:/1/datasets",
+        "kind": "operation",
+        "method": "get",
+        "name": "ListDatasets",
+        "path": "/1/datasets",
+        "pointer": "#/paths/~11~1datasets/get",
+        "responses": [
+          {
+            "status": "200",
+            "type": "object[]"
+          }
+        ],
+        "safe": true,
+        "security": [
+          {
+            "access": []
+          }
+        ],
+        "summary": "Read observability datasets for the environment associated with a Honeycomb configuration key."
+      }
+    ]
+  },
+  "kind": "bundle",
+  "manifest": {
+    "apiVersion": "ragentic.dev/v1",
+    "kind": "ConnectorTemplate",
+    "metadata": {
+      "labels": {
+        "audience": "operations",
+        "auth": "api-key",
+        "capability.read": "true",
+        "category": "operations",
+        "domain": "observability",
+        "kind": "application",
+        "maturity": "draft",
+        "origin": "ragentic",
+        "protocol": "openapi",
+        "provides": "observability",
+        "vendor": "honeycomb"
+      },
+      "name": "honeycomb"
+    },
+    "spec": {
+      "base": {
+        "endpoint": "https://api.honeycomb.io",
+        "protocol": "openapi",
+        "specification": {
+          "document": {
+            "components": {
+              "securitySchemes": {
+                "access": {
+                  "in": "header",
+                  "name": "X-Honeycomb-Team",
+                  "type": "apiKey"
+                }
+              }
+            },
+            "info": {
+              "title": "Honeycomb",
+              "version": "1"
+            },
+            "openapi": "3.0.3",
+            "paths": {
+              "/1/datasets": {
+                "get": {
+                  "operationId": "ListDatasets",
+                  "responses": {
+                    "200": {
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "items": {
+                              "properties": {
+                                "name": {
+                                  "type": "string"
+                                },
+                                "slug": {
+                                  "type": "string"
+                                }
+                              },
+                              "type": "object"
+                            },
+                            "type": "array"
+                          }
+                        }
+                      },
+                      "description": "Successful lookup"
+                    }
+                  },
+                  "security": [
+                    {
+                      "access": []
+                    }
+                  ],
+                  "summary": "Read observability datasets for the environment associated with a Honeycomb configuration key."
+                }
+              }
+            },
+            "servers": [
+              {
+                "url": "https://api.honeycomb.io"
+              }
+            ]
+          }
+        },
+        "type": "app"
+      },
+      "category": "app",
+      "connector": {},
+      "description": "Read observability datasets for the environment associated with a Honeycomb configuration key.",
+      "status": "draft",
+      "title": "Honeycomb"
+    }
+  },
+  "protocol": "openapi",
+  "provenance": {
+    "normalization": "Ragentic independently authored this read-only interface from the linked documentation. The digest covers the embedded definition.",
+    "origins": [
+      {
+        "format": "documentation",
+        "url": "https://docs.honeycomb.io/api/datasets/"
+      }
+    ],
+    "sha256": "8810e44f7b62da2d0f9dccbfbc6204020b83b481a5ac021178cd120d12bf194e",
+    "source_id": "honeycomb",
+    "url": "https://docs.honeycomb.io/api/datasets/"
+  },
+  "readiness": "discovered",
+  "review_required": {
+    "authentication": true,
+    "connection_test": true,
+    "setup_guide": true
+  },
+  "rights": {
+    "brand": {
+      "attribution": "Honeycomb is identified by its product name. This catalog entry is maintained by Ragentic."
+    },
+    "source": {
+      "attribution": "Ragentic",
+      "copyright_notice": "Ragentic. Independently authored interface description.",
+      "spdx": "PolyForm-Noncommercial-1.0.0"
+    }
+  },
+  "setup_verification": "not_live_verified",
+  "version": "1.0.0"
+}

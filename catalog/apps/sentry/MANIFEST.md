@@ -14,7 +14,8 @@ List organizations visible to the authenticated Sentry user.
 | | |
 | --- | --- |
 | Categories | Operations |
-| Git bundle | `e3cea772613828239aa9433b40a9ead8c3984d873aba712e762dc1044c774ca3` in `browse-bundles/` |
+| Filters | `domain=observability` · `vendor=sentry` · `provides=error-tracking` · `auth=bearer` |
+| Git bundle | `e5f3ba66210e52f40556d5b0c559da2781e85f091cdca8a30834c8786b733346` in `browse-bundles/` |
 | Endpoint | `https://sentry.io` |
 | Credential | — |
 | Connection test | — |
@@ -22,8 +23,14 @@ List organizations visible to the authenticated Sentry user.
 | Source definition | https://docs.sentry.io/api/organizations/list-your-organizations/ |
 | Upstream | — |
 | Source SHA-256 | `d20aa96827c5f6bd0a68bcaf3dbc6844c34be48a169b22251192eb8269f9d084` |
-| Source license | — |
+| Source license | PolyForm-Noncommercial-1.0.0 |
 | Fetched | — |
+
+## Rights
+
+Sentry is identified by its product name. This catalog entry is maintained by Ragentic.
+
+Copyright: Ragentic. Independently authored interface description.
 
 ## Review checklist
 

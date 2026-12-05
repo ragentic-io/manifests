@@ -1,0 +1,184 @@
+{
+  "a2ui": {},
+  "app": "anthropic",
+  "graph": {
+    "edges": [
+      {
+        "from": "anthropic",
+        "kind": "EXPOSES",
+        "to": "operation:get:/v1/models"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "anthropic",
+        "kind": "application"
+      },
+      {
+        "deprecated": false,
+        "id": "operation:get:/v1/models",
+        "kind": "operation",
+        "method": "get",
+        "name": "ListModels",
+        "parameters": [
+          {
+            "default": "2023-06-01",
+            "in": "header",
+            "name": "anthropic-version",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/v1/models",
+        "pointer": "#/paths/~1v1~1models/get",
+        "responses": [
+          {
+            "status": "200",
+            "type": "object"
+          }
+        ],
+        "safe": true,
+        "security": [
+          {
+            "access": []
+          }
+        ],
+        "summary": "Read Claude model identifiers available to the supplied API key."
+      }
+    ]
+  },
+  "kind": "bundle",
+  "manifest": {
+    "apiVersion": "ragentic.dev/v1",
+    "kind": "ConnectorTemplate",
+    "metadata": {
+      "labels": {
+        "audience": "developer",
+        "auth": "api-key",
+        "capability.read": "true",
+        "category": "ai",
+        "domain": "model-serving",
+        "kind": "application",
+        "maturity": "draft",
+        "origin": "ragentic",
+        "protocol": "openapi",
+        "provides": "model-catalog",
+        "vendor": "anthropic"
+      },
+      "name": "anthropic"
+    },
+    "spec": {
+      "base": {
+        "endpoint": "https://api.anthropic.com",
+        "protocol": "openapi",
+        "specification": {
+          "document": {
+            "components": {
+              "securitySchemes": {
+                "access": {
+                  "in": "header",
+                  "name": "x-api-key",
+                  "type": "apiKey"
+                }
+              }
+            },
+            "info": {
+              "title": "Claude API",
+              "version": "1"
+            },
+            "openapi": "3.0.3",
+            "paths": {
+              "/v1/models": {
+                "get": {
+                  "operationId": "ListModels",
+                  "parameters": [
+                    {
+                      "in": "header",
+                      "name": "anthropic-version",
+                      "required": true,
+                      "schema": {
+                        "default": "2023-06-01",
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "properties": {
+                              "data": {
+                                "items": {
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              },
+                              "has_more": {
+                                "type": "boolean"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        }
+                      },
+                      "description": "Successful lookup"
+                    }
+                  },
+                  "security": [
+                    {
+                      "access": []
+                    }
+                  ],
+                  "summary": "Read Claude model identifiers available to the supplied API key."
+                }
+              }
+            },
+            "servers": [
+              {
+                "url": "https://api.anthropic.com"
+              }
+            ]
+          }
+        },
+        "type": "app"
+      },
+      "category": "app",
+      "connector": {},
+      "description": "Read Claude model identifiers available to the supplied API key.",
+      "status": "draft",
+      "title": "Claude API"
+    }
+  },
+  "protocol": "openapi",
+  "provenance": {
+    "normalization": "Ragentic independently authored this read-only interface from the linked documentation. The digest covers the embedded definition.",
+    "origins": [
+      {
+        "format": "documentation",
+        "url": "https://platform.claude.com/docs/en/api/models/list"
+      }
+    ],
+    "sha256": "a27fe475786b68abab6996635e4d5a1a83f179d2d44634b384328b433bc93cbb",
+    "source_id": "anthropic",
+    "url": "https://platform.claude.com/docs/en/api/models/list"
+  },
+  "readiness": "discovered",
+  "review_required": {
+    "authentication": true,
+    "connection_test": true,
+    "setup_guide": true
+  },
+  "rights": {
+    "brand": {
+      "attribution": "Claude API is identified by its product name. This catalog entry is maintained by Ragentic."
+    },
+    "source": {
+      "attribution": "Ragentic",
+      "copyright_notice": "Ragentic. Independently authored interface description.",
+      "spdx": "PolyForm-Noncommercial-1.0.0"
+    }
+  },
+  "setup_verification": "not_live_verified",
+  "version": "1.0.0"
+}

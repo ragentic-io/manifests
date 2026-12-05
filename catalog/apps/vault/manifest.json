@@ -1,0 +1,140 @@
+{
+  "a2ui": {},
+  "app": "vault",
+  "graph": {
+    "edges": [
+      {
+        "from": "vault",
+        "kind": "EXPOSES",
+        "to": "operation:get:/v1/sys/health"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "vault",
+        "kind": "application"
+      },
+      {
+        "deprecated": false,
+        "id": "operation:get:/v1/sys/health",
+        "kind": "operation",
+        "method": "get",
+        "name": "GetHealth",
+        "path": "/v1/sys/health",
+        "pointer": "#/paths/~1v1~1sys~1health/get",
+        "responses": [
+          {
+            "status": "200",
+            "type": "object"
+          }
+        ],
+        "safe": true,
+        "security": [],
+        "summary": "Read the initialization, seal and standby state of a self-hosted Vault server. HTTP status varies with node state."
+      }
+    ]
+  },
+  "kind": "bundle",
+  "manifest": {
+    "apiVersion": "ragentic.dev/v1",
+    "kind": "ConnectorTemplate",
+    "metadata": {
+      "labels": {
+        "audience": "operations",
+        "auth": "none",
+        "capability.read": "true",
+        "category": "cloud",
+        "domain": "secrets-management",
+        "kind": "application",
+        "maturity": "draft",
+        "origin": "ragentic",
+        "protocol": "openapi",
+        "provides": "secrets-management",
+        "vendor": "hashicorp"
+      },
+      "name": "vault"
+    },
+    "spec": {
+      "base": {
+        "protocol": "openapi",
+        "specification": {
+          "document": {
+            "info": {
+              "title": "HashiCorp Vault",
+              "version": "1"
+            },
+            "openapi": "3.0.3",
+            "paths": {
+              "/v1/sys/health": {
+                "get": {
+                  "operationId": "GetHealth",
+                  "responses": {
+                    "200": {
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "properties": {
+                              "initialized": {
+                                "type": "boolean"
+                              },
+                              "sealed": {
+                                "type": "boolean"
+                              },
+                              "standby": {
+                                "type": "boolean"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        }
+                      },
+                      "description": "Successful lookup"
+                    }
+                  },
+                  "summary": "Read the initialization, seal and standby state of a self-hosted Vault server. HTTP status varies with node state."
+                }
+              }
+            }
+          }
+        },
+        "type": "app"
+      },
+      "category": "app",
+      "connector": {},
+      "description": "Read the initialization, seal and standby state of a self-hosted Vault server. HTTP status varies with node state.",
+      "status": "draft",
+      "title": "HashiCorp Vault"
+    }
+  },
+  "protocol": "openapi",
+  "provenance": {
+    "normalization": "Ragentic independently authored this read-only interface from the linked documentation. The digest covers the embedded definition.",
+    "origins": [
+      {
+        "format": "documentation",
+        "url": "https://developer.hashicorp.com/vault/api-docs/system/health"
+      }
+    ],
+    "sha256": "784ac6f4b8c6ed1e49d43364decf4008b97d595bd978050002fc203e4fb47dec",
+    "source_id": "vault",
+    "url": "https://developer.hashicorp.com/vault/api-docs/system/health"
+  },
+  "readiness": "discovered",
+  "review_required": {
+    "authentication": true,
+    "connection_test": true,
+    "setup_guide": true
+  },
+  "rights": {
+    "brand": {
+      "attribution": "HashiCorp Vault is identified by its product name. This catalog entry is maintained by Ragentic."
+    },
+    "source": {
+      "attribution": "Ragentic",
+      "copyright_notice": "Ragentic. Independently authored interface description.",
+      "spdx": "PolyForm-Noncommercial-1.0.0"
+    }
+  },
+  "setup_verification": "not_live_verified",
+  "version": "1.0.0"
+}

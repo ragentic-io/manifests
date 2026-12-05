@@ -13,7 +13,8 @@ logo: "https://api.apis.guru/v2/cache/logo/https_avatars0.githubusercontent.com_
 | | |
 | --- | --- |
 | Categories | Software development |
-| Git bundle | `f23759f2dd396b8d32d732f2146bf6cf42ff63589edad5dc3c2c1f9b8d77a40c` in `browse-bundles/` |
+| Filters | `domain=continuous-delivery` · `vendor=circleci` · `provides=continuous-integration` · `auth=api-key` |
+| Git bundle | `e7804bc3c3458b1437ce3580bad5909611fd61bbd516da78f0e3b65582a1b7f1` in `browse-bundles/` |
 | Endpoint | — |
 | Credential | — |
 | Connection test | — |
@@ -23,6 +24,10 @@ logo: "https://api.apis.guru/v2/cache/logo/https_avatars0.githubusercontent.com_
 | Source SHA-256 | `1aecb0fe4075b7dce69ed91e5c12b872e09f83064192679ae52ff64513d32c95` |
 | Source license | Attribution-NonCommercial-ShareAlike 4.0 International |
 | Fetched | 2026-10-29T18:59:51.411830Z |
+
+## Rights
+
+CircleCI REST API is identified by its product name.
 
 ## Review checklist
 

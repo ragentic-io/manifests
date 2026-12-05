@@ -14,7 +14,8 @@ List visible repositories in a Docker Hub namespace.
 | | |
 | --- | --- |
 | Categories | Software development |
-| Git bundle | `a83192b0e6892f9eb0dce6cd6a2a7f8624bd12d02ef17b1d3882a5bb2452a476` in `browse-bundles/` |
+| Filters | `domain=package-management` · `vendor=docker` · `ecosystem=oci` · `provides=container-registry` · `auth=bearer` |
+| Git bundle | `2f0b8cbf72d03edf2779cb6be8d35e969b4dcd00cccad5dae800c19629bb9882` in `browse-bundles/` |
 | Endpoint | `https://hub.docker.com` |
 | Credential | — |
 | Connection test | — |
@@ -22,8 +23,14 @@ List visible repositories in a Docker Hub namespace.
 | Source definition | https://docs.docker.com/reference/api/hub/latest/operations/listNamespaceRepositories/ |
 | Upstream | — |
 | Source SHA-256 | `e0b77534bd88b8551460ec257edf4e6a6a7b30c3e79fddd7837e373b20c90718` |
-| Source license | — |
+| Source license | PolyForm-Noncommercial-1.0.0 |
 | Fetched | — |
+
+## Rights
+
+Docker Hub is identified by its product name. This catalog entry is maintained by Ragentic.
+
+Copyright: Ragentic. Independently authored interface description.
 
 ## Review checklist
 

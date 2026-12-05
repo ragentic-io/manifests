@@ -13,6 +13,8 @@ defmodule Manifests.Registry.Item do
 
   require Ash.Query
 
+  alias Manifests.Registry.LabelSelector
+
   postgres do
     table "registry_items"
     repo Manifests.Repo
@@ -20,6 +22,7 @@ defmodule Manifests.Registry.Item do
     custom_indexes do
       index [:item_id]
       index [:listed]
+      index [:labels], using: "gin"
     end
   end
 
@@ -34,6 +37,7 @@ defmodule Manifests.Registry.Item do
     :publisher,
     :categories,
     :keywords,
+    :labels,
     :provides,
     :tiers,
     :count,
@@ -66,6 +70,7 @@ defmodule Manifests.Registry.Item do
         :publisher,
         :categories,
         :keywords,
+        :labels,
         :provides,
         :tiers,
         :sizes,
@@ -91,6 +96,7 @@ defmodule Manifests.Registry.Item do
       argument :category, :string
       argument :publisher, :string
       argument :tier, :string
+      argument :filters, :map, default: %{}
 
       pagination offset?: true,
                  required?: false,
@@ -132,7 +138,8 @@ defmodule Manifests.Registry.Item do
               q
           end
         end)
-        |> Ash.Query.sort(kind: :asc, title: :asc)
+        |> LabelSelector.filter((args[:filters] || %{})[:label_requirements])
+        |> Ash.Query.sort(kind: :asc, title: :asc, item_id: :asc)
         |> Ash.Query.select(@summary)
       end
     end
@@ -163,6 +170,7 @@ defmodule Manifests.Registry.Item do
     attribute :publisher, :string, public?: true
     attribute :categories, {:array, :string}, allow_nil?: false, default: [], public?: true
     attribute :keywords, {:array, :string}, allow_nil?: false, default: [], public?: true
+    attribute :labels, {:array, :string}, allow_nil?: false, default: [], public?: true
     attribute :provides, {:array, :string}, allow_nil?: false, default: [], public?: true
     attribute :tiers, {:array, :string}, allow_nil?: false, default: [], public?: true
 

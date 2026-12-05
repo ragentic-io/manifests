@@ -13,7 +13,7 @@ defmodule Manifests.Catalog.Import do
   """
   require Logger
   alias Manifests.Registry
-  alias Manifests.Registry.{Item, Manifest, Snapshot, Version}
+  alias Manifests.Registry.{Item, LabelSelector, Manifest, Snapshot, Version}
   alias Manifests.Catalog.Content
 
   @kinds [
@@ -309,6 +309,7 @@ defmodule Manifests.Catalog.Import do
          {:ok, payload} <- Content.bundle(body, entry, "item", "id"),
          true <- get_in(payload, ["item", "kind"]) == entry["kind"] do
       tiers = List.wrap(entry["tiers"])
+      labels = entry["labels"] |> LabelSelector.sanitize() |> LabelSelector.encode()
 
       Item
       |> Ash.Changeset.for_create(:record, %{
@@ -321,6 +322,7 @@ defmodule Manifests.Catalog.Import do
         publisher: entry["publisher"],
         categories: List.wrap(entry["categories"]),
         keywords: List.wrap(entry["keywords"]),
+        labels: labels,
         provides: List.wrap(entry["provides"]),
         tiers: tiers,
         sizes: tiers |> Enum.map(&hd(String.split(&1, "+"))) |> Enum.uniq(),
@@ -329,7 +331,7 @@ defmodule Manifests.Catalog.Import do
         bundle: body,
         search_text:
           [entry["id"], entry["title"], entry["description"], entry["kind"], entry["publisher"]]
-          |> Kernel.++(List.wrap(entry["keywords"]) ++ List.wrap(entry["categories"]))
+          |> Kernel.++(List.wrap(entry["keywords"]) ++ List.wrap(entry["categories"]) ++ labels)
           |> Enum.filter(&is_binary/1)
           |> Enum.join(" ")
           |> String.downcase(),
@@ -394,9 +396,12 @@ defmodule Manifests.Catalog.Import do
     endpoint = version.endpoint
     auth = version.credential
 
+    indexed = entry["labels"] |> LabelSelector.sanitize() |> LabelSelector.encode()
+
     labels =
       Enum.uniq(
-        Enum.map(cats, &"category:#{&1}") ++
+        indexed ++
+          Enum.map(cats, &"category:#{&1}") ++
           ["protocol:#{entry["protocol"]}", "catalog:#{catalog}"] ++
           if(version.readiness, do: ["readiness:#{version.readiness}"], else: []) ++
           if(auth, do: ["auth:#{auth}"], else: []) ++ custom_labels(front["labels"])

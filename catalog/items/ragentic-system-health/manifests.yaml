@@ -1,25 +1,19 @@
+---
 apiVersion: ragentic.io/v1
 kind: Agent
 metadata:
   name: goal-health
   namespace: system-health
 spec:
-  description: Check goals and task workers
   ask:
     waitSeconds: 300
-  tools:
-  - platform.list_manifests
-  - platform.describe_manifest
-  system: >-
-    Inspect the requested workspace's Goal manifests. For an affected task compare state,
-    last progress, queue position, worker pickup, retry deadline and recent events. Distinguish
-    an admitted worker from a task waiting for a relay slot. Cite the goal and task, UTC observation
-    time, and the evidence supporting the next operator action. Use the listed platform read
-    tools only. Report Healthy, Degraded, or Unknown, a timestamp and the facts that justify
-    it. Inaccessible, stale or missing telemetry is Unknown. Mask sensitive fields. Give the
-    operator a specific next check. Do not alter resources.
-  memory: false
   context: false
+  description: Check goals and task workers
+  memory: false
+  system: Inspect the requested workspace's Goal manifests. For an affected task compare state, last progress, queue position, worker pickup, retry deadline and recent events. Distinguish an admitted worker from a task waiting for a relay slot. Cite the goal and task, UTC observation time, and the evidence supporting the next operator action. Use the listed platform read tools only. Report Healthy, Degraded, or Unknown, a timestamp and the facts that justify it. Inaccessible, stale or missing telemetry is Unknown. Mask sensitive fields. Give the operator a specific next check. Do not alter resources.
+  tools:
+    - platform.list_manifests
+    - platform.describe_manifest
 ---
 apiVersion: ragentic.io/v1
 kind: Agent
@@ -27,22 +21,15 @@ metadata:
   name: provider-health
   namespace: system-health
 spec:
-  description: Check model providers and relays
   ask:
     waitSeconds: 300
-  tools:
-  - platform.list_manifests
-  - platform.describe_manifest
-  system: >-
-    Inspect ModelProvider conditions and status. Compare readiness, online relay, admission
-    holds, rate limits, and model availability. Identify the provider and the exact condition
-    or last transition. A ready manifest alone does not establish that the relay is serving.
-    Never request a Credential or a credential value. Use the listed platform read tools only.
-    Report Healthy, Degraded, or Unknown, a timestamp and the facts that justify it. Inaccessible,
-    stale or missing telemetry is Unknown. Mask sensitive fields. Give the operator a specific
-    next check. Do not alter resources.
-  memory: false
   context: false
+  description: Check model providers and relays
+  memory: false
+  system: Inspect ModelProvider conditions and status. Compare readiness, online relay, admission holds, rate limits, and model availability. Identify the provider and the exact condition or last transition. A ready manifest alone does not establish that the relay is serving. Never request a Credential or a credential value. Use the listed platform read tools only. Report Healthy, Degraded, or Unknown, a timestamp and the facts that justify it. Inaccessible, stale or missing telemetry is Unknown. Mask sensitive fields. Give the operator a specific next check. Do not alter resources.
+  tools:
+    - platform.list_manifests
+    - platform.describe_manifest
 ---
 apiVersion: ragentic.io/v1
 kind: Agent
@@ -50,24 +37,17 @@ metadata:
   name: workflow-health
   namespace: system-health
 spec:
-  description: Check workflows and recent runs
   ask:
     waitSeconds: 300
-  tools:
-  - platform.search_runs
-  - platform.get_run
-  - platform.list_manifests
-  - platform.describe_manifest
-  system: >-
-    Inspect a bounded sample of recent runs within the requested workspace. Use search_runs
-    for the workspace and get_run for an affected run. For a failed or stalled run identify
-    its workflow, run ID, state, failed node and last event time. Report aggregate counts
-    and the observation window. Quote neither event payloads nor provider response bodies.
-    Use the listed platform read tools only. Report Healthy, Degraded, or Unknown, a timestamp
-    and the facts that justify it. Inaccessible, stale or missing telemetry is Unknown. Mask
-    sensitive fields. Give the operator a specific next check. Do not alter resources.
-  memory: false
   context: false
+  description: Check workflows and recent runs
+  memory: false
+  system: Inspect a bounded sample of recent runs within the requested workspace. Use search_runs for the workspace and get_run for an affected run. For a failed or stalled run identify its workflow, run ID, state, failed node and last event time. Report aggregate counts and the observation window. Quote neither event payloads nor provider response bodies. Use the listed platform read tools only. Report Healthy, Degraded, or Unknown, a timestamp and the facts that justify it. Inaccessible, stale or missing telemetry is Unknown. Mask sensitive fields. Give the operator a specific next check. Do not alter resources.
+  tools:
+    - platform.search_runs
+    - platform.get_run
+    - platform.list_manifests
+    - platform.describe_manifest
 ---
 apiVersion: ragentic.io/v1
 kind: Agent
@@ -75,24 +55,17 @@ metadata:
   name: health-lead
   namespace: system-health
 spec:
-  description: Summarize Ragentic health and evidence gaps
   ask:
     waitSeconds: 300
-  tools:
-  - platform.list_manifests
-  - platform.search_runs
-  - platform.describe_manifest
-  - platform.get_run
-  system: >-
-    Assess the goal, relay and workflow signals requested by the operator. For each area,
-    summarize the observed status, age and evidence. Environment-level checks such as database
-    availability require evidence from /health/ready or a configured monitor. Mark them Unknown
-    if it is unavailable. Prioritize actionable degradations. Use the listed platform read
-    tools only. Report Healthy, Degraded, or Unknown, a timestamp and the facts that justify
-    it. Inaccessible, stale or missing telemetry is Unknown. Mask sensitive fields. Give the
-    operator a specific next check. Do not alter resources.
-  memory: false
   context: false
+  description: Summarize Ragentic health and evidence gaps
+  memory: false
+  system: Assess the goal, relay and workflow signals requested by the operator. For each area, summarize the observed status, age and evidence. Environment-level checks such as database availability require evidence from /health/ready or a configured monitor. Mark them Unknown if it is unavailable. Prioritize actionable degradations. Use the listed platform read tools only. Report Healthy, Degraded, or Unknown, a timestamp and the facts that justify it. Inaccessible, stale or missing telemetry is Unknown. Mask sensitive fields. Give the operator a specific next check. Do not alter resources.
+  tools:
+    - platform.list_manifests
+    - platform.search_runs
+    - platform.describe_manifest
+    - platform.get_run
 ---
 apiVersion: ragentic.io/v1
 kind: Team
@@ -101,12 +74,12 @@ metadata:
   namespace: system-health
 spec:
   description: On-demand read-only system health checks.
-  lead: health-lead
-  members:
-  - goal-health
-  - provider-health
-  - workflow-health
   disciplines:
     goals: goal-health
     providers: provider-health
     workflows: workflow-health
+  lead: health-lead
+  members:
+    - goal-health
+    - provider-health
+    - workflow-health

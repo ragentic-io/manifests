@@ -14,7 +14,8 @@ Independent connector for Gitea.com. Not affiliated with or endorsed by Gitea.
 | | |
 | --- | --- |
 | Categories | Software development |
-| Git bundle | `cbcdc0182990dcaff89ee4eed4aed865efeee89a07c51990fc5934f24405f434` in `bundles/` |
+| Filters | `domain=source-control` · `vendor=gitea` · `ecosystem=git` · `provides=source-control` · `auth=api-key` |
+| Git bundle | `8a309cb772e3e397ea32a1d53e679d258f5a3f293ce25fbfede8cb316dbd61c6` in `bundles/` |
 | Endpoint | `https://gitea.com/api/v1` |
 | Credential | api_key_header (`Authorization` 'token') |
 | Connection test | GET `https://gitea.com/api/v1/user` |

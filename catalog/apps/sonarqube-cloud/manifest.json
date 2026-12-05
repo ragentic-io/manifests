@@ -1,0 +1,189 @@
+{
+  "a2ui": {},
+  "app": "sonarqube-cloud",
+  "graph": {
+    "edges": [
+      {
+        "from": "sonarqube-cloud",
+        "kind": "EXPOSES",
+        "to": "operation:get:/api/measures/component"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "sonarqube-cloud",
+        "kind": "application"
+      },
+      {
+        "deprecated": false,
+        "id": "operation:get:/api/measures/component",
+        "kind": "operation",
+        "method": "get",
+        "name": "GetComponentMeasures",
+        "parameters": [
+          {
+            "in": "query",
+            "name": "component",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "query",
+            "name": "metricKeys",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/api/measures/component",
+        "pointer": "#/paths/~1api~1measures~1component/get",
+        "responses": [
+          {
+            "status": "200",
+            "type": "object"
+          }
+        ],
+        "safe": true,
+        "security": [
+          {
+            "access": []
+          }
+        ],
+        "summary": "Read selected quality metrics for a project, such as coverage and duplicated lines."
+      }
+    ]
+  },
+  "kind": "bundle",
+  "manifest": {
+    "apiVersion": "ragentic.dev/v1",
+    "kind": "ConnectorTemplate",
+    "metadata": {
+      "labels": {
+        "audience": "developer",
+        "auth": "bearer",
+        "capability.read": "true",
+        "category": "software-development",
+        "domain": "code-quality",
+        "kind": "application",
+        "maturity": "draft",
+        "origin": "ragentic",
+        "protocol": "openapi",
+        "provides": "code-quality",
+        "vendor": "sonarsource"
+      },
+      "name": "sonarqube-cloud"
+    },
+    "spec": {
+      "base": {
+        "endpoint": "https://sonarcloud.io",
+        "protocol": "openapi",
+        "specification": {
+          "document": {
+            "components": {
+              "securitySchemes": {
+                "access": {
+                  "scheme": "bearer",
+                  "type": "http"
+                }
+              }
+            },
+            "info": {
+              "title": "SonarQube Cloud",
+              "version": "1"
+            },
+            "openapi": "3.0.3",
+            "paths": {
+              "/api/measures/component": {
+                "get": {
+                  "operationId": "GetComponentMeasures",
+                  "parameters": [
+                    {
+                      "in": "query",
+                      "name": "component",
+                      "required": true,
+                      "schema": {
+                        "type": "string"
+                      }
+                    },
+                    {
+                      "in": "query",
+                      "name": "metricKeys",
+                      "required": true,
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "properties": {
+                              "component": {
+                                "type": "object"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        }
+                      },
+                      "description": "Successful lookup"
+                    }
+                  },
+                  "security": [
+                    {
+                      "access": []
+                    }
+                  ],
+                  "summary": "Read selected quality metrics for a project, such as coverage and duplicated lines."
+                }
+              }
+            },
+            "servers": [
+              {
+                "url": "https://sonarcloud.io"
+              }
+            ]
+          }
+        },
+        "type": "app"
+      },
+      "category": "app",
+      "connector": {},
+      "description": "Read selected quality metrics for a project, such as coverage and duplicated lines.",
+      "status": "draft",
+      "title": "SonarQube Cloud"
+    }
+  },
+  "protocol": "openapi",
+  "provenance": {
+    "normalization": "Ragentic independently authored this read-only interface from the linked documentation. The digest covers the embedded definition.",
+    "origins": [
+      {
+        "format": "documentation",
+        "url": "https://docs.sonarsource.com/sonarqube-cloud/appendices/web-api"
+      }
+    ],
+    "sha256": "b86c9354a0e04f0fdaeaad4f8f6c265750708e14f7f7955992ce83f8ed8b41f5",
+    "source_id": "sonarqube-cloud",
+    "url": "https://docs.sonarsource.com/sonarqube-cloud/appendices/web-api"
+  },
+  "readiness": "discovered",
+  "review_required": {
+    "authentication": true,
+    "connection_test": true,
+    "setup_guide": true
+  },
+  "rights": {
+    "brand": {
+      "attribution": "SonarQube Cloud is identified by its product name. This catalog entry is maintained by Ragentic."
+    },
+    "source": {
+      "attribution": "Ragentic",
+      "copyright_notice": "Ragentic. Independently authored interface description.",
+      "spdx": "PolyForm-Noncommercial-1.0.0"
+    }
+  },
+  "setup_verification": "not_live_verified",
+  "version": "1.0.0"
+}

@@ -55,6 +55,17 @@ defmodule ManifestsWeb.CatalogLiveTest do
     assert has_element?(view, "a[href^='/apps/pay']")
   end
 
+  test "fielded selectors intersect with legacy label chips", %{conn: conn} do
+    {:ok, view, _} = live(conn, ~p"/?labels=auth:static_bearer")
+
+    view
+    |> element("#catalog-label-selector")
+    |> render_submit(%{"selector" => "category in (finance,security),protocol=openapi"})
+
+    assert has_element?(view, "a[href^='/apps/pay']")
+    refute has_element?(view, "a[href^='/apps/tube']")
+  end
+
   test "a manifest link without a version is rewritten to latest", %{conn: conn} do
     assert {:error, {:live_redirect, %{to: "/apps/pay?version=latest"}}} =
              live(conn, ~p"/apps/pay")
@@ -76,6 +87,25 @@ defmodule ManifestsWeb.CatalogLiveTest do
     view |> element("form[phx-change=version]") |> render_change(%{"version" => "1.0.0"})
     assert_patch(view)
     assert render(view) =~ "The latest is"
+  end
+
+  test "retired applications' current pages return 404 and archived pages remain available", %{
+    conn: conn,
+    tmp_dir: tmp
+  } do
+    dir =
+      CatalogFixture.write!(Path.join(tmp, "retired"), [
+        %{id: "tube", version: "2.0.0", catalog: "draft"}
+      ])
+
+    assert {:ok, _} = Catalog.import_dir(dir, sequence: 2)
+
+    assert_error_sent 404, fn -> get(conn, ~p"/apps/pay?version=latest") end
+    assert_error_sent 404, fn -> get(build_conn(), ~p"/apps/pay") end
+
+    {:ok, view, _} = live(build_conn(), ~p"/apps/pay?version=1.0.0")
+    assert has_element?(view, "#application-retired")
+    refute has_element?(view, ~s(#version-picker option[value="latest"]))
   end
 
   test "unknown apps and versions fall back", %{conn: conn} do

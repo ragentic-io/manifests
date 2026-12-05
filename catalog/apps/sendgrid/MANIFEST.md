@@ -12,7 +12,8 @@ categories: ["marketing"]
 | | |
 | --- | --- |
 | Categories | Marketing |
-| Git bundle | `436b7f63fbbe86e9b13dc768c4f875c92eba127335d992342702430f77a95bd4` in `browse-bundles/` |
+| Filters | `domain=communication` · `vendor=twilio` · `provides=email` · `auth=bearer` |
+| Git bundle | `d79785c85bbc534af59c91be118ac58ff52aff52413cd43ed28078ecf9751f48` in `browse-bundles/` |
 | Endpoint | `https://api.sendgrid.com` |
 | Credential | — |
 | Connection test | — |
@@ -22,6 +23,10 @@ categories: ["marketing"]
 | Source SHA-256 | `1bf9b256780b4c32a48e054eb9a8f93c03b586f9586d12b0ebbcdde9c170fac3` |
 | Source license | MIT |
 | Fetched | 2026-11-18T18:29:39.574652+00:00 |
+
+## Rights
+
+SendGrid is identified by its product name.
 
 ## Review checklist
 

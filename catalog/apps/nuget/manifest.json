@@ -1,0 +1,162 @@
+{
+  "a2ui": {},
+  "app": "nuget",
+  "graph": {
+    "edges": [
+      {
+        "from": "nuget",
+        "kind": "EXPOSES",
+        "to": "operation:get:/{id}/index.json"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "nuget",
+        "kind": "application"
+      },
+      {
+        "deprecated": false,
+        "id": "operation:get:/{id}/index.json",
+        "kind": "operation",
+        "method": "get",
+        "name": "ListPackageVersions",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "id",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/{id}/index.json",
+        "pointer": "#/paths/~1{id}~1index.json/get",
+        "responses": [
+          {
+            "status": "200",
+            "type": "object"
+          }
+        ],
+        "safe": true,
+        "security": [],
+        "summary": "Read all listed and unlisted versions of a NuGet.org package using its lowercase package ID."
+      }
+    ]
+  },
+  "kind": "bundle",
+  "manifest": {
+    "apiVersion": "ragentic.dev/v1",
+    "kind": "ConnectorTemplate",
+    "metadata": {
+      "labels": {
+        "audience": "developer",
+        "auth": "none",
+        "capability.read": "true",
+        "category": "software-development",
+        "domain": "package-management",
+        "ecosystem": "dotnet",
+        "kind": "application",
+        "maturity": "draft",
+        "origin": "ragentic",
+        "protocol": "openapi",
+        "provides": "package-registry",
+        "vendor": "microsoft"
+      },
+      "name": "nuget"
+    },
+    "spec": {
+      "base": {
+        "endpoint": "https://api.nuget.org/v3-flatcontainer",
+        "protocol": "openapi",
+        "specification": {
+          "document": {
+            "info": {
+              "title": "NuGet.org",
+              "version": "1"
+            },
+            "openapi": "3.0.3",
+            "paths": {
+              "/{id}/index.json": {
+                "get": {
+                  "operationId": "ListPackageVersions",
+                  "parameters": [
+                    {
+                      "in": "path",
+                      "name": "id",
+                      "required": true,
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "properties": {
+                              "versions": {
+                                "items": {
+                                  "type": "string"
+                                },
+                                "type": "array"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        }
+                      },
+                      "description": "Successful lookup"
+                    }
+                  },
+                  "summary": "Read all listed and unlisted versions of a NuGet.org package using its lowercase package ID."
+                }
+              }
+            },
+            "servers": [
+              {
+                "url": "https://api.nuget.org/v3-flatcontainer"
+              }
+            ]
+          }
+        },
+        "type": "app"
+      },
+      "category": "app",
+      "connector": {},
+      "description": "Read all listed and unlisted versions of a NuGet.org package using its lowercase package ID.",
+      "status": "draft",
+      "title": "NuGet.org"
+    }
+  },
+  "protocol": "openapi",
+  "provenance": {
+    "normalization": "Ragentic independently authored this read-only interface from the linked documentation. The digest covers the embedded definition.",
+    "origins": [
+      {
+        "format": "documentation",
+        "url": "https://learn.microsoft.com/en-us/nuget/api/package-base-address-resource"
+      }
+    ],
+    "sha256": "65995ab964e68644b8c75d6645eba5a93a25b4208274cd5900650975427b218b",
+    "source_id": "nuget",
+    "url": "https://learn.microsoft.com/en-us/nuget/api/package-base-address-resource"
+  },
+  "readiness": "discovered",
+  "review_required": {
+    "authentication": true,
+    "connection_test": true,
+    "setup_guide": true
+  },
+  "rights": {
+    "brand": {
+      "attribution": "NuGet.org is identified by its product name. This catalog entry is maintained by Ragentic."
+    },
+    "source": {
+      "attribution": "Ragentic",
+      "copyright_notice": "Ragentic. Independently authored interface description.",
+      "spdx": "PolyForm-Noncommercial-1.0.0"
+    }
+  },
+  "setup_verification": "not_live_verified",
+  "version": "1.0.0"
+}
