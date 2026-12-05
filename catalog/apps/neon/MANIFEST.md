@@ -15,12 +15,12 @@ List the PostgreSQL projects visible to a Neon API key.
 | --- | --- |
 | Categories | Data & analytics |
 | Filters | `domain=data` · `vendor=neon` · `ecosystem=postgres` · `provides=database` · `auth=bearer` |
-| Git bundle | `a282df6359f12401f4a7e52e4a17140a0fbf32a29d2be61850cf87c4ddd2d266` in `browse-bundles/` |
+| Git bundle | `991a304c19e46a7b7b6d89a49ce385e20eed1fb84756ebb17c7989f812ef0fd6` in `browse-bundles/` |
 | Endpoint | `https://console.neon.tech/api/v2` |
 | Credential | — |
 | Connection test | — |
 | Setup verification | `not_live_verified` |
-| Source definition | https://neon.com/docs/reference/api/listprojects |
+| Source definition | https://neon.com/docs/reference/api/projects/list-projects |
 | Upstream | — |
 | Source SHA-256 | `3ff3c511596fcbd4ea4dbd652d052d3806e11baf3633a513ce7b32fb10fafd92` |
 | Source license | PolyForm-Noncommercial-1.0.0 |

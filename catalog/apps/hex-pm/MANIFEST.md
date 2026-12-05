@@ -15,12 +15,12 @@ Read a public Hex package’s releases and metadata for Elixir or Erlang.
 | --- | --- |
 | Categories | Software development |
 | Filters | `domain=package-management` · `vendor=hex` · `ecosystem=beam` · `provides=package-registry` · `auth=none` |
-| Git bundle | `21c129f4fbeb7694c09b11afe4311a99d9f595f351ef3f11cd0eeb2e9ce95f71` in `browse-bundles/` |
+| Git bundle | `1ea4f081cc9ffed172af18cfa344549c1ba38fd13928d86464cdb0d06c5c4a4e` in `browse-bundles/` |
 | Endpoint | `https://hex.pm/api` |
 | Credential | — |
 | Connection test | — |
 | Setup verification | `not_live_verified` |
-| Source definition | https://hexpm.docs.apiary.io/#reference/packages/package/get |
+| Source definition | https://hexpm.docs.apiary.io/ |
 | Upstream | — |
 | Source SHA-256 | `01f2e1f944fac49c4322fc1de8033eb75bfa1eb99cb451bcf36b5c3b83463d0a` |
 | Source license | PolyForm-Noncommercial-1.0.0 |

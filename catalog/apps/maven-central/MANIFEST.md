@@ -15,14 +15,14 @@ Search published JVM artifacts by Maven coordinates. Request JSON with the wt pa
 | --- | --- |
 | Categories | Software development |
 | Filters | `domain=package-management` · `vendor=sonatype` · `ecosystem=jvm` · `provides=package-registry` · `auth=none` |
-| Git bundle | `b4729c772fec8ba3e40a923c9926f9368c2abec51c3af80550dc6dacb4b4a16d` in `browse-bundles/` |
-| Endpoint | `https://search.maven.org` |
+| Git bundle | `bc472dfd53e27d95467e259cb6ae741efb3cea465bbd14d43dabe15ad29e9d7d` in `browse-bundles/` |
+| Endpoint | `https://central.sonatype.com` |
 | Credential | — |
 | Connection test | — |
 | Setup verification | `not_live_verified` |
 | Source definition | https://central.sonatype.org/search/rest-api-guide/ |
 | Upstream | — |
-| Source SHA-256 | `6f4cdcf37829f3c2dd06e8e81823c23168918a3a6091b9e27e4e6a4e80f18af5` |
+| Source SHA-256 | `10d2b5e0f494b8148693141babc92452879367c36f534698b3824e9ca3ea8e9c` |
 | Source license | PolyForm-Noncommercial-1.0.0 |
 | Fetched | — |
 
