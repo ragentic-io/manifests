@@ -1,4 +1,4 @@
-# The manifest registry: the Phoenix app plus the signed catalog it imports at boot.
+# The manifest registry: the Phoenix app plus the Git catalog it imports at boot.
 #
 #   docker build --build-arg CATALOG_COMMIT=$(git rev-parse HEAD) \
 #     -t harbor.home/library/ragentic-manifests:$(git rev-parse --short HEAD) .
@@ -37,13 +37,13 @@ RUN mix assets.deploy
 COPY config/runtime.exs config/
 RUN mix release
 
-# Only what the server reads: the signed indexes and bundles, plus each app's
+# Only what the server reads: plain indexes and bundles, plus each app's
 # MANIFEST.md front matter for labels. The pretty-printed manifest.json sources
 # are excluded by .dockerignore.
 COPY catalog /catalog-src
 RUN mkdir /catalog \
   && cd /catalog-src \
-  && cp -r --parents index.json browse-index.json categories.json registry.json bundles browse-bundles /catalog \
+  && cp -r --parents index.json browse-index.json items-index.json categories.json bundles browse-bundles item-bundles /catalog \
   && find apps -name MANIFEST.md -exec cp --parents {} /catalog \;
 
 FROM ${RUNNER_IMAGE} AS final

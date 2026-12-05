@@ -1,0 +1,18 @@
+---
+apiVersion: ragentic.io/v1
+kind: Agent
+metadata:
+  name: health-lead
+  namespace: system-health
+spec:
+  ask:
+    waitSeconds: 300
+  context: false
+  description: Summarize Ragentic health and evidence gaps
+  memory: false
+  system: Assess the goal, relay and workflow signals requested by the operator. For each area, summarize the observed status, age and evidence. Environment-level checks such as database availability require evidence from /health/ready or a configured monitor. Mark them Unknown if it is unavailable. Prioritize actionable degradations. Use the listed platform read tools only. Report Healthy, Degraded, or Unknown, a timestamp and the facts that justify it. Inaccessible, stale or missing telemetry is Unknown. Mask sensitive fields. Give the operator a specific next check. Do not alter resources.
+  tools:
+    - platform.list_manifests
+    - platform.search_runs
+    - platform.describe_manifest
+    - platform.get_run

@@ -1,0 +1,144 @@
+{
+  "a2ui": {},
+  "app": "cloudflare",
+  "graph": {
+    "edges": [
+      {
+        "from": "cloudflare",
+        "kind": "EXPOSES",
+        "to": "operation:get:/user/tokens/verify"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "cloudflare",
+        "kind": "application"
+      },
+      {
+        "deprecated": false,
+        "id": "operation:get:/user/tokens/verify",
+        "kind": "operation",
+        "method": "get",
+        "name": "VerifyUserToken",
+        "path": "/user/tokens/verify",
+        "pointer": "#/paths/~1user~1tokens~1verify/get",
+        "responses": [
+          {
+            "status": "200"
+          }
+        ],
+        "safe": true,
+        "security": [
+          {
+            "credential": []
+          }
+        ],
+        "summary": "Read the status of the supplied user API token."
+      }
+    ]
+  },
+  "kind": "bundle",
+  "manifest": {
+    "apiVersion": "ragentic.dev/v1",
+    "kind": "ConnectorTemplate",
+    "metadata": {
+      "labels": {
+        "audience": "developer",
+        "auth": "bearer",
+        "capability.read": "true",
+        "category": "cloud",
+        "domain": "cloud-infrastructure",
+        "kind": "application",
+        "maturity": "draft",
+        "origin": "ragentic",
+        "protocol": "openapi",
+        "provides": "cloud-infra",
+        "vendor": "cloudflare"
+      },
+      "name": "cloudflare"
+    },
+    "spec": {
+      "base": {
+        "endpoint": "https://api.cloudflare.com/client/v4",
+        "protocol": "openapi",
+        "specification": {
+          "document": {
+            "components": {
+              "securitySchemes": {
+                "credential": {
+                  "scheme": "bearer",
+                  "type": "http"
+                }
+              }
+            },
+            "info": {
+              "title": "Cloudflare",
+              "version": "1"
+            },
+            "openapi": "3.0.3",
+            "paths": {
+              "/user/tokens/verify": {
+                "get": {
+                  "operationId": "VerifyUserToken",
+                  "responses": {
+                    "200": {
+                      "description": "Successful response"
+                    }
+                  },
+                  "security": [
+                    {
+                      "credential": []
+                    }
+                  ],
+                  "summary": "Read the status of the supplied user API token."
+                }
+              }
+            },
+            "servers": [
+              {
+                "url": "https://api.cloudflare.com/client/v4"
+              }
+            ]
+          }
+        },
+        "type": "app"
+      },
+      "category": "app",
+      "connector": {},
+      "description": "Read the status of the supplied user API token.",
+      "status": "draft",
+      "title": "Cloudflare"
+    }
+  },
+  "protocol": "openapi",
+  "provenance": {
+    "normalization": "Ragentic-authored read-only interface summary from provider documentation. sha256 identifies the embedded definition.",
+    "origins": [
+      {
+        "format": "documentation",
+        "url": "https://developers.cloudflare.com/api/resources/user/subresources/tokens/methods/verify/"
+      }
+    ],
+    "sha256": "94f3918740b4998d4393e8a40d41661a7c60765cf34dd29f67a4956796d83b34",
+    "source_id": "cloudflare",
+    "url": "https://developers.cloudflare.com/api/resources/user/subresources/tokens/methods/verify/"
+  },
+  "readiness": "discovered",
+  "review_required": {
+    "authentication": true,
+    "connection_test": true,
+    "setup_guide": true
+  },
+  "rights": {
+    "brand": {
+      "attribution": "Cloudflare is identified by its product name. This catalog entry is maintained by Ragentic."
+    },
+    "source": {
+      "attribution": "Ragentic",
+      "copyright_notice": "Ragentic. Independently authored interface description.",
+      "spdx": "PolyForm-Noncommercial-1.0.0"
+    }
+  },
+  "setup_verification": "not_live_verified",
+  "version": "1"
+}

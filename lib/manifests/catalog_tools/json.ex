@@ -12,7 +12,7 @@ defmodule Manifests.CatalogTools.Json do
   Encoding writes what `json.dumps(..., ensure_ascii=False)` writes:
 
     * `pretty/1`: `indent=2, sort_keys=True` plus a newline (`manifest.json`)
-    * `canonical/1`: `sort_keys=True, separators=(",", ":")` (signed payloads)
+    * `canonical/1`: `sort_keys=True, separators=(",", ":")` (canonical payloads)
     * `compact/1`: `separators=(",", ":")`, insertion order (envelopes)
     * `dumps/1`: the defaults, insertion order (front matter values)
 

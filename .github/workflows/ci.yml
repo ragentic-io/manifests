@@ -1,7 +1,6 @@
 # Checks every pull request and every push to main (deploy/README.md "Pipeline"):
 # formatting, a warning-free compile, the test suite against Postgres, and the
-# catalog: every application's sources match its signed bundle or are an
-# unsigned draft waiting for the Sign workflow.
+# catalog: generated plain JSON indexes and objects match reviewed sources.
 #
 # Runs on "manifests-ci", the ARC scale set registered to this repository in
 # ragentic's k8s/ci/runner.yaml (image harbor.home/library/ragentic-ci-runner).
@@ -41,6 +40,8 @@ jobs:
       MIX_ENV: test
     steps:
       - uses: actions/checkout@v4
+      - name: Check curated inventory
+        run: python3 scripts/check-curation.py
       - uses: erlef/setup-beam@v1
         with:
           elixir-version: "1.20.4"
@@ -68,6 +69,8 @@ jobs:
             deps
             _build
           key: ${{ steps.mix-cache.outputs.cache-primary-key }}
+      - name: Verify deterministic catalog build
+        run: mix catalog.build --check
       - name: mix catalog.validate
         run: mix catalog.validate
       - name: mix test

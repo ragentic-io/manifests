@@ -1,11 +1,7 @@
 defmodule Manifests.Registry.Version do
   @moduledoc """
-  One signed bundle of an application. The bundle file is kept byte for byte, so
-  clients can re-verify it themselves; its digest is the SHA-256 of the payload.
-
-  A version string can be signed more than once (each re-signing moves its
-  validity window), so `(manifest_id, version)` is not unique: the newest signing
-  of a version is the one a `?version=` link resolves to.
+  A bundle from the catalog. The SHA-256 digest identifies the exact bytes.
+  When the same version has multiple digests, the latest catalog revision takes precedence.
   """
   use Ash.Resource,
     otp_app: :manifests,
@@ -46,9 +42,6 @@ defmodule Manifests.Registry.Version do
         :credential,
         :bundle,
         :operations,
-        :signed_by,
-        :not_before,
-        :expires,
         :first_sequence,
         :last_sequence,
         :commit
@@ -64,7 +57,7 @@ defmodule Manifests.Registry.Version do
       filter expr(manifest_id == ^arg(:manifest_id))
 
       prepare build(
-                sort: [not_before: :desc],
+                sort: [last_sequence: :desc, inserted_at: :desc],
                 select: [
                   :id,
                   :manifest_id,
@@ -76,9 +69,6 @@ defmodule Manifests.Registry.Version do
                   :readiness,
                   :endpoint,
                   :credential,
-                  :signed_by,
-                  :not_before,
-                  :expires,
                   :first_sequence,
                   :last_sequence,
                   :commit,
@@ -104,8 +94,9 @@ defmodule Manifests.Registry.Version do
       description: "The setup credential type, e.g. static_bearer."
 
     attribute :bundle, :string,
+      constraints: [trim?: false],
       allow_nil?: false,
-      description: "The signed bundle file exactly as published."
+      description: "The bundle file exactly as published."
 
     attribute :operations, {:array, :map},
       allow_nil?: false,
@@ -114,13 +105,10 @@ defmodule Manifests.Registry.Version do
       description:
         "Compact operation list for display and search; the full graph is in the bundle."
 
-    attribute :signed_by, :string,
-      allow_nil?: false,
-      public?: true,
-      description: "SHA-256 key id of the root that signed it."
+    attribute :signed_by, :string
 
-    attribute :not_before, :utc_datetime, allow_nil?: false, public?: true
-    attribute :expires, :utc_datetime, allow_nil?: false, public?: true
+    attribute :not_before, :utc_datetime
+    attribute :expires, :utc_datetime
     attribute :first_sequence, :integer, allow_nil?: false, public?: true
     attribute :last_sequence, :integer, allow_nil?: false, public?: true
     attribute :commit, :string, public?: true

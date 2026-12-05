@@ -1,78 +1,42 @@
-# Catalog label taxonomy
+# Catalog labels
 
-Labels describe what an application in this catalog is, so people can filter the catalog
-(Ragentic's `/catalog/registries`, `?label=category=finance&label=auth=oauth2`). The set is
-small and fixed: [`taxonomy.json`](taxonomy.json) is the machine-readable schema, and
-[`label.py`](label.py) rejects any key or value outside it.
+The Git indexes include a flat map of reviewed string labels on every entry. Application labels live at `manifest.metadata.labels` in `manifest.json`. Installable manifest labels live at `item.labels` in `item.json`. Filter before downloading a bundle in the Ragentic client, public catalog or HTTP API. [Machine-readable taxonomy](taxonomy.json)
 
-Labels use **Kubernetes label syntax**: a key and a string value, the value at most 63
-characters of `[a-z0-9]`, `-`, `_` and `.`, starting and ending alphanumeric. They live in
-the bundle payload at `manifest.metadata.labels`, a flat object of strings:
+## Select entries
 
-```json
-"metadata": {
-  "name": "stripe-openapi",
-  "labels": {
-    "category": "finance",
-    "vendor": "stripe",
-    "protocol": "openapi",
-    "auth": "bearer",
-    "capability.read": "true",
-    "capability.write": "true",
-    "capability.payments": "true",
-    "provides": "payments",
-    "audience": "finance",
-    "pricing": "paid",
-    "maturity": "published"
-  }
-}
-```
+| Selector | Matches |
+| --- | --- |
+| `domain=source-control` | Source-control platforms |
+| `kind=application,vendor=openai` | OpenAI’s API connector |
+| `kind=model-provider,vendor=openai` | The installable OpenAI provider |
+| `kind=model-provider,transport=relay` | CLI-backed providers |
+| `domain=package-management,ecosystem in (rust,python)` | Rust and Python registries |
+| `origin=agency-agents,role=code-reviewer` | The Agency code reviewer |
+| `kind=agent,domain=system-health` | Individual health agents |
 
-## Keys
-
-| Key | Values | Rule |
-| --- | --- | --- |
-| `category` | an id from [`../categories.json`](../categories.json): `ai`, `analytics`, `business`, `cloud`, `communication`, `ecommerce`, `education`, `finance`, `health`, `iot`, `location`, `marketing`, `media`, `open-data`, `productivity`, `security`, `social-media`, `software-development`, `travel` | One primary category, normally one of the listing's `categories`. |
-| `vendor` | lowercase slug (`stripe`, `google`, `apache`) | Not enumerated; must be a DNS-label-like slug. |
-| `protocol` | `openapi`, `graphql`, `asyncapi`, `grpc`, `atproto` | **Derived** from the bundle's `protocol`, never from the model. |
-| `auth` | `oauth2`, `api-key`, `bearer`, `basic`, `app-password`, `none` | Derived from `setup.credential` when present (`static_bearer`→`bearer`, `api_key_header`→`api-key`, `oauth2_authorization_code`→`oauth2`, `basic`, `none`, `atproto_session`→`app-password`); otherwise from the definition's security schemes. |
-| `capability.<x>` | `"true"`; `<x>` one of `read`, `write`, `delete`, `post`, `files`, `search`, `webhooks`, `streaming`, `messaging`, `payments`, `admin` | Several allowed, one key each. |
-| `provides` | `payments`, `source-control`, `tickets`, `chat`, `customer-support`, `realtime-messaging`, `social-media`, `design`, `design-files`, `whiteboard`, `identity`, `feature-flags`, `cloud-infra`, `research-data`, `website-cms` | The one job a coworker's need asks the app for. Ragentic offers the app on the Connect card for a need `{provides: payments}` (ragentic `docs/filling-gaps.md`). One value; omit when no single job fits. Set by hand for published apps. |
-| `audience` | `developer`, `marketing`, `operations`, `finance`, `sales`, `support`, `data`, `security`, `general` | Who mainly uses it. |
-| `region` | `us`, `eu`, `uk`, `ca`, `au`, `in`, `apac`, `latam`, `africa`, `mena` | Only for APIs bound to one jurisdiction or market; omitted for global services. |
-| `compliance` | `gdpr`, `hipaa`, `pci-dss`, `psd2`, `fedramp`, `sox` | Only when the API exists for a regulated domain (open banking → `psd2`); never inferred from a vendor's certifications. |
-| `pricing` | `free`, `freemium`, `paid` | Omitted when unknown. |
-| `maturity` | `published`, `draft` | **Derived** from the listing's `catalog`, never from the model. |
-
-A missing key means "unknown", not "no". Filters therefore match only applications that
-carry the label.
-
-## Changing the taxonomy
-
-Add a value or key in `taxonomy.json` and this table in the same PR, bump `version`, and
-rerun `label.py propose`: the cache key includes the taxonomy digest, so every application
-is labeled again under the new taxonomy. Removing a value invalidates existing labels;
-run `label.py check` to list them. Keep the set small: a filter with 40 values is a search box.
-
-## Tooling
+Commas combine requirements. Use `in (...)` to match any listed value. In the public API, send the expression as a URL-encoded `selector` on `/api/v1/manifests` for applications or `/api/v1/items` for installable items. For example, this returns system-health agents and the facet counts for the result.
 
 ```sh
-python3 -I catalog/labels/label.py propose   # cheap model, cached, writes proposals.json + last-run.json
-python3 -I catalog/labels/label.py check     # validate proposals.json against the taxonomy
-python3 -I catalog/labels/label.py apply     # drafts: manifest.metadata.labels; published: resign.json
-python3 -I -m unittest discover -s catalog/labels -p 'test_*.py'
+curl -G https://manifests.ragentic.io/api/v1/items \
+  --data-urlencode 'selector=kind=agent,domain=system-health'
 ```
 
-`propose` sends batches (default 25 apps, 4 at once, a list-price budget cap of $15) to
-the Ragentic agent `engineering/catalog-labeler` (model `claude-max/sonnet`) through
-`ragentic call ask_agent`, so no provider key is in this repository. It retries transient
-failures, saves `cache.json` after every batch (an interrupted run resumes), and only asks
-about payloads whose digest changed. `last-run.json` reports tokens and cost.
-How labels reach signed index entries: [`../drafts/PUBLISHING.md`](../drafts/PUBLISHING.md#labels).
+## Choose labels
 
-## Labels in the index
+| Key | What to record |
+| --- | --- |
+| `kind` | `application` for a connector. For installable items use the manifest kind in lowercase kebab-case, such as `model-provider`, `agent` or `team`. |
+| `domain`, `category` | The entry’s main purpose and primary catalog category. For example, individual health agents use `domain=system-health` and `category=operations`. |
+| `origin`, `vendor` | Who authored the definition and which product it targets. An OpenCode provider template can have `origin=ragentic,vendor=opencode`. |
+| `audience`, `role` | The primary users of the entry and an individual agent’s job. |
+| `ecosystem` | A relevant language, format or platform, such as `python`, `oci` or `kubernetes`. |
+| `protocol`, `transport` | The connector format or provider protocol, and the provider’s connection method. Examples include `protocol=openapi`, `protocol=openai` and `transport=relay`. |
+| `provides`, `capability.<name>` | The job an application fulfills and operations it exposes. Each capability has the string value `"true"`. |
+| `maturity`, `auth` | Application publication state (`published` or `draft`) and the authentication used for the described interface. |
+| `region`, `compliance`, `pricing` | Optional, verified attributes of the API. Omit unknown values. |
 
-`mix catalog.sign` (and `tools/catalog.py sign`) copies a bundle's `manifest.metadata.labels`
-into its index entry as `labels`, so clients filter and match on them from the signed index
-alone, without selecting each bundle. Ragentic's entry schema (`RagenticManifests.Entry`) keeps
-them; Ragentic before 2026-11-21 (#679) has no `labels` field.
+Keys and values follow Kubernetes label conventions. The taxonomy lists the accepted vocabulary. Update it when introducing a new domain, transport or enumerated value. New manifest kinds, vendors, ecosystems and agent roles use slugs. [Taxonomy](taxonomy.json) · [Category IDs](../categories.json)
+
+## Check a change
+
+Run `mix catalog.build` followed by `python3 scripts/check-curation.py`. The check reads the committed source, validates every label and compares it to the corresponding index entry. `mix catalog.build --check` verifies exact object bytes and generated listings. Optional application label proposals can be generated with `python3 -I catalog/labels/label.py propose`, reviewed in `proposals.json`, then applied with `label.py apply`. [Contributor guide](../README.md)

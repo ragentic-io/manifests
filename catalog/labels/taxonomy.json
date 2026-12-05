@@ -1,8 +1,32 @@
 {
-  "version": 2,
-  "description": "Label taxonomy of the ragentic-io/manifests catalog. Keys and values follow Kubernetes label syntax. Documented in TAXONOMY.md; enforced by label.py and by Ragentic's catalog filters (selector syntax).",
+  "version": 3,
+  "description": "Reviewed labels for developer applications and installable Ragentic manifests. See TAXONOMY.md for selector examples.",
   "value_pattern": "^[a-z0-9]([-a-z0-9_.]{0,61}[a-z0-9])?$",
   "keys": {
+    "kind": {
+      "description": "application for a connector, otherwise the manifest kind in lowercase kebab-case, such as model-provider, agent or team.",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "domain": {
+      "description": "The developer task or operational domain this entry serves.",
+      "values": ["cloud-infrastructure", "code-quality", "coding-assistance", "collaboration", "communication", "continuous-delivery", "data", "developer-tooling", "documentation", "feature-management", "hosting", "identity", "incident-management", "infrastructure-as-code", "messaging", "model-serving", "networking", "observability", "package-management", "payments", "secrets-management", "software-engineering", "source-control", "supply-chain", "system-health"]
+    },
+    "origin": {
+      "description": "Source of the definition, such as ragentic, upstream, or agency-agents. Vendor identifies the product separately.",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "ecosystem": {
+      "description": "The language, package format or runtime an entry is built for, such as python, rust, oci or kubernetes.",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "role": {
+      "description": "An individual agent's job, such as code-reviewer, architect or workflow-health.",
+      "pattern": "^[a-z][a-z0-9-]*$"
+    },
+    "transport": {
+      "description": "How an installable model provider receives requests.",
+      "values": ["http", "relay"]
+    },
     "category": {
       "description": "Primary category: one id from catalog/categories.json.",
       "values_from": "../categories.json"
@@ -12,13 +36,13 @@
       "pattern": "^[a-z0-9]([-a-z0-9]{0,61}[a-z0-9])?$"
     },
     "protocol": {
-      "description": "API description format of the bundle. Set from the bundle, never by the model.",
-      "values": ["openapi", "graphql", "asyncapi", "grpc", "atproto"],
+      "description": "Application definition format, or the protocol of an installable model provider.",
+      "values": ["openapi", "graphql", "asyncapi", "grpc", "atproto", "openai", "agent-cli"],
       "derived": true
     },
     "auth": {
       "description": "How a connection authenticates. From setup.credential when the bundle has one, else from the definition's security schemes.",
-      "values": ["oauth2", "api-key", "bearer", "basic", "app-password", "none"]
+      "values": ["oauth2", "api-key", "bearer", "basic", "app-password", "aws-sigv4", "none"]
     },
     "capability": {
       "description": "What the API lets a connection do. Several allowed: each is its own key capability.<value> with the value \"true\".",
@@ -27,7 +51,7 @@
     },
     "provides": {
       "description": "The one job a coworker's need asks this app for: Ragentic offers the app on the Connect card for a need that provides the same (docs/filling-gaps.md in ragentic-io/ragentic). One value; omit when no single job fits.",
-      "values": ["payments", "source-control", "tickets", "chat", "customer-support", "realtime-messaging", "social-media", "design", "design-files", "whiteboard", "identity", "feature-flags", "cloud-infra", "research-data", "website-cms"]
+      "values": ["payments", "source-control", "tickets", "chat", "customer-support", "realtime-messaging", "social-media", "design", "design-files", "whiteboard", "identity", "feature-flags", "cloud-infra", "research-data", "website-cms", "code-quality", "coding-assistance", "container-orchestration", "container-registry", "continuous-delivery", "continuous-integration", "database", "dependency-advisories", "developer-tools", "documentation", "email", "error-tracking", "hosting", "incident-management", "infrastructure-as-code", "message-queue", "model-catalog", "networking", "object-storage", "observability", "package-registry", "secrets-management"]
     },
     "audience": {
       "description": "Who mainly uses it.",

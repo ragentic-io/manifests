@@ -2,7 +2,7 @@
 
     python3 -I -m unittest discover -s catalog/labels -p 'test_*.py'
 """
-import base64
+import hashlib
 import json
 import pathlib
 import sys
@@ -13,10 +13,6 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 import label  # noqa: E402
 
 HERE = pathlib.Path(__file__).resolve().parent
-
-
-def b64(obj):
-    return base64.urlsafe_b64encode(json.dumps(obj).encode()).decode().rstrip("=")
 
 
 def payload(app, protocol="openapi", credential=None, labels=None):
@@ -43,9 +39,11 @@ def make_catalog(root):
         (d / "manifest.json").write_text(json.dumps(p, indent=2, sort_keys=True) + "\n")
         (d / "MANIFEST.md").write_text(f'---\ntitle: "{app}"\ncatalog: "{cat}"\ncategories: ["finance"]\n---\nbody\n')
     shop = payload("shop", credential="static_bearer")
+    shop_bytes = json.dumps(shop, sort_keys=True, separators=(",", ":"), ensure_ascii=False) + "\n"
+    shop_digest = hashlib.sha256(shop_bytes.encode()).hexdigest()
     (root / "bundles").mkdir()
-    (root / "bundles" / "abc.json").write_text(json.dumps({"chain": [], "envelope": {"payload": b64(shop), "signature": "x"}}))
-    (root / "index.json").write_text(json.dumps({"payload": b64({"entries": [{"id": "shop", "digest": "abc"}]}), "signature": "x"}))
+    (root / "bundles" / f"{shop_digest}.json").write_text(shop_bytes)
+    (root / "index.json").write_text(json.dumps({"kind": "index", "entries": [{"id": "shop", "digest": shop_digest, "version": "1"}]}))
     (root / "drafts" / "bluesky").mkdir(parents=True)
     (root / "drafts" / "bluesky" / "payload.json").write_text(json.dumps(payload("bluesky"), indent=1, sort_keys=True) + "\n")
     return root
@@ -121,11 +119,11 @@ class RunTest(unittest.TestCase):
         kw.setdefault("backoff", 0)
         return label.propose(label.collect(self.root), self.tax, backend, self.cache, log=lambda *_: None, **kw)
 
-    def test_collects_published_from_signed_bundle_drafts_and_social_drafts(self):
+    def test_collects_published_from_plain_bundle_drafts_and_social_drafts(self):
         items = {i["id"]: i for i in label.collect(self.root)}
         self.assertEqual(set(items), {"pay", "chat", "shop", "drafts/bluesky"})
         self.assertEqual(items["shop"]["kind"], "published")
-        self.assertEqual(items["shop"]["path"], "bundles/abc.json")
+        self.assertEqual(items["shop"]["path"], f'bundles/{items["shop"]["bundle_digest"]}.json')
         self.assertEqual(items["drafts/bluesky"]["kind"], "social-draft")
 
     def test_cached_items_are_not_asked_again(self):
@@ -190,17 +188,18 @@ class RunTest(unittest.TestCase):
         self.assertEqual(props["pay"]["labels"]["protocol"], "openapi")
         self.assertEqual(props["pay"]["reason"], "test")
 
-    def test_apply_writes_drafts_and_lists_published_for_resigning(self):
+    def test_apply_writes_drafts_and_lists_published_for_reviewing(self):
         _, cache = self.run_propose(FakeBackend())
         items = label.collect(self.root)
         props = label.proposals(items, self.tax, cache)
-        bundle_before = (self.root / "bundles" / "abc.json").read_text()
+        bundle_path = self.root / label.collect(self.root)[2]["path"]
+        bundle_before = bundle_path.read_text()
         social_before = (self.root / "drafts" / "bluesky" / "payload.json").read_text()
-        changed, resign = label.apply(items, props, self.root)
+        changed, review = label.apply(items, props, self.root)
         self.assertEqual(sorted(changed), ["chat", "drafts/bluesky", "pay"])
-        self.assertEqual([r["id"] for r in resign], ["shop"])
-        self.assertEqual(resign[0]["signed_digest"], "abc")
-        self.assertEqual((self.root / "bundles" / "abc.json").read_text(), bundle_before)
+        self.assertEqual([r["id"] for r in review], ["shop"])
+        self.assertEqual(len(review[0]["bundle_digest"]), 64)
+        self.assertEqual(bundle_path.read_text(), bundle_before)
         shop = json.loads((self.root / "apps" / "shop" / "manifest.json").read_text())
         self.assertNotIn("labels", shop["manifest"]["metadata"])
         pay = json.loads((self.root / "apps" / "pay" / "manifest.json").read_text())

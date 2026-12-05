@@ -2,12 +2,13 @@
 title: "Frontend Developer"
 kind: "Agent"
 categories: ["engineering","software-development"]
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","origin":"agency-agents","role":"developer"}
 ---
 # Frontend Developer
 
 Expert frontend developer specializing in modern web technologies, React/Vue/Angular frameworks, UI implementation, and performance optimization
 
-Install: `ragentic install agency-engineering-frontend-developer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-frontend-developer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 
@@ -21,6 +22,6 @@ Install: `ragentic install agency-engineering-frontend-developer` (version 1.0.0
 
 ## Source
 
-msitarzewski/agency-agents `engineering/engineering-frontend-developer.md` at `8ae6164602c95ca78828b148b9052460ee426885`. Licence: MIT (agency-agents by msitarzewski (github.com/msitarzewski/agency-agents)).
+msitarzewski/agency-agents `engineering/engineering-frontend-developer.md` at `8ae6164602c95ca78828b148b9052460ee426885`. Licence: MIT (The Agency by msitarzewski and AgentLand Contributors).
 
 _Generated from item.json and manifests.yaml; do not edit._

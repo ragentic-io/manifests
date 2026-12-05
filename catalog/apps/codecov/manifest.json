@@ -1,0 +1,192 @@
+{
+  "a2ui": {},
+  "app": "codecov",
+  "graph": {
+    "edges": [
+      {
+        "from": "codecov",
+        "kind": "EXPOSES",
+        "to": "operation:get:/{service}/{owner_username}/repos/"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "codecov",
+        "kind": "application"
+      },
+      {
+        "deprecated": false,
+        "id": "operation:get:/{service}/{owner_username}/repos/",
+        "kind": "operation",
+        "method": "get",
+        "name": "ListRepositories",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "service",
+            "required": true,
+            "type": "string"
+          },
+          {
+            "in": "path",
+            "name": "owner_username",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/{service}/{owner_username}/repos/",
+        "pointer": "#/paths/~1{service}~1{owner_username}~1repos~1/get",
+        "responses": [
+          {
+            "status": "200",
+            "type": "object"
+          }
+        ],
+        "safe": true,
+        "security": [
+          {
+            "access": []
+          }
+        ],
+        "summary": "Read the repositories tracked by Codecov for a source-control owner."
+      }
+    ]
+  },
+  "kind": "bundle",
+  "manifest": {
+    "apiVersion": "ragentic.dev/v1",
+    "kind": "ConnectorTemplate",
+    "metadata": {
+      "labels": {
+        "audience": "developer",
+        "auth": "bearer",
+        "capability.read": "true",
+        "category": "software-development",
+        "domain": "code-quality",
+        "kind": "application",
+        "maturity": "draft",
+        "origin": "ragentic",
+        "protocol": "openapi",
+        "provides": "code-quality",
+        "vendor": "codecov"
+      },
+      "name": "codecov"
+    },
+    "spec": {
+      "base": {
+        "endpoint": "https://api.codecov.io/api/v2",
+        "protocol": "openapi",
+        "specification": {
+          "document": {
+            "components": {
+              "securitySchemes": {
+                "access": {
+                  "scheme": "bearer",
+                  "type": "http"
+                }
+              }
+            },
+            "info": {
+              "title": "Codecov",
+              "version": "1"
+            },
+            "openapi": "3.0.3",
+            "paths": {
+              "/{service}/{owner_username}/repos/": {
+                "get": {
+                  "operationId": "ListRepositories",
+                  "parameters": [
+                    {
+                      "in": "path",
+                      "name": "service",
+                      "required": true,
+                      "schema": {
+                        "type": "string"
+                      }
+                    },
+                    {
+                      "in": "path",
+                      "name": "owner_username",
+                      "required": true,
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "content": {
+                        "application/json": {
+                          "schema": {
+                            "properties": {
+                              "results": {
+                                "items": {
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        }
+                      },
+                      "description": "Successful lookup"
+                    }
+                  },
+                  "security": [
+                    {
+                      "access": []
+                    }
+                  ],
+                  "summary": "Read the repositories tracked by Codecov for a source-control owner."
+                }
+              }
+            },
+            "servers": [
+              {
+                "url": "https://api.codecov.io/api/v2"
+              }
+            ]
+          }
+        },
+        "type": "app"
+      },
+      "category": "app",
+      "connector": {},
+      "description": "Read the repositories tracked by Codecov for a source-control owner.",
+      "status": "draft",
+      "title": "Codecov"
+    }
+  },
+  "protocol": "openapi",
+  "provenance": {
+    "normalization": "Ragentic independently authored this read-only interface from the linked documentation. The digest covers the embedded definition.",
+    "origins": [
+      {
+        "format": "documentation",
+        "url": "https://docs.codecov.com/reference/repos_list"
+      }
+    ],
+    "sha256": "d766f0705bbb2b1279498a8fa23be72078392717757e10dc2c56f54afbf0cbf9",
+    "source_id": "codecov",
+    "url": "https://docs.codecov.com/reference/repos_list"
+  },
+  "readiness": "discovered",
+  "review_required": {
+    "authentication": true,
+    "connection_test": true,
+    "setup_guide": true
+  },
+  "rights": {
+    "brand": {
+      "attribution": "Codecov is identified by its product name. This catalog entry is maintained by Ragentic."
+    },
+    "source": {
+      "attribution": "Ragentic",
+      "copyright_notice": "Ragentic. Independently authored interface description.",
+      "spdx": "PolyForm-Noncommercial-1.0.0"
+    }
+  },
+  "setup_verification": "not_live_verified",
+  "version": "1.0.0"
+}

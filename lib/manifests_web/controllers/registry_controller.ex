@@ -1,8 +1,7 @@
 defmodule ManifestsWeb.RegistryController do
   @moduledoc """
-  The signed transport ragentic's registry client reads (`https://manifests.ragentic.io/v1`).
-  Bodies are served byte for byte as they were signed; clients verify them
-  against their own pinned root, so these routes must never re-encode anything.
+  Plain JSON from the reviewed Git catalog (`https://manifests.ragentic.io/v1`).
+  Bodies are served byte for byte from imported Git objects, without re-encoding.
   """
   use ManifestsWeb, :controller
   require Ash.Query

@@ -1,6 +1,6 @@
 defmodule Manifests.Analytics do
   @moduledoc """
-  Download counts: one per signed bundle served, from any of the bundle routes
+  Download counts: one per bundle served, from any of the bundle routes
   (`/v1/bundles`, `/v1/browse-bundles`, `/api/v1/manifests/:id/bundle`).
   Catalog browsing reads only the indexes, so a download is a client actually
   fetching a definition. Counts are per bundle per UTC day; every count is also

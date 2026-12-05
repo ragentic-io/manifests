@@ -117,11 +117,18 @@ defmodule Manifests.Items.Importer do
   @doc "SHA-256 of bytes, lowercase hex."
   def sha256(bytes), do: :crypto.hash(:sha256, bytes) |> Base.encode16(case: :lower)
 
-  @doc "The commit a git checkout is at, or nil."
-  def git_commit(dir) do
-    case System.cmd("git", ["-C", dir, "rev-parse", "HEAD"], stderr_to_stdout: true) do
-      {sha, 0} -> String.trim(sha)
-      _ -> nil
+  @doc "Require an immutable Git source revision before reading any files."
+  def pinned_commit!(commit) do
+    if is_binary(commit) and Regex.match?(~r/\A[0-9a-f]{40}\z/, commit),
+      do: commit,
+      else: raise(ArgumentError, "item source requires a full lowercase Git commit SHA")
+  end
+
+  @doc "Read one source path from the given Git commit in an upstream checkout."
+  def git_file!(dir, commit, path) do
+    case System.cmd("git", ["-C", dir, "show", "#{commit}:#{path}"], stderr_to_stdout: true) do
+      {bytes, 0} -> bytes
+      _ -> raise("item source file #{path} is unavailable at #{commit} in #{dir}")
     end
   end
 end

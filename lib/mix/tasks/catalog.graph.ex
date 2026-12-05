@@ -20,12 +20,12 @@ defmodule Mix.Tasks.Catalog.Graph do
     if ids == [], do: CLI.usage_error!(@usage, "the following arguments are required: ids")
 
     CLI.run(fn ->
-      {signed, _} = Catalog.signed_state(c)
+      {built, _} = Catalog.built_state(c)
 
       # Generate in parallel; write and report in order, stopping at the first
       # application that can't be generated, like the Python loop.
       ids
-      |> Catalog.pstream(&generate(c, &1, signed))
+      |> Catalog.pstream(&generate(c, &1, built))
       |> Enum.each(fn
         {:error, msg} ->
           raise Error, msg
@@ -40,7 +40,7 @@ defmodule Mix.Tasks.Catalog.Graph do
     end)
   end
 
-  defp generate(c, app_id, signed) do
+  defp generate(c, app_id, built) do
     {payload, listing, _} = Catalog.load_app(c, app_id)
     protocol = Json.get(payload, "protocol")
 
@@ -51,8 +51,8 @@ defmodule Mix.Tasks.Catalog.Graph do
       graph = Graph.openapi_graph(app_id, document)
       payload = Json.put(payload, "graph", graph)
 
-      {:ok, app_id, Json.pretty(payload),
-       Catalog.manifest_md(c, app_id, payload, listing, signed), length(graph["nodes"])}
+      {:ok, app_id, Json.pretty(payload), Catalog.manifest_md(c, app_id, payload, listing, built),
+       length(graph["nodes"])}
     else
       {:error,
        "#{app_id}: only OpenAPI graphs are generated; edit graph by hand for #{Py.str(protocol)}"}

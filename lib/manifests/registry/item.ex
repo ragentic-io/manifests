@@ -1,9 +1,9 @@
 defmodule Manifests.Registry.Item do
   @moduledoc """
-  One signed item bundle: an Agent, a Team with its agents, Workflows, a Site, a
+  One item bundle: an Agent, a Team with its agents, Workflows, a Site, a
   Package — anything that is a ragentic manifest (docs/registry.md in ragentic).
   The bundle file is kept byte for byte so clients re-verify it; the metadata
-  is its signed items index entry. `listed` marks the versions the newest
+  is its Git items index entry. `listed` marks the versions the newest
   items index names (one per item id).
   """
   use Ash.Resource,
@@ -13,6 +13,8 @@ defmodule Manifests.Registry.Item do
 
   require Ash.Query
 
+  alias Manifests.Registry.LabelSelector
+
   postgres do
     table "registry_items"
     repo Manifests.Repo
@@ -20,6 +22,7 @@ defmodule Manifests.Registry.Item do
     custom_indexes do
       index [:item_id]
       index [:listed]
+      index [:labels], using: "gin"
     end
   end
 
@@ -34,14 +37,12 @@ defmodule Manifests.Registry.Item do
     :publisher,
     :categories,
     :keywords,
+    :labels,
     :provides,
     :tiers,
     :count,
     :logo,
     :listed,
-    :signed_by,
-    :not_before,
-    :expires,
     :first_sequence,
     :last_sequence,
     :commit,
@@ -69,6 +70,7 @@ defmodule Manifests.Registry.Item do
         :publisher,
         :categories,
         :keywords,
+        :labels,
         :provides,
         :tiers,
         :sizes,
@@ -77,9 +79,6 @@ defmodule Manifests.Registry.Item do
         :bundle,
         :search_text,
         :listed,
-        :signed_by,
-        :not_before,
-        :expires,
         :first_sequence,
         :last_sequence,
         :commit
@@ -97,6 +96,7 @@ defmodule Manifests.Registry.Item do
       argument :category, :string
       argument :publisher, :string
       argument :tier, :string
+      argument :filters, :map, default: %{}
 
       pagination offset?: true,
                  required?: false,
@@ -138,7 +138,8 @@ defmodule Manifests.Registry.Item do
               q
           end
         end)
-        |> Ash.Query.sort(kind: :asc, title: :asc)
+        |> LabelSelector.filter((args[:filters] || %{})[:label_requirements])
+        |> Ash.Query.sort(kind: :asc, title: :asc, item_id: :asc)
         |> Ash.Query.select(@summary)
       end
     end
@@ -152,7 +153,7 @@ defmodule Manifests.Registry.Item do
     read :for_item do
       argument :item_id, :string, allow_nil?: false
       filter expr(item_id == ^arg(:item_id))
-      prepare build(sort: [not_before: :desc], select: @summary)
+      prepare build(sort: [last_sequence: :desc, inserted_at: :desc], select: @summary)
     end
   end
 
@@ -169,6 +170,7 @@ defmodule Manifests.Registry.Item do
     attribute :publisher, :string, public?: true
     attribute :categories, {:array, :string}, allow_nil?: false, default: [], public?: true
     attribute :keywords, {:array, :string}, allow_nil?: false, default: [], public?: true
+    attribute :labels, {:array, :string}, allow_nil?: false, default: [], public?: true
     attribute :provides, {:array, :string}, allow_nil?: false, default: [], public?: true
     attribute :tiers, {:array, :string}, allow_nil?: false, default: [], public?: true
 
@@ -178,14 +180,15 @@ defmodule Manifests.Registry.Item do
     attribute :logo, :string, public?: true
 
     attribute :bundle, :string,
+      constraints: [trim?: false],
       allow_nil?: false,
-      description: "The signed item bundle file exactly as published."
+      description: "The item bundle file exactly as published."
 
     attribute :search_text, :string
     attribute :listed, :boolean, allow_nil?: false, default: false, public?: true
-    attribute :signed_by, :string, allow_nil?: false, public?: true
-    attribute :not_before, :utc_datetime, allow_nil?: false, public?: true
-    attribute :expires, :utc_datetime, allow_nil?: false, public?: true
+    attribute :signed_by, :string
+    attribute :not_before, :utc_datetime
+    attribute :expires, :utc_datetime
     attribute :first_sequence, :integer, allow_nil?: false, public?: true
     attribute :last_sequence, :integer, allow_nil?: false, public?: true
     attribute :commit, :string, public?: true

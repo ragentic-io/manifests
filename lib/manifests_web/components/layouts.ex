@@ -58,8 +58,8 @@ defmodule ManifestsWeb.Layouts do
     </main>
 
     <footer class="mx-auto max-w-7xl px-4 pb-10 text-xs text-base-content/60 sm:px-6">
-      Every manifest here is an Ed25519-signed bundle; clients verify it against their own pinned root.
-      Signed indexes: <a href="/v1/index.json" class="link font-mono">/v1/index.json</a>
+      Catalog indexes at the published Git revision
+      <a href="/v1/index.json" class="link font-mono">/v1/index.json</a>
       · <a href="/v1/browse-index.json" class="link font-mono">/v1/browse-index.json</a>
       · <a href="/v1/items-index.json" class="link font-mono">/v1/items-index.json</a>
     </footer>

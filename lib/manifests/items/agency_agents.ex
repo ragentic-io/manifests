@@ -1,14 +1,13 @@
 defmodule Manifests.Items.AgencyAgents do
   @moduledoc """
   agency-agents (https://github.com/msitarzewski/agency-agents) as items:
-  one Agent item per role (`agency-<slug>`) and one Team item per division
-  (`agency-team-<division>`: the Team, its lead and its role Agents).
+  one Agent item per selected role (`agency-<slug>`) and one Team item per
+  selected division (`agency-team-<division>` with its lead and role Agents).
 
   The conversion is TeamSource's (`Manifests.Items.AgencyRoles`, a copy of
-  ragentic's `Ragentic.Teams.Sources.Roles`). Upstream text only ever becomes
-  a prompt, a description or a profile: tiers, tools, leads and categories come
-  from the reviewed `catalog/sources/agency-agents/tiers.json`, never from
-  upstream.
+  ragentic's `Ragentic.Teams.Sources.Roles`). Upstream text supplies prompts,
+  descriptions and profiles. The selected paths, tiers, tools, leads and
+  categories come from the reviewed `catalog/sources/agency-agents/tiers.json`.
   """
 
   alias Manifests.CatalogTools.Catalog
@@ -16,11 +15,15 @@ defmodule Manifests.Items.AgencyAgents do
 
   @max_archive 64 * 1024 * 1024
   @max_file 512 * 1024
-  @max_roles 500
   @prefix "agency-"
 
   def config_path(c), do: Catalog.path(c, "sources/agency-agents/tiers.json")
-  def config(c), do: Importer.read_json!(config_path(c))
+
+  def config(c) do
+    path = config_path(c)
+    notice = path |> Path.dirname() |> Path.join("LICENSE") |> File.read!()
+    path |> Importer.read_json!() |> Map.put("licenseNotice", notice)
+  end
 
   @doc """
   Import from a checkout (`:from`) or the pinned commit's archive. Options:
@@ -42,9 +45,13 @@ defmodule Manifests.Items.AgencyAgents do
   """
   def payloads(files, cfg, examples, commit) do
     roles = roles(files, cfg)
+    roles_by_path = Map.new(roles, &{&1.path, &1})
     sha = Map.new(files, fn {path, bytes} -> {path, Importer.sha256(bytes)} end)
     ws = get_in(cfg, ["params", "workspace", "default"]) || "agency"
     plan = plan(roles, cfg, ws)
+
+    if plan.errors != [], do: raise("agency-agents: #{Enum.join(plan.errors, ", ")}")
+
     agents = Map.new(plan.agents, &{&1["metadata"]["name"], &1})
 
     models =
@@ -64,15 +71,17 @@ defmodule Manifests.Items.AgencyAgents do
 
     role_items =
       for {name, path} <- role_by_name, path != nil do
-        agent = agents[name]
-        division = path |> Path.split() |> hd()
+        role = Map.fetch!(roles_by_path, path)
+        agent = put_in(agents[name], ["spec", "system"], role.body)
+        role_label = get_in(cfg, ["roles", path, "role"])
 
         base(cfg)
         |> Map.merge(%{
           "id" => @prefix <> name,
           "item" =>
-            item(cfg, "Agent", display(agent), description(agent), division, ws)
-            |> Map.put("keywords", keywords(agent, division)),
+            item(cfg, "Agent", display(agent), description(agent), role.dir, ws)
+            |> Map.put("keywords", keywords(agent, role.dir))
+            |> put_in(["labels", "role"], role_label),
           "manifests" => [agent],
           "models" => %{name => models[name]},
           "provenance" => provenance(cfg, commit, path, sha[path])
@@ -84,7 +93,7 @@ defmodule Manifests.Items.AgencyAgents do
         division = team["metadata"]["name"]
         lead = team["spec"]["lead"]
         members = [lead | team["spec"]["members"]] |> Enum.uniq()
-        label = get_in(cfg, ["divisions", division, "label"]) || division
+        division_cfg = get_in(cfg, ["divisions", division]) || %{}
         paths = for m <- members, p = role_by_name[m], p != nil, do: p
 
         base(cfg)
@@ -94,12 +103,13 @@ defmodule Manifests.Items.AgencyAgents do
             item(
               cfg,
               "Team",
-              "#{label} team",
-              "The #{label} division of agency-agents as a ragentic Team: #{length(paths)} roles, led by #{lead}.",
+              division_cfg["title"] || "#{division} team",
+              division_cfg["description"] ||
+                "A curated Agency Agents team of #{length(paths)} roles, led by #{lead}.",
               division,
               ws
             )
-            |> Map.put("keywords", Enum.uniq([division, "team", "agency-agents"])),
+            |> Map.put("keywords", [division, "team", "agency-agents"]),
           "manifests" => Enum.map(members, &agents[&1]) ++ [team],
           "models" => Map.new(members, &{&1, models[&1]}),
           "provenance" =>
@@ -127,43 +137,61 @@ defmodule Manifests.Items.AgencyAgents do
     )
   end
 
-  @doc "Parsed roles of the configured divisions, within the bounds."
+  @doc "Parse exactly the selected role files and require each to be present."
   def roles(files, cfg) do
-    divisions = Map.keys(cfg["divisions"] || %{})
+    by_path = Map.new(files)
 
-    spec = %{
-      "include" => Enum.map(divisions, &"#{&1}/**/*.md"),
-      "exclude" => cfg["exclude"] || ["**/README.md"]
-    }
-
-    roles =
-      for {path, bytes} <- Enum.sort(files),
-          AgencyRoles.wanted?(path, spec),
-          byte_size(bytes) <= @max_file,
-          {:ok, role} <- [AgencyRoles.parse(path, bytes)],
-          do: role
-
-    if length(roles) > @max_roles, do: raise("agency-agents: more than #{@max_roles} roles")
-    roles
+    for {path, options} <- Enum.sort(Map.fetch!(cfg, "roles")) do
+      with {:ok, bytes} when byte_size(bytes) <= @max_file <- Map.fetch(by_path, path),
+           {:ok, role} <- AgencyRoles.parse(path, bytes) do
+        adapt_role(role, options)
+      else
+        _ -> raise("agency-agents: selected role missing or unreadable: #{path}")
+      end
+    end
   end
+
+  defp adapt_role(role, %{"replaceLines" => replacements}) do
+    body =
+      role.body
+      |> String.split("\n")
+      |> Enum.map_join("\n", fn line ->
+        Enum.find_value(replacements, line, fn {prefix, replacement} ->
+          if String.starts_with?(line, prefix), do: replacement
+        end)
+      end)
+
+    %{role | body: body}
+  end
+
+  defp adapt_role(role, _options), do: role
 
   defp base(cfg) do
     %{
       "kind" => "item",
       "rights" => %{
         "license" => "MIT",
-        "attribution" =>
-          "agency-agents by msitarzewski (github.com/#{cfg["upstream"]["repository"]})"
+        "attribution" => "The Agency by msitarzewski and AgentLand Contributors",
+        "notice" => cfg["licenseNotice"]
       }
     }
   end
 
   defp item(cfg, kind, title, description, division, ws) do
+    categories = get_in(cfg, ["divisions", division, "categories"]) || ["ai"]
+
     %{
       "kind" => kind,
       "title" => String.slice(title, 0, 256),
       "description" => String.slice(description, 0, 2000),
-      "categories" => get_in(cfg, ["divisions", division, "categories"]) || ["ai"],
+      "categories" => categories,
+      "labels" => %{
+        "kind" => String.downcase(kind),
+        "origin" => "agency-agents",
+        "domain" => "software-engineering",
+        "audience" => "developer",
+        "category" => hd(categories)
+      },
       "publisher" => "agency-agents",
       "requires" => %{
         "ragentic" => cfg["requires"] || ">= 2026.11.0",
@@ -227,53 +255,36 @@ defmodule Manifests.Items.AgencyAgents do
 
   defp with_tools(agent, model, cfg) do
     if model["tools"],
-      do: put_in(agent, ["spec", "tools"], cfg["tools"] || ["graph", "context"]),
+      do: put_in(agent, ["spec", "tools"], Map.fetch!(cfg, "tools")),
       else: update_in(agent, ["spec"], &Map.delete(&1, "tools"))
   end
 
   ## Upstream files
 
   defp files(cfg, opts) do
-    case opts[:from] do
-      dir when is_binary(dir) ->
-        commit = opts[:commit] || Importer.git_commit(dir) || cfg["upstream"]["commit"]
-        {read_dir(dir), commit}
+    commit = Importer.pinned_commit!(opts[:commit] || cfg["upstream"]["commit"])
+    paths = ["LICENSE" | Map.keys(cfg["roles"])]
 
-      nil ->
-        commit = opts[:commit] || cfg["upstream"]["commit"] || resolve(cfg)
-        {download(cfg["upstream"]["repository"], commit), commit}
-    end
+    files =
+      case opts[:from] do
+        dir when is_binary(dir) ->
+          for path <- paths, do: {path, Importer.git_file!(dir, commit, path)}
+
+        nil ->
+          download(cfg["upstream"]["repository"], commit, paths)
+      end
+
+    unless List.keyfind(files, "LICENSE", 0) == {"LICENSE", cfg["licenseNotice"]},
+      do: raise("agency-agents: upstream LICENSE differs from the reviewed copy")
+
+    {List.keydelete(files, "LICENSE", 0), commit}
   end
 
-  defp read_dir(dir) do
-    dir
-    |> Path.join("**/*.md")
-    |> Path.wildcard()
-    |> Enum.map(&{Path.relative_to(&1, dir), &1})
-    |> Enum.reject(fn {rel, _} -> String.starts_with?(rel, ".") end)
-    |> Enum.filter(fn {_, abs} -> File.regular?(abs) and File.stat!(abs).size <= @max_file end)
-    |> Enum.map(fn {rel, abs} -> {rel, File.read!(abs)} end)
-  end
-
-  defp resolve(cfg) do
-    repo = cfg["upstream"]["repository"]
-    ref = cfg["upstream"]["ref"] || "main"
-
-    Req.get!("https://api.github.com/repos/#{repo}/commits/#{ref}",
-      headers: [accept: "application/vnd.github.sha"],
-      decode_body: false
-    ).body
-    |> String.trim()
-  end
-
-  @doc false
-  def download(repo, commit) do
-    true = Regex.match?(~r/\A[0-9a-f]{40}\z/, commit)
-
+  defp download(repo, commit, paths) do
     %{status: 200, body: body} =
       Req.get!("https://codeload.github.com/#{repo}/tar.gz/#{commit}",
         decode_body: false,
-        max_redirects: 2
+        redirect: false
       )
 
     if byte_size(body) > @max_archive, do: raise("agency-agents: archive larger than 64 MB")
@@ -284,8 +295,7 @@ defmodule Manifests.Items.AgencyAgents do
         [_top | rest] = Path.split(name),
         rest != [],
         rel = Path.join(rest),
-        not String.contains?(rel, ".."),
-        String.ends_with?(rel, ".md"),
+        rel in paths,
         byte_size(bytes) <= @max_file,
         do: {rel, bytes}
   end

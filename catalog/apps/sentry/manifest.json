@@ -1,0 +1,144 @@
+{
+  "a2ui": {},
+  "app": "sentry",
+  "graph": {
+    "edges": [
+      {
+        "from": "sentry",
+        "kind": "EXPOSES",
+        "to": "operation:get:/api/0/organizations/"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "sentry",
+        "kind": "application"
+      },
+      {
+        "deprecated": false,
+        "id": "operation:get:/api/0/organizations/",
+        "kind": "operation",
+        "method": "get",
+        "name": "ListOrganizations",
+        "path": "/api/0/organizations/",
+        "pointer": "#/paths/~1api~10~1organizations~1/get",
+        "responses": [
+          {
+            "status": "200"
+          }
+        ],
+        "safe": true,
+        "security": [
+          {
+            "credential": []
+          }
+        ],
+        "summary": "List organizations visible to the authenticated Sentry user."
+      }
+    ]
+  },
+  "kind": "bundle",
+  "manifest": {
+    "apiVersion": "ragentic.dev/v1",
+    "kind": "ConnectorTemplate",
+    "metadata": {
+      "labels": {
+        "audience": "developer",
+        "auth": "bearer",
+        "capability.read": "true",
+        "category": "operations",
+        "domain": "observability",
+        "kind": "application",
+        "maturity": "draft",
+        "origin": "ragentic",
+        "protocol": "openapi",
+        "provides": "error-tracking",
+        "vendor": "sentry"
+      },
+      "name": "sentry"
+    },
+    "spec": {
+      "base": {
+        "endpoint": "https://sentry.io",
+        "protocol": "openapi",
+        "specification": {
+          "document": {
+            "components": {
+              "securitySchemes": {
+                "credential": {
+                  "scheme": "bearer",
+                  "type": "http"
+                }
+              }
+            },
+            "info": {
+              "title": "Sentry",
+              "version": "1"
+            },
+            "openapi": "3.0.3",
+            "paths": {
+              "/api/0/organizations/": {
+                "get": {
+                  "operationId": "ListOrganizations",
+                  "responses": {
+                    "200": {
+                      "description": "Successful response"
+                    }
+                  },
+                  "security": [
+                    {
+                      "credential": []
+                    }
+                  ],
+                  "summary": "List organizations visible to the authenticated Sentry user."
+                }
+              }
+            },
+            "servers": [
+              {
+                "url": "https://sentry.io"
+              }
+            ]
+          }
+        },
+        "type": "app"
+      },
+      "category": "app",
+      "connector": {},
+      "description": "List organizations visible to the authenticated Sentry user.",
+      "status": "draft",
+      "title": "Sentry"
+    }
+  },
+  "protocol": "openapi",
+  "provenance": {
+    "normalization": "Ragentic-authored read-only interface summary from provider documentation. sha256 identifies the embedded definition.",
+    "origins": [
+      {
+        "format": "documentation",
+        "url": "https://docs.sentry.io/api/organizations/list-your-organizations/"
+      }
+    ],
+    "sha256": "d20aa96827c5f6bd0a68bcaf3dbc6844c34be48a169b22251192eb8269f9d084",
+    "source_id": "sentry",
+    "url": "https://docs.sentry.io/api/organizations/list-your-organizations/"
+  },
+  "readiness": "discovered",
+  "review_required": {
+    "authentication": true,
+    "connection_test": true,
+    "setup_guide": true
+  },
+  "rights": {
+    "brand": {
+      "attribution": "Sentry is identified by its product name. This catalog entry is maintained by Ragentic."
+    },
+    "source": {
+      "attribution": "Ragentic",
+      "copyright_notice": "Ragentic. Independently authored interface description.",
+      "spdx": "PolyForm-Noncommercial-1.0.0"
+    }
+  },
+  "setup_verification": "not_live_verified",
+  "version": "1"
+}

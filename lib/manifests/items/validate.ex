@@ -1,13 +1,13 @@
 defmodule Manifests.Items.Validate do
   @moduledoc """
-  The rules an item must meet before it is signed (docs/registry.md, 1.1), and
-  the check of the signed items index and bundles against the pinned root.
+  The rules an item must meet before inclusion in the Git catalog, and checks
+  for the plain items index and bundles.
 
-  - `manifests` hold only kinds an item may install: every ragentic kind except
-    `Credential`, `Identity`, `Authority`, `Person`, `Middleware` and
-    `ModelProvider`. No secret, credential or grant ever ships in an item.
-  - An Agent never carries `spec.model` or `spec.fallback`; every Agent has a
-    `models` entry and every `models` key is an Agent of the item.
+  - `manifests` hold only kinds an item may install. A `ModelProvider` ships
+    only as a standalone template for a reviewed public API or a CLI relay.
+    No secret, credential or grant ever ships in an item.
+  - An Agent never carries `spec.model` or `spec.fallback`; an Agent uses either a
+    suggested tier in `models` or a per-turn `spec.modelAffinity` policy.
   - A suggested model has `tier` large | medium | small and optional `tools`,
     `vision` (booleans), `minContextTokens`, `why` and `examples`.
   - A Team's lead and members resolve inside the item (or the item names the
@@ -15,16 +15,21 @@ defmodule Manifests.Items.Validate do
   - No credential-like strings anywhere.
   """
 
-  alias Manifests.CatalogTools.{Catalog, Json, Trust}
+  alias Manifests.CatalogTools.{Catalog, Json}
   alias Manifests.Items
+  alias Manifests.Registry.LabelSelector
 
   # the kinds of ragentic (Ragentic.Kind) and the old names apply still accepts
   @kinds ~w(Agent Asset BlockTemplate Board Capability CatalogSource ChatBinding ChatBot
             Component Connector ConnectorTemplate Controller Definition Diagram Extractor
-            Glider Goal Index IndexProfile Model NeedleDataset NeedleModel Operator Package
+            Glider Goal Index IndexProfile Model ModelProvider NeedleDataset NeedleModel Operator Package
             Page Persona PlcSimulator Repository Route Rule Runtime Schema Site Stream Team
             TeamSource Term Tool Unit Workflow Workspace App DataConnector Pipeline)
-  @forbidden ~w(Credential Identity Authority Person Middleware ModelProvider)
+  @forbidden ~w(Credential Identity Authority Person Middleware)
+  @dns_label ~r/\A[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\z/
+  @reserved_suffixes ~w(local localhost internal invalid test example onion arpa)
+  @provider_segment ~r/\A[A-Za-z0-9_~.-]+\z/
+  @model_id ~r/\A[A-Za-z0-9][A-Za-z0-9._:-]{0,127}\z/
   @tiers ~w(large medium small)
   @id ~r/\A[a-z0-9][a-z0-9._-]{0,127}\z/
   @name ~r/\A[a-z0-9]([-a-z0-9.]{0,61}[a-z0-9])?\z/
@@ -32,10 +37,10 @@ defmodule Manifests.Items.Validate do
   @secret ~r/sk_live_[0-9A-Za-z]{16,}|sk-ant-[0-9A-Za-z_-]{20,}|sk-[A-Za-z0-9]{32,}|gh[pousr]_[0-9A-Za-z]{30,}|xox[abpr]-[0-9A-Za-z-]{20,}|AKIA[0-9A-Z]{16}|-----BEGIN [A-Z ]*PRIVATE KEY-----\s*[A-Za-z0-9+\/=]{64}/
 
   def kinds, do: @kinds
-  def forbidden_kinds, do: @forbidden
+  def forbidden_kinds, do: ["ModelProvider" | @forbidden]
   def tiers, do: @tiers
 
-  @doc "Problems with one item payload (empty when it may be signed)."
+  @doc "Problems with one item payload (empty when it may be published)."
   def check(payload, opts \\ []) do
     categories = Keyword.get(opts, :categories)
     app_ids = Keyword.get(opts, :app_ids, [])
@@ -116,6 +121,10 @@ defmodule Manifests.Items.Validate do
         strings?(item["keywords"] || [], 32, 64),
         "item.keywords: at most 32 strings of 64 bytes"
       ),
+      need(
+        labels?(item["labels"]),
+        "item.labels must be a flat map of up to 32 Kubernetes labels"
+      ),
       need(strings?(item["provides"] || [], 32, 256), "item.provides: at most 32 strings"),
       need(is_map(item["requires"] || %{}), "item.requires must be an object"),
       need(is_map(item["params"] || %{}), "item.params must be an object"),
@@ -141,6 +150,39 @@ defmodule Manifests.Items.Validate do
       is_list(list) and length(list) <= max and
         Enum.all?(list, &(is_binary(&1) and byte_size(&1) in 1..size))
 
+  defp labels?(nil), do: true
+
+  defp labels?(labels) when is_map(labels) and map_size(labels) <= 32 do
+    Enum.all?(labels, fn {key, value} ->
+      LabelSelector.key?(key) and LabelSelector.value?(value)
+    end)
+  end
+
+  defp labels?(_), do: false
+
+  defp manifest_errors([%{"kind" => "ModelProvider"} = provider], %{
+         "item" => %{"kind" => "ModelProvider"}
+       }) do
+    metadata = provider["metadata"]
+
+    [
+      need(
+        Enum.all?(Map.keys(provider), &(&1 in ~w(apiVersion kind metadata spec))) and
+          Map.get(provider, "apiVersion", "ragentic.io/v1") == "ragentic.io/v1",
+        "manifests[0]: ModelProvider must be a ragentic.io/v1 manifest"
+      ),
+      need(
+        is_map(metadata) and map_size(metadata) == 1 and is_binary(metadata["name"]) and
+          Regex.match?(@name, metadata["name"]),
+        "manifests[0]: ModelProvider metadata may only specify its name"
+      ),
+      need(
+        provider_spec?(provider["spec"]),
+        "manifests[0]: ModelProvider spec must be a reviewed public API or a CLI relay template"
+      )
+    ]
+  end
+
   defp manifest_errors(manifests, payload) do
     refs = Enum.map(manifests, &ref/1)
 
@@ -161,6 +203,65 @@ defmodule Manifests.Items.Validate do
       end)
   end
 
+  defp provider_spec?(%{"api" => "agent-cli", "relay" => true} = spec), do: map_size(spec) == 2
+
+  defp provider_spec?(%{"api" => "openai", "baseUrl" => base, "default" => default} = spec) do
+    Enum.all?(Map.keys(spec), &(&1 in ~w(api baseUrl default models))) and
+      provider_base?(base) and model_id?(default) and
+      provider_models?(Map.get(spec, "models", [default]), default)
+  end
+
+  defp provider_spec?(_), do: false
+
+  # Publication checks syntax offline. Ragentic approves and resolves destinations at runtime.
+  defp provider_base?(base) when is_binary(base) and byte_size(base) <= 2_048 do
+    case URI.new(base) do
+      {:ok,
+       %URI{
+         scheme: "https",
+         host: host,
+         userinfo: nil,
+         query: nil,
+         fragment: nil,
+         path: path
+       }}
+      when is_binary(host) and byte_size(host) <= 253 ->
+        base == "https://" <> host <> (path || "") and
+          provider_host?(host) and provider_path?(path)
+
+      _ ->
+        false
+    end
+  end
+
+  defp provider_base?(_), do: false
+
+  defp provider_host?(host) do
+    labels = String.split(host, ".")
+
+    length(labels) >= 2 and Enum.all?(labels, &Regex.match?(@dns_label, &1)) and
+      not String.contains?(host, "--") and List.last(labels) not in @reserved_suffixes and
+      :inet.parse_address(String.to_charlist(host)) == {:error, :einval}
+  end
+
+  defp provider_path?(path) when path in [nil, ""], do: true
+
+  defp provider_path?("/" <> path) do
+    path
+    |> String.split("/")
+    |> Enum.all?(&(&1 not in [".", ".."] and Regex.match?(@provider_segment, &1)))
+  end
+
+  defp provider_path?(_), do: false
+
+  defp provider_models?(models, default) when is_list(models) and length(models) in 1..32 do
+    default in models and Enum.all?(models, &model_id?/1) and Enum.uniq(models) == models
+  end
+
+  defp provider_models?(_, _), do: false
+
+  defp model_id?(model), do: is_binary(model) and Regex.match?(@model_id, model)
+
   defp doc_errors(doc, where, agent_names, requires_items?) when is_map(doc) do
     kind = doc["kind"]
     meta = doc["metadata"]
@@ -170,7 +271,7 @@ defmodule Manifests.Items.Validate do
       need(is_binary(kind), "#{where}: kind is required"),
       need(
         kind not in @forbidden,
-        "#{where}: kind #{kind} never ships in an item (credentials, identities and model providers are the installer's)"
+        "#{where}: kind #{kind} never ships in an item"
       ),
       need(kind in @forbidden or kind in @kinds, "#{where}: unknown kind #{inspect(kind)}"),
       need(
@@ -182,8 +283,20 @@ defmodule Manifests.Items.Validate do
 
     kind_errors =
       case kind do
-        "Agent" ->
+        "ModelProvider" ->
+          ["#{where}: ModelProvider may only ship as a standalone ModelProvider item"]
+
+        "Agent" when is_map(spec) ->
           [
+            need(
+              not Map.has_key?(spec, "modelAffinity") or valid_affinity?(spec["modelAffinity"]),
+              "#{where}: invalid spec.modelAffinity selector, preferences or price ceiling"
+            ),
+            need(
+              not is_map(spec["modelAffinity"]) or not is_map(spec["ask"]) or
+                Enum.all?(~w(model fallback), &is_nil(spec["ask"][&1])),
+              "#{where}: modelAffinity conflicts with an ask model or fallback"
+            ),
             need(
               not Map.has_key?(spec, "model"),
               "#{where}: an Agent carries no spec.model (install maps its suggested tier)"
@@ -226,13 +339,37 @@ defmodule Manifests.Items.Validate do
 
   defp ref(_), do: "?"
 
+  defp valid_affinity?(%{} = policy) do
+    selector? = fn value -> is_binary(value) and byte_size(value) in 1..1024 end
+    preferred = Map.get(policy, "preferred", [])
+    cap = policy["maxUsdPerMillion"]
+
+    map_size(policy) > 0 and
+      Enum.all?(Map.keys(policy), &(&1 in ~w(required preferred maxUsdPerMillion))) and
+      (not Map.has_key?(policy, "required") or selector?.(policy["required"])) and
+      is_list(preferred) and length(preferred) <= 16 and Enum.all?(preferred, selector?) and
+      (not Map.has_key?(policy, "maxUsdPerMillion") or (is_number(cap) and cap > 0))
+  end
+
+  defp valid_affinity?(_), do: false
+
   defp model_errors(manifests, models) do
-    agents = manifests |> Items.agents() |> Enum.map(&get_in(&1, ["metadata", "name"]))
+    docs = Items.agents(manifests)
+    agents = Enum.map(docs, &get_in(&1, ["metadata", "name"]))
 
     missing =
-      for a <- agents,
-          not Map.has_key?(models, a),
-          do: "models: Agent #{a} has no suggested model"
+      for doc <- docs,
+          name = get_in(doc, ["metadata", "name"]),
+          not match?(%{"spec" => %{"modelAffinity" => %{}}}, doc),
+          not Map.has_key?(models, name),
+          do: "models: Agent #{name} has no suggested model"
+
+    conflicts =
+      for doc <- docs,
+          name = get_in(doc, ["metadata", "name"]),
+          match?(%{"spec" => %{"modelAffinity" => %{}}}, doc),
+          Map.has_key?(models, name),
+          do: "models: Agent #{name} already declares modelAffinity"
 
     extra = for {k, _} <- models, k not in agents, do: "models: #{k} is not an Agent of the item"
 
@@ -262,7 +399,7 @@ defmodule Manifests.Items.Validate do
         end
       end)
 
-    missing ++ extra ++ shape
+    missing ++ conflicts ++ extra ++ shape
   end
 
   defp examples?(nil), do: true
@@ -288,18 +425,11 @@ defmodule Manifests.Items.Validate do
 
   ## The catalog
 
-  @doc """
-  Check every item's sources and the signed items index: `%{errors: [...],
-  waiting: %{id => [reason]}, stale: [path]}`. `waiting` are items whose
-  sources differ from what is signed (the Sign workflow signs them).
-  """
-  def run(c, opts \\ []) do
-    now = Keyword.get_lazy(opts, :now, fn -> System.system_time(:second) end)
-    cfg = Catalog.config(c)
-    refresh = Json.fetch!(cfg, "refresh_days") * 86_400
+  @doc "Check curated item sources against plain JSON Git objects."
+  def run(c, _opts \\ []) do
     categories = c |> Catalog.categories() |> Json.keys()
     app_ids = Catalog.app_ids(c)
-    {signed_errors, signed} = check_signed(c, cfg, now)
+    {object_errors, built} = check_objects(c)
 
     results =
       for id <- Items.ids(c) do
@@ -308,37 +438,27 @@ defmodule Manifests.Items.Validate do
           errors = check(payload, categories: categories, app_ids: app_ids)
 
           errors =
-            errors ++
-              if(payload["id"] != id,
-                do: ["id #{payload["id"]} differs from its folder"],
-                else: []
-              )
-
-          errors = Enum.map(errors, &"items/#{id}: #{&1}")
+            if payload["id"] == id, do: errors, else: errors ++ ["id differs from its folder"]
 
           listing = Path.join(Items.item_dir(c, id), "ITEM.md")
 
           stale =
-            if File.exists?(listing) and File.read!(listing) == Items.render_listing(payload),
+            if File.read(listing) == {:ok, Items.render_listing(payload)},
               do: [],
               else: ["items/#{id}/ITEM.md"]
 
-          {id, errors, pending(payload, Map.get(signed, id), now, refresh), stale}
+          {id, Enum.map(errors, &"items/#{id}: #{&1}"), pending(payload, Map.get(built, id)),
+           stale}
         rescue
           e -> {id, ["items/#{id}: unreadable sources (#{Exception.message(e)})"], [], []}
         end
       end
 
     ids = Items.ids(c)
-
-    removed =
-      for {id, _} <- signed,
-          id not in ids,
-          into: %{},
-          do: {id, ["removed from items/; will be unpublished"]}
+    removed = for {id, _} <- built, id not in ids, into: %{}, do: {id, ["removed from items/"]}
 
     %{
-      errors: signed_errors ++ Enum.flat_map(results, &elem(&1, 1)),
+      errors: object_errors ++ Enum.flat_map(results, &elem(&1, 1)),
       waiting:
         results
         |> Enum.reject(fn {_, _, reasons, _} -> reasons == [] end)
@@ -348,90 +468,54 @@ defmodule Manifests.Items.Validate do
     }
   end
 
-  @doc "Print the items part of `mix catalog.validate`; `:ok` or `{:error, 1}`."
+  @doc "Print item validation results; return :ok or {:error, 1}."
   def report(c, opts \\ []) do
     %{errors: errors, waiting: waiting, stale: stale} = run(c, opts)
-    n = length(Items.ids(c))
-
-    IO.puts(
-      "#{n} items, #{n - map_size(waiting)} signed and current, #{map_size(waiting)} waiting for signature"
-    )
-
-    waiting
-    |> Enum.sort()
-    |> Enum.take(50)
-    |> Enum.each(fn {id, reasons} -> IO.puts("  pending  #{id}: #{Enum.join(reasons, "; ")}") end)
-
-    errors =
-      errors ++
-        if(stale != [],
-          do: [
-            "generated listings are out of date: #{Enum.join(Enum.take(stale, 10), ", ")}; re-run the importer or `mix catalog.items.docs`"
-          ],
-          else: []
-        ) ++
-        if(Keyword.get(opts, :require_signed) && map_size(waiting) > 0,
-          do: ["#{map_size(waiting)} items are not signed"],
-          else: []
-        )
-
+    errors = errors ++ Enum.map(stale, &"stale listing: #{&1}")
+    errors = errors ++ Enum.map(Map.keys(waiting), &"item differs from built catalog: #{&1}")
     Enum.each(errors, &IO.puts("ERROR #{&1}"))
-
-    if errors == [] do
-      IO.puts("items ok")
-      :ok
-    else
-      {:error, 1}
-    end
+    if errors == [], do: :ok, else: {:error, 1}
   end
 
-  @doc "Why an item needs signing (empty when its signed bundle is current)."
-  def pending(_payload, nil, _now, _refresh), do: ["not signed yet"]
+  @doc "Why an item's generated object differs from its sources."
+  def pending(_payload, nil), do: ["not built yet"]
 
-  def pending(payload, %{payload: signed}, now, refresh) do
+  def pending(payload, %{entry: entry, payload: built}) do
     cond do
-      signed == nil -> ["bundle missing"]
-      not Items.same?(signed, payload) -> ["sources changed"]
-      signed["expires"] - now < refresh -> ["signature expires soon"]
+      built == nil -> ["bundle missing or invalid"]
+      not Items.same?(built, payload) -> ["sources changed"]
+      Items.index_entry(payload, entry["digest"]) != entry -> ["listing changed"]
       true -> []
     end
   end
 
-  # Verify items-index.json and each bundle it names against the pinned root.
-  defp check_signed(c, cfg, now) do
+  defp check_objects(c) do
     path = Catalog.path(c, Items.index_file())
 
-    if File.exists?(path) do
-      root = cfg |> Json.fetch!("root") |> Trust.b64d()
-      registry = Json.fetch!(cfg, "registry")
-      envelope = path |> File.read!() |> JSON.decode!()
+    with {:ok, bytes} <- File.read(path),
+         {:ok, index} <- Manifests.Catalog.Content.index(bytes, "items_index") do
+      Enum.reduce(index["entries"], {[], %{}}, fn entry, {errors, built} ->
+        result =
+          with {:ok, body} <- File.read(Items.bundle_path(c, entry["digest"])),
+               {:ok, payload} <- Manifests.Catalog.Content.bundle(body, entry, "item", "id"),
+               true <- Items.index_entry(payload, entry["digest"]) == entry do
+            {:ok, payload}
+          else
+            _ -> {:error, :invalid_bundle}
+          end
 
-      case Manifests.Trust.verify_index(envelope, root, registry, 0,
-             now: now,
-             catalog_kind: "items_index"
-           ) do
-        {:ok, index} ->
-          Enum.reduce(index["entries"], {[], %{}}, fn entry, {errors, signed} ->
-            expected = %{id: entry["id"], version: entry["version"], digest: entry["digest"]}
+        case result do
+          {:ok, payload} ->
+            {errors, Map.put(built, entry["id"], %{entry: entry, payload: payload})}
 
-            with {:ok, bytes} <- File.read(Items.bundle_path(c, entry["digest"])),
-                 {:ok, payload} <-
-                   Manifests.Trust.verify_item(JSON.decode!(bytes), root, expected, now: now),
-                 true <- Items.index_entry(payload, entry["digest"]) == entry do
-              {errors, Map.put(signed, entry["id"], %{entry: entry, payload: payload})}
-            else
-              _ ->
-                {errors ++
-                   ["items-index.json: #{entry["id"]}@#{entry["version"]} does not verify"],
-                 Map.put(signed, entry["id"], %{entry: entry, payload: nil})}
-            end
-          end)
-
-        {:error, reason} ->
-          {["items-index.json: #{reason}"], %{}}
-      end
+          {:error, _} ->
+            {errors ++
+               ["items-index.json: #{entry["id"]}@#{entry["version"]} has an invalid bundle"],
+             Map.put(built, entry["id"], %{entry: entry, payload: nil})}
+        end
+      end)
     else
-      {[], %{}}
+      _ -> {["items-index.json: missing or invalid"], %{}}
     end
   end
 end

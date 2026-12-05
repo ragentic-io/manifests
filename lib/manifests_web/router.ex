@@ -17,8 +17,7 @@ defmodule ManifestsWeb.Router do
     plug :public_cors
   end
 
-  # The signed transport ragentic's registry client reads. No content
-  # negotiation: whatever the client asks for, it gets the signed bytes.
+  # Serve the catalog files byte for byte.
   scope "/", ManifestsWeb do
     get "/healthz", RegistryController, :healthz
     get "/v1/index.json", RegistryController, :index

@@ -6,10 +6,10 @@
     python3 -I catalog/labels/label.py check      # validate proposals.json, no model calls
 
 What it labels:
-  * published applications: the signed bundle named by catalog/index.json, decoded read-only
+  * published applications: the plain bundle named by catalog/index.json, decoded read-only
     (catalog/bundles/ is never written);
   * draft applications: catalog/apps/<id>/manifest.json whose MANIFEST.md says catalog "drafts";
-  * the unsigned social build outputs: catalog/drafts/<app>/payload.json (ids "drafts/<app>").
+  * optional local draft build outputs: catalog/drafts/<app>/payload.json (ids "drafts/<app>").
 
 The model is reached through Ragentic, so no provider key lives here: `ragentic call ask_agent`
 to the agent engineering/catalog-labeler (model claude-max/sonnet: Claude Code on DJ's machine
@@ -141,9 +141,11 @@ def b64(s):
     return base64.urlsafe_b64decode(s + "=" * (-len(s) % 4))
 
 
-def envelope_payload(path):
-    """Decode a signed object read-only: {payload, signature} or a bundle {envelope, chain}."""
+def read_payload(path):
+    """Read a plain Git catalog object, accepting historical envelopes for archives."""
     obj = json.loads(pathlib.Path(path).read_text())
+    if "payload" not in obj and "envelope" not in obj:
+        return obj
     env = obj.get("envelope", obj)
     return json.loads(b64(env["payload"]))
 
@@ -178,11 +180,11 @@ def payload_digest(payload):
 def collect(catalog=CATALOG):
     """Every labelable item: dicts with id, kind, path, digest, payload, listing."""
     catalog = pathlib.Path(catalog)
-    signed = {}
+    published = {}
     index = catalog / "index.json"
     if index.exists():
-        for e in envelope_payload(index)["entries"]:
-            signed[e["id"]] = e
+        for e in read_payload(index)["entries"]:
+            published[e["id"]] = e
     items = []
     for app_dir in sorted((catalog / "apps").iterdir()):
         mf = app_dir / "manifest.json"
@@ -191,17 +193,17 @@ def collect(catalog=CATALOG):
         listing = front_matter(app_dir / "MANIFEST.md") if (app_dir / "MANIFEST.md").exists() else {}
         app_id = app_dir.name
         if listing.get("catalog") == "published":
-            entry = signed.get(app_id)
+            entry = published.get(app_id)
             bundle = catalog / "bundles" / f"{entry['digest']}.json" if entry else None
             if bundle and bundle.exists():
-                payload = envelope_payload(bundle)
+                payload = read_payload(bundle)
                 items.append(dict(id=app_id, kind="published", path=str(bundle.relative_to(catalog)),
-                                  source=str(mf.relative_to(catalog)), signed_digest=entry["digest"],
+                                  source=str(mf.relative_to(catalog)), bundle_digest=entry["digest"],
                                   digest=payload_digest(payload), payload=payload, listing=listing))
                 continue
             payload = json.loads(mf.read_text())
             items.append(dict(id=app_id, kind="published", path=str(mf.relative_to(catalog)),
-                              source=str(mf.relative_to(catalog)), signed_digest=None,
+                              source=str(mf.relative_to(catalog)), bundle_digest=None,
                               digest=payload_digest(payload), payload=payload, listing=listing))
         else:
             payload = json.loads(mf.read_text())
@@ -474,20 +476,20 @@ def write_labels(path, labels):
 
 
 def apply(items, props, catalog=CATALOG):
-    """Draft payloads get metadata.labels; published bundles go to the re-sign worklist."""
+    """Draft payloads get metadata.labels; published bundles go to the source review list."""
     catalog = pathlib.Path(catalog)
-    changed, resign = [], []
+    changed, review = [], []
     for item in items:
         p = props.get(item["id"])
         if not p:
             continue
         if item["kind"] == "published":
-            resign.append({"id": item["id"], "signed_digest": item.get("signed_digest"),
+            review.append({"id": item["id"], "bundle_digest": item.get("bundle_digest"),
                            "source": item["source"], "labels": p["labels"],
                            "set": "manifest.metadata.labels"})
         elif write_labels(catalog / item["path"], p["labels"]):
             changed.append(item["id"])
-    return changed, resign
+    return changed, review
 
 
 def main(argv=None):
@@ -536,14 +538,14 @@ def main(argv=None):
     if errors:
         print("\n".join(errors))
         return 1
-    changed, resign = apply(items, props, catalog)
-    dump_json(labels_dir / "resign.json", {
-        "note": "Published bundles are signed: set manifest.metadata.labels in each source, then run the Sign "
-                "workflow (mix catalog.sign). See catalog/drafts/PUBLISHING.md, 'Labels'.",
+    changed, review = apply(items, props, catalog)
+    dump_json(labels_dir / "review.json", {
+        "note": "Set manifest.metadata.labels in each reviewed source, then run mix catalog.build. "
+                "See catalog/README.md.",
         "taxonomy_version": tax["version"],
-        "apps": resign,
+        "apps": review,
     })
-    print(f"labels written to {len(changed)} draft payloads; {len(resign)} published apps in resign.json")
+    print(f"labels written to {len(changed)} draft payloads; {len(review)} published apps in review.json")
     return 0
 
 

@@ -1,20 +1,20 @@
 defmodule Mix.Tasks.Catalog.Import do
-  @shortdoc "Rebuild catalog apps/ from the signed objects"
+  @shortdoc "Rebuild catalog apps/ from Git catalog objects"
   @moduledoc """
-  Rebuild `apps/` from the signed indexes and bundles (keeping each application's
+  Rebuild `apps/` from the Git indexes and bundles (keeping each application's
   categories from its current `MANIFEST.md`), then `CATALOG.md`.
 
       mix catalog.import [--root DIR]
 
-  With a source, import items of any kind instead (docs/registry.md in ragentic, 3):
+  With a source, refresh the reviewed items listed under `catalog/sources/`:
 
       mix catalog.import agency-agents [--from DIR] [--commit SHA]
       mix catalog.import ragentic-examples --from DIR [--commit SHA]
 
-  `agency-agents` reads a checkout of msitarzewski/agency-agents (`--from`) or
-  downloads the commit pinned in `catalog/sources/agency-agents/tiers.json`;
-  `ragentic-examples` reads a ragentic checkout, at `--commit` when given.
-  Both write `catalog/items/<id>/`, bumping versions by what changed.
+  `agency-agents` downloads the pinned upstream commit or reads it from a
+  checkout (`--from`). `ragentic-examples` reads a pinned commit from a Ragentic
+  checkout. Use `--commit` with a full SHA to review a different revision.
+  Both write `catalog/items/<id>/` and bump versions based on what changed.
   """
   use Mix.Task
 
@@ -48,20 +48,19 @@ defmodule Mix.Tasks.Catalog.Import do
       )
 
       Enum.each(r.removed, &IO.puts("  removed #{&1}"))
-      Enum.each(Map.get(r, :skipped, []), &IO.puts("  skipped #{&1}: not in the checkout"))
       :ok
     end)
   end
 
   defp import_apps(c) do
     CLI.run(fn ->
-      {signed, order} = Catalog.signed_state(c)
+      {built, order} = Catalog.built_state(c)
 
       # Python iterates the state dict in insertion order: published, then drafts.
       ids = Enum.uniq(Map.get(order, "published", []) ++ Map.get(order, "drafts", []))
 
       for app_id <- ids do
-        s = Map.fetch!(signed, app_id)
+        s = Map.fetch!(built, app_id)
         entry = s.entry
         current = Path.join([Catalog.apps_dir(c), app_id, "MANIFEST.md"])
 
@@ -81,11 +80,11 @@ defmodule Mix.Tasks.Catalog.Import do
 
         logo = Json.get(entry, "logo")
         pairs = if Py.truthy?(logo), do: pairs ++ [{"logo", logo}], else: pairs
-        Catalog.write_app(c, app_id, Catalog.signed_payload(s), {:o, pairs}, signed)
+        Catalog.write_app(c, app_id, Catalog.built_payload(s), {:o, pairs}, built)
       end
 
-      Catalog.write!(Catalog.path(c, "CATALOG.md"), Docs.render_catalog(c, signed))
-      IO.puts("imported #{map_size(signed)} applications into apps/")
+      Catalog.write!(Catalog.path(c, "CATALOG.md"), Docs.render_catalog(c, built))
+      IO.puts("imported #{map_size(built)} applications into apps/")
     end)
   end
 end

@@ -2,12 +2,13 @@
 title: "Code Reviewer"
 kind: "Agent"
 categories: ["engineering","software-development"]
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","origin":"agency-agents","role":"code-reviewer"}
 ---
 # Code Reviewer
 
 Expert code reviewer who provides constructive, actionable feedback focused on correctness, maintainability, security, and performance — not style preferences.
 
-Install: `ragentic install agency-engineering-code-reviewer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-code-reviewer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 
@@ -21,6 +22,6 @@ Install: `ragentic install agency-engineering-code-reviewer` (version 1.0.0, pub
 
 ## Source
 
-msitarzewski/agency-agents `engineering/engineering-code-reviewer.md` at `8ae6164602c95ca78828b148b9052460ee426885`. Licence: MIT (agency-agents by msitarzewski (github.com/msitarzewski/agency-agents)).
+msitarzewski/agency-agents `engineering/engineering-code-reviewer.md` at `8ae6164602c95ca78828b148b9052460ee426885`. Licence: MIT (The Agency by msitarzewski and AgentLand Contributors).
 
 _Generated from item.json and manifests.yaml; do not edit._

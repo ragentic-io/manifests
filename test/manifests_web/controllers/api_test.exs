@@ -15,7 +15,7 @@ defmodule ManifestsWeb.ApiTest do
     %{dir: dir}
   end
 
-  test "legacy transport serves the signed bytes untouched", %{conn: conn, dir: dir} do
+  test "legacy transport serves plain Git bytes untouched", %{conn: conn, dir: dir} do
     assert response(get(conn, "/v1/index.json"), 200) == File.read!(Path.join(dir, "index.json"))
 
     assert response(get(conn, "/v1/browse-index.json"), 200) ==
@@ -58,6 +58,29 @@ defmodule ManifestsWeb.ApiTest do
              "version_not_found"
   end
 
+  test "retired applications require an explicit historical version or digest", %{
+    dir: dir,
+    conn: conn
+  } do
+    {:ok, _, version} = Manifests.Registry.Lookup.resolve("pay", "latest")
+    CatalogFixture.write!(dir, [%{id: "tube", version: "2.0.0", catalog: "draft"}])
+    assert {:ok, _} = Catalog.import_dir(dir, sequence: 2)
+
+    assert %{"error" => "not_found"} =
+             json_response(get(conn, "/api/v1/manifests/pay?version=latest"), 404)
+
+    assert %{"error" => "not_found"} =
+             json_response(get(build_conn(), "/api/v1/manifests/pay/bundle?version=latest"), 404)
+
+    assert %{"manifest" => %{"listed" => false}, "version" => %{"latest" => false}} =
+             json_response(get(build_conn(), "/api/v1/manifests/pay?version=1.0.0"), 200)
+
+    assert response(
+             get(build_conn(), "/api/v1/manifests/pay/bundle?version=sha256:#{version.digest}"),
+             200
+           ) == version.bundle
+  end
+
   test "every bundle served is a download, whichever route served it", %{conn: conn} do
     Phoenix.PubSub.subscribe(Manifests.PubSub, Manifests.Analytics.topic("pay"))
     {:ok, _, version} = Manifests.Registry.Lookup.resolve("pay", "latest")
@@ -90,7 +113,9 @@ defmodule ManifestsWeb.ApiTest do
     %{"labels" => labels} = json_response(get(build_conn(), "/api/v1/labels"), 200)
     assert %{"label" => "category:finance", "count" => 1} in labels["category"]
 
-    assert %{"latest" => "1.0.0", "versions" => [%{"version" => "1.0.0", "current_root" => true}]} =
+    commit = String.duplicate("0", 40)
+
+    assert %{"latest" => "1.0.0", "versions" => [%{"version" => "1.0.0", "commit" => ^commit}]} =
              json_response(get(build_conn(), "/api/v1/manifests/pay/versions"), 200)
   end
 end

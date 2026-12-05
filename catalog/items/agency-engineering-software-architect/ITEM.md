@@ -2,12 +2,13 @@
 title: "Software Architect"
 kind: "Agent"
 categories: ["engineering","software-development"]
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","origin":"agency-agents","role":"architect"}
 ---
 # Software Architect
 
 Expert software architect specializing in system design, domain-driven design, architectural patterns, and technical decision-making for scalable, maintainable systems.
 
-Install: `ragentic install agency-engineering-software-architect` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-software-architect` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 
@@ -21,6 +22,6 @@ Install: `ragentic install agency-engineering-software-architect` (version 1.0.0
 
 ## Source
 
-msitarzewski/agency-agents `engineering/engineering-software-architect.md` at `8ae6164602c95ca78828b148b9052460ee426885`. Licence: MIT (agency-agents by msitarzewski (github.com/msitarzewski/agency-agents)).
+msitarzewski/agency-agents `engineering/engineering-software-architect.md` at `8ae6164602c95ca78828b148b9052460ee426885`. Licence: MIT (The Agency by msitarzewski and AgentLand Contributors).
 
 _Generated from item.json and manifests.yaml; do not edit._

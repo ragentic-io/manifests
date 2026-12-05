@@ -1,0 +1,145 @@
+{
+  "a2ui": {},
+  "app": "square",
+  "graph": {
+    "edges": [
+      {
+        "from": "square",
+        "kind": "EXPOSES",
+        "to": "operation:get:/v2/locations"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "square",
+        "kind": "application"
+      },
+      {
+        "deprecated": false,
+        "id": "operation:get:/v2/locations",
+        "kind": "operation",
+        "method": "get",
+        "name": "ListLocations",
+        "path": "/v2/locations",
+        "pointer": "#/paths/~1v2~1locations/get",
+        "responses": [
+          {
+            "status": "200"
+          }
+        ],
+        "safe": true,
+        "security": [
+          {
+            "credential": []
+          }
+        ],
+        "summary": "List locations for the authenticated merchant."
+      }
+    ]
+  },
+  "kind": "bundle",
+  "manifest": {
+    "apiVersion": "ragentic.dev/v1",
+    "kind": "ConnectorTemplate",
+    "metadata": {
+      "labels": {
+        "audience": "developer",
+        "auth": "bearer",
+        "capability.payments": "true",
+        "capability.read": "true",
+        "category": "finance",
+        "domain": "payments",
+        "kind": "application",
+        "maturity": "draft",
+        "origin": "ragentic",
+        "protocol": "openapi",
+        "provides": "payments",
+        "vendor": "square"
+      },
+      "name": "square"
+    },
+    "spec": {
+      "base": {
+        "endpoint": "https://connect.squareup.com",
+        "protocol": "openapi",
+        "specification": {
+          "document": {
+            "components": {
+              "securitySchemes": {
+                "credential": {
+                  "scheme": "bearer",
+                  "type": "http"
+                }
+              }
+            },
+            "info": {
+              "title": "Square",
+              "version": "1"
+            },
+            "openapi": "3.0.3",
+            "paths": {
+              "/v2/locations": {
+                "get": {
+                  "operationId": "ListLocations",
+                  "responses": {
+                    "200": {
+                      "description": "Successful response"
+                    }
+                  },
+                  "security": [
+                    {
+                      "credential": []
+                    }
+                  ],
+                  "summary": "List locations for the authenticated merchant."
+                }
+              }
+            },
+            "servers": [
+              {
+                "url": "https://connect.squareup.com"
+              }
+            ]
+          }
+        },
+        "type": "app"
+      },
+      "category": "app",
+      "connector": {},
+      "description": "List locations for the authenticated merchant.",
+      "status": "draft",
+      "title": "Square"
+    }
+  },
+  "protocol": "openapi",
+  "provenance": {
+    "normalization": "Ragentic-authored read-only interface summary from provider documentation. sha256 identifies the embedded definition.",
+    "origins": [
+      {
+        "format": "documentation",
+        "url": "https://developer.squareup.com/reference/square/locations-api/list-locations"
+      }
+    ],
+    "sha256": "9625c845989638db656d473d2b90ab015bab5f1c3a40896a7ddfd3a58dc4ee90",
+    "source_id": "square",
+    "url": "https://developer.squareup.com/reference/square/locations-api/list-locations"
+  },
+  "readiness": "discovered",
+  "review_required": {
+    "authentication": true,
+    "connection_test": true,
+    "setup_guide": true
+  },
+  "rights": {
+    "brand": {
+      "attribution": "Square is identified by its product name. This catalog entry is maintained by Ragentic."
+    },
+    "source": {
+      "attribution": "Ragentic",
+      "copyright_notice": "Ragentic. Independently authored interface description.",
+      "spdx": "PolyForm-Noncommercial-1.0.0"
+    }
+  },
+  "setup_verification": "not_live_verified",
+  "version": "1"
+}

@@ -2,7 +2,7 @@ defmodule ManifestsWeb.Api.ManifestController do
   @moduledoc """
   Read API over the verified registry. Anything that returns a manifest must name
   its version (`?version=latest`, `?version=<version>` or `?version=sha256:<digest>`),
-  so a request always says which signed bundle it means.
+  so a request always says which Git bundle it means.
   """
   use ManifestsWeb, :controller
   alias Manifests.Registry
@@ -11,31 +11,44 @@ defmodule ManifestsWeb.Api.ManifestController do
   @max_limit 200
 
   def index(conn, params) do
-    filters = Lookup.filters(params)
-    limit = params |> int("limit", 48) |> min(@max_limit) |> max(1)
-    offset = params |> int("offset", 0) |> max(0)
-    page = Registry.search_manifests!(filters, page: [limit: limit, offset: offset, count: true])
+    with {:ok, labels} <- Lookup.label_filter(params) do
+      filters = Lookup.filters(params)
+      limit = params |> int("limit", 48) |> min(@max_limit) |> max(1)
+      offset = params |> int("offset", 0) |> max(0)
 
-    json(conn, %{
-      total: page.count,
-      limit: limit,
-      offset: offset,
-      filters: filters,
-      manifests: Enum.map(page.results, &summary(conn, &1))
-    })
+      page =
+        filters
+        |> Map.put(:label_requirements, labels)
+        |> Registry.search_manifests!(page: [limit: limit, offset: offset, count: true])
+
+      json(conn, %{
+        total: page.count,
+        limit: limit,
+        offset: offset,
+        filters: filters,
+        manifests: Enum.map(page.results, &summary(conn, &1))
+      })
+    else
+      {:error, reason} -> conn |> put_status(422) |> json(%{error: reason})
+    end
   end
 
   def labels(conn, params) do
-    facets = Lookup.facets(Lookup.filters(params))
+    with {:ok, labels} <- Lookup.label_filter(params) do
+      facets =
+        params |> Lookup.filters() |> Map.put(:label_requirements, labels) |> Lookup.facets()
 
-    json(conn, %{
-      labels:
-        for(
-          {key, pairs} <- facets,
-          into: %{},
-          do: {key, Enum.map(pairs, fn {l, n} -> %{label: l, count: n} end)}
-        )
-    })
+      json(conn, %{
+        labels:
+          for(
+            {key, pairs} <- facets,
+            into: %{},
+            do: {key, Enum.map(pairs, fn {l, n} -> %{label: l, count: n} end)}
+          )
+      })
+    else
+      {:error, reason} -> conn |> put_status(422) |> json(%{error: reason})
+    end
   end
 
   def show(conn, %{"id" => id} = params) do
@@ -81,7 +94,7 @@ defmodule ManifestsWeb.Api.ManifestController do
       {:ok, manifest} ->
         json(conn, %{
           id: id,
-          latest: manifest.latest_version,
+          latest: if(manifest.listed, do: manifest.latest_version),
           versions: Enum.map(Lookup.versions(id), &version_json(conn, manifest, &1))
         })
 
@@ -91,6 +104,8 @@ defmodule ManifestsWeb.Api.ManifestController do
   end
 
   defp summary(conn, m) do
+    version = if m.listed, do: "latest", else: "sha256:" <> m.latest_digest
+
     %{
       id: m.id,
       title: m.title,
@@ -101,9 +116,10 @@ defmodule ManifestsWeb.Api.ManifestController do
       logo: m.logo,
       latest_version: m.latest_version,
       latest_digest: m.latest_digest,
+      listed: m.listed,
       operations: m.operation_count,
-      url: url(conn, ~p"/apps/#{m.id}?#{[version: "latest"]}"),
-      api: url(conn, ~p"/api/v1/manifests/#{m.id}?#{[version: "latest"]}")
+      url: url(conn, ~p"/apps/#{m.id}?#{[version: version]}"),
+      api: url(conn, ~p"/api/v1/manifests/#{m.id}?#{[version: version]}")
     }
   end
 
@@ -111,14 +127,9 @@ defmodule ManifestsWeb.Api.ManifestController do
     %{
       version: v.version,
       digest: v.digest,
-      latest: v.digest == m.latest_digest,
+      latest: m.listed and v.digest == m.latest_digest,
       catalog: v.catalog,
       readiness: v.readiness,
-      signed_by: v.signed_by,
-      current_root: v.signed_by == Manifests.Catalog.root_key_id(),
-      not_before: v.not_before,
-      expires: v.expires,
-      sequence: v.last_sequence,
       commit: v.commit,
       url: url(conn, ~p"/apps/#{m.id}?#{[version: "sha256:" <> v.digest]}"),
       bundle: url(conn, ~p"/api/v1/manifests/#{m.id}/bundle?#{[version: "sha256:" <> v.digest]}")

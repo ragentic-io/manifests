@@ -1,0 +1,179 @@
+{
+  "a2ui": {},
+  "app": "hcp-terraform",
+  "graph": {
+    "edges": [
+      {
+        "from": "hcp-terraform",
+        "kind": "EXPOSES",
+        "to": "operation:get:/organizations/{organization}/workspaces"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "hcp-terraform",
+        "kind": "application"
+      },
+      {
+        "deprecated": false,
+        "id": "operation:get:/organizations/{organization}/workspaces",
+        "kind": "operation",
+        "method": "get",
+        "name": "ListWorkspaces",
+        "parameters": [
+          {
+            "in": "path",
+            "name": "organization",
+            "required": true,
+            "type": "string"
+          }
+        ],
+        "path": "/organizations/{organization}/workspaces",
+        "pointer": "#/paths/~1organizations~1{organization}~1workspaces/get",
+        "responses": [
+          {
+            "status": "200",
+            "type": "object"
+          }
+        ],
+        "safe": true,
+        "security": [
+          {
+            "access": []
+          }
+        ],
+        "summary": "Read workspaces visible in an HCP Terraform organization."
+      }
+    ]
+  },
+  "kind": "bundle",
+  "manifest": {
+    "apiVersion": "ragentic.dev/v1",
+    "kind": "ConnectorTemplate",
+    "metadata": {
+      "labels": {
+        "audience": "operations",
+        "auth": "bearer",
+        "capability.read": "true",
+        "category": "cloud",
+        "domain": "infrastructure-as-code",
+        "ecosystem": "terraform",
+        "kind": "application",
+        "maturity": "draft",
+        "origin": "ragentic",
+        "protocol": "openapi",
+        "provides": "infrastructure-as-code",
+        "vendor": "hashicorp"
+      },
+      "name": "hcp-terraform"
+    },
+    "spec": {
+      "base": {
+        "endpoint": "https://app.terraform.io/api/v2",
+        "protocol": "openapi",
+        "specification": {
+          "document": {
+            "components": {
+              "securitySchemes": {
+                "access": {
+                  "scheme": "bearer",
+                  "type": "http"
+                }
+              }
+            },
+            "info": {
+              "title": "HCP Terraform",
+              "version": "1"
+            },
+            "openapi": "3.0.3",
+            "paths": {
+              "/organizations/{organization}/workspaces": {
+                "get": {
+                  "operationId": "ListWorkspaces",
+                  "parameters": [
+                    {
+                      "in": "path",
+                      "name": "organization",
+                      "required": true,
+                      "schema": {
+                        "type": "string"
+                      }
+                    }
+                  ],
+                  "responses": {
+                    "200": {
+                      "content": {
+                        "application/vnd.api+json": {
+                          "schema": {
+                            "properties": {
+                              "data": {
+                                "items": {
+                                  "type": "object"
+                                },
+                                "type": "array"
+                              }
+                            },
+                            "type": "object"
+                          }
+                        }
+                      },
+                      "description": "Successful lookup"
+                    }
+                  },
+                  "security": [
+                    {
+                      "access": []
+                    }
+                  ],
+                  "summary": "Read workspaces visible in an HCP Terraform organization."
+                }
+              }
+            },
+            "servers": [
+              {
+                "url": "https://app.terraform.io/api/v2"
+              }
+            ]
+          }
+        },
+        "type": "app"
+      },
+      "category": "app",
+      "connector": {},
+      "description": "Read workspaces visible in an HCP Terraform organization.",
+      "status": "draft",
+      "title": "HCP Terraform"
+    }
+  },
+  "protocol": "openapi",
+  "provenance": {
+    "normalization": "Ragentic independently authored this read-only interface from the linked documentation. The digest covers the embedded definition.",
+    "origins": [
+      {
+        "format": "documentation",
+        "url": "https://developer.hashicorp.com/terraform/cloud-docs/api-docs/workspaces#list-workspaces"
+      }
+    ],
+    "sha256": "c3bef71516227490fd42657d23eddff1a4cc412252bac78e66653273ed274e30",
+    "source_id": "hcp-terraform",
+    "url": "https://developer.hashicorp.com/terraform/cloud-docs/api-docs/workspaces#list-workspaces"
+  },
+  "readiness": "discovered",
+  "review_required": {
+    "authentication": true,
+    "connection_test": true,
+    "setup_guide": true
+  },
+  "rights": {
+    "brand": {
+      "attribution": "HCP Terraform is identified by its product name. This catalog entry is maintained by Ragentic."
+    },
+    "source": {
+      "attribution": "Ragentic",
+      "copyright_notice": "Ragentic. Independently authored interface description.",
+      "spdx": "PolyForm-Noncommercial-1.0.0"
+    }
+  },
+  "setup_verification": "not_live_verified",
+  "version": "1.0.0"
+}

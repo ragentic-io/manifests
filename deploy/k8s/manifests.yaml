@@ -118,14 +118,6 @@ spec:
           env: &env
             - name: PHX_HOST
               value: manifests.ragentic.io
-            - name: MANIFESTS_REGISTRY_ID
-              value: manifests.ragentic.io
-            - name: MANIFESTS_ROOT_PUBLIC_KEY
-              value: c05bcbfb7c82b995f9da7ac36d2c6f4e079be6ce0a169e9a4b65bc262928806b
-            - name: MANIFESTS_MIN_SEQUENCE
-              value: "1"
-            - name: MANIFESTS_BROWSE_MIN_SEQUENCE
-              value: "2"
             - name: RELEASE_TMP
               value: /tmp
             - name: ERL_FLAGS
@@ -159,7 +151,7 @@ spec:
               path: /healthz
               port: http
             periodSeconds: 20
-          # 503 until a signed index has been imported.
+          # 503 until the reviewed Git index has been imported.
           readinessProbe:
             httpGet:
               path: /v1/index.json

@@ -1,21 +1,20 @@
 defmodule Manifests.Catalog.Import do
   @moduledoc """
-  Loads a signed catalog into the registry. Nothing is written until its
-  signature checks out against the pinned root.
+  Loads plain JSON from one reviewed Git revision into the registry. Object
+  digests and identities are checked before they are stored.
 
   A *source* is a function from a catalog-relative path (`"index.json"`,
   `"bundles/<digest>.json"`, `"apps/<id>/MANIFEST.md"`) to `{:ok, bytes}` or
   `:error`, so the same code reads a directory baked into the image or any
   commit of the catalog's git history.
 
-  Versions are only ever added. The listing (what `latest` means, labels,
-  search text) moves forward only: an index with a lower sequence than the one
-  already served never replaces it, so a stale image can't roll the catalog back.
+  Versions are only ever added. An internal import ordinal keeps history in
+  order; it is not part of the catalog wire format.
   """
   require Logger
   alias Manifests.Registry
-  alias Manifests.Registry.{Item, Manifest, Snapshot, Version}
-  alias Manifests.Trust
+  alias Manifests.Registry.{Item, LabelSelector, Manifest, Snapshot, Version}
+  alias Manifests.Catalog.Content
 
   @kinds [
     {"index", "index.json", "bundles", "published"},
@@ -23,21 +22,21 @@ defmodule Manifests.Catalog.Import do
   ]
 
   @doc """
-  Options: `:root` (32-byte key, required), `:registry` (required), `:commit`,
-  `:historical` (verify each envelope at the time it was signed instead of now,
-  for backfilling git history), `:min_sequence` (`%{"index" => n, ...}`).
+  Options: `:commit` (full 40-character SHA, required) and `:sequence` (internal
+  ordinal when replaying history).
   """
   def run(source, opts) do
-    results = for kind <- @kinds, do: import_kind(source, kind, opts)
+    commit = Keyword.get(opts, :commit)
 
-    verified = for {:ok, r} <- results, do: r
-
-    if verified != [] do
-      list(source, verified)
+    if !is_binary(commit) or !Regex.match?(~r/\A[0-9a-f]{40}\z/, commit) do
+      {:error, :invalid_commit}
+    else
+      results = for kind <- @kinds, do: import_kind(source, kind, opts)
+      verified = for {:ok, r} <- results, do: r
+      if verified != [], do: list(source, verified)
+      items = import_items(source, opts)
+      {:ok, Enum.map(results, &summary/1) ++ [items_summary(items)]}
     end
-
-    items = import_items(source, opts)
-    {:ok, Enum.map(results, &summary/1) ++ [items_summary(items)]}
   end
 
   @doc "A source reading from a directory on disk."
@@ -61,35 +60,28 @@ defmodule Manifests.Catalog.Import do
   end
 
   defp summary({:ok, r}),
-    do: {r.kind, %{sequence: r.sequence, entries: length(r.entries), new: r.new}}
+    do: {r.kind, %{entries: length(r.entries), new: r.new, commit: r.commit}}
 
   defp summary({:skip, kind, reason}), do: {kind, reason}
 
   defp import_kind(source, {kind, file, dir, catalog}, opts) do
-    root = Keyword.fetch!(opts, :root)
-    registry = Keyword.fetch!(opts, :registry)
-    min = opts |> Keyword.get(:min_sequence, %{}) |> Map.get(kind, 0)
-
     with {:ok, body} <- source.(file) |> or_skip(:missing),
-         {:ok, envelope} <- Jason.decode(body) |> or_skip(:not_json),
-         now = check_time(envelope, opts),
-         {:ok, index} <-
-           Trust.verify_index(envelope, root, registry, min, now: now, catalog_kind: kind)
-           |> or_skip(:untrusted_index) do
+         {:ok, index} <- Content.index(body, kind) |> or_skip(:invalid_index),
+         true <- valid_app_objects?(source, index["entries"], dir, kind) do
+      sequence = sequence(kind, opts)
       known = known_digests(Enum.map(index["entries"], & &1["digest"]))
 
       entries =
         Enum.flat_map(index["entries"], fn entry ->
-          record_version(source, dir, catalog, entry, index["sequence"], known, opts)
+          record_version(source, dir, catalog, entry, sequence, known, opts)
         end)
 
       Snapshot
       |> Ash.Changeset.for_create(:record, %{
         kind: kind,
-        sequence: index["sequence"],
+        sequence: sequence,
         body: body,
         entries: length(index["entries"]),
-        expires: DateTime.from_unix!(index["expires"]),
         commit: opts[:commit]
       })
       |> Ash.create!()
@@ -98,32 +90,54 @@ defmodule Manifests.Catalog.Import do
        %{
          kind: kind,
          catalog: catalog,
-         sequence: index["sequence"],
+         sequence: sequence,
          entries: entries,
-         new: Enum.count(entries, &(not MapSet.member?(known, &1.digest)))
+         new: Enum.count(entries, &(not MapSet.member?(known, &1.digest))),
+         commit: opts[:commit]
        }}
     else
       {:skip, reason} ->
         Logger.warning("catalog #{kind} #{opts[:commit]}: skipped (#{reason})")
         {:skip, kind, reason}
+
+      false ->
+        {:skip, kind, :invalid_bundle}
     end
+  end
+
+  defp valid_app_objects?(source, entries, dir, kind) do
+    Enum.all?(entries, fn entry ->
+      with {:ok, bytes} <- source.("#{dir}/#{entry["digest"]}.json"),
+           {:ok, payload} <- Content.bundle(bytes, entry, "bundle", "app"),
+           true <- payload["protocol"] == entry["protocol"] do
+        case kind do
+          "browse_index" ->
+            payload["readiness"] in ~w(discovered source_reviewed) and
+              entry["readiness"] == payload["readiness"] and
+              is_binary(entry["setup_verification"])
+
+          "index" ->
+            payload["readiness"] not in ~w(discovered preview_only)
+        end
+      else
+        _ -> false
+      end
+    end)
   end
 
   defp or_skip({:ok, v}, _), do: {:ok, v}
   defp or_skip(_, reason), do: {:skip, reason}
 
-  # History is verified as of when it was signed; the live catalog as of now.
-  defp check_time(envelope, opts) do
-    if opts[:historical] do
-      with {:ok, bytes} <- Base.url_decode64(envelope["payload"] || "", padding: false),
-           {:ok, %{"not_before" => nb}} when is_integer(nb) <- Jason.decode(bytes) do
-        nb
-      else
-        _ -> 0
+  defp sequence(kind, opts) do
+    Keyword.get_lazy(opts, :sequence, fn ->
+      commit = opts[:commit]
+
+      case Registry.latest_snapshot(kind) do
+        {:ok, %{sequence: n, commit: ^commit}} -> n
+        {:ok, %{sequence: n}} -> n + 1
+        _ -> 1
       end
-    else
-      Keyword.get(opts, :now, System.system_time(:second))
-    end
+    end)
   end
 
   defp known_digests(digests) do
@@ -136,7 +150,6 @@ defmodule Manifests.Catalog.Import do
 
   defp record_version(source, dir, catalog, entry, sequence, known, opts) do
     digest = entry["digest"]
-    expected = %{app: entry["id"], version: entry["version"], digest: digest}
 
     if MapSet.member?(known, digest) do
       # Already verified when first seen; only how recently it was published moves.
@@ -147,9 +160,7 @@ defmodule Manifests.Catalog.Import do
       [%{entry: entry, digest: digest}]
     else
       with {:ok, body} <- source.("#{dir}/#{digest}.json"),
-           {:ok, bundle} <- Jason.decode(body),
-           now = bundle_time(bundle, opts),
-           {:ok, payload} <- Trust.verify(bundle, opts[:root], expected, now: now),
+           {:ok, payload} <- Content.bundle(body, entry, "bundle", "app"),
            true <- payload["protocol"] == entry["protocol"] do
         ensure_manifest(entry, catalog)
 
@@ -166,9 +177,6 @@ defmodule Manifests.Catalog.Import do
           credential: get_in(payload, ["setup", "credential", "type"]),
           bundle: body,
           operations: operations(payload),
-          signed_by: Trust.key_id(opts[:root]),
-          not_before: DateTime.from_unix!(payload["not_before"]),
-          expires: DateTime.from_unix!(payload["expires"]),
           first_sequence: sequence,
           last_sequence: sequence,
           commit: opts[:commit]
@@ -185,12 +193,6 @@ defmodule Manifests.Catalog.Import do
           []
       end
     end
-  end
-
-  defp bundle_time(bundle, opts) do
-    if opts[:historical],
-      do: check_time(bundle["envelope"] || %{}, opts),
-      else: check_time(%{}, opts)
   end
 
   # A version needs its application row to exist; the listing pass fills it in.
@@ -229,29 +231,21 @@ defmodule Manifests.Catalog.Import do
 
   ## Items of any kind
 
-  # items-index.json and item-bundles/: each bundle verified with Trust.verify_item before it
-  # is stored; only an index at least as new as the one served moves the listing.
+  # items-index.json and item-bundles/: each object's exact bytes and identity are
+  # checked before it is stored.
   defp import_items(source, opts) do
-    root = Keyword.fetch!(opts, :root)
-    min = opts |> Keyword.get(:min_sequence, %{}) |> Map.get("items_index", 0)
-
     with {:ok, body} <- source.("items-index.json") |> or_skip(:missing),
-         {:ok, envelope} <- Jason.decode(body) |> or_skip(:not_json),
-         now = check_time(envelope, opts),
-         {:ok, index} <-
-           Trust.verify_index(envelope, root, Keyword.fetch!(opts, :registry), min,
-             now: now,
-             catalog_kind: "items_index"
-           )
-           |> or_skip(:untrusted_index) do
+         {:ok, index} <- Content.index(body, "items_index") |> or_skip(:invalid_index),
+         true <- valid_item_objects?(source, index["entries"]) do
+      sequence = sequence("items_index", opts)
+
       current =
         case Registry.latest_snapshot("items_index") do
           {:ok, %{sequence: s}} -> s
           _ -> -1
         end
 
-      fresh? = index["sequence"] >= current
-      sequence = index["sequence"]
+      fresh? = sequence >= current
 
       stored =
         Enum.flat_map(index["entries"], &record_item(source, &1, sequence, fresh?, opts))
@@ -272,7 +266,6 @@ defmodule Manifests.Catalog.Import do
         sequence: sequence,
         body: body,
         entries: length(index["entries"]),
-        expires: DateTime.from_unix!(index["expires"]),
         commit: opts[:commit]
       })
       |> Ash.create!()
@@ -280,7 +273,19 @@ defmodule Manifests.Catalog.Import do
       {:ok, %{sequence: sequence, entries: length(stored)}}
     else
       {:skip, reason} -> {:skip, reason}
+      false -> {:skip, :invalid_bundle}
     end
+  end
+
+  defp valid_item_objects?(source, entries) do
+    Enum.all?(entries, fn entry ->
+      with {:ok, bytes} <- source.("item-bundles/#{entry["digest"]}.json"),
+           {:ok, payload} <- Content.bundle(bytes, entry, "item", "id") do
+        Manifests.Items.index_entry(payload, entry["digest"]) == entry
+      else
+        _ -> false
+      end
+    end)
   end
 
   defp items_summary({:ok, r}), do: {"items_index", r}
@@ -299,14 +304,12 @@ defmodule Manifests.Catalog.Import do
 
   defp record_new_item(source, entry, sequence, fresh?, opts) do
     digest = entry["digest"]
-    expected = %{id: entry["id"], version: entry["version"], digest: digest}
 
     with {:ok, body} <- source.("item-bundles/#{digest}.json"),
-         {:ok, bundle} <- Jason.decode(body),
-         now = bundle_time(bundle, opts),
-         {:ok, payload} <- Trust.verify_item(bundle, opts[:root], expected, now: now),
+         {:ok, payload} <- Content.bundle(body, entry, "item", "id"),
          true <- get_in(payload, ["item", "kind"]) == entry["kind"] do
       tiers = List.wrap(entry["tiers"])
+      labels = entry["labels"] |> LabelSelector.sanitize() |> LabelSelector.encode()
 
       Item
       |> Ash.Changeset.for_create(:record, %{
@@ -319,6 +322,7 @@ defmodule Manifests.Catalog.Import do
         publisher: entry["publisher"],
         categories: List.wrap(entry["categories"]),
         keywords: List.wrap(entry["keywords"]),
+        labels: labels,
         provides: List.wrap(entry["provides"]),
         tiers: tiers,
         sizes: tiers |> Enum.map(&hd(String.split(&1, "+"))) |> Enum.uniq(),
@@ -327,14 +331,11 @@ defmodule Manifests.Catalog.Import do
         bundle: body,
         search_text:
           [entry["id"], entry["title"], entry["description"], entry["kind"], entry["publisher"]]
-          |> Kernel.++(List.wrap(entry["keywords"]) ++ List.wrap(entry["categories"]))
+          |> Kernel.++(List.wrap(entry["keywords"]) ++ List.wrap(entry["categories"]) ++ labels)
           |> Enum.filter(&is_binary/1)
           |> Enum.join(" ")
           |> String.downcase(),
         listed: fresh?,
-        signed_by: Trust.key_id(opts[:root]),
-        not_before: DateTime.from_unix!(payload["not_before"]),
-        expires: DateTime.from_unix!(payload["expires"]),
         first_sequence: sequence,
         last_sequence: sequence,
         commit: opts[:commit]
@@ -395,9 +396,12 @@ defmodule Manifests.Catalog.Import do
     endpoint = version.endpoint
     auth = version.credential
 
+    indexed = entry["labels"] |> LabelSelector.sanitize() |> LabelSelector.encode()
+
     labels =
       Enum.uniq(
-        Enum.map(cats, &"category:#{&1}") ++
+        indexed ++
+          Enum.map(cats, &"category:#{&1}") ++
           ["protocol:#{entry["protocol"]}", "catalog:#{catalog}"] ++
           if(version.readiness, do: ["readiness:#{version.readiness}"], else: []) ++
           if(auth, do: ["auth:#{auth}"], else: []) ++ custom_labels(front["labels"])
@@ -438,11 +442,9 @@ defmodule Manifests.Catalog.Import do
     |> Enum.each(&(&1 |> Ash.Changeset.for_update(:unlist) |> Ash.update!()))
   end
 
-  @doc "The decoded payload of a stored version's signed bundle."
+  @doc "The decoded payload of a stored plain JSON bundle."
   def payload(%{bundle: bundle}) do
-    with {:ok, %{"envelope" => %{"payload" => p}}} <- Jason.decode(bundle),
-         {:ok, bytes} <- Base.url_decode64(p, padding: false),
-         {:ok, payload} <- Jason.decode(bytes) do
+    with {:ok, payload} when is_map(payload) <- Jason.decode(bundle) do
       payload
     else
       _ -> %{}

@@ -2,7 +2,7 @@ defmodule Manifests.Registry.Manifest do
   @moduledoc """
   One application in the catalog, with the listing metadata people search and
   filter by. `latest_version`/`latest_digest` point at the version the newest
-  signed index lists; older versions stay reachable through `versions`.
+  Git index lists; older versions stay reachable through `versions`.
   """
   use Ash.Resource,
     otp_app: :manifests,
@@ -67,7 +67,7 @@ defmodule Manifests.Registry.Manifest do
     read :search do
       description """
       Free-text search over id, title, endpoint, labels and operation names, narrowed
-      by labels (all must match), protocol and catalog.
+      by labels, protocol and catalog.
       """
 
       argument :filters, :map, default: %{}
@@ -127,6 +127,7 @@ defmodule Manifests.Registry.Manifest.Search do
     |> Ash.Query.filter(listed == true)
     |> text(filters[:q])
     |> labels(filters[:labels])
+    |> Manifests.Registry.LabelSelector.filter(filters[:label_requirements])
     |> eq(:protocol, filters[:protocol])
     |> eq(:catalog, filters[:catalog])
     |> Ash.Query.sort(sort(filters[:sort]))

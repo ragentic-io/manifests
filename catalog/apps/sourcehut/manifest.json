@@ -1,0 +1,96 @@
+{
+  "a2ui": {},
+  "app": "sourcehut",
+  "graph": {
+    "edges": [
+      {
+        "from": "sourcehut",
+        "kind": "EXPOSES",
+        "to": "operation:query:me"
+      }
+    ],
+    "nodes": [
+      {
+        "id": "sourcehut",
+        "kind": "application"
+      },
+      {
+        "arguments": [],
+        "field": "me",
+        "id": "operation:query:me",
+        "kind": "operation",
+        "name": "me",
+        "operation": "query",
+        "return_type": "User!"
+      }
+    ]
+  },
+  "kind": "bundle",
+  "manifest": {
+    "apiVersion": "ragentic.dev/v1",
+    "kind": "ConnectorTemplate",
+    "metadata": {
+      "labels": {
+        "audience": "developer",
+        "auth": "oauth2",
+        "capability.read": "true",
+        "category": "software-development",
+        "domain": "source-control",
+        "ecosystem": "git",
+        "kind": "application",
+        "maturity": "draft",
+        "origin": "ragentic",
+        "protocol": "graphql",
+        "provides": "source-control",
+        "vendor": "sourcehut"
+      },
+      "name": "sourcehut"
+    },
+    "spec": {
+      "base": {
+        "endpoint": "https://git.sr.ht/query",
+        "protocol": "graphql",
+        "specification": {
+          "text": "type Query { me: User! }\ntype User { username: String! }\n"
+        },
+        "type": "app"
+      },
+      "category": "app",
+      "connector": {},
+      "description": "Read the authenticated account’s username using the profile read scope.",
+      "status": "draft",
+      "title": "SourceHut (Git)"
+    }
+  },
+  "protocol": "graphql",
+  "provenance": {
+    "normalization": "Ragentic-authored read-only interface summary from provider documentation. sha256 identifies the embedded definition.",
+    "origins": [
+      {
+        "format": "documentation",
+        "url": "https://docs.sourcehut.org/git.sr.ht/"
+      }
+    ],
+    "sha256": "1d00e96d11e9cf898ee7fb82f34dd7aba0c7771330ab4c5bbc536070aaf86a52",
+    "source_id": "sourcehut",
+    "url": "https://docs.sourcehut.org/git.sr.ht/"
+  },
+  "readiness": "discovered",
+  "review_required": {
+    "authentication": true,
+    "connection_test": true,
+    "setup_guide": true
+  },
+  "rights": {
+    "brand": {
+      "attribution": "SourceHut (Git) is identified by its product name. This catalog entry is maintained by Ragentic."
+    },
+    "source": {
+      "attribution": "Ragentic",
+      "copyright_notice": "Ragentic. Independently authored interface description.",
+      "spdx": "PolyForm-Noncommercial-1.0.0"
+    }
+  },
+  "setup_verification": "not_live_verified",
+  "version": "1"
+}

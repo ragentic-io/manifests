@@ -1,22 +1,10 @@
 defmodule Manifests.CatalogFixture do
-  @moduledoc """
-  Writes a small catalog signed with a throwaway root (pinned in config/test.exs),
-  laid out like `catalog/`: indexes, bundles, MANIFEST.md front matter.
-  """
-  alias Manifests.Trust
+  @moduledoc "Writes a small plain JSON catalog with exact byte digests for tests."
 
-  @seed :binary.copy(<<7>>, 32)
+  alias Manifests.Catalog.Content
 
-  def keys, do: :crypto.generate_key(:eddsa, :ed25519, @seed)
-  def root, do: elem(keys(), 0)
-
-  @doc """
-  `apps` is a list of maps with `:id`, `:version` and optionally `:title`,
-  `:catalog` ("published"/"draft"), `:categories`, `:operations`, `:not_before`.
-  """
-  def write!(dir, apps, opts \\ []) do
-    {_pub, priv} = keys()
-    now = Keyword.get(opts, :now, System.system_time(:second))
+  @doc "Write app indexes, bundles and listing front matter."
+  def write!(dir, apps, _opts \\ []) do
     File.mkdir_p!(Path.join(dir, "bundles"))
     File.mkdir_p!(Path.join(dir, "browse-bundles"))
 
@@ -28,17 +16,11 @@ defmodule Manifests.CatalogFixture do
     entries =
       for app <- apps do
         catalog = app[:catalog] || "published"
-        nb = app[:not_before] || now - 60
-        payload = bundle_payload(app, nb)
-        envelope = Trust.sign(payload, priv)
-        digest = Trust.digest(envelope)
+        payload = bundle_payload(app)
+        bytes = Content.encode(payload)
+        digest = Content.digest(bytes)
         folder = if catalog == "published", do: "bundles", else: "browse-bundles"
-
-        File.write!(
-          Path.join([dir, folder, "#{digest}.json"]),
-          Jason.encode!(%{"chain" => [], "envelope" => envelope})
-        )
-
+        File.write!(Path.join([dir, folder, "#{digest}.json"]), bytes)
         File.mkdir_p!(Path.join([dir, "apps", app.id]))
 
         File.write!(Path.join([dir, "apps", app.id, "MANIFEST.md"]), """
@@ -50,36 +32,40 @@ defmodule Manifests.CatalogFixture do
         # #{app.id}
         """)
 
-        {catalog,
-         %{
-           "id" => app.id,
-           "version" => app.version,
-           "digest" => digest,
-           "title" => app[:title] || "App #{app.id}",
-           "protocol" => "openapi"
-         }}
+        entry = %{
+          "id" => app.id,
+          "version" => app.version,
+          "digest" => digest,
+          "title" => app[:title] || "App #{app.id}",
+          "protocol" => "openapi"
+        }
+
+        entry =
+          if catalog == "draft" do
+            Map.merge(entry, %{
+              "readiness" => payload["readiness"],
+              "setup_verification" => "unverified"
+            })
+          else
+            entry
+          end
+
+        entry = if app[:labels], do: Map.put(entry, "labels", app.labels), else: entry
+        {catalog, entry}
       end
 
     for {kind, file, catalog} <- [
           {"index", "index.json", "published"},
           {"browse_index", "browse-index.json", "draft"}
         ] do
-      index = %{
-        "kind" => kind,
-        "registry" => "manifests.ragentic.io",
-        "sequence" => Keyword.get(opts, :sequence, 1),
-        "not_before" => now - 60,
-        "expires" => now + 86_400,
-        "entries" => for({^catalog, e} <- entries, do: e)
-      }
-
-      File.write!(Path.join(dir, file), Jason.encode!(Trust.sign(index, priv)))
+      index = %{"kind" => kind, "entries" => for({^catalog, e} <- entries, do: e)}
+      File.write!(Path.join(dir, file), Content.encode(index))
     end
 
     dir
   end
 
-  defp bundle_payload(app, nb) do
+  defp bundle_payload(app) do
     ops = app[:operations] || [{"get", "/things", "ListThings"}]
 
     %{
@@ -87,13 +73,11 @@ defmodule Manifests.CatalogFixture do
       "app" => app.id,
       "version" => app.version,
       "protocol" => "openapi",
-      "not_before" => nb,
-      "expires" => nb + 86_400 * 90,
-      "readiness" => "definition_imported",
+      "readiness" => if(app[:catalog] == "draft", do: "discovered", else: "definition_imported"),
       "manifest" => %{
         "apiVersion" => "ragentic.io/v1",
         "kind" => "ConnectorTemplate",
-        "metadata" => %{"name" => app.id},
+        "metadata" => %{"name" => app.id, "labels" => app[:labels] || %{}},
         "spec" => %{
           "base" => %{"endpoint" => "https://api.#{app.id}.example", "protocol" => "openapi"}
         }
@@ -122,45 +106,29 @@ defmodule Manifests.CatalogFixture do
     }
   end
 
-  @doc """
-  Signed items (`items-index.json`, `item-bundles/`) in `dir`. `items` are maps
-  with `:id`, `:version`, `:kind` and optionally `:title`, `:tiers` (agent name
-  => tier map), `:categories`.
-  """
-  def write_items!(dir, items, opts \\ []) do
-    {_pub, priv} = keys()
-    now = Keyword.get(opts, :now, System.system_time(:second))
+  @doc "Write plain items-index.json and item-bundles/."
+  def write_items!(dir, items, _opts \\ []) do
     File.mkdir_p!(Path.join(dir, "item-bundles"))
 
     entries =
       for item <- items do
-        payload = item_payload(item, now - 60)
-        envelope = Trust.sign(payload, priv)
-        digest = Trust.digest(envelope)
-
-        File.write!(
-          Path.join([dir, "item-bundles", "#{digest}.json"]),
-          Jason.encode!(%{"chain" => [], "envelope" => envelope})
-        )
-
+        payload = item_payload(item, 0)
+        bytes = Content.encode(payload)
+        digest = Content.digest(bytes)
+        File.write!(Path.join([dir, "item-bundles", "#{digest}.json"]), bytes)
         Manifests.Items.index_entry(payload, digest)
       end
 
-    index = %{
-      "kind" => "items_index",
-      "registry" => "manifests.ragentic.io",
-      "sequence" => Keyword.get(opts, :sequence, 1),
-      "not_before" => now - 60,
-      "expires" => now + 86_400,
-      "entries" => entries
-    }
+    File.write!(
+      Path.join(dir, "items-index.json"),
+      Content.encode(%{"kind" => "items_index", "entries" => entries})
+    )
 
-    File.write!(Path.join(dir, "items-index.json"), Jason.encode!(Trust.sign(index, priv)))
     dir
   end
 
-  @doc "An item payload (unsigned) for tests."
-  def item_payload(item, nb) do
+  @doc "An item payload for tests. The second argument is retained for fixture callers."
+  def item_payload(item, _unused) do
     tiers = item[:tiers] || %{item.id => %{"tier" => "large", "tools" => true}}
 
     agents =
@@ -177,8 +145,6 @@ defmodule Manifests.CatalogFixture do
       "kind" => "item",
       "id" => item.id,
       "version" => item.version,
-      "not_before" => nb,
-      "expires" => nb + 86_400 * 90,
       "item" => %{
         "kind" => item[:kind] || "Agent",
         "title" => item[:title] || "Item #{item.id}",
@@ -193,5 +159,6 @@ defmodule Manifests.CatalogFixture do
       "provenance" => %{},
       "rights" => %{"license" => "MIT"}
     }
+    |> then(&if(item[:labels], do: put_in(&1, ["item", "labels"], item.labels), else: &1))
   end
 end
