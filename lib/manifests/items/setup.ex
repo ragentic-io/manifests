@@ -263,7 +263,7 @@ defmodule Manifests.Items.Setup do
             "#{where}.required must be true or false"
           ),
           need(
-            (decl["required"] == true and (is_binary(decl["example"]) or kind == "secret")) or
+            (decl["required"] == true and (scalar(decl["example"]) != nil or kind == "secret")) or
               not is_nil(decl["default"]),
             "#{where}: give a default, or mark it required with an example, so an install never substitutes nothing and can be tried"
           ),

@@ -38,9 +38,14 @@ defmodule Manifests.Items.RagenticExamples do
       |> Enum.uniq()
       |> Map.new(&{&1, Importer.git_file!(from, commit, &1)})
 
+    report = Manifests.Items.RagenticSources.report(c)
+
     payloads =
-      for entry <- cfg["items"],
-          do: payload(entry, Map.fetch!(files, entry["path"]), cfg, examples, commit)
+      for entry <- cfg["items"] do
+        entry
+        |> payload(Map.fetch!(files, entry["path"]), cfg, examples, commit)
+        |> Manifests.Items.RagenticSources.tried(report)
+      end
 
     ids = MapSet.new(cfg["items"], & &1["id"])
 

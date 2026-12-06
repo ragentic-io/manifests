@@ -88,7 +88,7 @@ defmodule ManifestsWeb.CatalogLive do
     known ++ Enum.sort(Map.drop(facets, @facet_order))
   end
 
-  defp title(%{q: nil, labels: []}), do: "Apps"
+  defp title(%{q: nil, labels: []}), do: "API definitions"
   defp title(%{q: q, labels: labels}), do: Enum.join(Enum.reject([q | labels], &is_nil/1), " · ")
 
   @doc "The catalog URL for `filters`, dropping empty ones so links stay short."
@@ -227,7 +227,7 @@ defmodule ManifestsWeb.CatalogLive do
   def render(assigns) do
     ~H"""
     <Layouts.app flash={@flash} current="apps">
-      <UI.page_header title="Apps">
+      <UI.page_header title="API definitions">
         <:description>
           Connector definitions for outside services: their operations, the credential they take and how a connection is tested. Published apps offer connection setup in Ragentic. Drafts are previews.
         </:description>

@@ -51,7 +51,9 @@ defmodule ManifestsWeb.Layouts do
         </.link>
         <nav class="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto" aria-label="Sections">
           <.nav_link to={~p"/"} current={@current == "browse"}>Ready to install</.nav_link>
-          <.nav_link to={~p"/apps"} current={@current == "apps"}>Apps</.nav_link>
+          <.nav_link to={~p"/apps"} current={@current == "apps"}>
+            <span class="sm:hidden">APIs</span><span class="hidden sm:inline">API definitions</span>
+          </.nav_link>
         </nav>
         <.theme_toggle />
       </div>

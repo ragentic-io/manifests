@@ -216,7 +216,7 @@ defmodule ManifestsWeb.ManifestLive do
     <Layouts.app flash={@flash} current="apps">
       <nav class="mb-4 flex items-center gap-1 text-small text-ink-2" aria-label="Breadcrumb">
         <.link navigate={~p"/apps"} class="rounded-control hover:text-ink hover:underline">
-          Apps
+          API definitions
         </.link>
         <.icon name="hero-chevron-right-micro" class="size-4 text-ink-3" />
         <span class="font-mono text-ink">{@manifest.id}</span>

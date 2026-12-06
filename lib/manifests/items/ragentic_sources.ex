@@ -74,6 +74,21 @@ defmodule Manifests.Items.RagenticSources do
     end
   end
 
+  @doc """
+  An item payload with the labels every importer derives the same way: the
+  `needs.*` labels its declarations imply and `tested` from the install report
+  (`validated` for an item the report does not name).
+  """
+  def tried(payload, report) do
+    labels =
+      (get_in(payload, ["item", "labels"]) || %{})
+      |> Map.reject(fn {key, _} -> String.starts_with?(key, "needs.") end)
+      |> Map.merge(Setup.needs_labels(payload))
+      |> Map.put("tested", Map.get(report, payload["id"]) || "validated")
+
+    put_in(payload, ["item", "labels"], labels)
+  end
+
   @doc "Write the items of every source. Answers `Importer.write_all/3`'s counts."
   def run(c, _opts \\ []) do
     examples = Importer.model_examples(c)
@@ -198,5 +213,6 @@ defmodule Manifests.Items.RagenticSources do
     |> Map.put("metadata", meta)
   end
 
-  defp kebab(kind), do: ~r/(?<=[a-z0-9])(?=[A-Z])/ |> Regex.replace(kind, "-") |> String.downcase()
+  defp kebab(kind),
+    do: ~r/(?<=[a-z0-9])(?=[A-Z])/ |> Regex.replace(kind, "-") |> String.downcase()
 end

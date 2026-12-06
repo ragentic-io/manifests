@@ -323,7 +323,18 @@ defmodule Manifests.ItemsTest do
       cfg =
         put_in(cfg, ["roles"], %{
           "engineering/engineering-frontend-developer.md" => %{"role" => "developer"},
-          "engineering/engineering-software-architect.md" => %{"role" => "architect"}
+          "engineering/engineering-software-architect.md" => %{
+            "role" => "architect",
+            "tier" => "large"
+          }
+        })
+        |> put_in(["teams"], %{
+          "engineering" => %{
+            "title" => "Agency software delivery team",
+            "description" => "Plans a change and builds its interface.",
+            "lead" => "engineering/engineering-software-architect.md",
+            "members" => ["engineering/engineering-frontend-developer.md"]
+          }
         })
 
       examples = Importer.model_examples(Catalog.new(Path.expand("../../catalog", __DIR__)))

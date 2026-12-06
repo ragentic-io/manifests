@@ -34,21 +34,21 @@ defmodule ManifestsWeb.ItemText do
     "exercised" => %{
       short: "Installed and run",
       long:
-        "Installed into a fresh Ragentic organization and run in a test. Its manifests applied and it did its job there.",
+        "Installed into a fresh Ragentic organization in a test, where everything it installs became ready and ran. Calls to an outside service were answered with responses recorded from that service.",
       tone: "ok",
       icon: "hero-check-badge-micro"
     },
     "installed" => %{
       short: "Installed, not run live",
       long:
-        "Installed into a fresh Ragentic organization in a test: its manifests apply. It was not run against the live outside service it talks to.",
+        "Installed into a fresh Ragentic organization in a test: its manifests apply. It was not run against the live service it talks to, because that takes your own account, key or connection.",
       tone: "warn",
       icon: "hero-exclamation-triangle-micro"
     },
     "validated" => %{
       short: "Checked, not installed",
       long:
-        "Its sources pass the catalog's checks. It has not been installed in a test, so treat it as untested.",
+        "Its sources pass the catalog's checks. Nobody has installed it in a test, so treat it as untested.",
       tone: "warn",
       icon: "hero-exclamation-triangle-micro"
     }
