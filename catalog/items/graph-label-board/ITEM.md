@@ -6,9 +6,9 @@ labels: {"audience":"general","category":"analytics","domain":"knowledge-managem
 ---
 # Board for any graph label
 
-A page that counts the nodes of one label, charts how many were written each day by a time field, and lists the newest twenty, redrawn when nodes of the label change. The label and time field are settings, so it shows what any stream, workflow or agent keeps, such as the items in this group; the test rendered it for two different labels.
+A page that counts the nodes of one label, charts how many were written each day by a time field, and lists the newest twenty, redrawn when nodes of the label change. The label and time field are settings, so it shows what any stream, workflow or agent keeps, such as the items in this group.
 
-Install: `ragentic install graph-label-board` (version 1.0.0, publisher ragentic).
+Install: `ragentic install graph-label-board` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

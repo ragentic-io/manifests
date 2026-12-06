@@ -6,9 +6,9 @@ labels: {"audience":"data","category":"analytics","domain":"observability","kind
 ---
 # Count and average a bus subject per window
 
-Collects the messages of a bus subject for a time window and keeps one summary node per window with how many arrived and the lowest, highest and average value of one numeric field. The connection, subject, field and window length are settings; the test ran it against an in-memory bus with a short window.
+Collects the messages of a bus subject for a time window and keeps one summary node per window with how many arrived and the lowest, highest and average value of one numeric field. The connection, subject, field and window length are settings.
 
-Install: `ragentic install bus-window-summary` (version 1.0.0, publisher ragentic).
+Install: `ragentic install bus-window-summary` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

@@ -6,9 +6,9 @@ labels: {"audience":"data","category":"cloud","domain":"data","kind":"workflow",
 ---
 # Webhook JSON to graph nodes
 
-Gives you a webhook address that takes JSON from any system, one object or a list, and keeps each object as a node keyed by one of its fields. The label, key and the path to the list are settings, so one install takes form submissions and another takes order events; the test posted two sample payloads of different shapes. It waits for something to post to its address.
+Gives you a webhook address that takes JSON from any system, one object or a list, and keeps each object as a node keyed by one of its fields. The label, key and the path to the list are settings, so one install takes form submissions and another takes order events. It waits for something to post to its address.
 
-Install: `ragentic install webhook-to-graph` (version 1.0.0, publisher ragentic).
+Install: `ragentic install webhook-to-graph` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

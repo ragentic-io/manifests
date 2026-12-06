@@ -6,9 +6,9 @@ labels: {"audience":"data","category":"analytics","domain":"data","kind":"stream
 ---
 # New SQL rows to a bus
 
-Polls a SQL connection with a query that has a cursor and publishes each new row once on a bus subject, so a database table becomes a feed other streams and workflows can follow. The SQL connection, query, cursor, bus connection and subject are settings; the test ran it with a SQLite connection and an in-memory bus.
+Polls a SQL connection with a query that has a cursor and publishes each new row once on a bus subject, so a database table becomes a feed other streams and workflows can follow. The SQL connection, query, cursor, bus connection and subject are settings.
 
-Install: `ragentic install sql-poll-to-bus` (version 1.0.0, publisher ragentic).
+Install: `ragentic install sql-poll-to-bus` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

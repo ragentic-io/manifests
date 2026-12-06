@@ -6,9 +6,9 @@ labels: {"audience":"data","category":"cloud","domain":"data","kind":"workflow",
 ---
 # Latest value per key in a key-value store
 
-Takes JSON posted to a webhook and stores it under a key built from one of its fields, so the newest payload for each device, order or customer is one read away. The key-value connection is a setting: Redis, SQLite, S3 or the in-memory store; the test ran it against an in-memory SQLite database and the in-memory store. It waits for something to post to its webhook address.
+Takes JSON posted to a webhook and stores it under a key built from one of its fields, so the newest payload for each device, order or customer is one read away. The key-value connection is a setting: Redis, SQLite, S3 or the in-memory store. It waits for something to post to its webhook address.
 
-Install: `ragentic install webhook-to-kv` (version 1.0.0, publisher ragentic).
+Install: `ragentic install webhook-to-kv` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

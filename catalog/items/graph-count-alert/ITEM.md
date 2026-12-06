@@ -6,9 +6,9 @@ labels: {"audience":"operations","category":"operations","domain":"observability
 ---
 # Email when a graph count passes a limit
 
-Every fifteen minutes it runs a Cypher query that counts something, such as open alerts or failed orders, and emails the people you name when the count reaches your limit. The query, limit and recipients are settings. Email goes through the server's mailer, which an administrator sets up with SMTP or Mailgun; the test ran it with sending switched to a dry run.
+Every fifteen minutes it runs a Cypher query that counts something, such as open alerts or failed orders, and emails the people you name when the count reaches your limit. The query, limit and recipients are settings. Email goes through the server's mailer, which an administrator sets up with SMTP or Mailgun.
 
-Install: `ragentic install graph-count-alert` (version 1.0.0, publisher ragentic).
+Install: `ragentic install graph-count-alert` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

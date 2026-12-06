@@ -6,9 +6,9 @@ labels: {"audience":"operations","category":"ai","domain":"messaging","kind":"bu
 ---
 # An agent reads each bus message
 
-Hands every message of a bus subject to an agent with an instruction you write, and keeps the agent's answer beside the message as a node in the graph. Install it in two workspaces with different instructions to get two views of the same feed, such as a plain summary and a check for anything unusual. It needs a model, and the test ran it against an in-memory bus.
+Hands every message of a bus subject to an agent with an instruction you write, and keeps the agent's answer beside the message as a node in the graph. Install it in two workspaces with different instructions to get two views of the same feed, such as a plain summary and a check for anything unusual. It needs a model.
 
-Install: `ragentic install bus-agent-notes` (version 1.0.0, publisher ragentic).
+Install: `ragentic install bus-agent-notes` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

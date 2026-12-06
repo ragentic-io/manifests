@@ -34,7 +34,7 @@ defmodule ManifestsWeb.ItemText do
     "exercised" => %{
       short: "Installed and run",
       long:
-        "Installed into a fresh Ragentic organization in a test, where everything it installs became ready and ran. Calls to an outside service were answered with responses recorded from that service.",
+        "Installed into a fresh Ragentic organization in a test, where everything it installs became ready and ran once: a workflow to its end, a stream on one message, a page rendered, an agent answering one message from a stand-in model. Calls to an outside service were answered with responses recorded from that service.",
       tone: "ok",
       icon: "hero-check-badge-micro"
     },

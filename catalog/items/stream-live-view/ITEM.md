@@ -6,9 +6,9 @@ labels: {"audience":"operations","category":"analytics","domain":"observability"
 ---
 # Live view of any stream
 
-A page that shows the newest messages of one stream as a table and a chart of one field, read again every ten seconds. The stream is a setting, so it works over any stream in the organization, including the bus items in this group; the test rendered it over two different stand-in streams.
+A page that shows the newest messages of one stream as a table and a chart of one field, read again every ten seconds. The stream is a setting, so it works over any stream in the organization, including the bus items in this group.
 
-Install: `ragentic install stream-live-view` (version 1.0.0, publisher ragentic).
+Install: `ragentic install stream-live-view` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

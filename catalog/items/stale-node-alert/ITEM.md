@@ -6,9 +6,9 @@ labels: {"audience":"operations","category":"operations","domain":"system-health
 ---
 # Alert when nodes stop updating
 
-Every five minutes it looks at the nodes of one label and records a StaleAlert node for each one whose time field is older than the minutes you allow, and marks the alert fresh again when the node updates. The label, time field and minutes are settings, so it watches what any stream or workflow keeps, such as the received_at of the bus items in this group. The test ran it over an empty graph.
+Every five minutes it looks at the nodes of one label and records a StaleAlert node for each one whose time field is older than the minutes you allow, and marks the alert fresh again when the node updates. The label, time field and minutes are settings, so it watches what any stream or workflow keeps, such as the received_at of the bus items in this group.
 
-Install: `ragentic install stale-node-alert` (version 1.0.0, publisher ragentic).
+Install: `ragentic install stale-node-alert` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

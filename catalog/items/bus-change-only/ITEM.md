@@ -6,9 +6,9 @@ labels: {"audience":"operations","category":"iot","domain":"industrial-automatio
 ---
 # Keep only real changes from a bus
 
-Reads readings from a bus subject and keeps one only when its value moved by more than a deadband since the value kept for the same key, so a sensor that reports every second leaves a node that changes only when something happens. The connection, subject, key, value field and deadband are settings; the test ran it against an in-memory bus.
+Reads readings from a bus subject and keeps one only when its value moved by more than a deadband since the value kept for the same key, so a sensor that reports every second leaves a node that changes only when something happens. The connection, subject, key, value field and deadband are settings.
 
-Install: `ragentic install bus-change-only` (version 1.0.0, publisher ragentic).
+Install: `ragentic install bus-change-only` (version 1.0.1, publisher ragentic).
 
 ## Contents
 
