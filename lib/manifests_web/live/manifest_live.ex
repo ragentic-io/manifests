@@ -240,10 +240,10 @@ defmodule ManifestsWeb.ManifestLive do
               <span>{operations_count(length(@operations))}</span>
             </div>
             <ul class="flex flex-wrap gap-1.5" aria-label="Labels">
-              <li :for={label <- @manifest.labels}>
+              <li :for={label <- @manifest.labels} class="min-w-0 max-w-full">
                 <.link
                   navigate={~p"/apps?#{[labels: label]}"}
-                  class="rg-press inline-flex rounded-full bg-track px-2.5 py-0.5 text-caption font-medium text-ink-2 hover:bg-selected hover:text-ink"
+                  class="rg-press inline-flex max-w-full rounded-full bg-track px-2.5 py-0.5 text-caption font-medium text-ink-2 [overflow-wrap:anywhere] hover:bg-selected hover:text-ink"
                   title={"Every application labelled #{label}"}
                 >
                   {label_chip(label)}

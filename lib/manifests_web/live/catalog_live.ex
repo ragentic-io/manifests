@@ -238,7 +238,7 @@ defmodule ManifestsWeb.CatalogLive do
           id="search"
           value={@filters.q}
           label="Search apps"
-          placeholder="Search apps, endpoints and operations"
+          placeholder="Search apps and operations"
           phx-change="search"
           phx-submit="search"
         />
