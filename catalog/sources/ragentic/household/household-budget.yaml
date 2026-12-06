@@ -1,0 +1,152 @@
+id: household-budget
+kind: Bundle
+title: Household spending log
+description: >-
+  Record what the household spends with a short form and see it by month and
+  by category on a page. Each entry is kept in the workspace graph with its
+  date, amount, category and a note, and a wrong entry can be removed.
+categories: [finance, home]
+audience: household
+domain: finance
+keywords: [budget, spending, expenses, money, household]
+workspace: home
+params:
+  currency:
+    label: Currency
+    help: The three-letter code amounts are shown in, such as NZD, GBP or EUR.
+    default: NZD
+    pattern: '^[A-Z]{3}$'
+    order: 1
+manifests:
+  - kind: Workflow
+    metadata: {name: budget-record}
+    spec:
+      description: Record one amount spent, or remove an entry
+      triggers:
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger, config: {example: {input: {amount: "84.20", category: Groceries, note: Weekly shop, date: "2026-12-05"}}}}
+        - id: record
+          name: Record the spending
+          type: lua
+          config:
+            code: |
+              local function trim(s) return (tostring(s or ""):gsub("^%s+", ""):gsub("%s+$", "")) end
+              local f = (input.trigger and input.trigger.input) or {}
+              if f.remove and f.remove ~= "" then
+                ragentic.graph.delete_node("Spend", tostring(f.remove))
+                return {removed = f.remove}
+              end
+              local amount = tonumber((trim(f.amount):gsub(",", "")))
+              if not amount or amount <= 0 then error("Write the amount as a number, such as 12.50.") end
+              local date = trim(f.date)
+              if not string.match(date, "^%d%d%d%d%-%d%d%-%d%d$") then date = string.sub(ragentic.now(), 1, 10) end
+              local category = trim(f.category)
+              if category == "" then category = "Other" end
+              local id = (ragentic.run_id ~= "" and ragentic.run_id) or (date .. "-" .. tostring(os.time()))
+              local key, err = ragentic.graph.put_node("Spend", {
+                id = id, date = date, month = string.sub(date, 1, 7),
+                amount = math.floor(amount * 100 + 0.5) / 100,
+                category = category, note = trim(f.note),
+                who = (input.trigger.viewer and input.trigger.viewer.name) or ""
+              })
+              if not key then error(err) end
+              return {recorded = amount, category = category}
+      edges:
+        - {from: start, to: record}
+  - kind: Site
+    metadata: {name: budget}
+    spec:
+      title: Spending
+      nav:
+        - {label: Spending, to: /}
+  - kind: Page
+    metadata: {name: budget-spending}
+    spec:
+      site: budget
+      route: /
+      title: Household spending
+      data:
+        recent:
+          graph: MATCH (s:Spend) RETURN s.id AS id, s.date AS date, s.amount AS amount, s.category AS category, s.note AS note, s.who AS who ORDER BY s.date DESC LIMIT 20
+          live: {labels: [Spend]}
+        months:
+          graph: MATCH (s:Spend) RETURN s.month AS month, sum(s.amount) AS total ORDER BY month DESC LIMIT 12
+          live: {labels: [Spend]}
+        cells:
+          graph: MATCH (s:Spend) RETURN s.month AS month, s.category AS category, sum(s.amount) AS total ORDER BY month DESC LIMIT 300
+          live: {labels: [Spend]}
+      actions:
+        record:
+          workflow: "{{install.workspace}}/budget-record"
+          input:
+            type: object
+            properties:
+              amount: {type: string, maxLength: 20}
+              category: {type: string, maxLength: 40}
+              note: {type: string, maxLength: 200}
+              date: {type: string, maxLength: 10}
+          requires_any: {fields: [amount], message: Write the amount.}
+          busy: Recording…
+          done: "Recorded {{input.amount}} for {{input.category}}"
+        remove:
+          workflow: "{{install.workspace}}/budget-record"
+          input:
+            type: object
+            required: [remove]
+            properties:
+              remove: {type: string, maxLength: 80}
+          confirm: Remove this entry?
+      body:
+        - heading: {text: Household spending, level: 1}
+        - form:
+            action: record
+            submit: Record
+            children:
+              - grid:
+                  cols: 4
+                  children:
+                    - field: {name: amount, label: "Amount ({{install.currency}})", placeholder: "12.50"}
+                    - field:
+                        name: category
+                        type: select
+                        label: Category
+                        value: Groceries
+                        options:
+                          - {value: Groceries, label: Groceries}
+                          - {value: Housing, label: Rent or mortgage}
+                          - {value: Utilities, label: Power, water and internet}
+                          - {value: Transport, label: Transport}
+                          - {value: Eating out, label: Eating out}
+                          - {value: Children, label: Children}
+                          - {value: Health, label: Health}
+                          - {value: Fun, label: Fun and hobbies}
+                          - {value: Gifts, label: Gifts}
+                          - {value: Other, label: Other}
+                    - field: {name: date, type: date, label: Date}
+                    - field: {name: note, label: Note, placeholder: Weekly shop}
+        - $if: "{{not recent}}"
+          then:
+            - empty: {text: "Nothing recorded yet. Record the first amount with the form above; an empty date means today."}
+          else:
+            - grid:
+                cols: 12
+                children:
+                  - chart: {kind: bar, label: Spent by month, unit: "{{install.currency}}", rows: "{{months}}", x: month, y: total, span: 6}
+                  - chart: {kind: heatmap, label: By category and month, rows: "{{cells}}", x: month, y: category, value: total, span: 6}
+            - section:
+                title: Latest entries
+                children:
+                  - $each: recent
+                    as: s
+                    do:
+                      - stack:
+                          direction: row
+                          justify: between
+                          align: center
+                          children:
+                            - stack:
+                                children:
+                                  - text: {text: "{{s.amount | currency: '{{install.currency}}'}} {{s.category}}"}
+                                  - text: {text: "{{s.date | date: 'EEE d MMM'}}. {{s.note}}", tone: quiet}
+                            - button: {text: Remove, action: remove, args: {remove: "{{s.id}}"}}

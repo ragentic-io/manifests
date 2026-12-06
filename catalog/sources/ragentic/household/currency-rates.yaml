@@ -1,0 +1,141 @@
+id: currency-rates
+kind: Bundle
+title: Exchange rates against your currency
+description: >-
+  What one unit of your home currency buys in the currencies you choose, with
+  each one's last sixty days drawn as a sparkline. A workflow reads the free
+  Frankfurter API every day and keeps the rates in the workspace graph. Run
+  the workflow once after installing to fill the page.
+categories: [finance, home]
+audience: household
+domain: finance
+keywords: [currency, exchange rates, travel money, frankfurter]
+workspace: home
+labels: {vendor: frankfurter}
+params:
+  base:
+    label: Home currency
+    help: The three-letter code of your own currency, such as NZD, GBP or EUR.
+    default: NZD
+    pattern: '^[A-Z]{3}$'
+    link: {label: Currency codes, url: "https://api.frankfurter.dev/v2/currencies"}
+    order: 1
+  quotes:
+    label: Currencies to follow
+    help: Three-letter codes separated by commas, without spaces.
+    default: "USD,EUR,GBP,AUD"
+    pattern: '^[A-Z]{3}(,[A-Z]{3}){0,7}$'
+    order: 2
+requires:
+  services:
+    - title: Frankfurter
+      url: https://frankfurter.dev/
+      why: The rates come from its free, open-source API, which publishes central bank reference rates and needs no key. Rates are for reference, not the price a bank or card will charge.
+manifests:
+  - kind: Workflow
+    metadata: {name: currency-rates-fetch}
+    spec:
+      description: Keep the last sixty days of {{install.base}} against {{install.quotes}} in the graph
+      triggers:
+        - {type: manual}
+        - {type: cron, schedule: "30 16 * * *", overlap: skip}
+      nodes:
+        - {id: start, type: trigger}
+        - id: window
+          name: Pick the window
+          type: lua
+          config:
+            code: |
+              local function dstr(z)
+                z = z + 719468
+                local era = math.floor(z / 146097)
+                local doe = z - era * 146097
+                local yoe = math.floor((doe - math.floor(doe / 1460) + math.floor(doe / 36524) - math.floor(doe / 146096)) / 365)
+                local y = yoe + era * 400
+                local doy = doe - (365 * yoe + math.floor(yoe / 4) - math.floor(yoe / 100))
+                local mp = math.floor((5 * doy + 2) / 153)
+                local d = doy - math.floor((153 * mp + 2) / 5) + 1
+                local m = mp < 10 and mp + 3 or mp - 9
+                if m <= 2 then y = y + 1 end
+                return string.format("%04d-%02d-%02d", y, m, d)
+              end
+              return {from = dstr(math.floor(os.time() / 86400) - 60)}
+        - id: rates
+          name: Read Frankfurter
+          type: http
+          config:
+            url: "https://api.frankfurter.dev/v2/rates?base={{install.base}}&quotes={{install.quotes}}&from={{window.from}}"
+        - id: keep
+          name: Keep each currency
+          type: lua
+          config:
+            code: |
+              local body = input.rates.body
+              if input.rates.status ~= 200 or type(body) ~= "table" then
+                error("Frankfurter answered " .. tostring(input.rates.status) .. ": check the currency codes")
+              end
+              local by = {}
+              for _, r in ipairs(body) do
+                if r.quote and r.rate then
+                  by[r.quote] = by[r.quote] or {}
+                  table.insert(by[r.quote], r)
+                end
+              end
+              local n = 0
+              for quote, list in pairs(by) do
+                table.sort(list, function(a, b) return a.date < b.date end)
+                local spark = {}
+                local first = math.max(1, #list - 59)
+                for i = first, #list do spark[#spark + 1] = list[i].rate end
+                local last = list[#list]
+                local oldest = list[first]
+                local change = 0
+                if oldest.rate and oldest.rate ~= 0 then change = math.floor((last.rate / oldest.rate - 1) * 1000 + 0.5) / 10 end
+                local key, err = ragentic.graph.put_node("CurrencyRate", {
+                  id = quote, base = last.base, quote = quote, rate = last.rate,
+                  inverse = math.floor(10000 / last.rate + 0.5) / 10000,
+                  date = last.date, since = oldest.date, change_pct = change, spark = spark
+                })
+                if not key then error(err) end
+                n = n + 1
+              end
+              return {currencies = n}
+      edges:
+        - {from: start, to: window}
+        - {from: window, to: rates}
+        - {from: rates, to: keep}
+  - kind: Site
+    metadata: {name: currency}
+    spec:
+      title: Exchange rates
+      nav:
+        - {label: Rates, to: /}
+  - kind: Page
+    metadata: {name: currency-rates}
+    spec:
+      site: currency
+      route: /
+      title: "One {{install.base}} buys"
+      data:
+        rates:
+          graph: MATCH (r:CurrencyRate) RETURN r.quote AS quote, r.base AS base, r.rate AS rate, r.inverse AS inverse, r.date AS date, r.since AS since, r.change_pct AS change, r.spark AS spark ORDER BY r.quote
+          live: {labels: [CurrencyRate]}
+      body:
+        - heading: {text: "One {{install.base}} buys", level: 1}
+        - $if: "{{not rates}}"
+          then:
+            - empty: {text: "No rates yet. Run the workflow currency-rates-fetch once, or wait for this afternoon's rates."}
+          else:
+            - text: {text: "Reference rates of {{rates.0.date}}. The line shows each one since {{rates.0.since}}.", tone: quiet}
+            - grid:
+                cols: 4
+                children:
+                  - $each: rates
+                    as: r
+                    do:
+                      - stat:
+                          label: "{{r.quote}}"
+                          value: "{{r.rate | number: 4}}"
+                          detail: "{{r.change}} % in sixty days. One {{r.quote}} is {{r.inverse}} {{r.base}}."
+                          spark: "{{r.spark}}"
+            - text: {text: "From Frankfurter's central bank reference rates. Your bank or card will charge more.", tone: quiet}

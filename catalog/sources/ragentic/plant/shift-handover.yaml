@@ -1,0 +1,151 @@
+id: shift-handover
+kind: Bundle
+title: Shift handover log
+description: >-
+  A handover form for the end of each shift (safety, quality, output against
+  plan, equipment and open issues) and a page with the latest handovers, so
+  the next shift starts from what was written rather than what was
+  remembered. Each handover is kept as a ShiftHandover node that agents and
+  other pages can read.
+categories: [industrial, operations]
+audience: plant
+domain: industrial-automation
+keywords: [shift handover, shift report, handoff, production log]
+workspace: plant
+params:
+  area:
+    label: Area
+    help: The line, cell or department the handovers are for, shown on the page.
+    default: Line 1
+    order: 1
+manifests:
+  - kind: Workflow
+    metadata: {name: shift-handover-record}
+    spec:
+      description: Keep one shift handover from the form
+      triggers:
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger, name: Handover from the form}
+        - id: handover
+          type: lua
+          name: Check the handover
+          config:
+            code: |
+              local i = (input.trigger or {}).input or {}
+              local function text(v) if v == nil then return "" end return (tostring(v):gsub("^%s+", ""):gsub("%s+$", "")) end
+              local shift = text(i.shift)
+              if shift == "" then error("say which shift this is") end
+              local at = ragentic.now()
+              local output, plan = tonumber(i.output), tonumber(i.plan)
+              local pct = nil
+              if output and plan and plan > 0 then pct = math.floor(output / plan * 1000 + 0.5) / 10 end
+              return {{
+                id = string.sub(at, 1, 10) .. "-" .. string.lower(shift:gsub("%W", "")) .. "-" .. string.sub(ragentic.run_id, 1, 8),
+                area = "{{install.area}}",
+                shift = shift,
+                day = string.sub(at, 1, 10),
+                at = at,
+                by = text(i.by),
+                safety = text(i.safety) ~= "" and text(i.safety) or "Nothing reported",
+                quality = text(i.quality) ~= "" and text(i.quality) or "Nothing reported",
+                output = output,
+                plan = plan,
+                attainment = pct,
+                equipment = text(i.equipment) ~= "" and text(i.equipment) or "Nothing reported",
+                open_issues = text(i.open_issues),
+                has_issues = text(i.open_issues) ~= ""
+              }}
+        - id: keep
+          type: ingest
+          name: Keep the handover
+          config: {from: handover, label: ShiftHandover, key: id}
+      edges:
+        - {from: start, to: handover}
+        - {from: handover, to: keep}
+  - kind: Site
+    metadata: {name: handover}
+    spec:
+      title: Shift handover
+      nav:
+        - {label: Handovers, to: /}
+        - {label: Write one, to: /new}
+  - kind: Page
+    metadata: {name: shift-handover-list}
+    spec:
+      site: handover
+      route: /
+      title: "Shift handovers, {{install.area}}"
+      data:
+        handovers:
+          graph: MATCH (h:ShiftHandover) RETURN h.at AS at, h.day AS day, h.shift AS shift, h.by AS by, h.safety AS safety, h.quality AS quality, h.output AS output, h.plan AS plan, h.attainment AS attainment, h.equipment AS equipment, h.open_issues AS open_issues, h.has_issues AS has_issues ORDER BY h.at DESC LIMIT 12
+          live: {labels: [ShiftHandover]}
+      body:
+        - stack:
+            direction: row
+            justify: between
+            align: center
+            children:
+              - heading: {text: "Shift handovers, {{install.area}}", level: 1}
+              - link: {text: Write a handover, to: /new}
+        - $if: "{{not handovers}}"
+          then:
+            - empty: {text: "No handovers yet. The outgoing shift writes one with the form at the end of the shift."}
+        - $each: handovers
+          as: h
+          do:
+            - card:
+                title: "{{h.day}}, {{h.shift}} shift"
+                tone: "{{h.has_issues and 'warn' or 'ok'}}"
+                children:
+                  - text: {text: "Written {{h.at | date: 'EEE d MMM HH:mm'}} by {{h.by | default: 'not given'}}", tone: quiet}
+                  - grid:
+                      cols: 3
+                      children:
+                        - stat: {label: Output, value: "{{h.output | default: '-'}}", detail: "plan {{h.plan | default: '-'}}"}
+                        - stat: {label: Attainment, value: "{{h.attainment | default: '-'}} %"}
+                        - tag: {text: "{{h.has_issues and 'Open issues' or 'Nothing open'}}", tone: "{{h.has_issues and 'wait' or 'ok'}}"}
+                  - markdown: {text: "**Safety.** {{h.safety}}\n\n**Quality.** {{h.quality}}\n\n**Equipment.** {{h.equipment}}"}
+                  - $if: h.has_issues
+                    then: [markdown: {text: "**Open issues for the next shift.** {{h.open_issues}}"}]
+  - kind: Page
+    metadata: {name: shift-handover-form}
+    spec:
+      site: handover
+      route: /new
+      title: Write a handover
+      actions:
+        hand-over:
+          workflow: "{{install.workspace}}/shift-handover-record"
+          input:
+            type: object
+            required: [shift]
+            properties:
+              shift: {type: string, minLength: 1, maxLength: 40}
+              by: {type: string, maxLength: 80}
+              safety: {type: string, maxLength: 2000}
+              quality: {type: string, maxLength: 2000}
+              output: {type: string, maxLength: 12}
+              plan: {type: string, maxLength: 12}
+              equipment: {type: string, maxLength: 2000}
+              open_issues: {type: string, maxLength: 2000}
+          busy: Handing over…
+          done: "Handover for the {{input.shift}} shift kept"
+      body:
+        - heading: {text: "Handover, {{install.area}}", level: 1}
+        - text: {text: "Write what the next shift must know. Leave a box empty when there is nothing to report.", tone: quiet}
+        - form:
+            action: hand-over
+            submit: Hand over
+            children:
+              - grid:
+                  cols: 2
+                  children:
+                    - field: {name: shift, label: Shift, type: select, options: [Morning, Afternoon, Night, Day, Weekend]}
+                    - field: {name: by, label: Written by, placeholder: Team leader A}
+                    - field: {name: output, label: Good parts made, type: number, min: 0}
+                    - field: {name: plan, label: Plan for the shift, type: number, min: 0}
+              - field: {name: safety, label: Safety, type: textarea, placeholder: "Incidents, near misses, guards or PPE issues"}
+              - field: {name: quality, label: Quality, type: textarea, placeholder: "Rejects, holds, customer complaints, checks out of limit"}
+              - field: {name: equipment, label: Equipment, type: textarea, placeholder: "Breakdowns, repairs done, work orders raised"}
+              - field: {name: open_issues, label: Open issues for the next shift, type: textarea, placeholder: "What is still open and who is on it"}

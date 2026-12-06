@@ -1,0 +1,71 @@
+id: webhook-to-kv
+kind: Workflow
+title: Latest value per key in a key-value store
+description: >-
+  Takes JSON posted to a webhook and stores it under a key built from one of
+  its fields, so the newest payload for each device, order or customer is one
+  read away. The key-value connection is a setting: Redis, SQLite, S3 or the
+  in-memory store; the test ran it against an in-memory SQLite database and the in-memory store. It waits for something to post to its webhook address.
+categories: [cloud, iot]
+audience: data
+domain: data
+keywords: [webhook, key-value, redis, sqlite, latest]
+workspace: automation
+params:
+  connector:
+    label: Key-value connection
+    help: The name of the Redis, SQLite, S3 or memory connection to write to.
+    required: true
+    example: store
+    order: 1
+  key_field:
+    label: Key field
+    help: The payload field whose value names the entry, such as device.
+    default: id
+    pattern: '^[A-Za-z_][A-Za-z0-9_]*$'
+    order: 2
+  prefix:
+    label: Key prefix
+    help: Text put before the field's value, so several feeds can share one store.
+    default: "latest:"
+    order: 3
+requires:
+  connectors:
+    - kind: kv
+      title: A key-value connection
+      why: The payloads are stored through it. Redis, SQLite, S3 and the in-memory store all keep keys.
+manifests:
+  - kind: Workflow
+    metadata: {name: webhook-to-kv}
+    spec:
+      description: Store each posted payload on {{install.connector}} under {{install.prefix}} and its {{install.key_field}}
+      summary: "Stored {{store.key}}"
+      triggers:
+        - {type: webhook}
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger}
+        - id: payload
+          type: lua
+          name: Check the payload
+          config:
+            code: |
+              local p = input.start
+              if type(p) ~= "table" or p["{{install.key_field}}"] == nil then
+                error("the payload has no field {{install.key_field}}")
+              end
+              local out = {}
+              for k, v in pairs(p) do out[k] = v end
+              out.stored_at = ragentic.now()
+              return out
+        - id: store
+          type: kv
+          name: Store it
+          config:
+            connector: "{{install.connector}}"
+            op: set
+            key: "{{install.prefix}}{{payload.{{install.key_field}}}}"
+            value_from: payload
+      edges:
+        - {from: start, to: payload}
+        - {from: payload, to: store}

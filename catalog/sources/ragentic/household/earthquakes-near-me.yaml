@@ -1,0 +1,157 @@
+id: earthquakes-near-me
+kind: Bundle
+title: Earthquakes near you
+description: >-
+  Earthquakes of magnitude 2.5 and over within a distance you choose of your
+  home, with how far away each was, on a page of its own. A workflow reads the
+  United States Geological Survey's worldwide feed every hour and keeps the
+  last thirty days in the workspace graph. Run the workflow once after
+  installing to start the list.
+categories: [home, open-data]
+audience: household
+domain: geospatial
+keywords: [earthquakes, quakes, usgs, seismic]
+workspace: home
+labels: {vendor: usgs}
+params:
+  latitude:
+    label: Latitude
+    help: Decimal degrees of your home, north positive.
+    default: "-41.29"
+    pattern: '^-?\d{1,2}(\.\d+)?$'
+    link: {label: Find your coordinates, url: "https://www.latlong.net/"}
+    order: 1
+  longitude:
+    label: Longitude
+    help: Decimal degrees of your home, east positive.
+    default: "174.78"
+    pattern: '^-?\d{1,3}(\.\d+)?$'
+    order: 2
+  radius_km:
+    label: Distance in kilometres
+    help: How far from home an earthquake may be to be listed.
+    kind: integer
+    default: 500
+    order: 3
+requires:
+  services:
+    - title: USGS earthquake feeds
+      url: https://earthquake.usgs.gov/earthquakes/feed/v1.0/geojson.php
+      why: The events come from the survey's free GeoJSON feed of the past day, which needs no key. USGS data is in the public domain. Smaller local events may be listed only by your national service.
+manifests:
+  - kind: Workflow
+    metadata: {name: earthquakes-fetch}
+    spec:
+      description: Keep the earthquakes within {{install.radius_km}} km of home in the graph
+      summary: "{{near.near}} near home in the past day"
+      triggers:
+        - {type: manual}
+        - {type: cron, schedule: "7 * * * *", overlap: skip}
+      nodes:
+        - {id: start, type: trigger}
+        - id: feed
+          name: Read the USGS feed
+          type: http
+          config:
+            url: "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/2.5_day.geojson"
+        - id: near
+          name: Keep those near home
+          type: lua
+          config:
+            code: |
+              local body = input.feed.body
+              if type(body) ~= "table" or type(body.features) ~= "table" then error("the USGS feed answered without events") end
+              local lat0, lon0, radius = tonumber("{{install.latitude}}"), tonumber("{{install.longitude}}"), tonumber("{{install.radius_km}}")
+              local function km(lat1, lon1, lat2, lon2)
+                local r = math.pi / 180
+                local dlat, dlon = (lat2 - lat1) * r, (lon2 - lon1) * r
+                local a = math.sin(dlat / 2) ^ 2 + math.cos(lat1 * r) * math.cos(lat2 * r) * math.sin(dlon / 2) ^ 2
+                return 6371 * 2 * math.asin(math.min(1, math.sqrt(a)))
+              end
+              local function dstr(z)
+                z = z + 719468
+                local era = math.floor(z / 146097)
+                local doe = z - era * 146097
+                local yoe = math.floor((doe - math.floor(doe / 1460) + math.floor(doe / 36524) - math.floor(doe / 146096)) / 365)
+                local y = yoe + era * 400
+                local doy = doe - (365 * yoe + math.floor(yoe / 4) - math.floor(yoe / 100))
+                local mp = math.floor((5 * doy + 2) / 153)
+                local d = doy - math.floor((153 * mp + 2) / 5) + 1
+                local m = mp < 10 and mp + 3 or mp - 9
+                if m <= 2 then y = y + 1 end
+                return string.format("%04d-%02d-%02d", y, m, d)
+              end
+              local function iso(ms)
+                local s = math.floor(ms / 1000)
+                local day = math.floor(s / 86400)
+                local rest = s - day * 86400
+                return string.format("%sT%02d:%02d:%02dZ", dstr(day), math.floor(rest / 3600), math.floor((rest % 3600) / 60), rest % 60)
+              end
+              local n = 0
+              for _, f in ipairs(body.features) do
+                local c = f.geometry and f.geometry.coordinates
+                local p = f.properties or {}
+                if c and p.time then
+                  local dist = km(lat0, lon0, c[2], c[1])
+                  if dist <= radius then
+                    local key, err = ragentic.graph.put_node("Earthquake", {
+                      id = f.id, place = p.place, magnitude = p.mag, at = iso(p.time), epoch = math.floor(p.time / 1000),
+                      depth_km = math.floor((c[3] or 0) + 0.5), distance_km = math.floor(dist + 0.5),
+                      tsunami = (p.tsunami == 1), url = p.url
+                    })
+                    if not key then error(err) end
+                    n = n + 1
+                  end
+                end
+              end
+              local cutoff = os.time() - 30 * 86400
+              local old = ragentic.graph.query("MATCH (e:Earthquake) WHERE e.ws = '{{install.workspace}}' AND e.epoch < " .. cutoff .. " RETURN e.id AS id") or {}
+              for _, r in ipairs(old) do ragentic.graph.delete_node("Earthquake", r.id) end
+              return {near = n, dropped = #old}
+      edges:
+        - {from: start, to: feed}
+        - {from: feed, to: near}
+  - kind: Site
+    metadata: {name: earthquakes}
+    spec:
+      title: Earthquakes
+      nav:
+        - {label: Near home, to: /}
+  - kind: Page
+    metadata: {name: earthquakes-near-home}
+    spec:
+      site: earthquakes
+      route: /
+      title: Earthquakes near home
+      data:
+        quakes:
+          graph: MATCH (e:Earthquake) RETURN e.at AS at, e.place AS place, e.magnitude AS magnitude, e.distance_km AS distance, e.depth_km AS depth, e.tsunami AS tsunami, e.url AS url ORDER BY e.at DESC LIMIT 50
+          live: {labels: [Earthquake]}
+        biggest:
+          graph: MATCH (e:Earthquake) RETURN e.at AS at, e.place AS place, e.magnitude AS magnitude, e.distance_km AS distance ORDER BY e.magnitude DESC LIMIT 1
+          one: true
+          live: {labels: [Earthquake]}
+      body:
+        - heading: {text: Earthquakes near home, level: 1}
+        - text: {text: "Magnitude 2.5 and over within {{install.radius_km}} km, from the USGS feed, kept for thirty days.", tone: quiet}
+        - $if: "{{not quakes}}"
+          then:
+            - empty: {text: "None recorded yet. Run the workflow earthquakes-fetch once; a quiet list is good news."}
+          else:
+            - grid:
+                cols: 12
+                children:
+                  - stat: {label: In the list, value: "{{quakes | length}}", detail: last thirty days, span: 4}
+                  - stat: {label: Biggest, value: "M {{biggest.magnitude | round: 1}}", detail: "{{biggest.place}}, {{biggest.distance}} km away", span: 8}
+            - $each: quakes
+              as: q
+              do:
+                - card:
+                    title: "M {{q.magnitude | round: 1}}, {{q.place}}"
+                    tone: "{{(q.magnitude >= 5) and 'warn' or 'info'}}"
+                    children:
+                      - text: {text: "{{q.at | date: 'EEE d MMM HH:mm'}} UTC. {{q.distance}} km from home, {{q.depth}} km deep.", tone: quiet}
+                      - $if: "{{q.tsunami}}"
+                        then:
+                          - tag: {text: Tsunami message issued, tone: bad}
+                      - link: {text: Details at USGS, to: "{{q.url}}"}

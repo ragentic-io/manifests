@@ -1,0 +1,61 @@
+id: graph-retention
+kind: Workflow
+title: Remove old nodes of a label
+description: >-
+  Once a day it deletes the nodes of one label in this workspace whose time
+  field is older than the days you keep, with their edges, so feeds that
+  write a node per message do not grow without end. The label, time field
+  and days are settings; the test ran it over an empty graph. It deletes at
+  most a thousand nodes a run.
+categories: [operations, analytics]
+audience: data
+domain: data
+keywords: [retention, cleanup, delete, housekeeping, graph]
+workspace: automation
+params:
+  label:
+    label: Graph label
+    help: The label of the nodes to remove when old, such as BusMessage.
+    required: true
+    example: BusMessage
+    pattern: '^[A-Z][A-Za-z0-9]*$'
+    order: 1
+  time_field:
+    label: Time field
+    help: The node property that holds when it was written, as UTC ISO 8601 text.
+    default: received_at
+    pattern: '^[A-Za-z_][A-Za-z0-9_]*$'
+    order: 2
+  days:
+    label: Days to keep
+    help: Nodes older than this many days are deleted.
+    kind: integer
+    default: 30
+    order: 3
+manifests:
+  - kind: Workflow
+    metadata: {name: graph-retention}
+    spec:
+      description: Delete {{install.label}} nodes older than {{install.days}} days
+      summary: "Deleted {{sweep.deleted}} nodes"
+      triggers:
+        - {type: manual}
+        - {type: cron, schedule: "30 3 * * *", overlap: skip}
+      nodes:
+        - {id: start, type: trigger}
+        - id: sweep
+          type: lua
+          name: Delete old nodes
+          config:
+            code: |
+              local label = "{{install.label}}"
+              local cutoff = os.date("!%Y-%m-%dT%H:%M:%SZ", os.time() - {{install.days}} * 86400)
+              local rows = ragentic.graph.query("MATCH (n:" .. label .. ") WHERE n.{{install.time_field}} < '" .. cutoff .. "' RETURN n.id AS id LIMIT 1000")
+              local deleted, skipped = 0, 0
+              for _, r in ipairs(rows) do
+                local key = ragentic.graph.delete_node(label, tostring(r.id))
+                if key then deleted = deleted + 1 else skipped = skipped + 1 end
+              end
+              return { deleted = deleted, skipped = skipped, cutoff = cutoff }
+      edges:
+        - {from: start, to: sweep}

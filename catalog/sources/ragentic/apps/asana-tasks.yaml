@@ -1,0 +1,38 @@
+id: asana-tasks
+kind: Connector
+title: Asana tasks and projects
+description: >-
+  Read and update work in Asana. Installs the Asana API as an app with twelve operations: list workspaces,
+  projects and sections, list, search, read, create and update tasks, and read or add comments. It acts
+  as the person whose personal access token you give it.
+categories: [productivity]
+audience: small-business
+domain: project-management
+keywords: [asana, tasks, projects, to-do]
+workspace: integrations
+labels: {vendor: asana, protocol: openapi}
+params:
+  token:
+    label: Asana personal access token
+    kind: secret
+    required: true
+    help: Create a personal access token in the Asana developer console.
+    credential: {type: static_bearer}
+    link: {label: How to create one, url: 'https://developers.asana.com/docs/personal-access-token'}
+    order: 1
+requires:
+  services:
+  - {title: Asana, url: 'https://developers.asana.com/reference/rest-api-reference', why: The app calls
+      the Asana API with your token. Its definition is read from Asana's own openapi repository at a pinned
+      commit.}
+manifests:
+- kind: Connector
+  metadata: {name: asana}
+  spec:
+    type: app
+    description: Asana tasks and projects
+    specification: {type: openapi, url: 'https://raw.githubusercontent.com/Asana/openapi/907c15560bb8252505769ff711862ae93e7abe17/defs/asana_oas.yaml'}
+    endpoint: https://app.asana.com/api/1.0
+    credential: '{{install.token}}'
+    include: [getWorkspaces, getProjects, getProject, getSectionsForProject, getTasks, getTasksForProject,
+      searchTasksForWorkspace, getTask, createTask, updateTask, getStoriesForTask, createStoryForTask]

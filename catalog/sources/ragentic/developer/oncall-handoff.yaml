@@ -1,0 +1,115 @@
+id: oncall-handoff
+kind: Bundle
+title: On-call handoff notes
+description: >-
+  A page where whoever goes off call writes the handoff: what happened on
+  the shift, what is still open and what to watch. The newest handoff is on
+  top and earlier ones stay below, kept in the workspace graph as
+  OncallHandoff nodes.
+categories: [operations, productivity]
+audience: developer
+domain: incident-management
+keywords: [on-call, handoff, shift, rotation, notes]
+workspace: engineering
+manifests:
+  - kind: Workflow
+    metadata: {name: oncall-handoff-write}
+    spec:
+      description: Keep one on-call handoff note
+      summary: "Handoff from {{note.from}} to {{note.to}}"
+      triggers:
+        - {type: manual}
+      nodes:
+        - id: start
+          type: trigger
+          config:
+            description: "{input: {from, to, shift, open, watch}}"
+            example: {input: {from: Sam, to: Alex, shift: Quiet night, open: Disk alert on db-2 snoozed until 10:00, watch: The 02:00 batch job}}
+        - id: note
+          name: Shape the note
+          type: lua
+          config:
+            code: |
+              local t = input.trigger or {}
+              local f = t.input or t
+              if (f.shift or "") == "" and (f.open or "") == "" then error("write what happened or what is still open") end
+              local now = ragentic.now()
+              local by = (t.viewer and t.viewer.name) or ""
+              local from = (f.from ~= nil and f.from ~= "") and f.from or (by ~= "" and by or "not given")
+              return {
+                rows = {{id = ragentic.run_id ~= "" and ragentic.run_id or now, at = now,
+                         from = from, to = f.to or "", shift = f.shift or "", open = f.open or "", watch = f.watch or ""}},
+                from = from, to = f.to or "the next person"
+              }
+        - id: keep
+          type: ingest
+          config: {from: note, label: OncallHandoff, key: id}
+      edges:
+        - {from: start, to: note}
+        - {from: note, to: keep}
+  - kind: Site
+    metadata: {name: oncall}
+    spec:
+      title: On-call
+      nav:
+        - {label: Handoffs, to: /}
+  - kind: Page
+    metadata: {name: oncall-handoffs}
+    spec:
+      site: oncall
+      route: /
+      title: On-call handoffs
+      data:
+        latest:
+          graph: "MATCH (h:OncallHandoff {ws: '{{install.workspace}}'}) RETURN h.at AS at, h.from AS from, h.to AS to, h.shift AS shift, h.open AS open, h.watch AS watch ORDER BY h.at DESC LIMIT 1"
+          one: true
+          live: {labels: [OncallHandoff]}
+        earlier:
+          graph: "MATCH (h:OncallHandoff {ws: '{{install.workspace}}'}) RETURN h.at AS at, h.from AS from, h.to AS to, h.shift AS shift, h.open AS open ORDER BY h.at DESC LIMIT 30"
+          live: {labels: [OncallHandoff]}
+      actions:
+        handoff:
+          workflow: "{{install.workspace}}/oncall-handoff-write"
+          input:
+            type: object
+            properties:
+              from: {type: string, maxLength: 100}
+              to: {type: string, maxLength: 100}
+              shift: {type: string, maxLength: 8000}
+              open: {type: string, maxLength: 8000}
+              watch: {type: string, maxLength: 8000}
+          busy: Saving…
+          done: Handoff saved
+      body:
+        - heading: {text: On-call handoffs, level: 1}
+        - modal:
+            title: Write a handoff
+            children:
+              - button: {text: Write a handoff, tone: primary}
+              - form:
+                  action: handoff
+                  submit: Save handoff
+                  children:
+                    - field: {name: from, label: From, placeholder: You}
+                    - field: {name: to, label: To, placeholder: Who takes over}
+                    - field: {name: shift, type: textarea, label: What happened, placeholder: "Pages, incidents and deploys"}
+                    - field: {name: open, type: textarea, label: Still open, placeholder: What the next person inherits}
+                    - field: {name: watch, type: textarea, label: Watch for, placeholder: "Jobs, alerts or customers to keep an eye on"}
+        - $if: "{{not latest}}"
+          then:
+            - empty: {text: "No handoff written yet."}
+          else:
+            - card:
+                title: "Latest: {{latest.from}} to {{latest.to}}, {{latest.at | date: 'EEE d MMM HH:mm'}} UTC"
+                tone: info
+                children:
+                  - section: {title: What happened, children: [{markdown: {text: "{{latest.shift | default: 'Nothing written.'}}"}}]}
+                  - section: {title: Still open, children: [{markdown: {text: "{{latest.open | default: 'Nothing open.'}}"}}]}
+                  - section: {title: Watch for, children: [{markdown: {text: "{{latest.watch | default: 'Nothing in particular.'}}"}}]}
+            - section:
+                title: Earlier handoffs
+                children:
+                  - table:
+                      rows: "{{earlier}}"
+                      columns: [{key: at, label: When}, {key: from, label: From}, {key: to, label: To}, {key: shift, label: What happened}, {key: open, label: Still open}]
+                      empty: None.

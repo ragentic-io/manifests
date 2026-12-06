@@ -1,0 +1,97 @@
+id: moon-tonight
+kind: Bundle
+title: The moon tonight
+description: >-
+  The moon's phase, how much of it is lit and the dates of the next full and
+  new moon, worked out every hour by a stream with no outside service and
+  kept in the workspace graph. A page shows it. Dates are approximate to
+  within a day, which is enough for planning a walk or a look through
+  binoculars.
+categories: [home, education]
+audience: household
+domain: education
+keywords: [moon, moon phase, full moon, night sky]
+workspace: home
+manifests:
+  - kind: Stream
+    metadata: {name: moon-phase}
+    spec:
+      description: The moon's phase, worked out every hour
+      input:
+        generate: {schedule: "0 * * * *", count: 1, template: {sky: moon}}
+      pipeline:
+        processors:
+          - lua:
+              code: |
+                local synodic = 29.530588853
+                local now = os.time()
+                local age = ((now - 947182440) / 86400) % synodic
+                local lit = (1 - math.cos(2 * math.pi * age / synodic)) / 2
+                local names = {
+                  {1.85, "New moon"}, {5.54, "Waxing crescent"}, {9.23, "First quarter"},
+                  {12.92, "Waxing gibbous"}, {16.61, "Full moon"}, {20.30, "Waning gibbous"},
+                  {23.99, "Last quarter"}, {27.68, "Waning crescent"}, {synodic + 1, "New moon"}
+                }
+                local phase = "New moon"
+                for _, n in ipairs(names) do
+                  if age < n[1] then phase = n[2]; break end
+                end
+                local function dstr(z)
+                  z = z + 719468
+                  local era = math.floor(z / 146097)
+                  local doe = z - era * 146097
+                  local yoe = math.floor((doe - math.floor(doe / 1460) + math.floor(doe / 36524) - math.floor(doe / 146096)) / 365)
+                  local y = yoe + era * 400
+                  local doy = doe - (365 * yoe + math.floor(yoe / 4) - math.floor(yoe / 100))
+                  local mp = math.floor((5 * doy + 2) / 153)
+                  local d = doy - math.floor((153 * mp + 2) / 5) + 1
+                  local m = mp < 10 and mp + 3 or mp - 9
+                  if m <= 2 then y = y + 1 end
+                  return string.format("%04d-%02d-%02d", y, m, d)
+                end
+                local half = synodic / 2
+                local to_full = (age < half) and (half - age) or (synodic - age + half)
+                local to_new = synodic - age
+                return {
+                  id = "now",
+                  phase = phase,
+                  lit_pct = math.floor(lit * 100 + 0.5),
+                  age_days = math.floor(age * 10 + 0.5) / 10,
+                  waxing = age < half,
+                  next_full = dstr(math.floor((now + to_full * 86400) / 86400)),
+                  next_new = dstr(math.floor((now + to_new * 86400) / 86400)),
+                  at = os.date("!%Y-%m-%dT%H:%M:%SZ", now)
+                }
+      output:
+        graph: {label: MoonPhase, key: id}
+  - kind: Site
+    metadata: {name: moon}
+    spec:
+      title: Moon
+      nav:
+        - {label: Tonight, to: /}
+  - kind: Page
+    metadata: {name: moon-tonight}
+    spec:
+      site: moon
+      route: /
+      title: The moon tonight
+      data:
+        moon:
+          graph: MATCH (m:MoonPhase) RETURN m.phase AS phase, m.lit_pct AS lit, m.age_days AS age, m.waxing AS waxing, m.next_full AS next_full, m.next_new AS next_new, m.at AS at
+          one: true
+          live: {labels: [MoonPhase]}
+      body:
+        - heading: {text: The moon tonight, level: 1}
+        - $if: "{{not moon}}"
+          then:
+            - empty: {text: "Not worked out yet. The stream moon-phase writes it at the top of every hour."}
+          else:
+            - grid:
+                cols: 12
+                children:
+                  - stat: {label: Phase, value: "{{moon.phase}}", detail: "{{moon.waxing and 'Growing' or 'Shrinking'}}, {{moon.age}} days since new moon", span: 6}
+                  - stat: {label: Lit, value: "{{moon.lit}} %", span: 6}
+                  - stat: {label: Next full moon, value: "{{moon.next_full | date: 'EEE d MMM'}}", span: 6}
+                  - stat: {label: Next new moon, value: "{{moon.next_new | date: 'EEE d MMM'}}", detail: darkest skies for stars, span: 6}
+            - text: {text: "Worked out from the average length of the lunar month, so a date may be a day out. Phases are the same everywhere on Earth; the lit side faces the other way in the southern hemisphere.", tone: quiet}

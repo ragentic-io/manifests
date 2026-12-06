@@ -1,0 +1,84 @@
+id: andon-board
+kind: Bundle
+title: Andon board
+description: >-
+  A wall screen of station tiles: each shows its state, last cycle time and
+  parts made, red when the station is down and amber when it runs slower than
+  your target cycle. It reads Station nodes, such as the simulated line
+  heartbeat writes, and says so plainly while there are none yet.
+categories: [industrial, operations]
+audience: plant
+domain: industrial-automation
+keywords: [andon, stations, shop floor, wall screen, cycle time]
+workspace: plant
+params:
+  target_cycle:
+    label: Target cycle time (s)
+    help: A station whose last cycle took longer than this many seconds turns amber.
+    kind: integer
+    default: 24
+    order: 1
+manifests:
+  - kind: Site
+    metadata: {name: andon}
+    spec:
+      title: Andon
+      nav:
+        - {label: Board, to: /}
+  - kind: Page
+    metadata: {name: andon-board}
+    spec:
+      site: andon
+      route: /
+      title: Andon board
+      description: Every station's state, cycle time and parts made, redrawn as they change.
+      data:
+        stations:
+          graph: MATCH (s:Station) RETURN s.id AS id, s.name AS name, s.line AS line, s.state AS state, s.cycle_s AS cycle_s, s.parts AS parts ORDER BY s.name
+          live: {labels: [Station]}
+        down:
+          graph: "MATCH (s:Station) WHERE s.state = 'down' RETURN count(s) AS n"
+          one: true
+          live: {labels: [Station]}
+        target:
+          value: "{{install.target_cycle}}"
+      body:
+        - stack:
+            direction: row
+            justify: between
+            align: center
+            children:
+              - heading: {text: Andon board, level: 1}
+              - clock: {format: "EEE d MMM HH:mm:ss"}
+        - $if: "{{not stations}}"
+          then:
+            - empty: {text: "No stations yet. Install the simulated line heartbeat, or have a stream or workflow write Station nodes with id, name, state, cycle_s and parts."}
+          else:
+            - grid:
+                cols: 3
+                children:
+                  - stat: {label: Stations, value: "{{stations | length}}"}
+                  - stat: {label: Down now, value: "{{down.n | default: 0}}"}
+                  - stat: {label: Target cycle, value: "{{target}} s"}
+            - grid:
+                cols: 4
+                children:
+                  - $each: stations
+                    as: s
+                    do:
+                      - card:
+                          title: "{{s.name | default: s.id}}"
+                          tone: "{{s.state == 'down' and 'bad' or s.cycle_s > target and 'warn' or 'ok'}}"
+                          motion: {change: pulse}
+                          children:
+                            - stack:
+                                direction: row
+                                gap: sm
+                                align: center
+                                children:
+                                  - led: {state: "{{s.state == 'down' and 'blink' or 'on'}}", color: "{{s.state == 'down' and 'bad' or 'ok'}}"}
+                                  - tag: {text: "{{s.state | default: 'unknown'}}", tone: "{{s.state == 'down' and 'bad' or 'run'}}"}
+                            - stat: {label: Last cycle, value: "{{s.cycle_s | default: '-'}} s"}
+                            - stat: {label: Parts, value: "{{s.parts | default: 0}}"}
+                            - $if: s.line
+                              then: [text: {text: "Line {{s.line}}", tone: quiet}]

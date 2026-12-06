@@ -1,0 +1,119 @@
+id: feed-to-graph
+kind: Workflow
+title: RSS or Atom feed to graph nodes
+description: >-
+  Reads an RSS or Atom feed every hour and keeps each entry as a FeedItem node
+  with its title, link, date and summary, keyed by its id, so a new post shows
+  up once however often it is read. The feed address is a setting; the test
+  ran it on a recorded RSS feed from NASA and a recorded Atom feed of GitHub
+  releases.
+categories: [media, research]
+audience: general
+domain: news
+keywords: [rss, atom, feed, news, graph]
+workspace: automation
+params:
+  url:
+    label: Feed address
+    help: The https address of the RSS or Atom feed.
+    required: true
+    example: https://www.nasa.gov/news-release/feed/
+    kind: url
+    pattern: '^https://\S+$'
+    order: 1
+  schedule:
+    label: Schedule
+    help: When it reads the feed, as a cron expression in UTC.
+    default: "20 * * * *"
+    order: 2
+requires:
+  services:
+    - title: The feed you name
+      url: https://www.rssboard.org/rss-specification
+      why: The workflow reads the feed with one GET request on each run. Most sites publish feeds to be read this way; check the site's terms.
+manifests:
+  - kind: Workflow
+    metadata: {name: feed-to-graph}
+    spec:
+      description: Keep the entries of {{install.url}} as FeedItem nodes
+      summary: "Kept {{keep.nodes}} entries"
+      triggers:
+        - {type: manual}
+        - {type: cron, schedule: "{{install.schedule}}", overlap: skip}
+      nodes:
+        - {id: start, type: trigger}
+        - id: fetch
+          type: http
+          name: Fetch the feed
+          config: {url: "{{install.url}}", timeout_ms: 30000}
+        - id: xml
+          type: format
+          name: Read the XML
+          config: {mode: parse, format: xml, from: fetch, field: body}
+        - id: entries
+          type: lua
+          name: Pick the entries
+          config:
+            code: |
+              local feed_url = [==[{{install.url}}]==]
+              local function text(v)
+                if type(v) == "table" then v = v["#text"] end
+                if type(v) ~= "string" then return nil end
+                return v
+              end
+              local function list(v)
+                if v == nil then return {} end
+                if v[1] ~= nil then return v end
+                return { v }
+              end
+              local function href(links)
+                local first = nil
+                for _, l in ipairs(list(links)) do
+                  if type(l) == "string" then return l end
+                  local h = l["@href"]
+                  if h and (l["@rel"] == nil or l["@rel"] == "alternate") then return h end
+                  first = first or h
+                end
+                return first
+              end
+              local function short(s)
+                if s == nil then return nil end
+                s = string.gsub(s, "<[^>]*>", " ")
+                s = string.gsub(s, "%s+", " ")
+                if #s > 400 then s = string.sub(s, 1, 400) .. "..." end
+                return s
+              end
+              local doc = input.xml
+              local out = {}
+              local now = ragentic.now()
+              if doc.rss then
+                for _, item in ipairs(list(doc.rss.channel and doc.rss.channel.item)) do
+                  local link = text(item.link)
+                  out[#out + 1] = {
+                    id = text(item.guid) or link, title = text(item.title), link = link,
+                    published = text(item.pubDate), summary = short(text(item.description)),
+                    feed = feed_url, read_at = now
+                  }
+                end
+              elseif doc.feed then
+                for _, e in ipairs(list(doc.feed.entry)) do
+                  out[#out + 1] = {
+                    id = text(e.id) or href(e.link), title = text(e.title), link = href(e.link),
+                    published = text(e.published) or text(e.updated),
+                    summary = short(text(e.summary) or text(e.content)),
+                    feed = feed_url, read_at = now
+                  }
+                end
+              else
+                error("not an RSS or Atom feed")
+              end
+              return out
+        - id: keep
+          type: ingest
+          name: Keep the entries
+          config: {from: entries, label: FeedItem, key: id}
+      edges:
+        - {from: start, to: fetch}
+        - {from: fetch, to: xml}
+        - {from: xml, to: entries}
+        - {from: entries, to: keep}

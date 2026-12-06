@@ -1,0 +1,63 @@
+id: twilio-sms
+kind: Connector
+title: Twilio text messages
+description: >-
+  Send text messages and check on them through your Twilio account. Installs Twilio's messaging API as
+  an app with eight operations: send, read, redact or delete a message, list and read your phone numbers,
+  and read your account and balance. Sending waits for a Twilio phone number that can send SMS.
+categories: [communication]
+audience: small-business
+domain: messaging
+keywords: [sms, twilio, text message, phone]
+workspace: integrations
+labels: {vendor: twilio, protocol: openapi}
+params:
+  auth:
+    label: Twilio Account SID and auth token
+    kind: secret
+    required: true
+    help: Use your Account SID as the username and your auth token as the password.
+    credential: {type: basic, usernameLabel: Account SID}
+    link: {label: Find them in the console, url: 'https://console.twilio.com/'}
+    order: 1
+  account_sid:
+    label: Account SID
+    help: Your Account SID from the Twilio console; it starts with AC.
+    required: true
+    example: AC00000000000000000000000000000000
+    pattern: ^AC[0-9a-fA-F]{32}$
+    order: 2
+    link: {label: Find it in the console, url: 'https://console.twilio.com/'}
+requires:
+  services:
+  - {title: Twilio, url: 'https://www.twilio.com/docs/messaging/api', why: The app calls Twilio's REST
+      API with your account's credentials. Its definition is read from Twilio's own twilio-oai repository
+      at a pinned commit.}
+manifests:
+- kind: Connector
+  metadata: {name: twilio}
+  spec:
+    type: app
+    description: Twilio text messages
+    specification: {type: openapi, url: 'https://raw.githubusercontent.com/twilio/twilio-oai/67eef840d6932e4cb5f6f43db59cda2bbfcd82bf/spec/json/twilio_api_v2010.json'}
+    endpoint: https://api.twilio.com
+    credential: '{{install.auth}}'
+    include: [CreateMessage, FetchMessage, UpdateMessage, DeleteMessage, ListIncomingPhoneNumber, FetchIncomingPhoneNumber,
+      FetchAccount, FetchBalance]
+    operations:
+      CreateMessage:
+        defaults: {AccountSid: '{{install.account_sid}}'}
+      FetchMessage:
+        defaults: {AccountSid: '{{install.account_sid}}'}
+      UpdateMessage:
+        defaults: {AccountSid: '{{install.account_sid}}'}
+      DeleteMessage:
+        defaults: {AccountSid: '{{install.account_sid}}'}
+      ListIncomingPhoneNumber:
+        defaults: {AccountSid: '{{install.account_sid}}'}
+      FetchIncomingPhoneNumber:
+        defaults: {AccountSid: '{{install.account_sid}}'}
+      FetchBalance:
+        defaults: {AccountSid: '{{install.account_sid}}'}
+      FetchAccount:
+        defaults: {Sid: '{{install.account_sid}}'}

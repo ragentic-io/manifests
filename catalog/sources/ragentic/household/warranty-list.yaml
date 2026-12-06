@@ -1,0 +1,47 @@
+id: warranty-list
+kind: Artifact
+title: Warranties at a glance
+description: >-
+  A page for the Gallery listing the things in the Home inventory and
+  warranties register with their warranty end dates, soonest first, and what
+  they cost. Useful to share when you review your contents insurance; it
+  shows nothing until things are added to the inventory.
+categories: [home, productivity]
+audience: household
+domain: personal-productivity
+keywords: [warranty, inventory, insurance, share]
+workspace: home
+manifests:
+  - kind: Artifact
+    metadata: {name: warranty-list}
+    spec:
+      title: Warranties at a glance
+      description: Things with a warranty, soonest end first, read from the graph
+      visibility: private
+      body:
+        view:
+          title: Warranties at a glance
+          data:
+            things:
+              graph: "MATCH (p:Possession) WHERE p.warranty_until <> '' RETURN p.name AS name, p.room AS room, p.warranty_until AS ends, p.state AS state, p.price AS price ORDER BY p.warranty_until LIMIT 200"
+              live: {labels: [Possession]}
+            totals:
+              graph: MATCH (p:Possession) RETURN count(p) AS things, sum(p.price) AS value
+              one: true
+              live: {labels: [Possession]}
+          body:
+            - heading: {text: Warranties at a glance, level: 1}
+            - $if: "{{not totals.things}}"
+              then:
+                - empty: {text: "No things recorded yet. Install Home inventory and warranties and add what you own; this page fills in by itself."}
+              else:
+                - stat: {label: Things recorded, value: "{{totals.things}}", detail: "bought for {{totals.value | number: 2}} in all"}
+                - table:
+                    rows: "{{things}}"
+                    columns:
+                      - {key: name, label: What}
+                      - {key: room, label: Room}
+                      - {key: ends, label: Warranty ends}
+                      - {key: state, label: Warranty}
+                      - {key: price, label: Price}
+                    empty: No warranties recorded.

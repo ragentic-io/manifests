@@ -1,0 +1,161 @@
+id: production-schedule
+kind: Bundle
+title: Production schedule by day
+description: >-
+  A form for production orders (order number, product, quantity, line, due
+  date) and a page that lays the coming days out one card each, with the
+  orders due that day and the quantity per day as a bar chart. Days that
+  have passed leave the page on their own each night.
+categories: [industrial, operations]
+audience: plant
+domain: industrial-automation
+keywords: [production schedule, orders, planning, due dates, capacity]
+workspace: plant
+manifests:
+  - kind: Workflow
+    metadata: {name: production-order-save}
+    spec:
+      description: Add or change a production order and lay its day out again
+      triggers:
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger, name: Order from the form}
+        - id: order
+          type: lua
+          name: Check the order
+          config:
+            code: |
+              local i = (input.trigger or {}).input or {}
+              local function text(v) if v == nil then return "" end return (tostring(v):gsub("^%s+", ""):gsub("%s+$", "")) end
+              local no = string.upper(text(i.order_no))
+              if not no:match("^[%w%-%._/]+$") then error("the order number takes letters, digits and - . _ /") end
+              local due = text(i.due)
+              if not due:match("^%d%d%d%d%-%d%d%-%d%d$") then error("the due date must be YYYY-MM-DD") end
+              local qty = tonumber(i.quantity)
+              if not qty or qty <= 0 then error("the quantity must be above 0") end
+              local status = text(i.status)
+              if status == "" then status = "planned" end
+              return {{order_no = no, product = text(i.product), quantity = qty, line = text(i.line), due = due, status = status, updated_at = ragentic.now()}}
+        - id: keep
+          type: ingest
+          name: Keep the order
+          config: {from: order, label: ProductionOrder, key: order_no}
+        - id: day
+          type: lua
+          name: Lay the day out again
+          config:
+            code: |
+              local due = input.order[1].due
+              local today = os.date("!%Y-%m-%d")
+              local rows = ragentic.graph.query("MATCH (o:ProductionOrder) WHERE o.due = '" .. due .. "' RETURN o.order_no AS order_no, o.product AS product, o.quantity AS quantity, o.line AS line, o.status AS status ORDER BY o.line, o.order_no") or {}
+              local qty = 0
+              for _, r in ipairs(rows) do qty = qty + (tonumber(r.quantity) or 0) end
+              return {{day = due, orders = #rows, quantity = qty, orders_json = ragentic.json.encode(rows), past = due < today}}
+        - id: keep-day
+          type: ingest
+          name: Keep the day
+          config: {from: day, label: ScheduleDay, key: day}
+      edges:
+        - {from: start, to: order}
+        - {from: order, to: keep}
+        - {from: keep, to: day}
+        - {from: order, to: day}
+        - {from: day, to: keep-day}
+  - kind: Workflow
+    metadata: {name: production-schedule-roll}
+    spec:
+      description: Take the days that have passed off the schedule page
+      triggers:
+        - {type: manual}
+        - {type: cron, schedule: "5 0 * * *", overlap: skip}
+      nodes:
+        - {id: start, type: trigger}
+        - id: roll
+          type: lua
+          name: Mark past days
+          config:
+            code: |
+              local today = os.date("!%Y-%m-%d")
+              local rows = ragentic.graph.query("MATCH (d:ScheduleDay) RETURN d.day AS day, d.past AS past") or {}
+              local out = {}
+              for _, r in ipairs(rows) do
+                if r.day then
+                  local past = r.day < today
+                  if past ~= r.past then out[#out + 1] = {day = r.day, past = past} end
+                end
+              end
+              return {count = #out, rows = out}
+        - id: keep
+          type: ingest
+          name: Keep the days
+          config: {from: roll, label: ScheduleDay, key: day}
+      edges:
+        - {from: start, to: roll}
+        - {from: roll, to: keep}
+  - kind: Site
+    metadata: {name: schedule}
+    spec:
+      title: Production schedule
+      nav:
+        - {label: By day, to: /}
+  - kind: Page
+    metadata: {name: production-schedule}
+    spec:
+      site: schedule
+      route: /
+      title: Production schedule
+      data:
+        days:
+          graph: "MATCH (d:ScheduleDay) WHERE d.past = false AND d.orders > 0 RETURN d.day AS day, d.orders AS orders, d.quantity AS quantity, d.orders_json AS orders_json ORDER BY d.day LIMIT 14"
+          live: {labels: [ScheduleDay]}
+      actions:
+        save:
+          workflow: "{{install.workspace}}/production-order-save"
+          input:
+            type: object
+            required: [order_no, quantity, due]
+            properties:
+              order_no: {type: string, minLength: 1, maxLength: 40}
+              product: {type: string, maxLength: 120}
+              quantity: {type: number, exclusiveMinimum: 0}
+              line: {type: string, maxLength: 40}
+              due: {type: string, pattern: "^\\d{4}-\\d{2}-\\d{2}$"}
+              status: {type: string, enum: [planned, running, done, on-hold]}
+          busy: Saving…
+          done: "{{input.order_no}} scheduled for {{input.due}}"
+      body:
+        - heading: {text: Production schedule, level: 1}
+        - card:
+            title: Add or change an order
+            children:
+              - form:
+                  action: save
+                  submit: Save the order
+                  children:
+                    - grid:
+                        cols: 3
+                        children:
+                          - field: {name: order_no, label: Order number, placeholder: PO-24117}
+                          - field: {name: product, label: Product, placeholder: Bracket 4410}
+                          - field: {name: quantity, label: Quantity, type: number, min: 1}
+                          - field: {name: line, label: Line, placeholder: Line 1}
+                          - field: {name: due, label: Due, type: date}
+                          - field: {name: status, label: Status, type: select, options: [planned, running, done, on-hold]}
+        - $if: "{{not days}}"
+          then: [empty: {text: "Nothing scheduled from today on. Add an order with the form."}]
+          else:
+            - chart: {kind: bar, label: Quantity due by day, rows: "{{days}}", x: day, y: quantity}
+            - grid:
+                cols: 3
+                children:
+                  - $each: days
+                    as: d
+                    do:
+                      - card:
+                          title: "{{d.day | date: 'EEE d MMM'}}"
+                          children:
+                            - text: {text: "{{d.orders}} orders, {{d.quantity | number}} pieces", tone: quiet}
+                            - table:
+                                rows: "{{d.orders_json | parse_json}}"
+                                columns: [{key: order_no, label: Order}, {key: product, label: Product}, {key: quantity, label: Qty}, {key: line, label: Line}, {key: status, label: Status}]
+                                empty: No orders.

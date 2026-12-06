@@ -1,0 +1,192 @@
+id: spare-parts-register
+kind: Bundle
+title: Spare parts register with minimum stock
+description: >-
+  A register of maintenance spares with where each is kept, how many are on
+  hand and the minimum to hold, a form to add or correct a part, another to
+  book parts out and in, and a page that puts the parts below their minimum
+  first. A rule marks the page's manifest while any part is below minimum,
+  so a workflow or an agent can act on it.
+categories: [industrial, operations]
+audience: plant
+domain: supply-chain
+keywords: [spare parts, stores, inventory, minimum stock, reorder]
+workspace: plant
+manifests:
+  - kind: Workflow
+    metadata: {name: spare-part-add}
+    spec:
+      description: Add a spare part to the register, or correct one
+      triggers:
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger, name: Part from the form}
+        - id: part
+          type: lua
+          name: Check the part
+          config:
+            code: |
+              local i = (input.trigger or {}).input or {}
+              local function text(v) if v == nil then return "" end return (tostring(v):gsub("^%s+", ""):gsub("%s+$", "")) end
+              local no = string.upper(text(i.part_no))
+              if not no:match("^[%w%-%._/]+$") then error("the part number takes letters, digits and - . _ /") end
+              local on_hand, minimum = tonumber(i.on_hand), tonumber(i.minimum)
+              if not on_hand or on_hand < 0 then error("on hand must be 0 or more") end
+              if not minimum or minimum < 0 then error("minimum must be 0 or more") end
+              return {{
+                part_no = no,
+                description = text(i.description),
+                location = text(i.location),
+                on_hand = on_hand,
+                minimum = minimum,
+                short = math.max(minimum - on_hand, 0),
+                below = on_hand < minimum,
+                updated_at = ragentic.now()
+              }}
+        - id: keep
+          type: ingest
+          name: Keep the part
+          config: {from: part, label: SparePart, key: part_no}
+      edges:
+        - {from: start, to: part}
+        - {from: part, to: keep}
+  - kind: Workflow
+    metadata: {name: spare-part-book}
+    spec:
+      description: Book spare parts out of stores or back in
+      triggers:
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger, name: Movement from the form}
+        - id: move
+          type: lua
+          name: Change the stock
+          config:
+            code: |
+              local i = (input.trigger or {}).input or {}
+              local no = string.upper(tostring(i.part_no or ""):gsub("%s", ""))
+              if not no:match("^[%w%-%._/]+$") then error("the part number takes letters, digits and - . _ /") end
+              local qty = tonumber(i.quantity)
+              if not qty or qty <= 0 then error("the quantity must be above 0") end
+              local rows = ragentic.graph.query("MATCH (p:SparePart) WHERE p.part_no = '" .. no .. "' RETURN p.on_hand AS on_hand, p.minimum AS minimum") or {}
+              if not rows[1] then error("no part " .. no .. " in the register: add it first") end
+              local on_hand = tonumber(rows[1].on_hand) or 0
+              local minimum = tonumber(rows[1].minimum) or 0
+              if i.direction == "in" then on_hand = on_hand + qty else
+                if qty > on_hand then error("only " .. on_hand .. " of " .. no .. " on hand") end
+                on_hand = on_hand - qty
+              end
+              return {{part_no = no, on_hand = on_hand, short = math.max(minimum - on_hand, 0), below = on_hand < minimum, updated_at = ragentic.now()}}
+        - id: keep
+          type: ingest
+          name: Keep the new stock
+          config: {from: move, label: SparePart, key: part_no}
+      edges:
+        - {from: start, to: move}
+        - {from: move, to: keep}
+  - kind: Site
+    metadata: {name: spares}
+    spec:
+      title: Spare parts
+      nav:
+        - {label: Register, to: /}
+  - kind: Page
+    metadata:
+      name: spare-parts
+      labels: {register: spare-parts}
+    spec:
+      site: spares
+      route: /
+      title: Spare parts
+      data:
+        below:
+          graph: "MATCH (p:SparePart) WHERE p.below = true RETURN p.part_no AS part_no, p.description AS description, p.location AS location, p.on_hand AS on_hand, p.minimum AS minimum, p.short AS short ORDER BY p.short DESC"
+          live: {labels: [SparePart]}
+        parts:
+          graph: MATCH (p:SparePart) RETURN p.part_no AS part_no, p.description AS description, p.location AS location, p.on_hand AS on_hand, p.minimum AS minimum, p.updated_at AS updated_at ORDER BY p.part_no LIMIT 500
+          live: {labels: [SparePart]}
+      actions:
+        save:
+          workflow: "{{install.workspace}}/spare-part-add"
+          input:
+            type: object
+            required: [part_no, on_hand, minimum]
+            properties:
+              part_no: {type: string, minLength: 1, maxLength: 40}
+              description: {type: string, maxLength: 200}
+              location: {type: string, maxLength: 60}
+              on_hand: {type: integer, minimum: 0}
+              minimum: {type: integer, minimum: 0}
+          busy: Saving…
+          done: "{{input.part_no}} saved"
+        move:
+          workflow: "{{install.workspace}}/spare-part-book"
+          input:
+            type: object
+            required: [part_no, quantity, direction]
+            properties:
+              part_no: {type: string, minLength: 1, maxLength: 40}
+              quantity: {type: integer, minimum: 1}
+              direction: {type: string, enum: [out, in]}
+          busy: Booking…
+          done: "{{input.quantity}} of {{input.part_no}} booked {{input.direction}}"
+      body:
+        - heading: {text: Spare parts, level: 1}
+        - grid:
+            cols: 2
+            children:
+              - stat: {label: Parts in the register, value: "{{parts | length}}"}
+              - stat: {label: Below minimum, value: "{{below | length}}"}
+        - section:
+            title: Below minimum
+            children:
+              - table:
+                  rows: "{{below}}"
+                  columns: [{key: part_no, label: Part}, {key: description, label: Description}, {key: location, label: Location}, {key: on_hand, label: On hand}, {key: minimum, label: Minimum}, {key: short, label: Short by}]
+                  empty: Every part is at or above its minimum.
+        - grid:
+            cols: 2
+            children:
+              - card:
+                  title: Book parts out or in
+                  children:
+                    - form:
+                        action: move
+                        submit: Book
+                        children:
+                          - field: {name: part_no, label: Part number, placeholder: BRG-6204-2RS}
+                          - field: {name: quantity, label: Quantity, type: number, min: 1, value: 1}
+                          - field: {name: direction, label: Direction, type: select, options: [{value: out, label: Out of stores}, {value: in, label: Into stores}]}
+              - card:
+                  title: Add or correct a part
+                  children:
+                    - form:
+                        action: save
+                        submit: Save the part
+                        children:
+                          - field: {name: part_no, label: Part number, placeholder: BRG-6204-2RS}
+                          - field: {name: description, label: Description, placeholder: "Deep groove ball bearing 6204-2RS"}
+                          - field: {name: location, label: Location, placeholder: "Stores A, bin 12"}
+                          - field: {name: on_hand, label: On hand, type: number, min: 0}
+                          - field: {name: minimum, label: Minimum to hold, type: number, min: 0}
+        - section:
+            title: Register
+            children:
+              - table:
+                  rows: "{{parts}}"
+                  columns: [{key: part_no, label: Part}, {key: description, label: Description}, {key: location, label: Location}, {key: on_hand, label: On hand}, {key: minimum, label: Minimum}, {key: updated_at, label: Updated}]
+                  empty: No parts yet. Add the first with the form above.
+  - kind: Rule
+    metadata: {name: spare-parts-below-minimum}
+    spec:
+      description: Marks the spare parts page while any part is below its minimum
+      selector:
+        kinds: [Page]
+        labels: {register: spare-parts}
+      watch:
+        graph: {label: SparePart}
+      condition:
+        cypher: "MATCH (p:SparePart) WHERE p.below = true RETURN count(p) AS n"
+      actions:
+        - condition: {type: PartsBelowMinimum, reason: BelowMinimum, message: "{{vars.n}} spare parts are below their minimum"}
+        - event: {type: warning, reason: BelowMinimum, message: "{{vars.n}} spare parts fell below their minimum"}

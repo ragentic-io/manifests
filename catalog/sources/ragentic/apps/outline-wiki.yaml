@@ -1,0 +1,40 @@
+id: outline-wiki
+kind: Connector
+title: Outline team wiki
+description: >-
+  Search, read and write documents in an Outline knowledge base. Installs the Outline API as an app with
+  eleven operations: search documents and titles, list and read documents, create and update them, list
+  and read collections and their document trees, and add comments. It waits for an API key and, when you
+  host Outline yourself, its address.
+categories: [productivity]
+audience: small-business
+domain: knowledge-management
+keywords: [outline, wiki, documents, knowledge base]
+workspace: office
+labels: {vendor: outline, protocol: openapi}
+params:
+  api_key:
+    label: Outline API key
+    kind: secret
+    required: true
+    help: Create an API key in Outline's settings under API and apps.
+    credential: {type: static_bearer}
+    link: {label: About authentication, url: 'https://www.getoutline.com/developers'}
+    order: 1
+  url: {label: Outline address, kind: url, help: 'The address you open Outline at, without /api.', default: 'https://app.getoutline.com',
+    order: 2}
+requires:
+  services:
+  - {title: Outline, url: 'https://www.getoutline.com/developers', why: The app calls the Outline API
+      with your key. Its definition is read from Outline's own openapi repository at a pinned commit.}
+manifests:
+- kind: Connector
+  metadata: {name: outline}
+  spec:
+    type: app
+    description: Outline team wiki
+    specification: {type: openapi, url: 'https://raw.githubusercontent.com/outline/openapi/1039f987f27c9b9a70746e6adf040bfa4cf7c992/spec3.yml'}
+    endpoint: '{{install.url}}/api'
+    credential: '{{install.api_key}}'
+    include: [documentsSearch, documentsSearchTitles, documentsList, documentsInfo, documentsCreate, documentsUpdate,
+      collectionsList, collectionsInfo, collectionsDocuments, commentsCreate, commentsList]

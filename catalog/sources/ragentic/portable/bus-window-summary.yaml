@@ -1,0 +1,84 @@
+id: bus-window-summary
+kind: Stream
+title: Count and average a bus subject per window
+description: >-
+  Collects the messages of a bus subject for a time window and keeps one
+  summary node per window with how many arrived and the lowest, highest and
+  average value of one numeric field. The connection, subject, field and
+  window length are settings; the test ran it against an in-memory bus with a
+  short window.
+categories: [analytics, iot]
+audience: data
+domain: observability
+keywords: [window, aggregate, average, rate, bus]
+workspace: automation
+params:
+  connector:
+    label: Bus connection
+    help: The name of the bus connection in Ragentic to read from.
+    required: true
+    example: bus
+    order: 1
+  subject:
+    label: Subject
+    help: The subject or topic to read, with the wildcards your bus allows.
+    default: "sensors.>"
+    order: 2
+  field:
+    label: Value field
+    help: The numeric message field to summarise, such as value.
+    default: value
+    pattern: '^[A-Za-z_][A-Za-z0-9_]*$'
+    order: 3
+  window_ms:
+    label: Window (milliseconds)
+    help: How long one window collects messages; 60000 is a minute.
+    kind: integer
+    default: 60000
+    order: 4
+  label:
+    label: Graph label
+    help: The label of the summary nodes, such as FlowMinute.
+    default: WindowSummary
+    pattern: '^[A-Z][A-Za-z0-9]*$'
+    order: 5
+requires:
+  connectors:
+    - kind: bus
+      title: A message bus connection
+      why: The stream reads its subject through it. NATS, MQTT, Kafka, Redis and the in-memory bus all work.
+manifests:
+  - kind: Stream
+    metadata: {name: bus-window-summary}
+    spec:
+      description: Summarise {{install.field}} of {{install.subject}} every {{install.window_ms}} ms
+      input:
+        bus: {connector: "{{install.connector}}", subject: "{{install.subject}}"}
+      pipeline:
+        processors:
+          - batch: {count: 100000, maxMs: "{{install.window_ms}}", maxBytes: 16777216}
+          - lua:
+              code: |
+                local env = input.message
+                local n, sum, lo, hi = 0, 0, nil, nil
+                for _, m in ipairs(env.messages or {}) do
+                  local v = type(m) == "table" and tonumber(m["{{install.field}}"]) or nil
+                  if v ~= nil then
+                    n = n + 1
+                    sum = sum + v
+                    if lo == nil or v < lo then lo = v end
+                    if hi == nil or v > hi then hi = v end
+                  end
+                end
+                return {
+                  id = "{{install.subject}}@" .. tostring(env.closed_at),
+                  subject = "{{install.subject}}",
+                  messages = env.count,
+                  counted = n,
+                  min = lo, max = hi,
+                  avg = n > 0 and sum / n or nil,
+                  opened_at = env.opened_at,
+                  closed_at = env.closed_at
+                }
+      output:
+        graph: {label: "{{install.label}}", key: id}

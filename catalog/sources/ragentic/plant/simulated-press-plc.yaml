@@ -1,0 +1,192 @@
+id: simulated-press-plc
+kind: Bundle
+title: Simulated press PLC with an HMI page
+description: >-
+  A mock S7-1200 running a small press cell program in Structured Text
+  (start, stop, strokes, strokes a minute, oil temperature, an overheat
+  fault), an s7 connector to it, a stream that reads its tags every two
+  seconds into the graph, and an HMI page with Start and Stop buttons. To use
+  it with real equipment, point the connector at the PLC's address, change
+  the tag list, and decide who may write before you keep allowControl on.
+categories: [industrial, devices]
+audience: plant
+domain: industrial-automation
+keywords: [plc, s7, simulator, hmi, structured text, press]
+workspace: plant
+manifests:
+  - kind: PlcSimulator
+    metadata: {name: press-sim}
+    spec:
+      description: Press 1, a simulated S7-1200 running the press cell program
+      port: 0
+      bind: 0.0.0.0
+      scanMs: 100
+      cpu: {orderCode: "6ES7 214-1AG40-0XB0", moduleType: "CPU 1214C DC/DC/DC", name: PRESS_1}
+      dbs: {"1": 16}
+      sources:
+        - name: press.st
+          lang: st
+          source: |
+            VAR_GLOBAL
+              OilTemp    AT %ID0 : REAL;            (* hydraulic oil temperature, degC *)
+              Running    AT %QX0.0 : BOOL := TRUE;  (* the press is stroking *)
+              Fault      AT %QX0.1 : BOOL;          (* oil over temperature *)
+              HmiStart   AT %MX0.0 : BOOL;          (* push buttons an HMI or a workflow sets; *)
+              HmiStop    AT %MX0.1 : BOOL;          (* the program clears them *)
+              Strokes    AT %DB1.DBD0 : DINT;       (* strokes since start *)
+              Spm        AT %DB1.DBW4 : INT;        (* strokes a minute *)
+            END_VAR
+
+            PROGRAM Press
+              IF HmiStart AND NOT Fault THEN
+                Running := TRUE;
+              END_IF;
+              IF HmiStop THEN
+                Running := FALSE;
+              END_IF;
+              HmiStart := FALSE;
+              HmiStop := FALSE;
+              (* over 62 degC the press stops on a fault until the oil cools below 55 *)
+              IF OilTemp > 62.0 THEN
+                Fault := TRUE;
+                Running := FALSE;
+              ELSIF OilTemp < 55.0 THEN
+                Fault := FALSE;
+              END_IF;
+            END_PROGRAM
+      plant:
+        # oil warms while stroking, cools when stopped, with a slow swing that now and then trips the fault
+        - var: OilTemp
+          lua: "if Running then return 52 + 8 * math.sin(t / 180) + 1.5 * math.sin(t / 7) else return 45 + 3 * math.sin(t / 60) end"
+        - var: Spm
+          lua: "if Running then return 28 + math.floor(3 * math.sin(t / 40)) else return 0 end"
+        - var: Strokes
+          lua: "if Running then return Strokes + 1 else return Strokes end"
+  - kind: Connector
+    metadata: {name: press-plc}
+    spec:
+      type: data
+      driver: s7
+      url: "s7://sim/{{install.workspace}}/press-sim"
+      options:
+        rack: 0
+        slot: 1
+        timeoutMs: 2000
+        allowControl: true
+        tags:
+          oil_temp: ID0:REAL
+          running: Q0.0
+          fault: Q0.1
+          start: M0.0
+          stop: M0.1
+          strokes: DB1.DBD0:DINT
+          spm: DB1.DBW4:INT
+  - kind: Stream
+    metadata: {name: press-tags}
+    spec:
+      description: The press tags every two seconds, kept as one PressStatus node
+      input:
+        plc:
+          connector: press-plc
+          tags: [oil_temp, running, fault, strokes, spm]
+          intervalMs: 2000
+          as: record
+      pipeline:
+        processors:
+          - lua:
+              code: |
+                local v = input.message.values or {}
+                local temp = tonumber(v.oil_temp)
+                return {
+                  id = "press-1",
+                  running = v.running == true,
+                  fault = v.fault == true,
+                  oil_temp = temp and (math.floor(temp * 10 + 0.5) / 10) or nil,
+                  strokes = v.strokes,
+                  spm = v.spm,
+                  at = input.message.ts or ragentic.now()
+                }
+      output:
+        graph: {label: PressStatus, key: id}
+  - kind: Workflow
+    metadata: {name: press-start}
+    spec:
+      description: Press the simulated press's Start button (M0.0)
+      triggers: [{type: manual}]
+      nodes:
+        - {id: start, type: trigger}
+        - id: press
+          type: plc
+          name: Press Start
+          config: {connector: press-plc, op: write, writes: {start: true}}
+      edges: [{from: start, to: press}]
+  - kind: Workflow
+    metadata: {name: press-stop}
+    spec:
+      description: Press the simulated press's Stop button (M0.1)
+      triggers: [{type: manual}]
+      nodes:
+        - {id: start, type: trigger}
+        - id: press
+          type: plc
+          name: Press Stop
+          config: {connector: press-plc, op: write, writes: {stop: true}}
+      edges: [{from: start, to: press}]
+  - kind: Site
+    metadata: {name: press-hmi}
+    spec:
+      title: Press 1
+      nav:
+        - {label: HMI, to: /}
+  - kind: Page
+    metadata: {name: press-hmi}
+    spec:
+      site: press-hmi
+      route: /
+      title: Press 1
+      dashboard:
+        refresh: 5s
+      data:
+        press:
+          graph: MATCH (p:PressStatus) WHERE p.id = 'press-1' RETURN p.running AS running, p.fault AS fault, p.oil_temp AS oil_temp, p.strokes AS strokes, p.spm AS spm, p.at AS at
+          one: true
+          live: {labels: [PressStatus]}
+        recent:
+          stream_window: press-tags
+          last: 300
+      actions:
+        start: {workflow: "{{install.workspace}}/press-start", busy: Starting…}
+        stop:
+          workflow: "{{install.workspace}}/press-stop"
+          confirm: Stop the press?
+          busy: Stopping…
+      body:
+        - heading: {text: Press 1, level: 1}
+        - $if: "{{not press}}"
+          then:
+            - empty: {text: "No reading yet. The stream press-tags reads the PLC every two seconds once the simulator and the connector are Ready."}
+          else:
+            - grid:
+                cols: 4
+                children:
+                  - card:
+                      children:
+                        - led: {state: "{{press.running and 'on' or 'off'}}", label: Running, size: lg}
+                        - led: {state: "{{press.fault and 'blink' or 'off'}}", color: bad, label: Oil overheat, size: lg}
+                  - gauge: {label: Oil temperature, value: "{{press.oil_temp}}", min: 20, max: 80, unit: "°C", limit: {max: 62, cite: Trips at 62 °C}}
+                  - stat: {label: Strokes a minute, value: "{{press.spm}}"}
+                  - stat: {label: Strokes since start, value: "{{press.strokes | number}}"}
+            - chart:
+                label: Oil temperature
+                unit: "°C"
+                rows: "{{recent}}"
+                x: at
+                y: oil_temp
+                band: {min: 20, max: 62, label: Below the trip point}
+        - stack:
+            direction: row
+            gap: sm
+            children:
+              - button: {text: Start, action: start, tone: primary}
+              - button: {text: Stop, action: stop}
+              - text: {text: "Start does nothing while the oil overheat fault is on; the fault clears below 55 °C.", tone: quiet}

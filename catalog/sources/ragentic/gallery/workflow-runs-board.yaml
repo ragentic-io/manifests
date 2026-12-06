@@ -1,0 +1,74 @@
+id: workflow-runs-board
+kind: Artifact
+title: Workflow runs board
+description: >-
+  A Gallery page with the latest workflow runs of your organization: how
+  many succeeded and failed, the newest thirty with how long each took, and
+  the last failures with their error. It reads the graph, needs no setup,
+  and fills as your workflows run.
+categories: [operations, analytics]
+audience: operations
+domain: observability
+keywords: [workflows, runs, failures, monitoring]
+workspace: default
+manifests:
+  - kind: Artifact
+    metadata: {name: workflow-runs-board}
+    spec:
+      title: Workflow runs
+      description: The latest runs of every workflow, from the graph
+      visibility: private
+      body:
+        view:
+          title: Workflow runs
+          dashboard: {refresh: 1m}
+          data:
+            states:
+              graph: MATCH (r:Run) RETURN r.state AS state, count(r) AS runs ORDER BY runs DESC
+              live: {labels: [Run]}
+            runs:
+              graph: MATCH (r:Run) RETURN r.workflow AS workflow, r.state AS state, r.trigger AS trigger, r.ms AS ms, r.finished_at AS finished ORDER BY r.finished_at DESC LIMIT 30
+              live: {labels: [Run]}
+            failures:
+              graph: MATCH (r:Run) WHERE r.state = 'failed' RETURN r.workflow AS workflow, r.finished_at AS finished, r.error AS error ORDER BY r.finished_at DESC LIMIT 10
+              live: {labels: [Run]}
+            workflows:
+              graph: MATCH (w:Workflow) RETURN w.ws AS workspace, w.name AS name, w.triggers AS triggers, w.paused AS paused ORDER BY workspace, name
+              live: {labels: [Workflow, Run]}
+          body:
+            - heading: {text: Workflow runs, level: 1}
+            - text: {text: "The graph keeps the latest 25 runs of each workflow; the Runs page has the whole history.", tone: quiet}
+            - grid:
+                cols: 12
+                children:
+                  - stat: {label: Workflows, value: "{{workflows | length}}", span: 4}
+                  - stat: {label: Runs shown, value: "{{runs | length}}", span: 4}
+                  - stat: {label: Recent failures, value: "{{failures | length}}", span: 4}
+                  - chart: {kind: bar, label: Runs by state, rows: "{{states}}", x: state, y: runs, span: 12}
+            - tabs:
+                titles: [Latest runs, Failures, Workflows]
+                children:
+                  - table:
+                      rows: "{{runs}}"
+                      columns:
+                        - {key: workflow, label: Workflow}
+                        - {key: state, label: State}
+                        - {key: trigger, label: Started by}
+                        - {key: ms, label: Took (ms)}
+                        - {key: finished, label: Finished}
+                      empty: No runs yet. Start a workflow from the Workflows page.
+                  - table:
+                      rows: "{{failures}}"
+                      columns:
+                        - {key: workflow, label: Workflow}
+                        - {key: finished, label: Finished}
+                        - {key: error, label: Error}
+                      empty: No failed runs among those kept.
+                  - table:
+                      rows: "{{workflows}}"
+                      columns:
+                        - {key: name, label: Workflow}
+                        - {key: workspace, label: Workspace}
+                        - {key: triggers, label: Triggers}
+                        - {key: paused, label: Paused}
+                      empty: No workflows yet.

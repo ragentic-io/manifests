@@ -1,0 +1,90 @@
+id: webhook-inspector
+kind: Bundle
+title: Webhook inspector
+description: >-
+  A webhook address that accepts any JSON object and keeps the last hundred
+  deliveries in the workspace graph, with a page that shows each body as it
+  arrived. Point an integration at it while you build or debug one. It keeps
+  the JSON body only, not the request headers.
+categories: [software-development, testing]
+audience: developer
+domain: developer-tooling
+keywords: [webhook, debugging, requestbin, integration, payload]
+workspace: engineering
+manifests:
+  - kind: Workflow
+    metadata: {name: webhook-inspector}
+    spec:
+      description: Keep every JSON body posted to this workflow's webhook address
+      summary: "Kept a delivery with {{delivery.fields}} fields"
+      triggers:
+        - {type: webhook, description: "Any JSON object. The address is on this workflow's page, under its webhook trigger."}
+        - {type: manual}
+      nodes:
+        - id: start
+          type: trigger
+          config:
+            description: Any JSON object
+            example: {event: order.created, id: 42}
+        - id: delivery
+          name: Keep the delivery
+          type: lua
+          config:
+            code: |
+              local body = input.trigger or {}
+              local keys = {}
+              for k, _ in pairs(body) do keys[#keys + 1] = tostring(k) end
+              table.sort(keys)
+              local pretty = ragentic.format.encode(body, "json", {pretty = true}) or ragentic.json.encode(body)
+              local id = ragentic.run_id ~= "" and ragentic.run_id or ragentic.now()
+              -- keep the newest hundred
+              local old = ragentic.graph.query("MATCH (d:WebhookDelivery {ws: '{{install.workspace}}'}) RETURN d.id AS id ORDER BY d.at DESC") or {}
+              for i, r in ipairs(old) do
+                if i >= 100 and r.id then ragentic.graph.delete_node("WebhookDelivery", r.id) end
+              end
+              return {
+                rows = {{id = id, at = ragentic.now(), fields = table.concat(keys, ", "), size = #pretty, body = pretty}},
+                fields = #keys
+              }
+        - id: keep
+          type: ingest
+          config: {from: delivery, label: WebhookDelivery, key: id}
+      edges:
+        - {from: start, to: delivery}
+        - {from: delivery, to: keep}
+  - kind: Site
+    metadata: {name: webhook-inspector}
+    spec:
+      title: Webhook inspector
+      nav:
+        - {label: Deliveries, to: /}
+  - kind: Page
+    metadata: {name: webhook-deliveries}
+    spec:
+      site: webhook-inspector
+      route: /
+      title: Webhook deliveries
+      data:
+        deliveries:
+          graph: "MATCH (d:WebhookDelivery {ws: '{{install.workspace}}'}) RETURN d.id AS id, d.at AS at, d.fields AS fields, d.size AS size, d.body AS body ORDER BY d.at DESC LIMIT 25"
+          live: {labels: [WebhookDelivery]}
+        total:
+          graph: "MATCH (d:WebhookDelivery {ws: '{{install.workspace}}'}) RETURN count(d) AS n"
+          one: true
+          live: {labels: [WebhookDelivery]}
+      body:
+        - heading: {text: Webhook deliveries, level: 1}
+        - text: {text: "POST a JSON object to the webhook address of the workflow webhook-inspector; it is on the workflow's page. The newest 25 of the last hundred are shown here.", tone: quiet}
+        - $if: "{{not deliveries}}"
+          then:
+            - empty: {text: "Nothing has arrived yet. Send a test request, for example: curl -X POST -H 'content-type: application/json' -d '{\"hello\": \"world\"}' followed by the address."}
+          else:
+            - stat: {label: Deliveries kept, value: "{{total.n | default: 0}}"}
+            - $each: deliveries
+              as: d
+              do:
+                - card:
+                    title: "{{d.at | date: 'd MMM HH:mm:ss'}} UTC"
+                    children:
+                      - text: {text: "Fields: {{d.fields | default: 'none'}}. {{d.size}} bytes as JSON.", tone: quiet}
+                      - code: {name: "body-{{d.id}}", value: "{{d.body}}", lang: json, readonly: true}

@@ -1,0 +1,45 @@
+id: grocy-household
+kind: Connector
+title: Grocy pantry and chores
+description: >-
+  Keep track of food stock, the shopping list and chores in your own Grocy. Installs the Grocy API as
+  an app with twelve operations: read stock and what is due or expired, read a product by id or barcode,
+  add, consume or open stock, add to the shopping list, read and record a chore, complete a task, and
+  read system info. It waits for your Grocy address and an API key.
+categories: [home]
+audience: household
+domain: home-automation
+keywords: [grocy, pantry, shopping list, chores]
+workspace: home
+labels: {vendor: grocy, protocol: openapi}
+params:
+  api_key:
+    label: Grocy API key
+    kind: secret
+    required: true
+    help: Create a key on the Manage API keys page of your Grocy, which the link shows on the public demo.
+    credential: {type: api_key_header, header: GROCY-API-KEY}
+    link: {label: See the page on the demo, url: 'https://demo.grocy.info/manageapikeys'}
+    order: 1
+  url: {label: Grocy address, kind: url, help: 'The address you open Grocy at, without /api.', required: true,
+    example: 'http://grocy.example.lan', order: 2}
+requires:
+  services:
+  - {title: Grocy, url: 'https://grocy.info/', why: The app calls your own Grocy with your key. Its definition
+      is read from the grocy/grocy repository at a pinned commit.}
+manifests:
+- kind: Connector
+  metadata: {name: grocy}
+  spec:
+    type: app
+    description: Grocy pantry and chores
+    specification:
+      type: openapi
+      url: https://raw.githubusercontent.com/grocy/grocy/9159ffc5c6c9890fbd4bb90c6c7cf454f4b75c86/grocy.openapi.json
+      include: [/system/info, /stock, /stock/volatile, /stock/products/**, /stock/shoppinglist/add-product,
+        /chores/**, /tasks/**]
+    endpoint: '{{install.url}}/api'
+    credential: '{{install.api_key}}'
+    include: [get_system_info, get_stock, get_stock_volatile, get_stock_products_productId, post_stock_products_productId_add,
+      post_stock_products_productId_consume, post_stock_products_productId_open, get_stock_products_by-barcode_barcode,
+      post_stock_shoppinglist_add-product, get_chores_choreId, post_chores_choreId_execute, post_tasks_taskId_complete]

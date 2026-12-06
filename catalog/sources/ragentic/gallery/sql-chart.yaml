@@ -1,0 +1,69 @@
+id: sql-chart
+kind: Artifact
+title: Chart of a SQL query
+description: >-
+  A Gallery page that runs one read-only query on a SQL connection of yours
+  and draws its rows as a chart and a table, kept for five minutes between
+  reads. The query must return a label column and a value column. It waits
+  for a data connector that speaks SQL (Postgres, MySQL, SQLite, ClickHouse,
+  SQL Server or a warehouse).
+categories: [analytics, cloud]
+audience: data
+domain: data
+keywords: [sql, chart, database, warehouse, query]
+workspace: default
+params:
+  title:
+    label: Title
+    help: The heading shown above the chart.
+    default: Query results
+    order: 1
+  connector:
+    label: Connection
+    help: The name of a data connector of this organization that speaks SQL.
+    default: warehouse
+    pattern: '^[a-z0-9][a-z0-9-]*$'
+    order: 2
+  query:
+    label: Query
+    help: One SELECT statement that returns a column named label and a column named value.
+    required: true
+    example: "SELECT 'North' AS label, 42 AS value UNION ALL SELECT 'South', 35 UNION ALL SELECT 'East', 27 UNION ALL SELECT 'West', 18"
+    order: 3
+  chart:
+    label: Chart
+    help: Bars for categories, a line when the labels are dates or times.
+    kind: enum
+    options: [bar, line, area]
+    default: bar
+    order: 4
+requires:
+  connectors:
+    - kind: sql
+      title: A SQL connection
+      why: The query runs on it, read-only, as the person looking at the chart.
+manifests:
+  - kind: Artifact
+    metadata: {name: sql-chart}
+    spec:
+      title: "{{install.title}}"
+      description: A chart of one SQL query
+      visibility: private
+      body:
+        view:
+          title: "{{install.title}}"
+          dashboard: {refresh: 5m}
+          data:
+            rows:
+              sql: "{{install.query}}"
+              connector: "{{install.connector}}"
+              cache: 5m
+              limit: 500
+          body:
+            - heading: {text: "{{install.title}}", level: 1}
+            - text: {text: "From the connection {{install.connector}}, read again every five minutes.", tone: quiet}
+            - chart: {kind: "{{install.chart}}", label: "{{install.title}}", rows: "{{rows}}", x: label, y: value}
+            - table:
+                rows: "{{rows}}"
+                columns: [{key: label, label: Label}, {key: value, label: Value}]
+                empty: The query returned no rows.

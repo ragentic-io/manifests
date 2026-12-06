@@ -1,0 +1,60 @@
+id: agency-roles-from-git
+kind: TeamSource
+title: Agency roles kept in step with Git
+description: >-
+  Imports every reviewed role of one division of The Agency (the open
+  agency-agents library) straight from its Git repository at a pinned commit,
+  as agents with a team and a lead for the division. Ragentic reads the
+  repository itself, so the roles are not copied into this catalog; the roles
+  this catalog leaves out are excluded here too. It needs to reach GitHub, and
+  the agents use your organization's default model until you give them one.
+categories: [ai, operations]
+audience: general
+domain: agent-teams
+keywords: [agency-agents, team, roles, git]
+workspace: agency
+labels: {vendor: agency-agents}
+params:
+  division:
+    label: Division
+    kind: enum
+    help: The group of roles to import. Each becomes a team named after it.
+    default: engineering
+    options: [academic, design, engineering, finance, game-development, gis, healthcare, marketing, paid-media, product, project-management, research, sales, security, spatial-computing, specialized, support, testing]
+    order: 1
+requires:
+  services:
+    - title: The Agency on GitHub
+      url: https://github.com/msitarzewski/agency-agents
+      why: Ragentic downloads the role files from this repository at commit 8ae6164602c9. They are MIT licensed by AgentLand Contributors.
+manifests:
+  - kind: TeamSource
+    metadata: {name: agency-roles}
+    spec:
+      description: Roles of one division of The Agency, read from Git at a pinned commit
+      git:
+        url: https://github.com/msitarzewski/agency-agents
+        ref: 8ae6164602c95ca78828b148b9052460ee426885
+      include: ["{{install.division}}/**"]
+      exclude:
+        - engineering/engineering-ats-validator-architect.md
+        - finance/finance-investment-researcher.md
+        - finance/finance-tax-strategist.md
+        - game-development/roblox-studio/roblox-experience-designer.md
+        - marketing/marketing-baidu-seo-specialist.md
+        - marketing/marketing-bilibili-content-strategist.md
+        - marketing/marketing-carousel-growth-engine.md
+        - marketing/marketing-cross-border-ecommerce.md
+        - marketing/marketing-email-strategist.md
+        - marketing/marketing-kuaishou-strategist.md
+        - marketing/marketing-livestream-commerce-coach.md
+        - marketing/marketing-multi-platform-publisher.md
+        - marketing/marketing-reddit-community-builder.md
+        - marketing/marketing-weibo-strategist.md
+        - product/product-behavioral-nudge-engine.md
+        - security/security-penetration-tester.md
+        - specialized/accounts-payable-agent.md
+        - specialized/specialized-civil-engineer.md
+      format: agency-agents
+      teams: {byDirectory: true}
+      defaults: {memory: false}

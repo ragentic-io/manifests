@@ -1,0 +1,244 @@
+id: chores-rota
+kind: Bundle
+title: Chores rota
+description: >-
+  Who does which chore, on a page grouped by person. Add a chore with the
+  form, mark it done when it is, and a workflow sets daily chores back to
+  open each morning and weekly ones each Monday. The chores are kept in the
+  workspace graph.
+categories: [home, productivity]
+audience: household
+domain: personal-productivity
+keywords: [chores, rota, housework, family, roster]
+workspace: home
+params:
+  utc_offset:
+    label: Hours ahead of UTC
+    help: How many hours your clocks are ahead of UTC, so the day turns over at your midnight; for example 13 in New Zealand summer or -5 in New York winter.
+    kind: integer
+    default: 0
+    order: 1
+manifests:
+  - kind: Workflow
+    metadata: {name: chores-add}
+    spec:
+      description: Add a chore for someone, or change who does it and how often
+      triggers:
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger, config: {example: {input: {chore: Empty the dishwasher, person: Sam, every: daily}}}}
+        - id: add
+          name: Add the chore
+          type: lua
+          config:
+            code: |
+              local function trim(s) return (tostring(s or ""):gsub("^%s+", ""):gsub("%s+$", "")) end
+              local f = (input.trigger and input.trigger.input) or {}
+              local chore, person = trim(f.chore), trim(f.person)
+              if chore == "" then error("Write the chore.") end
+              if person == "" then person = "Anyone" end
+              local every = (f.every == "weekly") and "weekly" or "daily"
+              local id = string.lower(chore)
+              local key, err = ragentic.graph.put_node("Chore", {
+                id = id, name = chore, person = person, every = every, done = false, done_on = ""
+              })
+              if not key then error(err) end
+              return {added = chore, person = person}
+      edges:
+        - {from: start, to: add}
+  - kind: Workflow
+    metadata: {name: chores-mark}
+    spec:
+      description: Mark a chore done, open it again, or remove it
+      triggers:
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger, config: {example: {input: {id: empty the dishwasher, what: done}}}}
+        - id: mark
+          name: Mark the chore
+          type: lua
+          config:
+            code: |
+              local f = (input.trigger and input.trigger.input) or {}
+              local id = tostring(f.id or "")
+              if id == "" then error("No chore named.") end
+              local offset = tonumber("{{install.utc_offset}}") or 0
+              local today = math.floor((os.time() + offset * 3600) / 86400)
+              local function dstr(z)
+                z = z + 719468
+                local era = math.floor(z / 146097)
+                local doe = z - era * 146097
+                local yoe = math.floor((doe - math.floor(doe / 1460) + math.floor(doe / 36524) - math.floor(doe / 146096)) / 365)
+                local y = yoe + era * 400
+                local doy = doe - (365 * yoe + math.floor(yoe / 4) - math.floor(yoe / 100))
+                local mp = math.floor((5 * doy + 2) / 153)
+                local d = doy - math.floor((153 * mp + 2) / 5) + 1
+                local m = mp < 10 and mp + 3 or mp - 9
+                if m <= 2 then y = y + 1 end
+                return string.format("%04d-%02d-%02d", y, m, d)
+              end
+              if f.what == "remove" then
+                ragentic.graph.delete_node("Chore", id)
+                return {removed = id}
+              end
+              local done = f.what ~= "open"
+              local by = (input.trigger.viewer and input.trigger.viewer.name) or ""
+              local key, err = ragentic.graph.put_node("Chore", {id = id, done = done, done_on = done and dstr(today) or "", done_by = done and by or ""})
+              if not key then error(err) end
+              return {id = id, done = done}
+      edges:
+        - {from: start, to: mark}
+  - kind: Workflow
+    metadata: {name: chores-reset}
+    spec:
+      description: Open daily chores again each morning and weekly chores each Monday
+      summary: "Opened {{reset.opened}} chores"
+      triggers:
+        - {type: manual}
+        - {type: cron, schedule: "5 * * * *", overlap: skip}
+      nodes:
+        - {id: start, type: trigger}
+        - id: reset
+          name: Open chores again
+          type: lua
+          config:
+            code: |
+              local offset = tonumber("{{install.utc_offset}}") or 0
+              local today = math.floor((os.time() + offset * 3600) / 86400)
+              local monday = today - ((today + 3) % 7)
+              local function dnum(s)
+                local y, m, d = string.match(s or "", "^(%d%d%d%d)-(%d%d)-(%d%d)")
+                if not y then return nil end
+                y, m, d = tonumber(y), tonumber(m), tonumber(d)
+                if m <= 2 then y = y - 1 end
+                local era = math.floor(y / 400)
+                local yoe = y - era * 400
+                local doy = math.floor((153 * ((m + 9) % 12) + 2) / 5) + d - 1
+                return era * 146097 + yoe * 365 + math.floor(yoe / 4) - math.floor(yoe / 100) + doy - 719468
+              end
+              local rows = ragentic.graph.query("MATCH (c:Chore) WHERE c.ws = '{{install.workspace}}' AND c.done = true RETURN c.id AS id, c.every AS every, c.done_on AS done_on") or {}
+              local opened = 0
+              for _, c in ipairs(rows) do
+                local on = dnum(c.done_on) or 0
+                local stale = (c.every == "weekly" and on < monday) or (c.every ~= "weekly" and on < today)
+                if stale then
+                  ragentic.graph.put_node("Chore", {id = c.id, done = false})
+                  opened = opened + 1
+                end
+              end
+              return {opened = opened}
+      edges:
+        - {from: start, to: reset}
+  - kind: Site
+    metadata: {name: chores}
+    spec:
+      title: Chores
+      nav:
+        - {label: Rota, to: /}
+  - kind: Page
+    metadata: {name: chores-rota}
+    spec:
+      site: chores
+      route: /
+      title: Chores rota
+      data:
+        people:
+          graph: MATCH (c:Chore) RETURN DISTINCT c.person AS person ORDER BY person
+          live: {labels: [Chore]}
+        chores:
+          graph: MATCH (c:Chore) RETURN c.id AS id, c.name AS name, c.person AS person, c.every AS every, c.done AS done, c.done_on AS done_on, c.done_by AS done_by ORDER BY c.done, c.name
+          live: {labels: [Chore]}
+      actions:
+        add:
+          workflow: "{{install.workspace}}/chores-add"
+          input:
+            type: object
+            properties:
+              chore: {type: string, maxLength: 120}
+              person: {type: string, maxLength: 60}
+              every: {type: string, enum: [daily, weekly]}
+          requires_any: {fields: [chore], message: Write the chore.}
+          busy: Adding…
+          done: "Added {{input.chore}}"
+        mark:
+          workflow: "{{install.workspace}}/chores-mark"
+          input:
+            type: object
+            required: [id, what]
+            properties:
+              id: {type: string, maxLength: 120}
+              what: {type: string, enum: [done, open]}
+        remove:
+          workflow: "{{install.workspace}}/chores-mark"
+          input:
+            type: object
+            required: [id, what]
+            properties:
+              id: {type: string, maxLength: 120}
+              what: {type: string, enum: [remove]}
+          confirm: Remove this chore from the rota?
+      body:
+        - heading: {text: Chores rota, level: 1}
+        - form:
+            action: add
+            submit: Add chore
+            children:
+              - grid:
+                  cols: 3
+                  children:
+                    - field: {name: chore, label: Chore, placeholder: Empty the dishwasher}
+                    - field: {name: person, label: Who, placeholder: Sam}
+                    - field:
+                        name: every
+                        type: select
+                        label: How often
+                        value: daily
+                        options:
+                          - {value: daily, label: Every day}
+                          - {value: weekly, label: Every week}
+        - $if: "{{not chores}}"
+          then:
+            - empty: {text: "No chores yet. Add the first one with the form above."}
+        - grid:
+            cols: 3
+            children:
+              - $each: people
+                as: p
+                do:
+                  - card:
+                      title: "{{p.person}}"
+                      children:
+                        - $each: chores
+                          as: c
+                          do:
+                            - $if: "{{c.person == p.person}}"
+                              then:
+                                - stack:
+                                    direction: row
+                                    justify: between
+                                    align: center
+                                    children:
+                                      - stack:
+                                          children:
+                                            - text: {text: "{{c.name}}"}
+                                            - text: {text: "{{c.done and 'Done' or 'To do'}}, {{c.every}}", tone: quiet}
+                                      - $if: "{{c.done}}"
+                                        then:
+                                          - button: {text: Undo, action: mark, args: {id: "{{c.id}}", what: open}}
+                                        else:
+                                          - button: {text: Done, action: mark, args: {id: "{{c.id}}", what: done}, tone: primary}
+        - $if: "{{chores}}"
+          then:
+            - section:
+                title: Remove a chore
+                children:
+                  - $each: chores
+                    as: c
+                    do:
+                      - stack:
+                          direction: row
+                          justify: between
+                          align: center
+                          children:
+                            - text: {text: "{{c.name}} ({{c.person}})", tone: quiet}
+                            - button: {text: Remove, action: remove, args: {id: "{{c.id}}", what: remove}}

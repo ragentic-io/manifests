@@ -1,0 +1,65 @@
+id: bus-to-graph
+kind: Stream
+title: Bus messages to graph nodes
+description: >-
+  Reads one subject of a message bus connection and keeps each message as a
+  node in the workspace graph, one node per key, with the subject and the time
+  it arrived. The connection, subject, label and key are settings, so the same
+  stream serves NATS, MQTT, Kafka, Redis or the in-memory bus; the test ran it
+  against two in-memory buses under different names and labels.
+categories: [analytics, iot]
+audience: data
+domain: messaging
+keywords: [bus, nats, mqtt, kafka, graph]
+workspace: automation
+params:
+  connector:
+    label: Bus connection
+    help: The name of the bus connection in Ragentic to read from.
+    required: true
+    example: bus
+    order: 1
+  subject:
+    label: Subject
+    help: The subject or topic to read, with the wildcards your bus allows.
+    default: "sensors.>"
+    order: 2
+  label:
+    label: Graph label
+    help: The label the nodes get in the graph, such as SensorReading.
+    default: BusMessage
+    pattern: '^[A-Z][A-Za-z0-9]*$'
+    order: 3
+  key:
+    label: Key field
+    help: The message field that names a node; a later message with the same value updates it.
+    default: id
+    pattern: '^[A-Za-z_][A-Za-z0-9_]*$'
+    order: 4
+requires:
+  connectors:
+    - kind: bus
+      title: A message bus connection
+      why: The stream reads its subject through it. NATS, MQTT, Kafka, Redis and the in-memory bus all work.
+manifests:
+  - kind: Stream
+    metadata: {name: bus-to-graph}
+    spec:
+      description: Keep messages of {{install.subject}} on {{install.connector}} as {{install.label}} nodes
+      input:
+        bus: {connector: "{{install.connector}}", subject: "{{install.subject}}"}
+      pipeline:
+        processors:
+          - lua:
+              code: |
+                local m = input.message
+                if type(m) ~= "table" or m["{{install.key}}"] == nil then
+                  return nil
+                end
+                local out = {}
+                for k, v in pairs(m) do out[k] = v end
+                out.subject = input.subject
+                out.received_at = ragentic.now()
+                return out
+      output:
+        graph: {label: "{{install.label}}", key: "{{install.key}}"}

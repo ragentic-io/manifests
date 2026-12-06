@@ -1,0 +1,58 @@
+id: webhook-to-chat
+kind: Workflow
+title: Webhook to a chat channel
+description: >-
+  Gives you a webhook address and posts each JSON payload it receives to one
+  channel, as a line of text you write with the payload's fields in it. The
+  chat connection and channel are settings, so the same workflow posts to
+  Slack, Discord or Microsoft Teams; the test ran it with an in-memory bus
+  standing in for the chat connection. It waits for something to post to it.
+categories: [communication, operations]
+audience: operations
+domain: communication
+keywords: [webhook, slack, discord, teams, alert]
+workspace: automation
+params:
+  connector:
+    label: Chat connection
+    help: The name of the Slack, Discord or Teams connection in Ragentic.
+    required: true
+    example: team-chat
+    order: 1
+  channel:
+    label: Channel
+    help: The channel id to post in, such as C0123ABCD in Slack.
+    required: true
+    example: C0123ABCD
+    order: 2
+  text:
+    label: Message
+    help: The text to post; {{start.field}} puts in a field of the payload.
+    default: "{{start.title}}: {{start.text}}"
+    order: 3
+requires:
+  connectors:
+    - kind: chat
+      title: A chat connection
+      why: The message is posted through it. Slack, Discord and Microsoft Teams connections work.
+      link: {label: Connect a chat, url: "https://api.slack.com/apps"}
+manifests:
+  - kind: Workflow
+    metadata: {name: webhook-to-chat}
+    spec:
+      description: Post each payload to {{install.channel}} through {{install.connector}}
+      summary: Posted
+      triggers:
+        - {type: webhook}
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger}
+        - id: post
+          type: chat
+          name: Post to the channel
+          config:
+            connector: "{{install.connector}}"
+            channel: "{{install.channel}}"
+            text: "{{install.text}}"
+      edges:
+        - {from: start, to: post}

@@ -1,0 +1,85 @@
+id: webhook-to-graph
+kind: Workflow
+title: Webhook JSON to graph nodes
+description: >-
+  Gives you a webhook address that takes JSON from any system, one object or
+  a list, and keeps each object as a node keyed by one of its fields. The
+  label, key and the path to the list are settings, so one install takes form
+  submissions and another takes order events; the test posted two sample
+  payloads of different shapes. It waits for something to post to its address.
+categories: [cloud, productivity]
+audience: data
+domain: data
+keywords: [webhook, intake, json, graph, integration]
+workspace: automation
+params:
+  label:
+    label: Graph label
+    help: The label the nodes get in the graph, such as Signup.
+    default: WebhookItem
+    pattern: '^[A-Z][A-Za-z0-9]*$'
+    order: 1
+  key:
+    label: Key field
+    help: The field that names a node; a later post with the same value updates it.
+    default: id
+    pattern: '^[A-Za-z_][A-Za-z0-9_]*$'
+    order: 2
+  path:
+    label: Path to the list
+    help: Dot-separated fields to a list inside the payload, such as data.items, or $ for the payload itself.
+    default: $
+    order: 3
+manifests:
+  - kind: Workflow
+    metadata: {name: webhook-to-graph}
+    spec:
+      description: Keep posted JSON as {{install.label}} nodes keyed by {{install.key}}
+      summary: "Kept {{keep.nodes}} items"
+      triggers:
+        - {type: webhook}
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger}
+        - id: items
+          type: lua
+          name: Pick the objects
+          config:
+            code: |
+              local node = input.start
+              local path = [==[{{install.path}}]==]
+              for part in string.gmatch(path, "[^%.%$]+") do
+                if type(node) ~= "table" then break end
+                local n = tonumber(part)
+                if n then node = node[n + 1] else node = node[part] end
+              end
+              if type(node) ~= "table" then error("no object or list at '" .. path .. "'") end
+              local list = node
+              if node[1] == nil then list = { node } end
+              local now = ragentic.now()
+              local out = {}
+              for _, item in ipairs(list) do
+                if type(item) == "table" and item["{{install.key}}"] ~= nil then
+                  local row = {}
+                  for k, v in pairs(item) do
+                    if type(v) == "table" then
+                      for k2, v2 in pairs(v) do
+                        if type(v2) ~= "table" then row[k .. "_" .. tostring(k2)] = v2 end
+                      end
+                    else
+                      row[k] = v
+                    end
+                  end
+                  row.received_at = now
+                  out[#out + 1] = row
+                end
+              end
+              if #out == 0 then error("no object with the field {{install.key}}") end
+              return out
+        - id: keep
+          type: ingest
+          name: Keep them
+          config: {from: items, label: "{{install.label}}", key: "{{install.key}}"}
+      edges:
+        - {from: start, to: items}
+        - {from: items, to: keep}

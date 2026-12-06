@@ -1,0 +1,79 @@
+id: graph-to-bus
+kind: Workflow
+title: Publish graph changes to a bus
+description: >-
+  Whenever nodes of a label change in the graph, publishes them in one message
+  on a bus subject, so systems outside Ragentic can follow what agents,
+  streams and workflows write. The label, connection and subject are
+  settings; run by hand it publishes the newest hundred. The test ran it
+  against an in-memory bus.
+categories: [cloud, analytics]
+audience: data
+domain: messaging
+keywords: [graph, export, change feed, bus, publish]
+workspace: automation
+params:
+  label:
+    label: Graph label
+    help: The label whose nodes are published, such as Order.
+    required: true
+    example: Order
+    pattern: '^[A-Z][A-Za-z0-9]*$'
+    order: 1
+  connector:
+    label: Bus connection
+    help: The name of the bus connection in Ragentic to publish on.
+    required: true
+    example: bus
+    order: 2
+  subject:
+    label: Subject
+    help: The subject the changes are published on; not one a stream writing this label reads.
+    default: graph.changes
+    order: 3
+requires:
+  connectors:
+    - kind: bus
+      title: A message bus connection
+      why: The changes are published through it. NATS, MQTT, Kafka, Redis and the in-memory bus all work.
+manifests:
+  - kind: Workflow
+    metadata: {name: graph-to-bus}
+    spec:
+      description: Publish changed {{install.label}} nodes on {{install.subject}}
+      summary: "Published {{collect.count}} nodes"
+      triggers:
+        - {type: graph_event, label: "{{install.label}}"}
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger}
+        - id: collect
+          type: lua
+          name: Read the nodes
+          config:
+            code: |
+              local ids = {}
+              for _, key in ipairs(input.start.keys or {}) do
+                local id = string.match(tostring(key), "/{{install.label}}/(.+)$")
+                if id then ids[#ids + 1] = "'" .. string.gsub(id, "'", "\\'") .. "'" end
+              end
+              local q
+              if #ids > 0 then
+                q = "MATCH (n:{{install.label}}) WHERE n.id IN [" .. table.concat(ids, ", ") .. "] RETURN n LIMIT 500"
+              else
+                q = "MATCH (n:{{install.label}}) RETURN n LIMIT 100"
+              end
+              local rows = ragentic.graph.query(q)
+              local nodes = {}
+              for i, r in ipairs(rows) do nodes[i] = r.n or r end
+              return { label = "{{install.label}}", count = #nodes, nodes = nodes, at = ragentic.now() }
+        - id: send
+          type: publish
+          name: Publish them
+          config:
+            connector: "{{install.connector}}"
+            subject: "{{install.subject}}"
+            payload_from: collect
+      edges:
+        - {from: start, to: collect}
+        - {from: collect, to: send}

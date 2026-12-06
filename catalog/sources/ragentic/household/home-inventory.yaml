@@ -1,0 +1,200 @@
+id: home-inventory
+kind: Bundle
+title: Home inventory and warranties
+description: >-
+  A register of the things in your home worth keeping track of: where each
+  is, when it was bought, what it cost, its serial number and when its
+  warranty ends. Add things with a form; a daily workflow marks warranties
+  that end within sixty days, and the page lists those first.
+categories: [home, productivity]
+audience: household
+domain: personal-productivity
+keywords: [inventory, warranty, insurance, appliances, receipts]
+workspace: home
+params:
+  currency:
+    label: Currency
+    help: The three-letter code prices are shown in, such as NZD, GBP or EUR.
+    default: NZD
+    pattern: '^[A-Z]{3}$'
+    order: 1
+manifests:
+  - kind: Workflow
+    metadata: {name: inventory-add}
+    spec:
+      description: Add a thing to the home inventory, update it, or remove it
+      triggers:
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger, config: {example: {input: {name: Washing machine, room: Laundry, bought: "2025-03-14", price: "899", warranty_until: "2027-03-14", serial: EXAMPLE-12345}}}}
+        - id: add
+          name: Keep the thing
+          type: lua
+          config:
+            code: |
+              local function trim(s) return (tostring(s or ""):gsub("^%s+", ""):gsub("%s+$", "")) end
+              local function date(s) s = trim(s); if string.match(s, "^%d%d%d%d%-%d%d%-%d%d$") then return s end return "" end
+              local f = (input.trigger and input.trigger.input) or {}
+              if f.remove and f.remove ~= "" then
+                ragentic.graph.delete_node("Possession", tostring(f.remove))
+                return {removed = f.remove}
+              end
+              local name = trim(f.name)
+              if name == "" then error("Write what the thing is.") end
+              local warranty = date(f.warranty_until)
+              local key, err = ragentic.graph.put_node("Possession", {
+                id = string.lower(name), name = name, room = trim(f.room),
+                bought = date(f.bought), price = tonumber((trim(f.price):gsub(",", ""))),
+                warranty_until = warranty, serial = trim(f.serial), notes = trim(f.notes),
+                state = (warranty == "") and "no warranty recorded" or "covered"
+              })
+              if not key then error(err) end
+              return {kept = name}
+      edges:
+        - {from: start, to: add}
+  - kind: Workflow
+    metadata: {name: inventory-warranty-check}
+    spec:
+      description: Mark the warranties that end within sixty days, and those that have ended
+      summary: "{{check.soon}} warranties end within sixty days"
+      triggers:
+        - {type: manual}
+        - {type: cron, schedule: "40 5 * * *", overlap: skip}
+      nodes:
+        - {id: start, type: trigger}
+        - id: check
+          name: Check the warranties
+          type: lua
+          config:
+            code: |
+              local today = math.floor(os.time() / 86400)
+              local function dnum(s)
+                local y, m, d = string.match(s or "", "^(%d%d%d%d)-(%d%d)-(%d%d)")
+                if not y then return nil end
+                y, m, d = tonumber(y), tonumber(m), tonumber(d)
+                if m <= 2 then y = y - 1 end
+                local era = math.floor(y / 400)
+                local yoe = y - era * 400
+                local doy = math.floor((153 * ((m + 9) % 12) + 2) / 5) + d - 1
+                return era * 146097 + yoe * 365 + math.floor(yoe / 4) - math.floor(yoe / 100) + doy - 719468
+              end
+              local rows = ragentic.graph.query("MATCH (p:Possession) WHERE p.ws = '{{install.workspace}}' RETURN p.id AS id, p.warranty_until AS ends") or {}
+              local soon = 0
+              for _, p in ipairs(rows) do
+                local n = dnum(p.ends)
+                local state, left = "no warranty recorded", ""
+                if n then
+                  local days = n - today
+                  if days < 0 then state = "ended"
+                  elseif days <= 60 then state = "ends soon"; soon = soon + 1
+                  else state = "covered" end
+                  left = days
+                end
+                ragentic.graph.put_node("Possession", {id = p.id, state = state, days_left = left})
+              end
+              return {checked = #rows, soon = soon}
+      edges:
+        - {from: start, to: check}
+  - kind: Site
+    metadata: {name: inventory}
+    spec:
+      title: Home inventory
+      nav:
+        - {label: Things, to: /}
+  - kind: Page
+    metadata: {name: inventory-things}
+    spec:
+      site: inventory
+      route: /
+      title: Home inventory
+      data:
+        soon:
+          graph: "MATCH (p:Possession) WHERE p.state = 'ends soon' RETURN p.name AS name, p.room AS room, p.warranty_until AS ends, p.days_left AS days ORDER BY p.warranty_until"
+          live: {labels: [Possession]}
+        things:
+          graph: MATCH (p:Possession) RETURN p.id AS id, p.name AS name, p.room AS room, p.bought AS bought, p.price AS price, p.warranty_until AS ends, p.state AS state, p.serial AS serial ORDER BY p.room, p.name LIMIT 500
+          live: {labels: [Possession]}
+        total:
+          graph: MATCH (p:Possession) RETURN count(p) AS things, sum(p.price) AS value
+          one: true
+          live: {labels: [Possession]}
+      actions:
+        add:
+          workflow: "{{install.workspace}}/inventory-add"
+          input:
+            type: object
+            properties:
+              name: {type: string, maxLength: 120}
+              room: {type: string, maxLength: 60}
+              bought: {type: string, maxLength: 10}
+              price: {type: string, maxLength: 20}
+              warranty_until: {type: string, maxLength: 10}
+              serial: {type: string, maxLength: 80}
+              notes: {type: string, maxLength: 500}
+          requires_any: {fields: [name], message: Write what the thing is.}
+          busy: Saving…
+          done: "Saved {{input.name}}"
+        remove:
+          workflow: "{{install.workspace}}/inventory-add"
+          input:
+            type: object
+            required: [remove]
+            properties:
+              remove: {type: string, maxLength: 120}
+          confirm: Remove this from the inventory?
+      body:
+        - heading: {text: Home inventory, level: 1}
+        - $if: "{{soon}}"
+          then:
+            - card:
+                title: Warranties ending within sixty days
+                tone: warn
+                children:
+                  - $each: soon
+                    as: s
+                    do:
+                      - text: {text: "{{s.name}} ({{s.room}}): ends {{s.ends | date: 'd MMM yyyy'}}, in {{s.days}} days."}
+        - modal:
+            title: Add a thing
+            children:
+              - button: {text: Add a thing, tone: primary}
+              - form:
+                  action: add
+                  submit: Save
+                  children:
+                    - field: {name: name, label: What, placeholder: Washing machine}
+                    - field: {name: room, label: Room, placeholder: Laundry}
+                    - field: {name: bought, type: date, label: Bought on}
+                    - field: {name: price, label: "Price ({{install.currency}})", placeholder: "899"}
+                    - field: {name: warranty_until, type: date, label: Warranty ends}
+                    - field: {name: serial, label: Serial or model number}
+                    - field: {name: notes, type: textarea, label: Notes, placeholder: "Where the receipt is, who sold it"}
+        - $if: "{{not things}}"
+          then:
+            - empty: {text: "Nothing in the inventory yet. Add the first thing with the button above."}
+          else:
+            - text: {text: "{{total.things}} things, bought for {{total.value | currency: '{{install.currency}}'}} in all.", tone: quiet}
+            - table:
+                rows: "{{things}}"
+                columns:
+                  - {key: name, label: What}
+                  - {key: room, label: Room}
+                  - {key: bought, label: Bought}
+                  - {key: price, label: Price}
+                  - {key: ends, label: Warranty ends}
+                  - {key: state, label: Warranty}
+                  - {key: serial, label: Serial}
+                empty: Nothing yet.
+            - section:
+                title: Remove a thing
+                children:
+                  - $each: things
+                    as: t
+                    do:
+                      - stack:
+                          direction: row
+                          justify: between
+                          align: center
+                          children:
+                            - text: {text: "{{t.name}}", tone: quiet}
+                            - button: {text: Remove, action: remove, args: {remove: "{{t.id}}"}}

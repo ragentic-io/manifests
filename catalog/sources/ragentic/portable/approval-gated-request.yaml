@@ -1,0 +1,73 @@
+id: approval-gated-request
+kind: Workflow
+title: Ask before calling an address
+description: >-
+  Holds each request for a person's approval and, once approved, sends the
+  request's JSON in a POST to the address you set, such as a deploy hook or a
+  refund endpoint. The address and the approvers are settings, and approvals
+  are asked in Ragentic, by link, or in chat where your workspace routes them.
+  The test started it and saw it hold at the approval.
+categories: [operations, security]
+audience: operations
+domain: business-operations
+keywords: [approval, human in the loop, webhook, deploy, post]
+workspace: automation
+params:
+  url:
+    label: Address
+    help: The https address the approved request is posted to.
+    required: true
+    example: https://hooks.example.com/deploy
+    kind: url
+    pattern: '^https://\S+$'
+    order: 1
+  approvers:
+    label: Approvers
+    help: Who may approve, as role:admin, role:owner or a member's email.
+    default: role:admin
+    order: 2
+  title:
+    label: Approval title
+    help: The line the approver reads, such as Deploy to production.
+    default: Send this request?
+    order: 3
+requires:
+  services:
+    - title: The address you call
+      url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/POST
+      why: Once approved, the workflow sends one POST with the request's JSON to the address you give.
+manifests:
+  - kind: Workflow
+    metadata: {name: approval-gated-request}
+    spec:
+      description: Ask {{install.approvers}}, then POST to {{install.url}}
+      triggers:
+        - {type: webhook}
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger}
+        - id: ask
+          type: approval
+          name: Ask for approval
+          config:
+            note: "{{start}}"
+            approval:
+              approvers: ["{{install.approvers}}"]
+              title: "{{install.title}}"
+              expires: 2d
+        - id: send
+          type: http
+          name: Send the request
+          config: {method: POST, url: "{{install.url}}", body_from: start}
+        - id: check
+          type: lua
+          name: Check the answer
+          config:
+            code: |
+              local s = input.send.status
+              if s >= 400 then error("the address answered " .. tostring(s)) end
+              return { status = s, approved_by = input.ask.by }
+      edges:
+        - {from: start, to: ask}
+        - {from: ask, to: send}
+        - {from: send, to: check}

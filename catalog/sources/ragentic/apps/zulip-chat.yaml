@@ -1,0 +1,40 @@
+id: zulip-chat
+kind: Connector
+title: Zulip team chat
+description: >-
+  Read and post messages in a Zulip organization. Installs the Zulip API as an app with eleven operations:
+  send, read, edit and react to messages, list channels, subscriptions and topics, find a channel's id,
+  and list users or read your own profile. It waits for your organization's address and a bot or user
+  API key.
+categories: [communication]
+audience: small-business
+domain: messaging
+keywords: [zulip, chat, messages, team chat]
+workspace: office
+labels: {vendor: zulip, protocol: openapi}
+params:
+  auth:
+    label: Zulip email and API key
+    kind: secret
+    required: true
+    help: Use the bot's or user's email as the username and its API key as the password.
+    credential: {type: basic, usernameLabel: Email}
+    link: {label: How to get an API key, url: 'https://zulip.com/api/api-keys'}
+    order: 1
+  url: {label: Zulip address, kind: url, help: 'The address of your Zulip organization, without /api.',
+    required: true, example: 'https://example.zulipchat.com', order: 2}
+requires:
+  services:
+  - {title: Zulip, url: 'https://zulip.com/api/rest', why: The app calls your Zulip organization's API
+      with your key. Its definition is read from the zulip/zulip repository at a pinned commit.}
+manifests:
+- kind: Connector
+  metadata: {name: zulip}
+  spec:
+    type: app
+    description: Zulip team chat
+    specification: {type: openapi, url: 'https://raw.githubusercontent.com/zulip/zulip/f59fabadc7e916d5095e98b83f13a37a7aaf2adc/zerver/openapi/zulip.yaml'}
+    endpoint: '{{install.url}}/api/v1'
+    credential: '{{install.auth}}'
+    include: [send-message, get-messages, get-message, update-message, add-reaction, get-streams, get-stream-id,
+      get-subscriptions, get-stream-topics, get-users, get-own-user]

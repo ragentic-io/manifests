@@ -1,0 +1,177 @@
+id: shopping-list
+kind: Bundle
+title: Shopping list
+description: >-
+  One shared shopping list on a page of its own. Add what you need with the
+  form, tick items off in the shop, and clear the ticked ones when you are
+  home. Everyone in the organization sees the same list, kept in the
+  workspace graph.
+categories: [home, productivity]
+audience: household
+domain: personal-productivity
+keywords: [shopping, groceries, list, errands]
+workspace: home
+manifests:
+  - kind: Workflow
+    metadata: {name: shopping-add}
+    spec:
+      description: Add an item to the shopping list, or update it when it is already there
+      triggers:
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger, config: {example: {input: {item: Milk, qty: "2 litres", aisle: Dairy}}}}
+        - id: add
+          name: Add the item
+          type: lua
+          config:
+            code: |
+              local function trim(s) return (tostring(s or ""):gsub("^%s+", ""):gsub("%s+$", "")) end
+              local f = (input.trigger and input.trigger.input) or {}
+              local name = trim(f.item)
+              if name == "" then error("Write what to buy.") end
+              local key, err = ragentic.graph.put_node("ShoppingItem", {
+                id = string.lower(name),
+                name = name,
+                qty = trim(f.qty),
+                aisle = trim(f.aisle),
+                done = false,
+                added = ragentic.now()
+              })
+              if not key then error(err) end
+              return {added = name}
+      edges:
+        - {from: start, to: add}
+  - kind: Workflow
+    metadata: {name: shopping-tick}
+    spec:
+      description: Tick an item off the shopping list, or put it back
+      triggers:
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger, config: {example: {input: {id: milk, done: "true"}}}}
+        - id: tick
+          name: Tick the item
+          type: lua
+          config:
+            code: |
+              local f = (input.trigger and input.trigger.input) or {}
+              local id = tostring(f.id or "")
+              if id == "" then error("No item named.") end
+              local done = tostring(f.done or "true") ~= "false"
+              local key, err = ragentic.graph.put_node("ShoppingItem", {id = id, done = done})
+              if not key then error(err) end
+              return {id = id, done = done}
+      edges:
+        - {from: start, to: tick}
+  - kind: Workflow
+    metadata: {name: shopping-clear}
+    spec:
+      description: Remove the ticked items from the shopping list
+      triggers:
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger}
+        - id: clear
+          name: Clear ticked items
+          type: lua
+          config:
+            code: |
+              local rows = ragentic.graph.query("MATCH (i:ShoppingItem) WHERE i.done = true AND i.ws = '{{install.workspace}}' RETURN i.id AS id") or {}
+              local n = 0
+              for _, r in ipairs(rows) do
+                ragentic.graph.delete_node("ShoppingItem", r.id)
+                n = n + 1
+              end
+              return {cleared = n}
+      edges:
+        - {from: start, to: clear}
+  - kind: Site
+    metadata: {name: shopping}
+    spec:
+      title: Shopping
+      nav:
+        - {label: List, to: /}
+  - kind: Page
+    metadata: {name: shopping-list}
+    spec:
+      site: shopping
+      route: /
+      title: Shopping list
+      data:
+        items:
+          graph: MATCH (i:ShoppingItem) WHERE i.done = false RETURN i.id AS id, i.name AS name, i.qty AS qty, i.aisle AS aisle ORDER BY i.aisle, i.name
+          live: {labels: [ShoppingItem]}
+        ticked:
+          graph: MATCH (i:ShoppingItem) WHERE i.done = true RETURN i.id AS id, i.name AS name ORDER BY i.name
+          live: {labels: [ShoppingItem]}
+      actions:
+        add:
+          workflow: "{{install.workspace}}/shopping-add"
+          input:
+            type: object
+            properties:
+              item: {type: string, maxLength: 120}
+              qty: {type: string, maxLength: 40}
+              aisle: {type: string, maxLength: 40}
+          requires_any: {fields: [item], message: Write what to buy.}
+          busy: Adding…
+          done: "Added {{input.item}}"
+        tick:
+          workflow: "{{install.workspace}}/shopping-tick"
+          input:
+            type: object
+            required: [id]
+            properties:
+              id: {type: string, maxLength: 120}
+              done: {type: string, enum: ["true", "false"]}
+        clear:
+          workflow: "{{install.workspace}}/shopping-clear"
+          confirm: Remove the ticked items from the list?
+          busy: Clearing…
+      body:
+        - heading: {text: Shopping list, level: 1}
+        - form:
+            action: add
+            submit: Add to list
+            children:
+              - grid:
+                  cols: 3
+                  children:
+                    - field: {name: item, label: What, placeholder: Milk}
+                    - field: {name: qty, label: How much, placeholder: 2 litres}
+                    - field: {name: aisle, label: Aisle or shop, placeholder: Dairy}
+        - section:
+            title: To buy
+            children:
+              - $if: "{{not items}}"
+                then:
+                  - empty: {text: "Nothing to buy. Add the first item with the form above."}
+              - $each: items
+                as: i
+                do:
+                  - stack:
+                      direction: row
+                      justify: between
+                      align: center
+                      children:
+                        - stack:
+                            children:
+                              - text: {text: "{{i.name}}"}
+                              - text: {text: "{{i.qty}} {{i.aisle}}", tone: quiet}
+                        - button: {text: Got it, action: tick, args: {id: "{{i.id}}", done: "true"}}
+        - $if: "{{ticked}}"
+          then:
+            - section:
+                title: In the trolley
+                children:
+                  - $each: ticked
+                    as: t
+                    do:
+                      - stack:
+                          direction: row
+                          justify: between
+                          align: center
+                          children:
+                            - text: {text: "{{t.name}}", tone: quiet}
+                            - button: {text: Put back, action: tick, args: {id: "{{t.id}}", done: "false"}}
+                  - button: {text: Clear ticked items, action: clear}

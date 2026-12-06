@@ -1,0 +1,41 @@
+id: svix-webhooks
+kind: Connector
+title: Svix webhook sending
+description: >-
+  Send webhooks to your customers through Svix. Installs the Svix API as an app with twelve operations:
+  list, create and read applications, list, create and read endpoints, list event types, send, list and
+  read messages, and list delivery attempts or resend one. It waits for a Svix API key and the address
+  of your region.
+categories: [software-development]
+audience: developer
+domain: developer-tooling
+keywords: [svix, webhooks, events, delivery]
+workspace: engineering
+labels: {vendor: svix, protocol: openapi}
+params:
+  token:
+    label: Svix API key
+    kind: secret
+    required: true
+    help: Create an API key on the API Access page of the Svix dashboard.
+    credential: {type: static_bearer}
+    link: {label: Open API Access, url: 'https://dashboard.svix.com/api-access'}
+    order: 1
+  url: {label: Svix API address, kind: url, help: 'The API address of your Svix region, or of your own
+      Svix server.', default: 'https://api.us.svix.com', order: 2}
+requires:
+  services:
+  - {title: Svix, url: 'https://api.svix.com/docs', why: The app calls the Svix API with your key. Its
+      definition is read from Svix's own svix-webhooks repository at a pinned commit.}
+manifests:
+- kind: Connector
+  metadata: {name: svix}
+  spec:
+    type: app
+    description: Svix webhook sending
+    specification: {type: openapi, url: 'https://raw.githubusercontent.com/svix/svix-webhooks/41ec2ebc062b1da2b423fbbe6a6088e2b2b73a81/server/openapi.json'}
+    endpoint: '{{install.url}}'
+    credential: '{{install.token}}'
+    include: [v1.application.list, v1.application.create, v1.application.get, v1.endpoint.list, v1.endpoint.create,
+      v1.endpoint.get, v1.event-type.list, v1.message.create, v1.message.list, v1.message.get, v1.message-attempt.list-by-msg,
+      v1.message-attempt.resend]

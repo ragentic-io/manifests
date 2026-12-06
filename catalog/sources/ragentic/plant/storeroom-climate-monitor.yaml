@@ -1,0 +1,134 @@
+id: storeroom-climate-monitor
+kind: Bundle
+title: Store room temperature and humidity with excursions
+description: >-
+  A simulated temperature and humidity sensor for a store room, read every
+  minute, and a page with the conditions now, the last hours as charts with
+  the allowed range shaded, and a list of excursions: when the room left
+  its range, for how long and how far. Replace the stream's input with a
+  real sensor on a bus or a PLC when you have one.
+categories: [industrial, iot]
+audience: plant
+domain: industrial-automation
+keywords: [temperature, humidity, store room, excursion, monitoring, warehouse]
+workspace: plant
+params:
+  room:
+    label: Room
+    help: The store room's name, shown on the page.
+    default: Stores A
+    order: 1
+  temp_min:
+    label: Lowest temperature (°C)
+    help: Below this the room is out of range.
+    kind: integer
+    default: 15
+    order: 2
+  temp_max:
+    label: Highest temperature (°C)
+    help: Above this the room is out of range.
+    kind: integer
+    default: 25
+    order: 3
+  rh_max:
+    label: Highest humidity (%)
+    help: Above this relative humidity the room is out of range.
+    kind: integer
+    default: 60
+    order: 4
+manifests:
+  - kind: Stream
+    metadata: {name: storeroom-climate-sim}
+    spec:
+      description: A simulated reading of {{install.room}} every minute, with excursions kept
+      input:
+        generate: {intervalMs: 60000, count: 1, template: {room: "{{install.room}}"}}
+      pipeline:
+        processors:
+          - lua:
+              code: |
+                local now = os.time()
+                local tmin, tmax, rhmax = {{install.temp_min}}, {{install.temp_max}}, {{install.rh_max}}
+                -- a daily swing that touches the top of the range on warm afternoons, and a damp spell now and then
+                local mid = (tmin + tmax) / 2
+                local temp = mid + (tmax - tmin) * 0.55 * math.sin(now / 13751) + 0.4 * math.sin(now / 97)
+                local rh = rhmax - 12 + 14 * math.max(0, math.sin(now / 21600)) + 1.5 * math.sin(now / 311)
+                temp = math.floor(temp * 10 + 0.5) / 10
+                rh = math.floor(rh * 10 + 0.5) / 10
+                local why = nil
+                if temp > tmax then why = "too warm" elseif temp < tmin then why = "too cold" elseif rh > rhmax then why = "too damp" end
+                local room = input.message.room or "{{install.room}}"
+                local at = ragentic.now()
+                local prev = (ragentic.graph.query("MATCH (r:StoreRoomClimate) WHERE r.id = '" .. room .. "' RETURN r.excursion AS excursion") or {})[1] or {}
+                local excursion = prev.excursion or ""
+                if why then
+                  if excursion == "" then
+                    excursion = room .. "@" .. at
+                    ragentic.graph.put_node("StoreExcursion", {id = excursion, room = room, why = why, started = at, last = at, minutes = 0, worst_temp = temp, worst_rh = rh, open = true})
+                  else
+                    local e = (ragentic.graph.query("MATCH (x:StoreExcursion) WHERE x.id = '" .. excursion .. "' RETURN x.started AS started, x.worst_temp AS worst_temp, x.worst_rh AS worst_rh, x.minutes AS minutes") or {})[1] or {}
+                    local wt = tonumber(e.worst_temp) or temp
+                    if math.abs(temp - mid) > math.abs(wt - mid) then wt = temp end
+                    ragentic.graph.put_node("StoreExcursion", {id = excursion, last = at, minutes = (tonumber(e.minutes) or 0) + 1, worst_temp = wt, worst_rh = math.max(tonumber(e.worst_rh) or rh, rh), open = true})
+                  end
+                elseif excursion ~= "" then
+                  ragentic.graph.put_node("StoreExcursion", {id = excursion, ended = at, open = false})
+                  excursion = ""
+                end
+                return {id = room, room = room, temp = temp, rh = rh, ok = why == nil, why = why or "in range", excursion = excursion, at = at}
+      output:
+        graph: {label: StoreRoomClimate, key: id}
+  - kind: Site
+    metadata: {name: storeroom}
+    spec:
+      title: Store room
+      nav:
+        - {label: "{{install.room}}", to: /}
+  - kind: Page
+    metadata: {name: storeroom-climate}
+    spec:
+      site: storeroom
+      route: /
+      title: "{{install.room}} climate"
+      dashboard:
+        refresh: 1m
+      data:
+        now:
+          graph: MATCH (r:StoreRoomClimate) RETURN r.room AS room, r.temp AS temp, r.rh AS rh, r.ok AS ok, r.why AS why, r.at AS at LIMIT 1
+          one: true
+          live: {labels: [StoreRoomClimate]}
+        recent:
+          stream_window: storeroom-climate-sim
+          last: 720
+        excursions:
+          graph: MATCH (x:StoreExcursion) RETURN x.started AS started, x.ended AS ended, x.why AS why, x.minutes AS minutes, x.worst_temp AS worst_temp, x.worst_rh AS worst_rh, x.open AS open ORDER BY x.started DESC LIMIT 30
+          live: {labels: [StoreExcursion]}
+      body:
+        - heading: {text: "{{install.room}} climate", level: 1}
+        - text: {text: "Allowed: {{install.temp_min}} to {{install.temp_max}} °C, up to {{install.rh_max}} % relative humidity.", tone: quiet}
+        - $if: "{{not now}}"
+          then:
+            - empty: {text: "No reading yet. The stream storeroom-climate-sim writes one every minute once it runs."}
+          else:
+            - grid:
+                cols: 3
+                children:
+                  - stat: {label: Temperature, value: "{{now.temp}} °C"}
+                  - stat: {label: Humidity, value: "{{now.rh}} %"}
+                  - card:
+                      tone: "{{now.ok and 'ok' or 'bad'}}"
+                      children:
+                        - led: {state: "{{now.ok and 'on' or 'blink'}}", color: "{{now.ok and 'ok' or 'bad'}}", label: "{{now.why}}", size: lg}
+                        - text: {text: "Read {{now.at | date: 'HH:mm'}}", tone: quiet}
+            - grid:
+                cols: 2
+                children:
+                  - chart: {kind: line, label: Temperature, unit: "°C", rows: "{{recent}}", x: at, y: temp, band: {min: "{{install.temp_min}}", max: "{{install.temp_max}}", label: Allowed}}
+                  - chart: {kind: line, label: Relative humidity, unit: "%", rows: "{{recent}}", x: at, y: rh, band: {min: 0, max: "{{install.rh_max}}", label: Allowed}}
+        - section:
+            title: Excursions
+            children:
+              - table:
+                  rows: "{{excursions}}"
+                  columns: [{key: started, label: Started}, {key: ended, label: Ended}, {key: why, label: Why}, {key: minutes, label: Minutes}, {key: worst_temp, label: Worst °C}, {key: worst_rh, label: Worst RH %}]
+                  empty: No excursions. The room has stayed in range.

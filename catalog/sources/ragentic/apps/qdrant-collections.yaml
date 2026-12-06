@@ -1,0 +1,40 @@
+id: qdrant-collections
+kind: Connector
+title: Qdrant vector search
+description: >-
+  Store points and run vector searches on a Qdrant server or Qdrant Cloud cluster. Installs the Qdrant
+  API as an app with eleven operations: list, read and create collections, upsert, read, scroll, count,
+  query and delete points, and check health. It waits for your cluster's address and an API key.
+categories: [ai]
+audience: developer
+domain: data
+keywords: [qdrant, vectors, embeddings, similarity search]
+workspace: integrations
+labels: {vendor: qdrant, protocol: openapi}
+params:
+  api_key:
+    label: Qdrant API key
+    kind: secret
+    required: true
+    help: A database API key from Qdrant Cloud or the key your own server is configured with.
+    credential: {type: api_key_header, header: api-key}
+    link: {label: How keys work, url: 'https://qdrant.tech/documentation/cloud/authentication/'}
+    order: 1
+  url: {label: Cluster address, kind: url, help: 'The address of your Qdrant cluster, with protocol and
+      port.', required: true, example: 'https://example-cluster.eu-central.aws.cloud.qdrant.io:6333',
+    order: 2}
+requires:
+  services:
+  - {title: Qdrant, url: 'https://api.qdrant.tech/api-reference', why: The app calls your Qdrant cluster
+      with your key. Its definition is read from the qdrant/qdrant repository at a pinned commit.}
+manifests:
+- kind: Connector
+  metadata: {name: qdrant}
+  spec:
+    type: app
+    description: Qdrant vector search
+    specification: {type: openapi, url: 'https://raw.githubusercontent.com/qdrant/qdrant/0e7061a7ad2e0660ca7507ad154eb2e95e6f51c6/docs/redoc/master/openapi.json'}
+    endpoint: '{{install.url}}'
+    credential: '{{install.api_key}}'
+    include: [get_collections, get_collection, create_collection, upsert_points, get_point, get_points,
+      scroll_points, count_points, query_points, delete_points, healthz]

@@ -1,0 +1,76 @@
+id: sql-poll-to-bus
+kind: Stream
+title: New SQL rows to a bus
+description: >-
+  Polls a SQL connection with a query that has a cursor and publishes each new
+  row once on a bus subject, so a database table becomes a feed other streams
+  and workflows can follow. The SQL connection, query, cursor, bus connection
+  and subject are settings; the test ran it with a SQLite connection and an
+  in-memory bus.
+categories: [analytics, cloud]
+audience: data
+domain: data
+keywords: [sql, poll, cursor, change feed, bus]
+workspace: automation
+params:
+  sql_connector:
+    label: SQL connection
+    help: The name of the SQL connection in Ragentic to poll.
+    required: true
+    example: warehouse
+    order: 1
+  query:
+    label: Query
+    help: A SELECT whose $1 is the last cursor value, ordered by the cursor column.
+    required: true
+    example: SELECT id, status, updated_at FROM orders WHERE updated_at > $1 ORDER BY updated_at LIMIT 100
+    order: 2
+  cursor:
+    label: Cursor column
+    help: The column that grows with each new or changed row, such as updated_at.
+    default: updated_at
+    order: 3
+  start_from:
+    label: Start from
+    help: The cursor value of the first poll; rows after it are published.
+    default: "1970-01-01"
+    order: 4
+  interval_ms:
+    label: Every (milliseconds)
+    help: How often the query runs; 30000 is every thirty seconds.
+    kind: integer
+    default: 30000
+    order: 5
+  bus_connector:
+    label: Bus connection
+    help: The name of the bus connection in Ragentic to publish on.
+    required: true
+    example: bus
+    order: 6
+  subject:
+    label: Subject
+    help: The subject or topic each row is published on.
+    default: db.rows
+    order: 7
+requires:
+  connectors:
+    - kind: sql
+      title: A SQL connection
+      why: The stream polls the query through it. Postgres, MySQL, SQL Server, ClickHouse and SQLite answer it.
+    - kind: bus
+      title: A message bus connection
+      why: The rows are published through it. NATS, MQTT, Kafka, Redis and the in-memory bus all work.
+manifests:
+  - kind: Stream
+    metadata: {name: sql-poll-to-bus}
+    spec:
+      description: Publish new rows of a query on {{install.sql_connector}} to {{install.subject}}
+      input:
+        postgres:
+          connector: "{{install.sql_connector}}"
+          query: "{{install.query}}"
+          params: ["{{install.start_from}}"]
+          cursor: "{{install.cursor}}"
+          intervalMs: "{{install.interval_ms}}"
+      output:
+        bus: {connector: "{{install.bus_connector}}", subject: "{{install.subject}}"}

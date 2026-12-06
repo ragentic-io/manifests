@@ -1,0 +1,149 @@
+id: uptime-check
+kind: Bundle
+title: Uptime check
+description: >-
+  Requests one address every five minutes and keeps whether it answered, and
+  with which status, for the last 24 hours in the workspace graph. A status
+  page shows how many checks passed, the latest answer and the recent
+  failures. Run the workflow uptime-check once after installing to see the
+  first result.
+categories: [operations, software-development]
+audience: developer
+domain: observability
+keywords: [uptime, status page, monitoring, health check]
+workspace: engineering
+params:
+  url:
+    label: Address to check
+    kind: url
+    required: true
+    example: https://example.com/
+    help: The full https address to request, such as your health endpoint.
+    placeholder: https://
+    pattern: '^https?://\S+$'
+    order: 1
+  name:
+    label: Name
+    help: What the status page calls the service.
+    default: My service
+    order: 2
+manifests:
+  - kind: Workflow
+    metadata: {name: uptime-check}
+    spec:
+      description: Request {{install.url}} and keep the answer for 24 hours
+      summary: "{{result.state}}"
+      triggers:
+        - {type: manual}
+        - {type: cron, schedule: "*/5 * * * *", overlap: skip}
+      nodes:
+        - {id: start, type: trigger}
+        - id: pending
+          name: Note the check
+          type: lua
+          config:
+            code: |
+              -- one node per five-minute slot of the day: the graph keeps the last 24 hours
+              local at = ragentic.now()
+              local h, m = string.match(at, "T(%d%d):(%d%d)")
+              local slot = h .. ":" .. string.format("%02d", math.floor(tonumber(m) / 5) * 5)
+              -- written before the request, so a check that never gets an answer stays "no answer"
+              return {{slot = slot, at = at, state = "no answer", up = false, status = 0}}
+        - id: keep-pending
+          type: ingest
+          config: {from: pending, label: UptimeCheck, key: slot}
+        - id: probe
+          name: "Request {{install.name}}"
+          type: http
+          config:
+            url: "{{install.url}}"
+            timeout_ms: 10000
+        - id: result
+          name: Read the answer
+          type: lua
+          config:
+            code: |
+              local row = input.pending[1]
+              local status = input.probe.status or 0
+              row.status = status
+              row.up = status >= 200 and status < 400
+              if row.up then row.state = "up" else row.state = "down (HTTP " .. status .. ")" end
+              return {row}
+        - id: keep
+          type: ingest
+          config: {from: result, label: UptimeCheck, key: slot}
+      edges:
+        - {from: start, to: pending}
+        - {from: pending, to: keep-pending}
+        - {from: keep-pending, to: probe}
+        - {from: probe, to: result}
+        - {from: pending, to: result}
+        - {from: result, to: keep}
+  - kind: Site
+    metadata: {name: uptime}
+    spec:
+      title: Uptime
+      nav:
+        - {label: Status, to: /}
+  - kind: Page
+    metadata: {name: uptime-status}
+    spec:
+      site: uptime
+      route: /
+      title: "{{install.name}} status"
+      data:
+        latest:
+          graph: "MATCH (c:UptimeCheck {ws: '{{install.workspace}}'}) RETURN c.at AS at, c.state AS state, c.up AS up, c.status AS status ORDER BY c.at DESC LIMIT 1"
+          one: true
+          live: {labels: [UptimeCheck]}
+        total:
+          graph: "MATCH (c:UptimeCheck {ws: '{{install.workspace}}'}) RETURN count(c) AS n"
+          one: true
+          live: {labels: [UptimeCheck]}
+        passed:
+          graph: "MATCH (c:UptimeCheck {ws: '{{install.workspace}}'}) WHERE c.up = true RETURN count(c) AS n"
+          one: true
+          live: {labels: [UptimeCheck]}
+        failures:
+          graph: "MATCH (c:UptimeCheck {ws: '{{install.workspace}}'}) WHERE c.up = false RETURN c.at AS at, c.state AS state ORDER BY c.at DESC LIMIT 20"
+          live: {labels: [UptimeCheck]}
+        recent:
+          graph: "MATCH (c:UptimeCheck {ws: '{{install.workspace}}'}) RETURN c.at AS at, c.state AS state, c.status AS status ORDER BY c.at DESC LIMIT 24"
+          live: {labels: [UptimeCheck]}
+      body:
+        - heading: {text: "{{install.name}}", level: 1}
+        - text: {text: "{{install.url}}, requested every five minutes.", tone: quiet}
+        - $if: "{{not latest}}"
+          then:
+            - empty: {text: "No checks yet. Run the workflow uptime-check once, or wait five minutes."}
+          else:
+            - grid:
+                cols: 3
+                children:
+                  - card:
+                      title: Now
+                      tone: "{{latest.up and 'ok' or 'bad'}}"
+                      children:
+                        - stat: {label: Latest answer, value: "{{latest.state}}", detail: "{{latest.at | date: 'd MMM HH:mm'}} UTC"}
+                  - card:
+                      title: Last 24 hours
+                      children:
+                        - stat: {label: Checks that passed, value: "{{passed.n | default: 0}} of {{total.n | default: 0}}"}
+                  - card:
+                      title: Failures kept
+                      children:
+                        - stat: {label: Checks that failed, value: "{{failures | length}}"}
+            - section:
+                title: Recent failures
+                children:
+                  - table:
+                      rows: "{{failures}}"
+                      columns: [{key: at, label: When}, {key: state, label: Answer}]
+                      empty: No failed checks in the last 24 hours.
+            - section:
+                title: Latest checks
+                children:
+                  - table:
+                      rows: "{{recent}}"
+                      columns: [{key: at, label: When}, {key: state, label: Answer}, {key: status, label: HTTP status}]
+                      empty: Nothing yet.

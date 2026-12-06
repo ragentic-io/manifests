@@ -1,0 +1,81 @@
+id: survey-results
+kind: Artifact
+title: Survey results summary
+description: >-
+  A Gallery page that sums up a short survey: how many answered, the score,
+  a heat map of answers per question, a chart for the question you pick and
+  the comments. It ships with example answers; open it in Studio and put in
+  your own counts.
+categories: [analytics, marketing]
+audience: general
+domain: research
+keywords: [survey, feedback, results, heatmap]
+workspace: office
+manifests:
+  - kind: Artifact
+    metadata: {name: survey-results}
+    spec:
+      title: Survey results
+      description: A short survey summed up; example answers
+      visibility: private
+      body:
+        view:
+          title: Survey results
+          dashboard:
+            vars:
+              question: {label: Question, options: [Ease, Speed, Support, Price], default: Ease}
+          data:
+            summary:
+              value: {survey: "Customer survey, November", answered: 214, invited: 600, score: "4.1 of 5"}
+            answers:
+              value:
+                - {question: Ease, answer: "1 Poor", count: 6}
+                - {question: Ease, answer: "2", count: 11}
+                - {question: Ease, answer: "3", count: 34}
+                - {question: Ease, answer: "4", count: 88}
+                - {question: Ease, answer: "5 Great", count: 75}
+                - {question: Speed, answer: "1 Poor", count: 9}
+                - {question: Speed, answer: "2", count: 19}
+                - {question: Speed, answer: "3", count: 51}
+                - {question: Speed, answer: "4", count: 80}
+                - {question: Speed, answer: "5 Great", count: 55}
+                - {question: Support, answer: "1 Poor", count: 4}
+                - {question: Support, answer: "2", count: 8}
+                - {question: Support, answer: "3", count: 29}
+                - {question: Support, answer: "4", count: 70}
+                - {question: Support, answer: "5 Great", count: 103}
+                - {question: Price, answer: "1 Poor", count: 21}
+                - {question: Price, answer: "2", count: 37}
+                - {question: Price, answer: "3", count: 68}
+                - {question: Price, answer: "4", count: 57}
+                - {question: Price, answer: "5 Great", count: 31}
+            comments:
+              value:
+                - The new checkout is much quicker than before.
+                - Support answered on a Sunday, which I did not expect.
+                - Delivery took a week longer than the page said.
+                - A little expensive for what it is.
+          body:
+            - heading: {text: "{{summary.survey}}", level: 1}
+            - grid:
+                cols: 3
+                children:
+                  - stat: {label: Answered, value: "{{summary.answered}}", detail: "of {{summary.invited}} invited"}
+                  - stat: {label: Average score, value: "{{summary.score}}"}
+                  - stat: {label: Comments, value: "{{comments | length}}"}
+            - chart: {kind: heatmap, label: Answers per question, rows: "{{answers}}", x: answer, y: question, value: count}
+            - heading: {text: "{{vars.question}}", level: 2}
+            - grid:
+                cols: 5
+                children:
+                  - $each: answers
+                    as: a
+                    do:
+                      - $if: "{{a.question == vars.question}}"
+                        then:
+                          - stat: {label: "{{a.answer}}", value: "{{a.count}}"}
+            - chart: {kind: bar, label: All questions side by side, rows: "{{answers}}", x: answer, y: count, by: question}
+            - section:
+                title: What people wrote
+                children:
+                  - list: {items: "{{comments}}", empty: No comments.}

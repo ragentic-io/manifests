@@ -1,0 +1,130 @@
+id: energy-meter-simulator
+kind: Bundle
+title: Energy use by day with a simulated meter
+description: >-
+  A simulated electricity meter for a workshop or a line, read every thirty
+  seconds, and a page with the load now, today's energy and cost, the last
+  hour's load and a bar chart of energy per day. Days are kept as EnergyDay
+  nodes; replace the stream's input with your meter's readings over Modbus,
+  MQTT or a PLC to use it for real.
+categories: [industrial, analytics]
+audience: plant
+domain: industrial-automation
+keywords: [energy, electricity, kwh, meter, power, cost]
+workspace: plant
+params:
+  meter:
+    label: Meter name
+    help: What the meter measures, shown on the page.
+    default: Main incomer
+    order: 1
+  base_kw:
+    label: Base load (kW)
+    help: The load the simulated meter shows at night and at weekends.
+    kind: integer
+    default: 40
+    order: 2
+  peak_kw:
+    label: Working load (kW)
+    help: The load the simulated meter shows during working hours.
+    kind: integer
+    default: 180
+    order: 3
+  tariff:
+    label: Price per kWh
+    help: What one kWh costs you, used to show the cost of each day.
+    default: "0.22"
+    pattern: '^\d+(\.\d+)?$'
+    order: 4
+manifests:
+  - kind: Stream
+    metadata: {name: energy-meter-sim}
+    spec:
+      description: A simulated reading of {{install.meter}} every thirty seconds
+      input:
+        generate: {intervalMs: 30000, count: 1, template: {meter: "{{install.meter}}"}}
+      pipeline:
+        processors:
+          - lua:
+              code: |
+                local now = os.time()
+                -- UTC hour and weekday from the epoch (1970-01-01 was a Thursday)
+                local hour = (now % 86400) / 3600
+                local weekday = (math.floor(now / 86400) + 4) % 7
+                local base, peak = {{install.base_kw}}, {{install.peak_kw}}
+                local working = weekday >= 1 and weekday <= 5 and hour >= 6 and hour < 22
+                local kw = base
+                if working then kw = base + (peak - base) * (0.75 + 0.25 * math.sin(now / 1300)) end
+                kw = math.floor((kw + 3 * math.sin(now / 37)) * 10 + 0.5) / 10
+                -- 30 seconds at this load
+                local kwh = kw * 30 / 3600
+                local day = os.date("!%Y-%m-%d", now)
+                local rows = ragentic.graph.query("MATCH (e:EnergyDay) WHERE e.day = '" .. day .. "' RETURN e.kwh AS kwh, e.peak_kw AS peak_kw") or {}
+                local before = rows[1] and tonumber(rows[1].kwh) or 0
+                local peak_seen = rows[1] and tonumber(rows[1].peak_kw) or 0
+                local total = math.floor((before + kwh) * 1000 + 0.5) / 1000
+                local tariff = tonumber("{{install.tariff}}") or 0
+                ragentic.graph.put_node("EnergyDay", {
+                  id = day, day = day, kwh = total,
+                  cost = math.floor(total * tariff * 100 + 0.5) / 100,
+                  peak_kw = math.max(peak_seen, kw)
+                })
+                return {id = "{{install.meter}}", meter = "{{install.meter}}", kw = kw, kwh_today = total, day = day, at = ragentic.now()}
+      output:
+        graph: {label: EnergyMeter, key: id}
+  - kind: Site
+    metadata: {name: energy}
+    spec:
+      title: Energy
+      nav:
+        - {label: "{{install.meter}}", to: /}
+  - kind: Page
+    metadata: {name: energy-use}
+    spec:
+      site: energy
+      route: /
+      title: "Energy, {{install.meter}}"
+      dashboard:
+        refresh: 30s
+      data:
+        now:
+          graph: MATCH (m:EnergyMeter) RETURN m.meter AS meter, m.kw AS kw, m.kwh_today AS kwh_today, m.day AS day, m.at AS at LIMIT 1
+          one: true
+          live: {labels: [EnergyMeter]}
+        days:
+          graph: MATCH (e:EnergyDay) RETURN e.day AS day, e.kwh AS kwh, e.cost AS cost, e.peak_kw AS peak_kw ORDER BY e.day DESC LIMIT 31
+          live: {labels: [EnergyDay]}
+        hour:
+          stream_window: energy-meter-sim
+          last: 120
+      body:
+        - heading: {text: "Energy, {{install.meter}}", level: 1}
+        - $if: "{{not now}}"
+          then:
+            - empty: {text: "No reading yet. The stream energy-meter-sim reads the simulated meter every thirty seconds once it runs."}
+          else:
+            - grid:
+                cols: 4
+                children:
+                  - stat: {label: Load now, value: "{{now.kw}} kW", spark: "{{hour}}", sparkY: kw}
+                  - stat: {label: Today, value: "{{now.kwh_today | round: 1}} kWh"}
+                  - stat: {label: Cost today, value: "{{days.0.cost | number: 2}}", detail: "at {{install.tariff}} a kWh"}
+                  - stat: {label: Peak today, value: "{{days.0.peak_kw}} kW"}
+            - chart:
+                kind: area
+                label: Load, last hour
+                unit: kW
+                rows: "{{hour}}"
+                x: at
+                y: kw
+            - chart:
+                kind: bar
+                label: Energy per day
+                unit: kWh
+                rows: "{{days}}"
+                x: day
+                y: kwh
+            - table:
+                rows: "{{days}}"
+                columns: [{key: day, label: Day}, {key: kwh, label: kWh}, {key: cost, label: Cost}, {key: peak_kw, label: Peak kW}]
+                empty: No days yet.

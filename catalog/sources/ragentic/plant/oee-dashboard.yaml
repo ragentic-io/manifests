@@ -1,0 +1,131 @@
+id: oee-dashboard
+kind: Bundle
+title: OEE dashboard with simulated stations
+description: >-
+  Overall equipment effectiveness for four simulated stations through an
+  eight-hour shift: availability, performance and quality per station, the
+  plant figure, and a bar chart that shows which loss is biggest where. The
+  simulator writes OeeStation nodes; feed the same fields from your machines
+  (planned and run minutes, ideal cycle, total and good parts) to use it for
+  real.
+categories: [industrial, analytics]
+audience: plant
+domain: industrial-automation
+keywords: [oee, availability, performance, quality, dashboard, simulator]
+workspace: plant
+params:
+  shift_start:
+    label: Shift start hour (UTC)
+    help: The hour of the day, 0 to 23 in UTC, at which the first of three eight-hour shifts begins.
+    kind: integer
+    default: 6
+    order: 1
+manifests:
+  - kind: Stream
+    metadata: {name: oee-sim}
+    spec:
+      description: Simulated shift counters for four stations, one station every ten seconds
+      input:
+        generate: {intervalMs: 10000, count: 1, template: {line: demo}}
+      pipeline:
+        processors:
+          - lua:
+              code: |
+                local stations = {
+                  {id = "press-1", ideal = 20, down = 0.12, slow = 0.90, scrap = 0.020},
+                  {id = "weld-2",  ideal = 24, down = 0.06, slow = 0.82, scrap = 0.035},
+                  {id = "paint-3", ideal = 30, down = 0.18, slow = 0.95, scrap = 0.060},
+                  {id = "pack-4",  ideal = 12, down = 0.04, slow = 0.88, scrap = 0.005},
+                }
+                local now = os.time()
+                local s = stations[math.floor(now / 10) % #stations + 1]
+                -- minutes since the current eight-hour shift began
+                local into = (now - {{install.shift_start}} * 3600) % (8 * 3600)
+                local planned = math.max(into / 60, 1)
+                local wobble = 0.02 * math.sin(now / 900 + #s.id)
+                local run = planned * (1 - s.down - wobble)
+                local total = math.floor(run * 60 / s.ideal * (s.slow + wobble))
+                local good = math.floor(total * (1 - s.scrap))
+                local a = run / planned
+                local p = (total > 0 and run > 0) and (total * s.ideal / 60) / run or 0
+                local q = total > 0 and good / total or 0
+                local function pct(x) return math.floor(x * 1000 + 0.5) / 10 end
+                local out = {
+                  id = s.id, station = s.id, line = input.message.line,
+                  planned_min = math.floor(planned), run_min = math.floor(run), ideal_cycle_s = s.ideal,
+                  total = total, good = good,
+                  availability = pct(a), performance = pct(p), quality = pct(q), oee = pct(a * p * q),
+                  at = ragentic.now()
+                }
+                -- the plant figure: the mean of the stations seen so far this shift
+                local rows = ragentic.graph.query("MATCH (o:OeeStation) RETURN o.id AS id, o.oee AS oee") or {}
+                local sum, n = out.oee, 1
+                for _, r in ipairs(rows) do
+                  if r.id ~= out.id and tonumber(r.oee) then sum = sum + tonumber(r.oee); n = n + 1 end
+                end
+                ragentic.graph.put_node("OeePlant", {id = "plant", oee = math.floor(sum / n * 10 + 0.5) / 10, stations = n, at = out.at})
+                return out
+      output:
+        graph: {label: OeeStation, key: id}
+  - kind: Site
+    metadata: {name: oee}
+    spec:
+      title: OEE
+      nav:
+        - {label: Dashboard, to: /}
+  - kind: Page
+    metadata: {name: oee-dashboard}
+    spec:
+      site: oee
+      route: /
+      title: OEE
+      dashboard:
+        refresh: 10s
+      data:
+        stations:
+          graph: MATCH (o:OeeStation) RETURN o.station AS station, o.availability AS availability, o.performance AS performance, o.quality AS quality, o.oee AS oee, o.total AS total, o.good AS good, o.run_min AS run_min, o.planned_min AS planned_min ORDER BY o.station
+          live: {labels: [OeeStation]}
+        plant:
+          graph: "MATCH (p:OeePlant) WHERE p.id = 'plant' RETURN p.oee AS oee, p.stations AS stations, p.at AS at"
+          one: true
+          live: {labels: [OeePlant]}
+      body:
+        - heading: {text: Overall equipment effectiveness, level: 1}
+        - text: {text: "OEE = availability × performance × quality, for the shift so far.", tone: quiet}
+        - $if: "{{not stations}}"
+          then:
+            - empty: {text: "No figures yet. The stream oee-sim writes one station every ten seconds once it runs."}
+          else:
+            - grid:
+                cols: 12
+                children:
+                  - stat: {label: Plant OEE, value: "{{plant.oee | default: '-'}} %", detail: "{{plant.stations}} stations", span: 3}
+                  - card:
+                      span: 9
+                      children:
+                        - chart:
+                            kind: bar
+                            label: By station
+                            unit: "%"
+                            rows: "{{stations}}"
+                            x: station
+                            y: [availability, performance, quality, oee]
+                            height: 220
+            - grid:
+                cols: 4
+                children:
+                  - $each: stations
+                    as: s
+                    do:
+                      - card:
+                          title: "{{s.station}}"
+                          tone: "{{s.oee >= 85 and 'ok' or s.oee >= 60 and 'info' or 'warn'}}"
+                          children:
+                            - stat: {label: OEE, value: "{{s.oee}} %"}
+                            - table:
+                                rows:
+                                  - {loss: Availability, value: "{{s.availability}} %"}
+                                  - {loss: Performance, value: "{{s.performance}} %"}
+                                  - {loss: Quality, value: "{{s.quality}} %"}
+                                columns: [{key: loss, label: Factor}, {key: value, label: This shift}]
+                            - text: {text: "{{s.good}} good of {{s.total}}, ran {{s.run_min}} of {{s.planned_min}} min", tone: quiet}

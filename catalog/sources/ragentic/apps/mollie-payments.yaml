@@ -1,0 +1,37 @@
+id: mollie-payments
+kind: Connector
+title: Mollie payments
+description: >-
+  Take and follow payments through Mollie. Installs the Mollie API as an app with twelve operations: create,
+  list, read, update and cancel payments, create, list and read refunds, list payment methods, create
+  and list payment links, and read the primary balance. A test_ key lets you try it without moving money.
+categories: [finance, ecommerce]
+audience: small-business
+domain: payments
+keywords: [mollie, payments, refunds, payment links]
+workspace: integrations
+labels: {vendor: mollie, protocol: openapi}
+params:
+  api_key:
+    label: Mollie API key
+    kind: secret
+    required: true
+    help: Copy the live or test API key of your website profile; a test_ key moves no money.
+    credential: {type: static_bearer}
+    link: {label: Open API keys, url: 'https://my.mollie.com/dashboard/developers/api-keys'}
+    order: 1
+requires:
+  services:
+  - {title: Mollie, url: 'https://docs.mollie.com/reference/overview', why: The app calls the Mollie API
+      with your key. Its definition is read from Mollie's own openapi repository at a pinned commit.}
+manifests:
+- kind: Connector
+  metadata: {name: mollie}
+  spec:
+    type: app
+    description: Mollie payments
+    specification: {type: openapi, url: 'https://raw.githubusercontent.com/mollie/openapi/a59e1ab58bcfd3f5386b34b480d632bdd1ac0f18/specs.yaml'}
+    endpoint: https://api.mollie.com
+    credential: '{{install.api_key}}'
+    include: [create-payment, list-payments, get-payment, update-payment, cancel-payment, create-refund,
+      list-refunds, list-all-refunds, list-methods, create-payment-link, list-payment-links, get-primary-balance]

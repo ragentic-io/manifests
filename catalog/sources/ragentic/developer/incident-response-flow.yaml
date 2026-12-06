@@ -1,0 +1,49 @@
+id: incident-response-flow
+kind: Bundle
+title: Incident response flow diagram
+description: >-
+  A diagram of a common incident response: from the alert to triage, paging,
+  first status update, mitigation, monitoring and the postmortem, with the
+  two decisions on the way. Open it on the Diagrams page to adapt it to your
+  team, or turn it into a workflow; it is also in the Gallery as an artifact.
+categories: [diagrams, operations]
+audience: developer
+domain: incident-management
+keywords: [incident response, runbook, on-call, diagram, process]
+workspace: engineering
+manifests:
+  - kind: Diagram
+    metadata: {name: incident-response-flow}
+    spec:
+      title: Incident response
+      description: From the first alert to the postmortem, for a team with one on-call engineer.
+      shapes:
+        - {id: alert, shape: ellipse, text: An alert fires or a customer reports a problem, x: 40, y: 160, w: 170, h: 80, color: red, step: {type: trigger, trigger: {type: webhook}}}
+        - {id: customer_facing, shape: diamond, text: "Are customers affected?", x: 270, y: 145, w: 170, h: 110, color: amber}
+        - {id: ticket, shape: rect, text: File a ticket for the owning team, x: 270, y: 340, w: 170, h: 72, color: slate}
+        - {id: open_incident, shape: rect, text: Open an incident, set its severity and page on-call, x: 500, y: 164, w: 190, h: 72, color: red}
+        - {id: first_update, shape: rect, text: Post the first status update within 15 minutes, x: 750, y: 164, w: 190, h: 72, color: blue}
+        - {id: mitigate, shape: rect, text: "Mitigate: roll back, fail over or scale out", x: 1000, y: 164, w: 190, h: 72, color: violet}
+        - {id: fixed, shape: diamond, text: "Is the impact gone?", x: 1250, y: 145, w: 170, h: 110, color: amber}
+        - {id: monitor, shape: rect, text: Monitor for 30 minutes and update every 30, x: 1480, y: 164, w: 190, h: 72, color: blue}
+        - {id: resolve, shape: rect, text: Resolve the incident and schedule a blameless postmortem within 5 days, x: 1730, y: 164, w: 200, h: 72, color: green}
+        - {id: severity_note, shape: note, text: "SEV1: most customers affected. SEV2: a main feature down. SEV3: degraded, or a few customers. SEV1 and SEV2 page at once.", x: 480, y: 300, w: 230, h: 130, color: amber}
+        - {id: roles_note, shape: note, text: "One person leads, one person writes the timeline. The lead decides; the scribe keeps the log and the status updates.", x: 990, y: 300, w: 220, h: 130, color: amber}
+      connectors:
+        - {from: alert, to: customer_facing}
+        - {from: customer_facing, to: open_incident, label: "yes"}
+        - {from: customer_facing, to: ticket, label: "no"}
+        - {from: open_incident, to: first_update}
+        - {from: first_update, to: mitigate}
+        - {from: mitigate, to: fixed}
+        - {from: fixed, to: mitigate, label: "no"}
+        - {from: fixed, to: monitor, label: "yes"}
+        - {from: monitor, to: resolve}
+  - kind: Artifact
+    metadata: {name: incident-response-flow}
+    spec:
+      title: Incident response
+      description: The incident response flow as a diagram
+      visibility: org
+      body:
+        diagram: incident-response-flow

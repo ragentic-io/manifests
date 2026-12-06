@@ -1,0 +1,69 @@
+id: kpi-one-pager
+kind: Artifact
+title: KPI one-pager
+description: >-
+  A one-page summary of four numbers with their trend, a monthly chart
+  against target and a short note per number. It ships with example figures
+  written into the artifact; open it in Studio and replace them with your
+  own.
+categories: [analytics, business]
+audience: small-business
+domain: business-operations
+keywords: [kpi, metrics, summary, report, dashboard]
+workspace: office
+manifests:
+  - kind: Artifact
+    metadata: {name: kpi-one-pager}
+    spec:
+      title: KPI one-pager
+      description: Four numbers, their trend and a monthly chart; example figures
+      visibility: private
+      body:
+        view:
+          title: KPI one-pager
+          dashboard:
+            vars:
+              measure: {label: Chart, options: [revenue, orders], default: revenue}
+          data:
+            kpis:
+              value:
+                - {name: Revenue, value: "48,200", unit: "this month", change: "+6% on last month", tone: ok, trend: [39100, 41800, 40200, 43900, 45400, 48200]}
+                - {name: Orders, value: "1,312", unit: "this month", change: "+3% on last month", tone: ok, trend: [1180, 1222, 1199, 1250, 1274, 1312]}
+                - {name: Refund rate, value: "2.4%", unit: "of orders", change: "up from 1.9%", tone: warn, trend: [1.8, 2.0, 1.7, 1.9, 1.9, 2.4]}
+                - {name: Repeat customers, value: "37%", unit: "of buyers", change: "level", tone: info, trend: [35, 36, 36, 37, 37, 37]}
+            months:
+              value:
+                - {month: Jul, revenue: 39100, revenue_target: 40000, orders: 1180, orders_target: 1200}
+                - {month: Aug, revenue: 41800, revenue_target: 41000, orders: 1222, orders_target: 1220}
+                - {month: Sep, revenue: 40200, revenue_target: 42000, orders: 1199, orders_target: 1240}
+                - {month: Oct, revenue: 43900, revenue_target: 43000, orders: 1250, orders_target: 1260}
+                - {month: Nov, revenue: 45400, revenue_target: 44000, orders: 1274, orders_target: 1280}
+                - {month: Dec, revenue: 48200, revenue_target: 45000, orders: 1312, orders_target: 1300}
+            notes:
+              value:
+                - Revenue is ahead of target for the third month running.
+                - The refund rate rose after the November sale; most refunds were for one size chart.
+                - Repeat customers are steady; the loyalty email goes out in January.
+          body:
+            - heading: {text: KPI one-pager, level: 1}
+            - text: {text: "Example figures. Open this artifact in Studio to put in your own.", tone: quiet}
+            - grid:
+                cols: 4
+                children:
+                  - $each: kpis
+                    as: k
+                    do:
+                      - card:
+                          title: "{{k.name}}"
+                          tone: "{{k.tone}}"
+                          children:
+                            - stat: {label: "{{k.unit}}", value: "{{k.value}}", detail: "{{k.change}}", spark: "{{k.trend}}"}
+            - $if: "{{vars.measure == 'orders'}}"
+              then:
+                - chart: {kind: line, label: Orders against target, rows: "{{months}}", x: month, y: [orders, orders_target]}
+              else:
+                - chart: {kind: line, label: Revenue against target, rows: "{{months}}", x: month, y: [revenue, revenue_target]}
+            - section:
+                title: Notes
+                children:
+                  - list: {items: "{{notes}}"}

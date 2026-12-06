@@ -1,0 +1,134 @@
+id: standup-question
+kind: Bundle
+title: Daily stand-up question
+description: >-
+  Every weekday at 07:30 UTC a stream asks a small agent for one question
+  that gets a team talking at stand-up, such as what slowed you down
+  yesterday, and keeps it in the workspace graph. A page shows today's
+  question and the ones before; its Ask now button gets one at once.
+categories: [productivity, engineering]
+audience: developer
+domain: collaboration
+keywords: [stand-up, team, questions, daily, retro]
+workspace: engineering
+models:
+  standup-questioner: {tier: small, tools: false, why: "Writes one short question a day"}
+manifests:
+  - kind: Agent
+    metadata: {name: standup-questioner}
+    spec:
+      description: Writes one question a day for a software team's stand-up
+      profile: {displayName: Stand-up questioner, emoji: "☕", color: amber}
+      context: false
+      memory: false
+      system: |
+        You write one question for a software team's daily stand-up, to be read aloud and answered by each person in under a minute.
+
+        Answer with the question alone: one sentence, at most 25 words, ending with a question mark. No greeting, no numbering, no explanation.
+
+        Good questions are about the work and how it went: something that slowed you down, a thing you learned, a test or review that caught something, a piece of code you would rewrite, a tool that helped, who you would like to pair with and on what. Vary the theme from day to day; if the request names a weekday, Monday questions may look ahead and Friday questions may look back on the week.
+
+        Never ask about private life, health, politics, salaries or anything that puts one person on the spot in front of the others. Never ask a yes or no question.
+  - kind: Stream
+    metadata: {name: standup-question}
+    spec:
+      description: One stand-up question each weekday morning, from the agent standup-questioner
+      input:
+        generate:
+          schedule: "30 7 * * 1-5"
+          count: 1
+          template: {purpose: "today's stand-up"}
+      pipeline:
+        processors:
+          - agent:
+              agent: standup-questioner
+              prompt: "Write the question for {{purpose}}."
+              into: question
+          - lua:
+              code: |
+                local now = ragentic.now()
+                local q = input.message.question or ""
+                q = q:gsub("^%s+", ""):gsub("%s+$", "")
+                if q == "" then return nil end
+                return {day = string.sub(now, 1, 10), question = q, at = now}
+      output:
+        graph: {label: StandupQuestion, key: day}
+  - kind: Workflow
+    metadata: {name: standup-question-now}
+    spec:
+      description: Ask the agent standup-questioner for today's question at once
+      summary: "{{shape.question}}"
+      triggers:
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger}
+        - id: ask
+          name: Ask the stand-up questioner
+          type: agent
+          config:
+            agent: standup-questioner
+            prompt: "Write the question for today's stand-up. Make it different from these recent ones: {{recent}}"
+        - id: recent
+          type: graph_query
+          config:
+            cypher: "MATCH (q:StandupQuestion {ws: '{{install.workspace}}'}) RETURN q.question AS question ORDER BY q.day DESC LIMIT 5"
+        - id: shape
+          type: lua
+          config:
+            code: |
+              local now = ragentic.now()
+              local q = (input.ask.text or ""):gsub("^%s+", ""):gsub("%s+$", "")
+              if q == "" then error("the agent answered nothing") end
+              return {rows = {{day = string.sub(now, 1, 10), question = q, at = now}}, question = q}
+        - id: keep
+          type: ingest
+          config: {from: shape, label: StandupQuestion, key: day}
+      edges:
+        - {from: start, to: recent}
+        - {from: recent, to: ask}
+        - {from: ask, to: shape}
+        - {from: shape, to: keep}
+  - kind: Site
+    metadata: {name: standup}
+    spec:
+      title: Stand-up
+      nav:
+        - {label: Today, to: /}
+  - kind: Page
+    metadata: {name: standup-today}
+    spec:
+      site: standup
+      route: /
+      title: Stand-up question
+      data:
+        today:
+          graph: "MATCH (q:StandupQuestion {ws: '{{install.workspace}}'}) RETURN q.day AS day, q.question AS question ORDER BY q.day DESC LIMIT 1"
+          one: true
+          live: {labels: [StandupQuestion]}
+        earlier:
+          graph: "MATCH (q:StandupQuestion {ws: '{{install.workspace}}'}) RETURN q.day AS day, q.question AS question ORDER BY q.day DESC LIMIT 20"
+          live: {labels: [StandupQuestion]}
+      actions:
+        ask:
+          workflow: "{{install.workspace}}/standup-question-now"
+          busy: Asking…
+          done: A new question is on its way
+      body:
+        - heading: {text: Stand-up question, level: 1}
+        - $if: "{{not today}}"
+          then:
+            - empty: {text: "No question yet. The first arrives on the next weekday at 07:30 UTC, or press Ask now."}
+          else:
+            - card:
+                title: "{{today.day | date: 'EEEE d MMMM'}}"
+                tone: info
+                children:
+                  - heading: {text: "{{today.question}}", level: 2}
+        - button: {text: Ask now, action: ask}
+        - section:
+            title: Earlier questions
+            children:
+              - table:
+                  rows: "{{earlier}}"
+                  columns: [{key: day, label: Day}, {key: question, label: Question}]
+                  empty: None yet.

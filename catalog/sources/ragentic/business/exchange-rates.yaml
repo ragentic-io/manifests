@@ -1,0 +1,135 @@
+id: exchange-rates
+kind: Bundle
+title: Daily exchange rates for invoicing
+description: >-
+  Keeps the day's reference exchange rates from your home currency to the
+  currencies you invoice or buy in, read every weekday morning from the free
+  Frankfurter API. A page shows today's rates, how much one unit of each
+  foreign currency costs you, and how one rate moved. Run the workflow once
+  after installing to fill the page.
+categories: [finance, open-data]
+audience: small-business
+domain: finance
+keywords: [exchange rates, currency, invoicing, forex]
+workspace: office
+labels: {vendor: frankfurter}
+params:
+  base:
+    label: Home currency
+    help: The three-letter code of the currency you keep your books in.
+    default: NZD
+    pattern: '^[A-Z]{3}$'
+    order: 1
+  quotes:
+    label: Other currencies
+    help: The three-letter codes you invoice or buy in, separated by commas.
+    default: "USD,AUD,EUR,GBP"
+    pattern: '^[A-Z]{3}(,[A-Z]{3})*$'
+    order: 2
+  chart_quote:
+    label: Currency to chart
+    help: One of the other currencies, drawn as a line of its daily rate.
+    default: USD
+    pattern: '^[A-Z]{3}$'
+    order: 3
+requires:
+  services:
+    - title: Frankfurter
+      url: https://frankfurter.dev
+      why: The rates come from its free, open-source API of central bank reference rates. It needs no key.
+manifests:
+  - kind: Workflow
+    metadata: {name: exchange-rates-fetch}
+    spec:
+      description: Read today's reference rates from {{install.base}} and keep them in the graph
+      summary: "Kept {{rows.count}} rates for {{rows.date}}"
+      triggers:
+        - {type: manual}
+        - {type: cron, schedule: "30 16 * * 1-5"}
+      nodes:
+        - {id: start, type: trigger}
+        - id: rates
+          name: Read the rates
+          type: http
+          config:
+            url: "https://api.frankfurter.dev/v2/rates?base={{install.base}}&quotes={{install.quotes}}"
+        - id: rows
+          name: One row a currency
+          type: lua
+          config:
+            code: |
+              local out, date = {}, nil
+              for _, r in ipairs(input.rates.body or {}) do
+                if r.quote and r.rate and r.rate ~= 0 then
+                  date = r.date
+                  out[#out + 1] = {
+                    id = r.date .. "-" .. r.base .. "-" .. r.quote,
+                    date = r.date,
+                    base = r.base,
+                    quote = r.quote,
+                    rate = r.rate,
+                    inverse = math.floor(10000 / r.rate + 0.5) / 10000
+                  }
+                end
+              end
+              if #out == 0 then error("the rates answer had no rates: check the currency codes") end
+              return { rows = out, count = #out, date = date }
+        - id: keep
+          name: Keep the rates
+          type: ingest
+          config: {from: rows, label: ExchangeRate, key: id}
+      edges:
+        - {from: start, to: rates}
+        - {from: rates, to: rows}
+        - {from: rows, to: keep}
+  - kind: Site
+    metadata: {name: rates}
+    spec:
+      title: Exchange rates
+      nav:
+        - {label: Rates, to: /}
+  - kind: Page
+    metadata: {name: rates-today}
+    spec:
+      site: rates
+      route: /
+      title: "Exchange rates from {{install.base}}"
+      data:
+        latest:
+          graph: "MATCH (r:ExchangeRate) WHERE r.ws = '{{install.workspace}}' AND r.base = '{{install.base}}' RETURN r.date AS date ORDER BY r.date DESC LIMIT 1"
+          live: {labels: [ExchangeRate]}
+          one: true
+        rates:
+          graph: "MATCH (r:ExchangeRate) WHERE r.ws = '{{install.workspace}}' AND r.base = '{{install.base}}' RETURN r.date AS date, r.quote AS quote, r.rate AS rate, r.inverse AS inverse ORDER BY r.date DESC, r.quote LIMIT 400"
+          live: {labels: [ExchangeRate]}
+          limit: 400
+        line:
+          graph: "MATCH (r:ExchangeRate) WHERE r.ws = '{{install.workspace}}' AND r.base = '{{install.base}}' AND r.quote = '{{install.chart_quote}}' RETURN r.date AS date, r.rate AS rate ORDER BY r.date LIMIT 400"
+          live: {labels: [ExchangeRate]}
+          limit: 400
+      body:
+        - heading: {text: "Exchange rates from {{install.base}}", level: 1}
+        - text: {text: "Central bank reference rates, read each weekday afternoon (UTC) from Frankfurter. Use them as a guide for invoices; your bank's rate will differ.", tone: quiet}
+        - $if: "{{not rates}}"
+          then:
+            - empty: {text: "No rates yet. Run the workflow exchange-rates-fetch once, or wait for the next weekday."}
+          else:
+            - heading: {text: "Rates on {{latest.date}}", level: 2}
+            - grid:
+                cols: 4
+                children:
+                  - $each: rates
+                    as: r
+                    do:
+                      - $if: "{{r.date == latest.date}}"
+                        then:
+                          - stat: {label: "1 {{install.base}} in {{r.quote}}", value: "{{r.rate | number: 4}}", detail: "1 {{r.quote}} costs {{r.inverse | number: 4}} {{install.base}}"}
+            - chart: {kind: line, label: "{{install.base}} to {{install.chart_quote}}", rows: "{{line}}", x: date, y: rate}
+            - table:
+                rows: "{{rates}}"
+                columns:
+                  - {key: date, label: Date}
+                  - {key: quote, label: Currency}
+                  - {key: rate, label: "Per 1 {{install.base}}"}
+                  - {key: inverse, label: "{{install.base}} per 1"}
+                empty: No rates yet.

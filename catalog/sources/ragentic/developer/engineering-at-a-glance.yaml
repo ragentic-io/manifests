@@ -1,0 +1,82 @@
+id: engineering-at-a-glance
+kind: Artifact
+title: Engineering at a glance
+description: >-
+  One page for the Gallery with what an engineering team checks first in
+  the morning: open incidents, failed uptime checks, dependency advisories
+  and the newest changelog entries, read live from the graph. It fills in
+  from the Incident log, Uptime check, Dependency advisories and Changelog
+  page items, and says so where one is not installed.
+categories: [operations, software-development]
+audience: developer
+domain: observability
+keywords: [dashboard, overview, incidents, advisories, morning]
+workspace: engineering
+manifests:
+  - kind: Artifact
+    metadata: {name: engineering-at-a-glance}
+    spec:
+      title: Engineering at a glance
+      description: Open incidents, failed checks, advisories and recent changes
+      visibility: private
+      body:
+        view:
+          title: Engineering at a glance
+          data:
+            incidents:
+              graph: "MATCH (i:Incident) WHERE i.status <> 'resolved' RETURN i.id AS id, i.title AS title, i.severity AS severity, i.status AS status ORDER BY i.opened DESC LIMIT 10"
+              live: {labels: [Incident]}
+            failures:
+              graph: "MATCH (c:UptimeCheck) WHERE c.up = false RETURN c.at AS at, c.state AS state ORDER BY c.at DESC LIMIT 5"
+              live: {labels: [UptimeCheck]}
+            advisories:
+              graph: "MATCH (a:OsvAdvisory) RETURN a.id AS id, a.package AS package ORDER BY a.modified DESC LIMIT 10"
+              live: {labels: [OsvAdvisory]}
+            counts:
+              graph: "MATCH (c:UptimeCheck) WHERE c.up = false RETURN count(c) AS n"
+              one: true
+              live: {labels: [UptimeCheck]}
+            advisorycount:
+              graph: "MATCH (a:OsvAdvisory) RETURN count(a) AS n"
+              one: true
+              live: {labels: [OsvAdvisory]}
+            changes:
+              graph: "MATCH (e:ChangelogEntry) RETURN e.version AS version, e.kind AS kind, e.text AS text ORDER BY e.at DESC LIMIT 5"
+              live: {labels: [ChangelogEntry]}
+          body:
+            - heading: {text: Engineering at a glance, level: 1}
+            - grid:
+                cols: 4
+                children:
+                  - stat: {label: Open incidents, value: "{{incidents | length}}"}
+                  - stat: {label: Failed uptime checks in 24 hours, value: "{{counts.n | default: 0}}"}
+                  - stat: {label: Dependency advisories, value: "{{advisorycount.n | default: 0}}"}
+                  - stat: {label: Recent changelog entries, value: "{{changes | length}}"}
+            - section:
+                title: Open incidents
+                children:
+                  - table:
+                      rows: "{{incidents}}"
+                      columns: [{key: id, label: Incident}, {key: title, label: Title}, {key: severity, label: Severity}, {key: status, label: Status}]
+                      empty: "None open, or the Incident log item is not installed."
+            - section:
+                title: Failed uptime checks
+                children:
+                  - table:
+                      rows: "{{failures}}"
+                      columns: [{key: at, label: When}, {key: state, label: Answer}]
+                      empty: "No failures, or the Uptime check item is not installed."
+            - section:
+                title: Dependency advisories
+                children:
+                  - table:
+                      rows: "{{advisories}}"
+                      columns: [{key: id, label: Advisory}, {key: package, label: Package}]
+                      empty: "No advisories, or the Dependency advisories item is not installed."
+            - section:
+                title: Latest changes
+                children:
+                  - table:
+                      rows: "{{changes}}"
+                      columns: [{key: version, label: Version}, {key: kind, label: Kind}, {key: text, label: Change}]
+                      empty: "No entries, or the Changelog page item is not installed."
