@@ -1,0 +1,317 @@
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: reminders-update
+  namespace: home
+spec:
+  description: Add a repeating reminder, or remove one
+  edges:
+    - from: start
+      to: update
+  nodes:
+    - config:
+        example:
+          input:
+            every_weeks: '1'
+            first: ''
+            title: Rubbish and recycling out
+            weekday: '3'
+      id: start
+      type: trigger
+    - config:
+        code: |
+          local function trim(s) return (tostring(s or ""):gsub("^%s+", ""):gsub("%s+$", "")) end
+          local function dnum(s)
+            local y, m, d = string.match(s or "", "^(%d%d%d%d)-(%d%d)-(%d%d)")
+            if not y then return nil end
+            y, m, d = tonumber(y), tonumber(m), tonumber(d)
+            if m <= 2 then y = y - 1 end
+            local era = math.floor(y / 400)
+            local yoe = y - era * 400
+            local doy = math.floor((153 * ((m + 9) % 12) + 2) / 5) + d - 1
+            return era * 146097 + yoe * 365 + math.floor(yoe / 4) - math.floor(yoe / 100) + doy - 719468
+          end
+          local function dstr(z)
+            z = z + 719468
+            local era = math.floor(z / 146097)
+            local doe = z - era * 146097
+            local yoe = math.floor((doe - math.floor(doe / 1460) + math.floor(doe / 36524) - math.floor(doe / 146096)) / 365)
+            local y = yoe + era * 400
+            local doy = doe - (365 * yoe + math.floor(yoe / 4) - math.floor(yoe / 100))
+            local mp = math.floor((5 * doy + 2) / 153)
+            local d = doy - math.floor((153 * mp + 2) / 5) + 1
+            local m = mp < 10 and mp + 3 or mp - 9
+            if m <= 2 then y = y + 1 end
+            return string.format("%04d-%02d-%02d", y, m, d)
+          end
+          local f = (input.trigger and input.trigger.input) or {}
+          if f.remove and f.remove ~= "" then
+            ragentic.graph.delete_node("Reminder", tostring(f.remove))
+            return {removed = f.remove}
+          end
+          local title = trim(f.title)
+          if title == "" then error("Write what to remember.") end
+          local offset = tonumber("{{install.utc_offset}}") or 0
+          local today = math.floor((os.time() + offset * 3600) / 86400)
+          local every = tonumber(f.every_weeks) or 1
+          if every ~= 2 and every ~= 4 then every = 1 end
+          local names = {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"}
+          local anchor = dnum(trim(f.first))
+          local wd
+          if anchor then
+            wd = ((anchor + 3) % 7) + 1
+          else
+            wd = math.floor(tonumber(f.weekday) or 1)
+            if wd < 1 or wd > 7 then wd = 1 end
+            anchor = today + ((wd - 1) - ((today + 3) % 7)) % 7
+          end
+          local key, err = ragentic.graph.put_node("Reminder", {
+            id = string.lower(title), title = title, weekday = names[wd], every_weeks = every,
+            anchor = dstr(anchor), next_date = dstr(anchor), days = anchor - today, soon = (anchor - today) <= 1
+          })
+          if not key then error(err) end
+          return {added = title, next_date = dstr(anchor)}
+      id: update
+      name: Keep the reminder
+      type: lua
+  triggers:
+    - type: manual
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: reminders-check
+  namespace: home
+spec:
+  description: Work out the next date of every repeating reminder
+  edges:
+    - from: start
+      to: check
+  nodes:
+    - id: start
+      type: trigger
+    - config:
+        code: |
+          local function dnum(s)
+            local y, m, d = string.match(s or "", "^(%d%d%d%d)-(%d%d)-(%d%d)")
+            if not y then return nil end
+            y, m, d = tonumber(y), tonumber(m), tonumber(d)
+            if m <= 2 then y = y - 1 end
+            local era = math.floor(y / 400)
+            local yoe = y - era * 400
+            local doy = math.floor((153 * ((m + 9) % 12) + 2) / 5) + d - 1
+            return era * 146097 + yoe * 365 + math.floor(yoe / 4) - math.floor(yoe / 100) + doy - 719468
+          end
+          local function dstr(z)
+            z = z + 719468
+            local era = math.floor(z / 146097)
+            local doe = z - era * 146097
+            local yoe = math.floor((doe - math.floor(doe / 1460) + math.floor(doe / 36524) - math.floor(doe / 146096)) / 365)
+            local y = yoe + era * 400
+            local doy = doe - (365 * yoe + math.floor(yoe / 4) - math.floor(yoe / 100))
+            local mp = math.floor((5 * doy + 2) / 153)
+            local d = doy - math.floor((153 * mp + 2) / 5) + 1
+            local m = mp < 10 and mp + 3 or mp - 9
+            if m <= 2 then y = y + 1 end
+            return string.format("%04d-%02d-%02d", y, m, d)
+          end
+          local offset = tonumber("{{install.utc_offset}}") or 0
+          local today = math.floor((os.time() + offset * 3600) / 86400)
+          local rows = ragentic.graph.query("MATCH (r:Reminder) WHERE r.ws = '{{install.workspace}}' RETURN r.id AS id, r.anchor AS anchor, r.every_weeks AS every") or {}
+          local soon = 0
+          for _, r in ipairs(rows) do
+            local a = dnum(r.anchor)
+            if a then
+              local period = 7 * (tonumber(r.every) or 1)
+              local k = math.max(0, math.ceil((today - a) / period))
+              local nxt = a + k * period
+              local days = nxt - today
+              if days <= 1 then soon = soon + 1 end
+              ragentic.graph.put_node("Reminder", {id = r.id, next_date = dstr(nxt), days = days, soon = days <= 1})
+            end
+          end
+          return {reminders = #rows, soon = soon}
+      id: check
+      name: Next dates
+      type: lua
+  summary: '{{check.soon}} reminders due today or tomorrow'
+  triggers:
+    - type: manual
+    - overlap: skip
+      schedule: 1 * * * *
+      type: cron
+---
+apiVersion: ragentic.io/v1
+kind: Site
+metadata:
+  name: reminders
+  namespace: home
+spec:
+  nav:
+    - label: Coming up
+      to: /
+  title: Reminders
+---
+apiVersion: ragentic.io/v1
+kind: Page
+metadata:
+  name: reminders-coming-up
+  namespace: home
+spec:
+  actions:
+    add:
+      busy: Adding…
+      done: Added {{input.title}}
+      input:
+        properties:
+          every_weeks:
+            enum:
+              - '1'
+              - '2'
+              - '4'
+            type: string
+          first:
+            maxLength: 10
+            type: string
+          title:
+            maxLength: 120
+            type: string
+          weekday:
+            enum:
+              - '1'
+              - '2'
+              - '3'
+              - '4'
+              - '5'
+              - '6'
+              - '7'
+            type: string
+        type: object
+      requires_any:
+        fields:
+          - title
+        message: Write what to remember.
+      workflow: '{{install.workspace}}/reminders-update'
+    remove:
+      confirm: Remove this reminder?
+      input:
+        properties:
+          remove:
+            maxLength: 120
+            type: string
+        required:
+          - remove
+        type: object
+      workflow: '{{install.workspace}}/reminders-update'
+  body:
+    - heading:
+        level: 1
+        text: Coming up
+    - $if: '{{soon}}'
+      else:
+        - text:
+            text: Nothing due today or tomorrow.
+            tone: quiet
+      then:
+        - grid:
+            children:
+              - $each: soon
+                as: r
+                do:
+                  - card:
+                      children:
+                        - text:
+                            text: "{{(r.days == 0) and 'Today' or 'Tomorrow'}}, {{r.next_date | date: 'EEEE d MMMM'}}."
+                      title: '{{r.title}}'
+                      tone: "{{(r.days == 0) and 'warn' or 'info'}}"
+            cols: 2
+    - form:
+        action: add
+        children:
+          - grid:
+              children:
+                - field:
+                    label: What
+                    name: title
+                    placeholder: Rubbish and recycling out
+                - field:
+                    label: Day
+                    name: weekday
+                    options:
+                      - label: Monday
+                        value: '1'
+                      - label: Tuesday
+                        value: '2'
+                      - label: Wednesday
+                        value: '3'
+                      - label: Thursday
+                        value: '4'
+                      - label: Friday
+                        value: '5'
+                      - label: Saturday
+                        value: '6'
+                      - label: Sunday
+                        value: '7'
+                    type: select
+                    value: '1'
+                - field:
+                    label: How often
+                    name: every_weeks
+                    options:
+                      - label: Every week
+                        value: '1'
+                      - label: Every two weeks
+                        value: '2'
+                      - label: Every four weeks
+                        value: '4'
+                    type: select
+                    value: '1'
+                - field:
+                    label: Next date (for every two or four weeks)
+                    name: first
+                    type: date
+              cols: 4
+        submit: Add reminder
+    - $if: '{{not all}}'
+      else:
+        - section:
+            children:
+              - $each: all
+                as: r
+                do:
+                  - stack:
+                      align: center
+                      children:
+                        - stack:
+                            children:
+                              - text:
+                                  text: '{{r.title}}'
+                              - text:
+                                  text: "{{r.weekday}}, every {{r.every}} weeks. Next {{r.next_date | date: 'EEE d MMM'}}."
+                                  tone: quiet
+                        - button:
+                            action: remove
+                            args:
+                              remove: '{{r.id}}'
+                            text: Remove
+                      direction: row
+                      justify: between
+            title: All reminders
+      then:
+        - empty:
+            text: No reminders yet. Add bin day with the form above; for a fortnightly collection give its next date.
+  data:
+    all:
+      graph: MATCH (r:Reminder) RETURN r.id AS id, r.title AS title, r.weekday AS weekday, r.every_weeks AS every, r.next_date AS next_date, r.days AS days ORDER BY r.next_date, r.title
+      live:
+        labels:
+          - Reminder
+    soon:
+      graph: MATCH (r:Reminder) WHERE r.soon = true RETURN r.title AS title, r.days AS days, r.next_date AS next_date ORDER BY r.days, r.title
+      live:
+        labels:
+          - Reminder
+  route: /
+  site: reminders
+  title: Coming up

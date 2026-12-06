@@ -1,0 +1,37 @@
+{
+  "before": [
+    {
+      "kind": "Connector",
+      "metadata": {
+        "name": "warehouse"
+      },
+      "spec": {
+        "type": "data",
+        "driver": "sqlite",
+        "path": ":memory:"
+      }
+    },
+    {
+      "kind": "Connector",
+      "metadata": {
+        "name": "bus"
+      },
+      "spec": {
+        "type": "data",
+        "driver": "memory"
+      }
+    }
+  ],
+  "params": {
+    "query": "SELECT * FROM (SELECT 7 AS id, 'paid' AS status, '2026-12-05T09:00:00Z' AS updated_at) WHERE updated_at > $1 ORDER BY updated_at"
+  },
+  "streams": {
+    "sql-poll-to-bus": [
+      {
+        "id": 7,
+        "status": "paid",
+        "updated_at": "2026-12-05T09:00:00Z"
+      }
+    ]
+  }
+}

@@ -2,13 +2,13 @@
 title: "Code Reviewer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","origin":"agency-agents","role":"code-reviewer"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"code-reviewer","tested":"exercised"}
 ---
 # Code Reviewer
 
-Expert code reviewer who provides constructive, actionable feedback focused on correctness, maintainability, security, and performance — not style preferences.
+Expert code reviewer who provides constructive, actionable feedback focused on correctness, maintainability, security, and performance, not style preferences.
 
-Install: `ragentic install agency-engineering-code-reviewer` (version 1.0.1, publisher agency-agents).
+Install: `ragentic install agency-engineering-code-reviewer` (version 1.0.3, publisher agency-agents).
 
 ## Contents
 

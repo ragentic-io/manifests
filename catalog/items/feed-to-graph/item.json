@@ -1,0 +1,76 @@
+{
+  "id": "feed-to-graph",
+  "item": {
+    "categories": [
+      "media",
+      "research"
+    ],
+    "description": "Reads an RSS or Atom feed every hour and keeps each entry as a FeedItem node with its title, link, date and summary, keyed by its id, so a new post shows up once however often it is read. The feed address is a setting.",
+    "keywords": [
+      "rss",
+      "atom",
+      "feed",
+      "news",
+      "graph"
+    ],
+    "kind": "Workflow",
+    "labels": {
+      "audience": "general",
+      "category": "media",
+      "domain": "news",
+      "kind": "workflow",
+      "needs.service": "true",
+      "origin": "ragentic",
+      "tested": "exercised"
+    },
+    "params": {
+      "schedule": {
+        "default": "20 * * * *",
+        "help": "When it reads the feed, as a cron expression in UTC.",
+        "label": "Schedule",
+        "order": 2
+      },
+      "url": {
+        "example": "https://www.nasa.gov/news-release/feed/",
+        "help": "The https address of the RSS or Atom feed.",
+        "kind": "url",
+        "label": "Feed address",
+        "order": 1,
+        "pattern": "^https://\\S+$",
+        "required": true
+      },
+      "workspace": {
+        "default": "automation",
+        "description": "the workspace its manifests live in"
+      }
+    },
+    "provides": [],
+    "publisher": "ragentic",
+    "requires": {
+      "connectors": [],
+      "items": [],
+      "ragentic": ">= 2026.12.0",
+      "services": [
+        {
+          "title": "The feed you name",
+          "url": "https://www.rssboard.org/rss-specification",
+          "why": "The workflow reads the feed with one GET request on each run. Most sites publish feeds to be read this way; check the site's terms."
+        }
+      ]
+    },
+    "title": "RSS or Atom feed to graph nodes"
+  },
+  "models": {},
+  "provenance": {
+    "path": "catalog/sources/ragentic/portable/feed-to-graph.yaml",
+    "repository": "ragentic-io/manifests",
+    "sha256": "875ad2f8cf2dcc8c24423cade72454ad25f48d481412ff1380f543eed05b8c9c"
+  },
+  "rights": {
+    "attribution": "Ragentic",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "licenseUrl": "https://polyformproject.org/licenses/noncommercial/1.0.0",
+    "notice": "Required Notice: Copyright 2026 Ragentic.\nRequired Notice: For a commercial license, contact licenses@openbot.run."
+  },
+  "version": "1.0.2"
+}

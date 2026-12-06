@@ -1,0 +1,118 @@
+id: today-at-home
+kind: Bundle
+title: Today at home
+description: >-
+  One page for the kitchen screen that brings together what the other home
+  items keep in the workspace graph: today's weather, reminders due today or
+  tomorrow, plants to water, chores still open, the shopping list and the
+  next public holiday. Each part works on its own and says which item fills
+  it when that item is not installed.
+categories: [home, productivity]
+audience: household
+domain: personal-productivity
+keywords: [dashboard, kitchen screen, family, today, home]
+workspace: home
+manifests:
+  - kind: Site
+    metadata: {name: home-today}
+    spec:
+      title: Today at home
+      nav:
+        - {label: Today, to: /}
+  - kind: Page
+    metadata: {name: home-today}
+    spec:
+      site: home-today
+      route: /
+      title: Today at home
+      data:
+        weather:
+          graph: MATCH (d:ForecastDay) RETURN d.day AS day, d.high AS high, d.low AS low, d.rain AS rain ORDER BY d.day LIMIT 2
+          live: {labels: [ForecastDay]}
+        reminders:
+          graph: MATCH (r:Reminder) WHERE r.soon = true RETURN r.title AS title, r.days AS days ORDER BY r.days, r.title
+          live: {labels: [Reminder]}
+        plants:
+          graph: MATCH (p:Plant) WHERE p.due = true RETURN p.name AS name, p.spot AS spot ORDER BY p.name
+          live: {labels: [Plant]}
+        chores:
+          graph: MATCH (c:Chore) WHERE c.done = false RETURN c.name AS name, c.person AS person ORDER BY c.person, c.name LIMIT 30
+          live: {labels: [Chore]}
+        shopping:
+          graph: MATCH (i:ShoppingItem) WHERE i.done = false RETURN i.name AS name ORDER BY i.name LIMIT 50
+          live: {labels: [ShoppingItem]}
+        holiday:
+          graph: MATCH (h:PublicHoliday) RETURN h.date AS date, h.name AS name ORDER BY h.date LIMIT 1
+          one: true
+          live: {labels: [PublicHoliday]}
+      body:
+        - stack:
+            direction: row
+            justify: between
+            align: center
+            children:
+              - heading: {text: Today at home, level: 1}
+              - clock: {format: "EEEE d MMMM · HH:mm"}
+        - grid:
+            cols: 12
+            children:
+              - card:
+                  title: Weather
+                  span: 4
+                  children:
+                    - $if: "{{weather}}"
+                      then:
+                        - $each: weather
+                          as: d
+                          do:
+                            - text: {text: "{{d.day | date: 'EEE d'}}: {{d.low | round: 0}} to {{d.high | round: 0}} °C, rain {{d.rain | round: 1}} mm"}
+                      else:
+                        - empty: {text: "Install Weather board to see the forecast here."}
+              - card:
+                  title: Coming up
+                  span: 4
+                  children:
+                    - $if: "{{reminders}}"
+                      then:
+                        - $each: reminders
+                          as: r
+                          do:
+                            - text: {text: "{{(r.days == 0) and 'Today' or 'Tomorrow'}}: {{r.title}}"}
+                      else:
+                        - empty: {text: "Nothing due today or tomorrow. Reminders come from Bin day and other weekly reminders."}
+              - card:
+                  title: Plants to water
+                  span: 4
+                  children:
+                    - $if: "{{plants}}"
+                      then:
+                        - $each: plants
+                          as: p
+                          do:
+                            - text: {text: "{{p.name}}, {{p.spot}}"}
+                      else:
+                        - empty: {text: "No plant needs water. Plants come from Plant watering log."}
+              - card:
+                  title: Chores still open
+                  span: 6
+                  children:
+                    - $if: "{{chores}}"
+                      then:
+                        - $each: chores
+                          as: c
+                          do:
+                            - text: {text: "{{c.person}}: {{c.name}}"}
+                      else:
+                        - empty: {text: "No open chores. The rota comes from Chores rota."}
+              - card:
+                  title: Shopping list
+                  span: 6
+                  children:
+                    - $if: "{{shopping}}"
+                      then:
+                        - list: {items: "{{shopping}}", field: name}
+                      else:
+                        - empty: {text: "Nothing to buy. The list comes from Shopping list."}
+        - $if: "{{holiday}}"
+          then:
+            - text: {text: "Next public holiday: {{holiday.name}}, {{holiday.date | date: 'EEEE d MMMM'}}.", tone: quiet}

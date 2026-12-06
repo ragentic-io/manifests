@@ -1,0 +1,27 @@
+---
+apiVersion: ragentic.io/v1
+kind: Connector
+metadata:
+  name: figma
+  namespace: integrations
+spec:
+  credential: '{{install.token}}'
+  description: Figma files and comments
+  endpoint: https://api.figma.com
+  include:
+    - getMe
+    - getFile
+    - getFileNodes
+    - getImages
+    - getFileMeta
+    - getFileVersions
+    - getFileComponents
+    - getFileStyles
+    - getTeamProjects
+    - getProjectFiles
+    - getComments
+    - postComment
+  specification:
+    type: openapi
+    url: https://raw.githubusercontent.com/figma/rest-api-spec/af027cd20aca8326a41115e4d15bbdf875158e81/openapi/openapi.yaml
+  type: app

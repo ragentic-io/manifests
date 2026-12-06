@@ -1,0 +1,97 @@
+id: url-change-watcher
+kind: Workflow
+title: Web page change watcher
+description: >-
+  Fetches one address every hour, keeps a fingerprint of what it answered and
+  records a change node when the fingerprint differs from the last one. The
+  address is a setting, so the same workflow watches a status page, a price
+  list or a terms page. Pages that change on every load, such as ones with a
+  clock, report a change every time.
+categories: [productivity, analytics]
+audience: general
+domain: observability
+keywords: [watch, change, monitor, web page, diff]
+workspace: automation
+params:
+  url:
+    label: Address
+    help: The https address to fetch.
+    required: true
+    example: https://example.com/
+    kind: url
+    pattern: '^https://[^\s'']+$'
+    order: 1
+  schedule:
+    label: Schedule
+    help: When it looks, as a cron expression in UTC.
+    default: "15 * * * *"
+    order: 2
+requires:
+  services:
+    - title: The page you watch
+      url: https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/GET
+      why: The workflow sends one GET request to the address you give on each run. Check that the site allows automated requests.
+manifests:
+  - kind: Workflow
+    metadata: {name: url-change-watcher}
+    spec:
+      description: Look for changes at {{install.url}}
+      summary: "{{compare.note}}"
+      triggers:
+        - {type: manual}
+        - {type: cron, schedule: "{{install.schedule}}", overlap: skip}
+      nodes:
+        - {id: start, type: trigger}
+        - id: page
+          type: http
+          name: Fetch the page
+          config: {url: "{{install.url}}"}
+        - id: compare
+          type: lua
+          name: Compare with the last fingerprint
+          config:
+            max_instructions: 30000000
+            code: |
+              local url = [==[{{install.url}}]==]
+              local body = input.page.body
+              if type(body) ~= "string" then body = ragentic.json.encode(body) end
+              local h = 7
+              for i = 1, #body do h = (h * 31 + string.byte(body, i)) % 2147483647 end
+              local hash = string.format("%08x", h)
+              local now = ragentic.now()
+              local safe = string.gsub(url, "'", "\\'")
+              local rows = ragentic.graph.query("MATCH (p:WatchedPage {id: '" .. safe .. "'}) RETURN p.hash AS hash, p.changed_at AS changed_at")
+              local before = rows[1]
+              local changed = before ~= nil and before.hash ~= hash
+              local page = {
+                url = url, hash = hash, status = input.page.status, bytes = #body,
+                checked_at = now,
+                changed_at = (changed or before == nil) and now or before.changed_at
+              }
+              local changes = {}
+              if changed then
+                changes[1] = { id = url .. "@" .. now, url = url, before = before.hash, after = hash, at = now }
+              end
+              local note = before == nil and "First look" or (changed and "Changed" or "No change")
+              return { pages = { page }, changes = changes, changed = changed, note = note }
+        - id: pick-page
+          type: lua
+          config: {code: "return input.compare.pages"}
+        - id: keep-page
+          type: ingest
+          name: Keep the fingerprint
+          config: {from: pick-page, label: WatchedPage, key: url}
+        - id: pick-change
+          type: lua
+          config: {code: "return input.compare.changes"}
+        - id: record
+          type: ingest
+          name: Record the change
+          config: {from: pick-change, label: PageChange, key: id}
+      edges:
+        - {from: start, to: page}
+        - {from: page, to: compare}
+        - {from: compare, to: pick-page}
+        - {from: pick-page, to: keep-page}
+        - {from: compare, to: pick-change}
+        - {from: pick-change, to: record}

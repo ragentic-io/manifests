@@ -1,0 +1,57 @@
+id: streams-overview
+kind: Artifact
+title: Streams at a glance
+description: >-
+  A Gallery page that lists the streams of your organization with what each
+  reads from, where it writes, how many processors it runs and whether it is
+  running or paused. It reads the graph, needs no setup, and is empty until
+  you add a stream.
+categories: [analytics, operations]
+audience: data
+domain: data
+keywords: [streams, pipelines, paused, overview]
+workspace: default
+manifests:
+  - kind: Artifact
+    metadata: {name: streams-overview}
+    spec:
+      title: Streams at a glance
+      description: Every stream, its input, output and state, from the graph
+      visibility: private
+      body:
+        view:
+          title: Streams at a glance
+          data:
+            streams:
+              graph: MATCH (s:Stream) RETURN s.name AS name, s.ws AS workspace, s.input AS input, s.output AS output, s.processors AS processors, s.state AS state ORDER BY state, workspace, name
+              live: {labels: [Stream]}
+            states:
+              graph: MATCH (s:Stream) RETURN s.state AS state, count(s) AS streams ORDER BY streams DESC
+              live: {labels: [Stream]}
+            inputs:
+              graph: MATCH (s:Stream) RETURN s.input AS input, count(s) AS streams ORDER BY streams DESC
+              live: {labels: [Stream]}
+          body:
+            - heading: {text: Streams at a glance, level: 1}
+            - grid:
+                cols: 12
+                children:
+                  - stat: {label: Streams, value: "{{streams | length}}", span: 4}
+                  - chart: {kind: bar, label: By state, rows: "{{states}}", x: state, y: streams, span: 4}
+                  - chart: {kind: bar, label: By input, rows: "{{inputs}}", x: input, y: streams, span: 4}
+            - $each: streams
+              as: s
+              do:
+                - card:
+                    title: "{{s.name}}"
+                    tone: "{{s.state == 'paused' and 'warn' or 'ok'}}"
+                    children:
+                      - stack:
+                          direction: row
+                          align: center
+                          children:
+                            - tag: {text: "{{s.state}}", tone: "{{s.state == 'paused' and 'wait' or 'run'}}"}
+                            - text: {text: "{{s.workspace}} · reads {{s.input}} · writes {{s.output}} · {{s.processors}} processors", tone: quiet}
+            - $if: "{{not streams}}"
+              then:
+                - empty: {text: "No streams yet. A Stream manifest reads messages and passes them through its processors."}

@@ -1,0 +1,36 @@
+id: exa-web-search
+kind: Connector
+title: Exa web search
+description: >-
+  Search the web and read pages for agents. Installs the Exa API as an app with six operations: search,
+  find similar pages, fetch page contents, answer a question with sources, and create or read a research
+  run. It waits for an Exa API key.
+categories: [research, ai]
+audience: developer
+domain: research
+keywords: [exa, web search, research, crawl]
+workspace: integrations
+labels: {vendor: exa, protocol: openapi}
+params:
+  api_key:
+    label: Exa API key
+    kind: secret
+    required: true
+    help: Create an API key in the Exa dashboard.
+    credential: {type: api_key_header, header: x-api-key}
+    link: {label: Open API keys, url: 'https://dashboard.exa.ai/api-keys'}
+    order: 1
+requires:
+  services:
+  - {title: Exa, url: 'https://exa.ai/docs/search/quickstart', why: The app calls the Exa API with your
+      key. Its definition is read from Exa's own openapi-spec repository at a pinned commit.}
+manifests:
+- kind: Connector
+  metadata: {name: exa}
+  spec:
+    type: app
+    description: Exa web search
+    specification: {type: openapi, url: 'https://raw.githubusercontent.com/exa-labs/openapi-spec/ebdf275f7272274a8d8592d62c80f7dd0196e6aa/exa-openapi-spec.yaml'}
+    endpoint: https://api.exa.ai
+    credential: '{{install.api_key}}'
+    include: [search, findSimilar, getContents, answer, createAgentRun, getAgentRun]

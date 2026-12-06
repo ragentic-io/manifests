@@ -1,0 +1,140 @@
+---
+apiVersion: ragentic.io/v1
+kind: Site
+metadata:
+  name: home-today
+  namespace: home
+spec:
+  nav:
+    - label: Today
+      to: /
+  title: Today at home
+---
+apiVersion: ragentic.io/v1
+kind: Page
+metadata:
+  name: home-today
+  namespace: home
+spec:
+  body:
+    - stack:
+        align: center
+        children:
+          - heading:
+              level: 1
+              text: Today at home
+          - clock:
+              format: EEEE d MMMM · HH:mm
+        direction: row
+        justify: between
+    - grid:
+        children:
+          - card:
+              children:
+                - $if: '{{weather}}'
+                  else:
+                    - empty:
+                        text: Install Weather board to see the forecast here.
+                  then:
+                    - $each: weather
+                      as: d
+                      do:
+                        - text:
+                            text: "{{d.day | date: 'EEE d'}}: {{d.low | round: 0}} to {{d.high | round: 0}} °C, rain {{d.rain | round: 1}} mm"
+              span: 4
+              title: Weather
+          - card:
+              children:
+                - $if: '{{reminders}}'
+                  else:
+                    - empty:
+                        text: Nothing due today or tomorrow. Reminders come from Bin day and other weekly reminders.
+                  then:
+                    - $each: reminders
+                      as: r
+                      do:
+                        - text:
+                            text: "{{(r.days == 0) and 'Today' or 'Tomorrow'}}: {{r.title}}"
+              span: 4
+              title: Coming up
+          - card:
+              children:
+                - $if: '{{plants}}'
+                  else:
+                    - empty:
+                        text: No plant needs water. Plants come from Plant watering log.
+                  then:
+                    - $each: plants
+                      as: p
+                      do:
+                        - text:
+                            text: '{{p.name}}, {{p.spot}}'
+              span: 4
+              title: Plants to water
+          - card:
+              children:
+                - $if: '{{chores}}'
+                  else:
+                    - empty:
+                        text: No open chores. The rota comes from Chores rota.
+                  then:
+                    - $each: chores
+                      as: c
+                      do:
+                        - text:
+                            text: '{{c.person}}: {{c.name}}'
+              span: 6
+              title: Chores still open
+          - card:
+              children:
+                - $if: '{{shopping}}'
+                  else:
+                    - empty:
+                        text: Nothing to buy. The list comes from Shopping list.
+                  then:
+                    - list:
+                        field: name
+                        items: '{{shopping}}'
+              span: 6
+              title: Shopping list
+        cols: 12
+    - $if: '{{holiday}}'
+      then:
+        - text:
+            text: "Next public holiday: {{holiday.name}}, {{holiday.date | date: 'EEEE d MMMM'}}."
+            tone: quiet
+  data:
+    chores:
+      graph: MATCH (c:Chore) WHERE c.done = false RETURN c.name AS name, c.person AS person ORDER BY c.person, c.name LIMIT 30
+      live:
+        labels:
+          - Chore
+    holiday:
+      graph: MATCH (h:PublicHoliday) RETURN h.date AS date, h.name AS name ORDER BY h.date LIMIT 1
+      live:
+        labels:
+          - PublicHoliday
+      one: true
+    plants:
+      graph: MATCH (p:Plant) WHERE p.due = true RETURN p.name AS name, p.spot AS spot ORDER BY p.name
+      live:
+        labels:
+          - Plant
+    reminders:
+      graph: MATCH (r:Reminder) WHERE r.soon = true RETURN r.title AS title, r.days AS days ORDER BY r.days, r.title
+      live:
+        labels:
+          - Reminder
+    shopping:
+      graph: MATCH (i:ShoppingItem) WHERE i.done = false RETURN i.name AS name ORDER BY i.name LIMIT 50
+      live:
+        labels:
+          - ShoppingItem
+    weather:
+      graph: MATCH (d:ForecastDay) RETURN d.day AS day, d.high AS high, d.low AS low, d.rain AS rain ORDER BY d.day LIMIT 2
+      live:
+        labels:
+          - ForecastDay
+  route: /
+  site: home-today
+  title: Today at home

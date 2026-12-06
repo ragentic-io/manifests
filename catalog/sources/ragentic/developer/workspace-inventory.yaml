@@ -1,0 +1,42 @@
+id: workspace-inventory
+kind: Artifact
+title: What is installed here
+description: >-
+  A page for the Gallery that counts the manifests of your organization by
+  kind and lists the newest twenty, read live from the graph. It needs no
+  setup and is a starting point for an artifact of your own: open it in
+  Studio and change the query.
+categories: [operations, examples]
+audience: general
+domain: knowledge-management
+keywords: [inventory, manifests, gallery, graph]
+workspace: default
+manifests:
+  - kind: Artifact
+    metadata: {name: workspace-inventory}
+    spec:
+      title: What is installed here
+      description: Manifests by kind, read from the graph
+      visibility: private
+      body:
+        view:
+          title: What is installed here
+          data:
+            kinds:
+              graph: MATCH (m:Manifest) RETURN m.kind AS kind, count(m) AS manifests ORDER BY manifests DESC
+              live: {labels: [Manifest]}
+            newest:
+              graph: MATCH (m:Manifest) RETURN m.kind AS kind, m.name AS name, m.ws AS workspace ORDER BY m.name LIMIT 20
+          body:
+            - heading: {text: What is installed here, level: 1}
+            - text: {text: "Manifests of this organization, by kind.", tone: quiet}
+            - chart: {kind: bar, label: Manifests by kind, rows: "{{kinds}}", x: kind, y: manifests}
+            - table:
+                rows: "{{kinds}}"
+                columns: [{key: kind, label: Kind}, {key: manifests, label: Manifests}]
+                empty: Nothing yet.
+            - heading: {text: Twenty of them, level: 2}
+            - table:
+                rows: "{{newest}}"
+                columns: [{key: kind, label: Kind}, {key: name, label: Name}, {key: workspace, label: Workspace}]
+                empty: Nothing yet.

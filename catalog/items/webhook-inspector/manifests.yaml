@@ -1,0 +1,114 @@
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: webhook-inspector
+  namespace: engineering
+spec:
+  description: Keep every JSON body posted to this workflow's webhook address
+  edges:
+    - from: start
+      to: delivery
+    - from: delivery
+      to: keep
+  nodes:
+    - config:
+        description: Any JSON object
+        example:
+          event: order.created
+          id: 42
+      id: start
+      type: trigger
+    - config:
+        code: |
+          local body = input.trigger or {}
+          local keys = {}
+          for k, _ in pairs(body) do keys[#keys + 1] = tostring(k) end
+          table.sort(keys)
+          local pretty = ragentic.format.encode(body, "json", {pretty = true}) or ragentic.json.encode(body)
+          local id = ragentic.run_id ~= "" and ragentic.run_id or ragentic.now()
+          -- keep the newest hundred
+          local old = ragentic.graph.query("MATCH (d:WebhookDelivery {ws: '{{install.workspace}}'}) RETURN d.id AS id ORDER BY d.at DESC") or {}
+          for i, r in ipairs(old) do
+            if i >= 100 and r.id then ragentic.graph.delete_node("WebhookDelivery", r.id) end
+          end
+          return {
+            rows = {{id = id, at = ragentic.now(), fields = table.concat(keys, ", "), size = #pretty, body = pretty}},
+            fields = #keys
+          }
+      id: delivery
+      name: Keep the delivery
+      type: lua
+    - config:
+        from: delivery
+        key: id
+        label: WebhookDelivery
+      id: keep
+      type: ingest
+  summary: Kept a delivery with {{delivery.fields}} fields
+  triggers:
+    - description: Any JSON object. The address is on this workflow's page, under its webhook trigger.
+      type: webhook
+    - type: manual
+---
+apiVersion: ragentic.io/v1
+kind: Site
+metadata:
+  name: webhook-inspector
+  namespace: engineering
+spec:
+  nav:
+    - label: Deliveries
+      to: /
+  title: Webhook inspector
+---
+apiVersion: ragentic.io/v1
+kind: Page
+metadata:
+  name: webhook-deliveries
+  namespace: engineering
+spec:
+  body:
+    - heading:
+        level: 1
+        text: Webhook deliveries
+    - text:
+        text: POST a JSON object to the webhook address of the workflow webhook-inspector; it is on the workflow's page. The newest 25 of the last hundred are shown here.
+        tone: quiet
+    - $if: '{{not deliveries}}'
+      else:
+        - stat:
+            label: Deliveries kept
+            value: '{{total.n | default: 0}}'
+        - $each: deliveries
+          as: d
+          do:
+            - card:
+                children:
+                  - text:
+                      text: "Fields: {{d.fields | default: 'none'}}. {{d.size}} bytes as JSON."
+                      tone: quiet
+                  - code:
+                      lang: json
+                      name: body-{{d.id}}
+                      readonly: true
+                      value: '{{d.body}}'
+                title: "{{d.at | date: 'd MMM HH:mm:ss'}} UTC"
+      then:
+        - empty:
+            text: "Nothing has arrived yet. Send a test request, for example: curl -X POST -H 'content-type: application/json' -d '{\"hello\": \"world\"}' followed by the address."
+  data:
+    deliveries:
+      graph: "MATCH (d:WebhookDelivery {ws: '{{install.workspace}}'}) RETURN d.id AS id, d.at AS at, d.fields AS fields, d.size AS size, d.body AS body ORDER BY d.at DESC LIMIT 25"
+      live:
+        labels:
+          - WebhookDelivery
+    total:
+      graph: "MATCH (d:WebhookDelivery {ws: '{{install.workspace}}'}) RETURN count(d) AS n"
+      live:
+        labels:
+          - WebhookDelivery
+      one: true
+  route: /
+  site: webhook-inspector
+  title: Webhook deliveries

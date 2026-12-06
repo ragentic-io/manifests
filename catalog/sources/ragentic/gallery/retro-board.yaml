@@ -1,0 +1,152 @@
+id: retro-board
+kind: Bundle
+title: Retrospective board
+description: >-
+  A form where the team adds notes under keep, stop or start, and a board for
+  the Gallery that shows them in three columns, newest first, read live from
+  the workspace graph. Share the board with the team; it is empty until the
+  first note is added.
+categories: [productivity, operations]
+audience: general
+domain: collaboration
+keywords: [retrospective, retro, keep stop start, team, board]
+workspace: office
+manifests:
+  - kind: Workflow
+    metadata: {name: retro-note-add}
+    spec:
+      description: Keep one retrospective note from the form
+      triggers:
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger, name: Note from the form}
+        - id: note
+          type: lua
+          name: Check the note
+          config:
+            code: |
+              local i = (input.trigger or {}).input or {}
+              local column = tostring(i.column or ""):lower()
+              local text = tostring(i.note or ""):gsub("^%s+", ""):gsub("%s+$", "")
+              if column ~= "keep" and column ~= "stop" and column ~= "start" then
+                error("pick keep, stop or start")
+              end
+              if text == "" then error("write the note") end
+              local at = ragentic.now()
+              return {{
+                id = ragentic.run_id ~= "" and ragentic.run_id or at,
+                column = column,
+                note = text,
+                retro = tostring(i.retro or ""),
+                at = at
+              }}
+        - id: keep
+          type: ingest
+          name: Keep the note
+          config: {from: note, label: RetroNote, key: id}
+      edges:
+        - {from: start, to: note}
+        - {from: note, to: keep}
+  - kind: Site
+    metadata: {name: retro}
+    spec:
+      title: Retrospective
+      nav:
+        - {label: Add a note, to: /}
+  - kind: Page
+    metadata: {name: retro-add}
+    spec:
+      site: retro
+      route: /
+      title: Add a retrospective note
+      data:
+        latest:
+          graph: MATCH (n:RetroNote) RETURN n.column AS column, n.note AS note, n.retro AS retro, n.at AS at ORDER BY n.at DESC LIMIT 10
+          live: {labels: [RetroNote]}
+      actions:
+        add:
+          workflow: "{{install.workspace}}/retro-note-add"
+          input:
+            type: object
+            required: [column, note]
+            properties:
+              column: {type: string, enum: [keep, stop, start]}
+              note: {type: string, minLength: 1, maxLength: 400}
+              retro: {type: string, maxLength: 80}
+          busy: Adding…
+          done: "Added to {{input.column}}"
+      body:
+        - heading: {text: Add a retrospective note, level: 1}
+        - text: {text: "Notes show on the Retrospective board in the Gallery.", tone: quiet}
+        - form:
+            action: add
+            submit: Add the note
+            children:
+              - field: {name: column, label: Column, type: select, options: [keep, stop, start]}
+              - field: {name: note, label: Note, type: textarea, placeholder: "What should the team keep, stop or start doing?"}
+              - field: {name: retro, label: Retrospective, placeholder: "Sprint 12"}
+        - section:
+            title: Added lately
+            children:
+              - table:
+                  rows: "{{latest}}"
+                  columns: [{key: column, label: Column}, {key: note, label: Note}, {key: retro, label: Retrospective}]
+                  empty: No notes yet.
+  - kind: Artifact
+    metadata: {name: retro-board}
+    spec:
+      title: Retrospective board
+      description: Keep, stop and start notes from the retro form
+      visibility: private
+      body:
+        view:
+          title: Retrospective board
+          data:
+            keep:
+              graph: "MATCH (n:RetroNote) WHERE n.column = 'keep' RETURN n.note AS note, n.retro AS retro, n.at AS at ORDER BY n.at DESC LIMIT 30"
+              live: {labels: [RetroNote]}
+            stop:
+              graph: "MATCH (n:RetroNote) WHERE n.column = 'stop' RETURN n.note AS note, n.retro AS retro, n.at AS at ORDER BY n.at DESC LIMIT 30"
+              live: {labels: [RetroNote]}
+            start:
+              graph: "MATCH (n:RetroNote) WHERE n.column = 'start' RETURN n.note AS note, n.retro AS retro, n.at AS at ORDER BY n.at DESC LIMIT 30"
+              live: {labels: [RetroNote]}
+          body:
+            - heading: {text: Retrospective board, level: 1}
+            - text: {text: "Add notes on the Retrospective site's form. The newest are on top.", tone: quiet}
+            - grid:
+                cols: 3
+                children:
+                  - card:
+                      title: "Keep ({{keep | length}})"
+                      tone: ok
+                      children:
+                        - $each: keep
+                          as: n
+                          do:
+                            - text: {text: "{{n.note}}"}
+                            - text: {text: "{{n.retro}}", tone: quiet}
+                        - $if: "{{not keep}}"
+                          then: [empty: {text: Nothing to keep yet.}]
+                  - card:
+                      title: "Stop ({{stop | length}})"
+                      tone: bad
+                      children:
+                        - $each: stop
+                          as: n
+                          do:
+                            - text: {text: "{{n.note}}"}
+                            - text: {text: "{{n.retro}}", tone: quiet}
+                        - $if: "{{not stop}}"
+                          then: [empty: {text: Nothing to stop yet.}]
+                  - card:
+                      title: "Start ({{start | length}})"
+                      tone: info
+                      children:
+                        - $each: start
+                          as: n
+                          do:
+                            - text: {text: "{{n.note}}"}
+                            - text: {text: "{{n.retro}}", tone: quiet}
+                        - $if: "{{not start}}"
+                          then: [empty: {text: Nothing to start yet.}]

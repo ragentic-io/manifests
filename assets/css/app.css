@@ -20,37 +20,38 @@
   themes: false;
 }
 
-/* daisyUI theme plugin.
-  We ship with two themes, a light one inspired on Phoenix colors and a dark one inspired
-  on Elixir colors. Build your own at: https://daisyui.com/theme-generator/ */
+/* The two daisyUI themes carry the runtime UI's palette (ragentic's
+   runtime-ui/src/theme/theme.ts), so the generated core components (flash,
+   inputs) and the pages share one set of colors. The pages themselves use the
+   tokens below, not daisyUI components. */
 @plugin "daisyui/packages/bundle/daisyui-theme" {
   name: "dark";
   default: false;
   prefersdark: true;
   color-scheme: "dark";
-  --color-base-100: #242830;
-  --color-base-200: #1b1e24;
-  --color-base-300: #3b414c;
-  --color-base-content: #e6e9ee;
-  --color-primary: #8fb0ff;
-  --color-primary-content: #0e1630;
-  --color-secondary: #c9a7ff;
-  --color-secondary-content: #1d1130;
-  --color-accent: #ff6b93;
-  --color-accent-content: #2a0712;
-  --color-neutral: #2e333c;
-  --color-neutral-content: #e6e9ee;
-  --color-info: #7cc4ff;
+  --color-base-100: #19191c;
+  --color-base-200: #111113;
+  --color-base-300: #2a2a2f;
+  --color-base-content: #ededef;
+  --color-primary: #8b8cf5;
+  --color-primary-content: #0f0f1a;
+  --color-secondary: #a0a0a8;
+  --color-secondary-content: #111113;
+  --color-accent: #8b8cf5;
+  --color-accent-content: #0f0f1a;
+  --color-neutral: #222226;
+  --color-neutral-content: #ededef;
+  --color-info: #6cb6f0;
   --color-info-content: #06233a;
-  --color-success: #5fd3a0;
+  --color-success: #5cc28c;
   --color-success-content: #05291a;
-  --color-warning: #f2c45a;
+  --color-warning: #e0a64a;
   --color-warning-content: #2d2105;
-  --color-error: #ff7a7a;
-  --color-error-content: #300808;
-  --radius-selector: 0.25rem;
-  --radius-field: 0.375rem;
-  --radius-box: 0.625rem;
+  --color-error: #f08a5d;
+  --color-error-content: #300d05;
+  --radius-selector: 0.625rem;
+  --radius-field: 0.625rem;
+  --radius-box: 0.75rem;
   --size-selector: 0.25rem;
   --size-field: 0.25rem;
   --border: 1px;
@@ -63,29 +64,29 @@
   default: true;
   prefersdark: false;
   color-scheme: "light";
-  --color-base-100: #fffefa;
-  --color-base-200: #efece3;
-  --color-base-300: #cdcdc3;
-  --color-base-content: #1b2440;
-  --color-primary: #2347c5;
+  --color-base-100: #ffffff;
+  --color-base-200: #f7f7f5;
+  --color-base-300: #e7e6e1;
+  --color-base-content: #1b1b19;
+  --color-primary: #5b5bd6;
   --color-primary-content: #ffffff;
-  --color-secondary: #6b3fc4;
+  --color-secondary: #6b6b66;
   --color-secondary-content: #ffffff;
-  --color-accent: #c9184c;
+  --color-accent: #5b5bd6;
   --color-accent-content: #ffffff;
-  --color-neutral: #545b70;
+  --color-neutral: #1b1b19;
   --color-neutral-content: #ffffff;
-  --color-info: #1f6fb8;
+  --color-info: #0b6aa8;
   --color-info-content: #ffffff;
-  --color-success: #1c7a52;
+  --color-success: #2f8a5b;
   --color-success-content: #ffffff;
-  --color-warning: #9a6200;
+  --color-warning: #b7791f;
   --color-warning-content: #ffffff;
-  --color-error: #c0262d;
+  --color-error: #c2410c;
   --color-error-content: #ffffff;
-  --radius-selector: 0.25rem;
-  --radius-field: 0.375rem;
-  --radius-box: 0.625rem;
+  --radius-selector: 0.625rem;
+  --radius-field: 0.625rem;
+  --radius-box: 0.75rem;
   --size-selector: 0.25rem;
   --size-field: 0.25rem;
   --border: 1px;
@@ -106,7 +107,190 @@
 
 /* This file is for your main application CSS */
 
+/* The design tokens of the site: the runtime UI's (runtime-ui/src/theme/theme.ts
+   and src/ui/tokens.ts in ragentic), so the registry and the app it serves read
+   as one product. One accent, neutral surfaces, the same type scale and radii.
+   Every color has a light and a dark value; pages name tokens, never hex. */
+:root,
+[data-theme="light"] {
+  --rg-page: #f7f7f5;
+  --rg-paper: #ffffff;
+  --rg-ink: #1b1b19;
+  --rg-ink-2: #6b6b66;
+  --rg-ink-3: #8a8a84;
+  --rg-line: #e7e6e1;
+  --rg-accent: #5b5bd6;
+  --rg-accent-strong: #4646b8;
+  --rg-on-accent: #ffffff;
+  --rg-success: #2f8a5b;
+  --rg-warning: #9a6515;
+  --rg-info: #0b6aa8;
+  --rg-danger: #c2410c;
+  --rg-hover: rgb(27 27 25 / 0.04);
+  --rg-selected: rgb(27 27 25 / 0.07);
+  --rg-track: rgb(27 27 25 / 0.05);
+  --rg-lift-resting: 0 1px 2px rgb(0 0 0 / 0.06), 0 1px 1px rgb(0 0 0 / 0.03);
+  --rg-lift-raised: 0 4px 14px rgb(0 0 0 / 0.08), 0 1px 2px rgb(0 0 0 / 0.04);
+  --rg-lift-floating: 0 10px 30px rgb(0 0 0 / 0.1), 0 1px 2px rgb(0 0 0 / 0.05);
+}
+
+[data-theme="dark"] {
+  --rg-page: #111113;
+  --rg-paper: #19191c;
+  --rg-ink: #ededef;
+  --rg-ink-2: #a0a0a8;
+  --rg-ink-3: #7c7c85;
+  --rg-line: #2a2a2f;
+  --rg-accent: #8b8cf5;
+  --rg-accent-strong: #adaef8;
+  --rg-on-accent: #0f0f1a;
+  --rg-success: #5cc28c;
+  --rg-warning: #e0a64a;
+  --rg-info: #6cb6f0;
+  --rg-danger: #f08a5d;
+  --rg-hover: rgb(237 237 239 / 0.05);
+  --rg-selected: rgb(237 237 239 / 0.09);
+  --rg-track: rgb(237 237 239 / 0.06);
+  /* shadows do not read on a dark page: a raised surface is lighter instead */
+  --rg-lift-resting: none;
+  --rg-lift-raised: none;
+  --rg-lift-floating: 0 10px 30px rgb(0 0 0 / 0.5);
+}
+
 @theme {
-  --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, monospace;
+
+  --color-page: var(--rg-page);
+  --color-paper: var(--rg-paper);
+  --color-ink: var(--rg-ink);
+  --color-ink-2: var(--rg-ink-2);
+  --color-ink-3: var(--rg-ink-3);
+  --color-line: var(--rg-line);
+  --color-accent: var(--rg-accent);
+  --color-accent-strong: var(--rg-accent-strong);
+  --color-on-accent: var(--rg-on-accent);
+  --color-ok: var(--rg-success);
+  --color-warn: var(--rg-warning);
+  --color-note: var(--rg-info);
+  --color-danger: var(--rg-danger);
+  --color-hover: var(--rg-hover);
+  --color-selected: var(--rg-selected);
+  --color-track: var(--rg-track);
+
+  /* Six sizes for the whole site: caption, small, body, title, heading, display. */
+  --text-caption: 0.75rem;
+  --text-caption--line-height: 1.45;
+  --text-small: 0.8125rem;
+  --text-small--line-height: 1.55;
+  --text-body: 0.95rem;
+  --text-body--line-height: 1.6;
+  --text-title: 1.2rem;
+  --text-title--line-height: 1.3;
+  --text-title--letter-spacing: -0.015em;
+  --text-heading: 1.5rem;
+  --text-heading--line-height: 1.25;
+  --text-heading--letter-spacing: -0.02em;
+  --text-display: 2rem;
+  --text-display--line-height: 1.2;
+  --text-display--letter-spacing: -0.025em;
+
+  --radius-control: 0.625rem;
+  --radius-panel: 0.75rem;
+
+  --shadow-resting: var(--rg-lift-resting);
+  --shadow-raised: var(--rg-lift-raised);
+  --shadow-floating: var(--rg-lift-floating);
+}
+
+html {
+  font-size: 16px;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+body {
+  background: var(--rg-page);
+  color: var(--rg-ink);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+
+/* Where the keyboard is, on every control. */
+:where(a, button, input, select, summary, [tabindex]):focus-visible {
+  outline: 2px solid var(--rg-accent);
+  outline-offset: 2px;
+  border-radius: 0.375rem;
+}
+
+/* A press answers at once. */
+.rg-press:active {
+  transform: scale(0.97);
+}
+
+/* While the server answers a search or a filter, the results say so. */
+.rg-results {
+  transition: opacity 120ms ease;
+}
+.phx-change-loading .rg-results,
+.phx-click-loading.rg-results,
+.rg-busy .rg-results {
+  opacity: 0.55;
+}
+.rg-searching {
+  display: none;
+}
+.phx-change-loading .rg-searching,
+.phx-submit-loading .rg-searching {
+  display: inline-flex;
+}
+
+/* A skeleton row, for the first paint of a list before the socket connects. */
+.rg-skeleton {
+  background: linear-gradient(90deg, var(--rg-track), var(--rg-hover), var(--rg-track));
+  background-size: 200% 100%;
+  animation: rg-shimmer 1.4s linear infinite;
+  border-radius: 0.5rem;
+}
+@keyframes rg-shimmer {
+  to {
+    background-position: -200% 0;
+  }
+}
+
+/* "Copied" rises from the button that copied. */
+.rg-copied {
+  opacity: 0;
+  transform: translateY(4px);
+  transition:
+    opacity 140ms ease,
+    transform 140ms ease;
+  pointer-events: none;
+}
+[data-copied] .rg-copied {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Blobly's shape, for the mark and for nothing else. */
+.rg-blob {
+  border-radius: 58% 42% 47% 53% / 52% 55% 45% 48%;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* A finger needs 44 px. */
+@media (pointer: coarse) {
+  .rg-touch {
+    min-height: 44px;
+  }
 }

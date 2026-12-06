@@ -13,7 +13,7 @@ The [application directory](CATALOG.md) lists every application and its state.
 | `apps/<id>/MANIFEST.md` | Editable JSON front matter and generated human-readable listing |
 | `items/<id>/item.json` | Reusable Ragentic manifest item, models, rights, and provenance |
 | `items/<id>/ITEM.md` | Generated item listing |
-| `sources/` | Reviewed importer configuration |
+| `sources/` | Reviewed importer configuration, Ragentic's own item sources (`sources/ragentic/`), the fixtures items are tried with (`sources/fixtures/`) and the install report |
 | `categories.json` | Allowed category ids |
 | `registry.json` | Registry identity |
 | `index.json`, `bundles/` | Published application index and objects |
@@ -71,6 +71,10 @@ provides/requires, and install parameters. `models` suggests a tier that Ragenti
 and `rights` record origin and reuse terms. Items cannot ship credentials or
 other secrets. Item ids share a namespace with application ids.
 
+An item says what it asks of the person installing it. `item.params` is its setup form: each parameter has a `label`, `kind`, `help`, a `default` or `required` with an `example`, and a `link` to where its value is obtained; a manifest uses it as `{{install.NAME}}`. A `secret` parameter names the kind of Credential Ragentic stores in the person's vault and must link to the page that issues it. `item.requires.services` and `item.requires.connectors` list the outside services and connections it depends on, each with a link. Validation checks the declarations and that every placeholder is declared and every parameter used (`Manifests.Items.Setup`).
+
+Ragentic's own items are written one YAML file each under `sources/ragentic/` and imported with `mix catalog.import ragentic`. [Source format, fixtures and how an item is tried](sources/ragentic/README.md)
+
 Use `Agent` for a standalone role, `Team` for a group with declared members and `ModelProvider` for a provider template. The Agency Agents roles and team retain their MIT notice. Ragentic’s four health agents can be installed individually or together. The OpenAI and OpenCode templates use local credentials or a relay. The source guide lists the pinned inputs, refresh commands and per-provider setup. [Sources and setup](sources/README.md)
 
 Every entry carries filter labels. For example, `kind=team,domain=system-health` selects the health team and `domain=package-management,ecosystem=rust` selects the Rust package registry. Edit application labels in `manifest.metadata.labels` and installable labels in `item.labels`. [Label vocabulary](labels/TAXONOMY.md)
@@ -80,6 +84,8 @@ Every entry carries filter labels. For example, `kind=team,domain=system-health`
 Run these from the repository root:
 
 ```sh
+mix catalog.import ragentic
+python3 scripts/inventory.py
 mix catalog.build
 python3 scripts/check-curation.py
 mix catalog.build --check

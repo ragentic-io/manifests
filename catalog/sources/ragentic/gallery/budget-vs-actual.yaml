@@ -1,0 +1,61 @@
+id: budget-vs-actual
+kind: Artifact
+title: Budget against actual
+description: >-
+  A Gallery page that sets each budget line against what was spent, as bars
+  side by side and a table that marks the lines over budget. It ships with
+  example figures for one quarter; open it in Studio and put in your own.
+categories: [finance, business]
+audience: finance
+domain: finance
+keywords: [budget, spending, variance, finance]
+workspace: office
+manifests:
+  - kind: Artifact
+    metadata: {name: budget-vs-actual}
+    spec:
+      title: Budget against actual
+      description: Budget lines against spending, with the lines over budget marked
+      visibility: private
+      body:
+        view:
+          title: Budget against actual
+          data:
+            period:
+              value: {name: "Quarter 4", budget: "31,500", actual: "30,940", left: "560"}
+            lines:
+              value:
+                - {line: Rent, budget: 9000, actual: 9000, difference: 0}
+                - {line: Salaries, budget: 14000, actual: 13650, difference: 350}
+                - {line: Marketing, budget: 3000, actual: 3420, difference: -420}
+                - {line: Software, budget: 1500, actual: 1610, difference: -110}
+                - {line: Travel, budget: 1200, actual: 640, difference: 560}
+                - {line: Equipment, budget: 2000, actual: 2240, difference: -240}
+                - {line: Training, budget: 800, actual: 380, difference: 420}
+          body:
+            - heading: {text: "Budget against actual, {{period.name}}", level: 1}
+            - text: {text: "Example figures. A negative difference is spending over budget.", tone: quiet}
+            - grid:
+                cols: 3
+                children:
+                  - stat: {label: Budget, value: "{{period.budget}}"}
+                  - stat: {label: Spent, value: "{{period.actual}}"}
+                  - stat: {label: Left, value: "{{period.left}}"}
+            - chart: {kind: bar, label: Budget and spending by line, rows: "{{lines}}", x: line, y: [budget, actual]}
+            - section:
+                title: Lines
+                children:
+                  - $each: lines
+                    as: l
+                    do:
+                      - stack:
+                          direction: row
+                          align: center
+                          justify: between
+                          children:
+                            - text: {text: "{{l.line}}"}
+                            - text: {text: "{{l.actual | number}} of {{l.budget | number}}", tone: quiet}
+                            - tag: {text: "{{l.difference < 0 and 'over' or 'within'}}", tone: "{{l.difference < 0 and 'bad' or 'ok'}}"}
+            - table:
+                rows: "{{lines}}"
+                columns: [{key: line, label: Line}, {key: budget, label: Budget}, {key: actual, label: Spent}, {key: difference, label: Difference}]

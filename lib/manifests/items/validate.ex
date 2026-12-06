@@ -13,17 +13,20 @@ defmodule Manifests.Items.Validate do
   - A Team's lead and members resolve inside the item (or the item names the
     items it requires).
   - No credential-like strings anywhere.
+  - Setup parameters and outside dependencies are well formed and every
+    `{{install.NAME}}` in a manifest is declared (`Manifests.Items.Setup`).
   """
 
   alias Manifests.CatalogTools.{Catalog, Json}
   alias Manifests.Items
+  alias Manifests.Items.Setup
   alias Manifests.Registry.LabelSelector
 
   # the kinds of ragentic (Ragentic.Kind) and the old names apply still accepts
   @kinds ~w(Agent Asset BlockTemplate Board Capability CatalogSource ChatBinding ChatBot
             Component Connector ConnectorTemplate Controller Definition Diagram Extractor
-            Glider Goal Index IndexProfile Model ModelProvider NeedleDataset NeedleModel Operator Package
-            Page Persona PlcSimulator Repository Route Rule Runtime Schema Site Stream Team
+            Artifact Glider Goal Index IndexProfile Model ModelProvider NeedleDataset NeedleModel Operator Package
+            Page Persona Plat PlcSimulator Probe Repository Route Rule Runtime Schema Site Stream Team
             TeamSource Term Tool Unit Workflow Workspace App DataConnector Pipeline)
   @forbidden ~w(Credential Identity Authority Person Middleware)
   @dns_label ~r/\A[a-z0-9](?:[a-z0-9-]{0,61}[a-z0-9])?\z/
@@ -75,6 +78,11 @@ defmodule Manifests.Items.Validate do
     errors =
       if is_list(manifests) and is_map(models),
         do: errors ++ manifest_errors(manifests, payload) ++ model_errors(manifests, models),
+        else: errors
+
+    errors =
+      if is_map(item) and is_list(manifests) and is_map(models),
+        do: errors ++ Setup.errors(payload),
         else: errors
 
     errors = errors ++ secrets(payload, "")

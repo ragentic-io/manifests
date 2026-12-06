@@ -1,0 +1,68 @@
+id: semver-compare-tool
+kind: Tool
+title: Semantic version compare tool
+description: >-
+  A Lua tool, local.semver-compare, that compares two semantic versions by
+  the rules of semver.org, pre-releases included, and says which is newer
+  and whether the step between them is a major, minor or patch change.
+categories: [software-development]
+audience: developer
+domain: package-management
+keywords: [semver, versions, compare, upgrade]
+workspace: engineering
+manifests:
+  - kind: Tool
+    metadata: {name: semver-compare}
+    spec:
+      description: "Compare semantic versions a and b (a leading v is allowed). Answers order (-1 when a is older, 0 equal, 1 newer), newer, and change: major, minor, patch, prerelease or none."
+      inputSchema:
+        type: object
+        required: [a, b]
+        properties:
+          a: {type: string, description: "A version, such as 1.4.0 or v2.0.0-rc.1"}
+          b: {type: string, description: "The version to compare it with"}
+      lua: |
+        local function parse(v)
+          local s = tostring(v or ""):gsub("^%s+", ""):gsub("%s+$", ""):gsub("^[vV]", "")
+          s = s:gsub("%+.*$", "")   -- build metadata does not count
+          local core, pre = s:match("^([^-]+)%-(.+)$")
+          core = core or s
+          local ma, mi, pa = core:match("^(%d+)%.(%d+)%.(%d+)$")
+          if not ma then return nil end
+          local ids = {}
+          if pre then for id in pre:gmatch("[^.]+") do ids[#ids + 1] = id end end
+          return {tonumber(ma), tonumber(mi), tonumber(pa), pre = ids}
+        end
+        local a, b = parse(args.a), parse(args.b)
+        if not a then error("not a semantic version: " .. tostring(args.a)) end
+        if not b then error("not a semantic version: " .. tostring(args.b)) end
+        local function cmp(x, y) if x < y then return -1 elseif x > y then return 1 else return 0 end end
+        local order, change = 0, "none"
+        local names = {"major", "minor", "patch"}
+        for i = 1, 3 do
+          if a[i] ~= b[i] then order = cmp(a[i], b[i]); change = names[i]; break end
+        end
+        if order == 0 then
+          local pa, pb = a.pre, b.pre
+          if #pa == 0 and #pb > 0 then order = 1
+          elseif #pa > 0 and #pb == 0 then order = -1
+          else
+            for i = 1, math.max(#pa, #pb) do
+              local x, y = pa[i], pb[i]
+              if x == nil then order = -1; break end
+              if y == nil then order = 1; break end
+              if x ~= y then
+                local nx, ny = x:match("^%d+$") and tonumber(x), y:match("^%d+$") and tonumber(y)
+                if nx and ny then order = cmp(nx, ny)
+                elseif nx then order = -1
+                elseif ny then order = 1
+                else order = (x < y) and -1 or 1 end
+                break
+              end
+            end
+          end
+          if order ~= 0 then change = "prerelease" end
+        end
+        local newer = "neither"
+        if order > 0 then newer = "a" elseif order < 0 then newer = "b" end
+        return {a = args.a, b = args.b, order = order, newer = newer, change = change}

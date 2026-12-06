@@ -1,0 +1,90 @@
+---
+apiVersion: ragentic.io/v1
+kind: Artifact
+metadata:
+  name: okr-tracker
+  namespace: office
+spec:
+  body:
+    view:
+      body:
+        - heading:
+            level: 1
+            text: OKRs, {{quarter.name}}
+        - text:
+            text: '{{quarter.checked}}. Example objectives: open in Studio to write your own.'
+            tone: quiet
+        - $each: objectives
+          as: o
+          do:
+            - section:
+                children:
+                  - grid:
+                      children:
+                        - $each: o.results
+                          as: r
+                          do:
+                            - card:
+                                children:
+                                  - gauge:
+                                      label: '{{r.unit}}'
+                                      max: '{{r.target}}'
+                                      min: 0
+                                      value: '{{r.now}}'
+                                  - stack:
+                                      align: center
+                                      children:
+                                        - tag:
+                                            text: '{{r.status}}'
+                                            tone: "{{r.status == 'off track' and 'bad' or (r.status == 'at risk' and 'wait' or 'ok')}}"
+                                        - text:
+                                            text: '{{r.now}} of {{r.target}} {{r.unit}}'
+                                            tone: quiet
+                                      direction: row
+                                title: '{{r.result}}'
+                                tone: "{{r.status == 'off track' and 'bad' or (r.status == 'at risk' and 'warn' or 'ok')}}"
+                      cols: 3
+                subtitle: '{{o.owner}}'
+                title: '{{o.objective}}'
+      data:
+        objectives:
+          value:
+            - objective: Customers find answers without writing to us
+              owner: Support
+              results:
+                - now: 14
+                  result: Help articles for the 20 most asked questions
+                  status: on track
+                  target: 20
+                  unit: articles
+                - now: 74
+                  result: Tickets answered within a day
+                  status: at risk
+                  target: 90
+                  unit: '%'
+                - now: 71
+                  result: Search finds an article for 8 in 10 searches
+                  status: on track
+                  target: 80
+                  unit: '%'
+            - objective: Ship orders the day they come in
+              owner: Warehouse
+              results:
+                - now: 88
+                  result: Orders before 2 pm shipped the same day
+                  status: on track
+                  target: 95
+                  unit: '%'
+                - now: 97.6
+                  result: Orders packed without a mistake
+                  status: off track
+                  target: 99.5
+                  unit: '%'
+        quarter:
+          value:
+            checked: Week 6 of 13
+            name: First quarter
+      title: OKR tracker
+  description: Objectives and key results with their progress; examples
+  title: OKR tracker
+  visibility: private

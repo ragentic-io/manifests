@@ -1,0 +1,27 @@
+---
+apiVersion: ragentic.io/v1
+kind: Connector
+metadata:
+  name: front
+  namespace: integrations
+spec:
+  credential: '{{install.token}}'
+  description: Front shared inbox
+  endpoint: https://api2.frontapp.com
+  include:
+    - list-conversations
+    - search-conversations
+    - get-conversation-by-id
+    - list-conversation-messages
+    - create-message-reply
+    - add-comment
+    - update-conversation
+    - list-inboxes
+    - list-teammates
+    - list-contacts
+    - get-contact
+    - create-contact
+  specification:
+    type: openapi
+    url: https://raw.githubusercontent.com/frontapp/front-api-specs/a7019c85ed38da802bf9e3d7d4508a8d976bcfc4/core-api/core-api.json
+  type: app

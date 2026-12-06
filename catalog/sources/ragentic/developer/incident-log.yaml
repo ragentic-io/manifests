@@ -1,0 +1,238 @@
+id: incident-log
+kind: Bundle
+title: Incident log
+description: >-
+  A small incident tracker on a page of its own: a form opens an incident,
+  each incident has a timeline of status updates, and open and resolved
+  incidents are listed apart. Everything is kept in the workspace graph as
+  Incident and IncidentUpdate nodes, where agents can read it.
+categories: [operations, software-development]
+audience: developer
+domain: incident-management
+keywords: [incidents, outage, timeline, status, on-call]
+workspace: engineering
+manifests:
+  - kind: Workflow
+    metadata: {name: incident-record}
+    spec:
+      description: Open an incident, or add a status update to one
+      summary: "{{entry.summary}}"
+      triggers:
+        - {type: manual}
+      nodes:
+        - id: start
+          type: trigger
+          config:
+            description: "{input: {title, severity, service, note}} opens an incident; {input: {incident, status, note}} updates one"
+            example: {input: {title: Checkout errors, severity: SEV2, service: checkout, note: Error rate above 5 percent}}
+        - id: entry
+          name: Write the incident and its update
+          type: lua
+          config:
+            code: |
+              local t = input.trigger or {}
+              local f = t.input or t
+              local who = (t.viewer and t.viewer.name) or "someone"
+              local now = ragentic.now()
+              local short = string.upper(string.sub(string.gsub(ragentic.run_id ~= "" and ragentic.run_id or now, "[^%w]", ""), 1, 6))
+              local note = f.note or ""
+              local incident
+              if f.incident == nil or f.incident == "" then
+                if f.title == nil or f.title == "" then error("give the incident a title") end
+                incident = {
+                  id = "INC-" .. short, title = f.title, severity = f.severity or "SEV3",
+                  service = f.service or "", status = "investigating",
+                  opened = now, opened_by = who, updated = now
+                }
+                if note == "" then note = "Opened" end
+              else
+                local found = ragentic.graph.query("MATCH (i:Incident {ws: '{{install.workspace}}', id: '" .. string.gsub(f.incident, "'", "") .. "'}) RETURN i.id AS id, i.title AS title, i.severity AS severity, i.service AS service, i.opened AS opened, i.opened_by AS opened_by, i.resolved AS resolved") or {}
+                incident = found[1]
+                if not incident then error("no incident " .. tostring(f.incident)) end
+                incident.status = f.status or "investigating"
+                incident.updated = now
+                if incident.status == "resolved" then incident.resolved = now end
+              end
+              local update = {
+                id = incident.id .. "-" .. short, incident = incident.id, at = now,
+                status = incident.status, note = note, by = who
+              }
+              return {
+                incidents = {incident}, updates = {update},
+                summary = incident.id .. " " .. incident.status
+              }
+        - id: incidents
+          type: lua
+          config: {code: "return input.entry.incidents"}
+        - id: updates
+          type: lua
+          config: {code: "return input.entry.updates"}
+        - id: keep-incident
+          type: ingest
+          config: {from: incidents, label: Incident, key: id}
+        - id: keep-update
+          type: ingest
+          config:
+            from: updates
+            label: IncidentUpdate
+            key: id
+            edges:
+              - {type: HAS_UPDATE, from_label: Incident, from: incident}
+      edges:
+        - {from: start, to: entry}
+        - {from: entry, to: incidents}
+        - {from: entry, to: updates}
+        - {from: incidents, to: keep-incident}
+        - {from: keep-incident, to: keep-update}
+        - {from: updates, to: keep-update}
+  - kind: Site
+    metadata: {name: incidents}
+    spec:
+      title: Incidents
+      nav:
+        - {label: Incidents, to: /}
+  - kind: Page
+    metadata: {name: incidents-list}
+    spec:
+      site: incidents
+      route: /
+      title: Incidents
+      data:
+        open:
+          graph: "MATCH (i:Incident {ws: '{{install.workspace}}'}) WHERE i.status <> 'resolved' RETURN i.id AS id, i.title AS title, i.severity AS severity, i.service AS service, i.status AS status, i.opened AS opened, i.updated AS updated ORDER BY i.opened DESC LIMIT 100"
+          live: {labels: [Incident]}
+        resolved:
+          graph: "MATCH (i:Incident {ws: '{{install.workspace}}'}) WHERE i.status = 'resolved' RETURN i.id AS id, i.title AS title, i.severity AS severity, i.service AS service, i.opened AS opened, i.resolved AS resolved ORDER BY i.resolved DESC LIMIT 100"
+          live: {labels: [Incident]}
+      actions:
+        open:
+          workflow: "{{install.workspace}}/incident-record"
+          input:
+            type: object
+            required: [title]
+            properties:
+              title: {type: string, minLength: 1, maxLength: 200}
+              severity: {type: string, enum: [SEV1, SEV2, SEV3, SEV4]}
+              service: {type: string, maxLength: 100}
+              note: {type: string, maxLength: 4000}
+          busy: Opening…
+          done: Incident opened
+      body:
+        - heading: {text: Incidents, level: 1}
+        - modal:
+            title: Open an incident
+            children:
+              - button: {text: Open an incident, tone: primary}
+              - form:
+                  action: open
+                  submit: Open
+                  children:
+                    - field: {name: title, label: What is wrong, placeholder: Checkout requests fail}
+                    - field:
+                        name: severity
+                        type: select
+                        label: Severity
+                        value: SEV3
+                        options:
+                          - {value: SEV1, label: "SEV1: most customers affected"}
+                          - {value: SEV2, label: "SEV2: a major feature down"}
+                          - {value: SEV3, label: "SEV3: degraded, or a few customers"}
+                          - {value: SEV4, label: "SEV4: minor"}
+                    - field: {name: service, label: Service, placeholder: checkout}
+                    - field: {name: note, type: textarea, label: First note, placeholder: What you see and since when}
+        - tabs:
+            titles: [Open, Resolved]
+            children:
+              - stack:
+                  children:
+                    - $if: "{{not open}}"
+                      then:
+                        - empty: {text: "No open incidents."}
+                    - $each: open
+                      as: i
+                      do:
+                        - card:
+                            title: "{{i.id}}: {{i.title}}"
+                            tone: "{{(i.severity == 'SEV1' or i.severity == 'SEV2') and 'bad' or 'warn'}}"
+                            children:
+                              - stack:
+                                  direction: row
+                                  gap: sm
+                                  children:
+                                    - tag: {text: "{{i.severity}}", tone: bad}
+                                    - tag: {text: "{{i.status}}", tone: wait}
+                                    - text: {text: "{{i.service}}. Opened {{i.opened | date: 'd MMM HH:mm'}} UTC, updated {{i.updated | date: 'd MMM HH:mm'}} UTC.", tone: quiet}
+                              - link: {text: Timeline and updates, to: "/incidents/{{i.id}}"}
+              - stack:
+                  children:
+                    - table:
+                        rows: "{{resolved}}"
+                        columns: [{key: id, label: Incident}, {key: title, label: Title}, {key: severity, label: Severity}, {key: service, label: Service}, {key: opened, label: Opened}, {key: resolved, label: Resolved}]
+                        empty: No resolved incidents yet.
+  - kind: Page
+    metadata: {name: incidents-one}
+    spec:
+      site: incidents
+      route: /incidents/:id
+      params: {id: "^INC-[A-Z0-9]+$"}
+      title: "{{incident.id}} {{incident.title}}"
+      data:
+        incident:
+          graph: "MATCH (i:Incident {ws: '{{install.workspace}}'}) WHERE i.id = $id RETURN i.id AS id, i.title AS title, i.severity AS severity, i.service AS service, i.status AS status, i.opened AS opened, i.opened_by AS opened_by, i.resolved AS resolved"
+          params: {id: "{{params.id}}"}
+          one: true
+          live: {labels: [Incident]}
+        timeline:
+          graph: "MATCH (u:IncidentUpdate {ws: '{{install.workspace}}'}) WHERE u.incident = $id RETURN u.at AS at, u.status AS status, u.note AS note, u.by AS by ORDER BY u.at"
+          params: {id: "{{params.id}}"}
+          live: {labels: [IncidentUpdate]}
+      actions:
+        update:
+          workflow: "{{install.workspace}}/incident-record"
+          args: {incident: "{{params.id}}"}
+          input:
+            type: object
+            required: [status]
+            properties:
+              status: {type: string, enum: [investigating, identified, monitoring, resolved]}
+              note: {type: string, maxLength: 4000}
+          busy: Saving…
+          done: Update added
+      body:
+        - $if: "{{not incident}}"
+          then:
+            - empty: {text: "No incident with this id."}
+          else:
+            - heading: {text: "{{incident.id}}: {{incident.title}}", level: 1}
+            - stack:
+                direction: row
+                gap: sm
+                children:
+                  - tag: {text: "{{incident.severity}}", tone: bad}
+                  - tag: {text: "{{incident.status}}", tone: "{{incident.status == 'resolved' and 'ok' or 'wait'}}"}
+                  - text: {text: "{{incident.service}}. Opened by {{incident.opened_by}} {{incident.opened | date: 'd MMM HH:mm'}} UTC.", tone: quiet}
+            - section:
+                title: Timeline
+                children:
+                  - table:
+                      rows: "{{timeline}}"
+                      columns: [{key: at, label: When}, {key: status, label: Status}, {key: note, label: Note}, {key: by, label: By}]
+                      empty: No updates yet.
+            - section:
+                title: Add an update
+                children:
+                  - form:
+                      action: update
+                      submit: Add update
+                      children:
+                        - field:
+                            name: status
+                            type: select
+                            label: Status
+                            value: "{{incident.status}}"
+                            options:
+                              - {value: investigating, label: Investigating}
+                              - {value: identified, label: Identified}
+                              - {value: monitoring, label: Monitoring}
+                              - {value: resolved, label: Resolved}
+                        - field: {name: note, type: textarea, label: Note, placeholder: What changed}

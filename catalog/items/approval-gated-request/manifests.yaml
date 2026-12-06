@@ -1,0 +1,46 @@
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: approval-gated-request
+  namespace: automation
+spec:
+  description: Ask {{install.approvers}}, then POST to {{install.url}}
+  edges:
+    - from: start
+      to: ask
+    - from: ask
+      to: send
+    - from: send
+      to: check
+  nodes:
+    - id: start
+      type: trigger
+    - config:
+        approval:
+          approvers:
+            - '{{install.approvers}}'
+          expires: 2d
+          title: '{{install.title}}'
+        note: '{{start}}'
+      id: ask
+      name: Ask for approval
+      type: approval
+    - config:
+        body_from: start
+        method: POST
+        url: '{{install.url}}'
+      id: send
+      name: Send the request
+      type: http
+    - config:
+        code: |
+          local s = input.send.status
+          if s >= 400 then error("the address answered " .. tostring(s)) end
+          return { status = s, approved_by = input.ask.by }
+      id: check
+      name: Check the answer
+      type: lua
+  triggers:
+    - type: webhook
+    - type: manual

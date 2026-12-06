@@ -1,0 +1,93 @@
+{
+  "id": "bus-bridge",
+  "item": {
+    "categories": [
+      "cloud",
+      "iot"
+    ],
+    "description": "Forwards the messages of one bus subject to another subject, on the same connection or a different one, and drops those that fail a condition you write in Lua. Use it to pass MQTT readings on to NATS or Kafka, or to split a noisy subject.",
+    "keywords": [
+      "bus",
+      "bridge",
+      "forward",
+      "filter",
+      "mqtt",
+      "nats"
+    ],
+    "kind": "Stream",
+    "labels": {
+      "audience": "operations",
+      "category": "cloud",
+      "domain": "messaging",
+      "kind": "stream",
+      "needs.connection": "true",
+      "origin": "ragentic",
+      "tested": "installed"
+    },
+    "params": {
+      "condition": {
+        "default": "input.message.level ~= \"debug\"",
+        "help": "A Lua expression over input.message; a message is forwarded only when it is true.",
+        "label": "Condition",
+        "order": 3
+      },
+      "from_connector": {
+        "example": "bus",
+        "help": "The name of the bus connection to read from.",
+        "label": "Read from connection",
+        "order": 1,
+        "required": true
+      },
+      "from_subject": {
+        "default": "plant.>",
+        "help": "The subject or topic to read, with the wildcards your bus allows.",
+        "label": "Read subject",
+        "order": 2
+      },
+      "to_connector": {
+        "example": "bus",
+        "help": "The name of the bus connection to write to; it may be the same as the one read.",
+        "label": "Write to connection",
+        "order": 4,
+        "required": true
+      },
+      "to_subject": {
+        "default": "bridged.plant",
+        "help": "The subject to write to; it must not match the read subject on the same connection.",
+        "label": "Write subject",
+        "order": 5
+      },
+      "workspace": {
+        "default": "automation",
+        "description": "the workspace its manifests live in"
+      }
+    },
+    "provides": [],
+    "publisher": "ragentic",
+    "requires": {
+      "connectors": [
+        {
+          "kind": "bus",
+          "title": "One or two message bus connections",
+          "why": "The stream reads from one and writes to the other. NATS, MQTT, Kafka, Redis and the in-memory bus all work."
+        }
+      ],
+      "items": [],
+      "ragentic": ">= 2026.12.0"
+    },
+    "title": "Filter and forward between buses"
+  },
+  "models": {},
+  "provenance": {
+    "path": "catalog/sources/ragentic/portable/bus-bridge.yaml",
+    "repository": "ragentic-io/manifests",
+    "sha256": "7b4358db8efc8f448e77ea80a6c1328ff825fd956126a3f3d7ae1e00d03cc49f"
+  },
+  "rights": {
+    "attribution": "Ragentic",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "licenseUrl": "https://polyformproject.org/licenses/noncommercial/1.0.0",
+    "notice": "Required Notice: Copyright 2026 Ragentic.\nRequired Notice: For a commercial license, contact licenses@openbot.run."
+  },
+  "version": "1.0.2"
+}

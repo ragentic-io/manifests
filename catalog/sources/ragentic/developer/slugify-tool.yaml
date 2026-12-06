@@ -1,0 +1,47 @@
+id: slugify-tool
+kind: Tool
+title: Slugify tool
+description: >-
+  A Lua tool, local.slugify, that turns a title into a lowercase,
+  hyphen-separated slug for branch names, URLs and file names. Agents,
+  workflows and MCP clients of the workspace can call it.
+categories: [software-development, productivity]
+audience: developer
+domain: developer-tooling
+keywords: [slug, branch name, url, text]
+workspace: engineering
+manifests:
+  - kind: Tool
+    metadata: {name: slugify}
+    spec:
+      description: "Turn text into a slug: lowercase letters and digits joined by hyphens, accents folded, at most max characters (default 60)."
+      inputSchema:
+        type: object
+        required: [text]
+        properties:
+          text: {type: string, description: "The text, such as a title or an issue summary"}
+          max: {type: integer, minimum: 8, maximum: 200, description: "Longest slug to return (default 60)"}
+          separator: {type: string, enum: ["-", "_"], description: "What joins the words (default -)"}
+      lua: |
+        local text = tostring(args.text or "")
+        local max = tonumber(args.max) or 60
+        local sep = args.separator == "_" and "_" or "-"
+        -- fold the common Latin accents (UTF-8 byte pairs) to plain letters
+        local folds = {
+          ["à"]="a",["á"]="a",["â"]="a",["ä"]="a",["ã"]="a",["å"]="a",["æ"]="ae",["ç"]="c",
+          ["è"]="e",["é"]="e",["ê"]="e",["ë"]="e",["ì"]="i",["í"]="i",["î"]="i",["ï"]="i",
+          ["ñ"]="n",["ò"]="o",["ó"]="o",["ô"]="o",["ö"]="o",["õ"]="o",["ø"]="o",["œ"]="oe",
+          ["ù"]="u",["ú"]="u",["û"]="u",["ü"]="u",["ý"]="y",["ÿ"]="y",["ß"]="ss",
+          ["À"]="a",["Á"]="a",["Â"]="a",["Ä"]="a",["Å"]="a",["Ç"]="c",["È"]="e",["É"]="e",
+          ["Ê"]="e",["Ë"]="e",["Í"]="i",["Ñ"]="n",["Ó"]="o",["Ö"]="o",["Ø"]="o",["Ú"]="u",["Ü"]="u"
+        }
+        for from, to in pairs(folds) do
+          text = text:gsub(from, to)
+        end
+        local slug = text:lower():gsub("[^a-z0-9]+", sep)
+        slug = slug:gsub("^%" .. sep .. "+", ""):gsub("%" .. sep .. "+$", "")
+        if #slug > max then
+          slug = slug:sub(1, max):gsub("%" .. sep .. "[^%" .. sep .. "]*$", "")
+          if slug == "" then slug = text:lower():gsub("[^a-z0-9]+", sep):sub(1, max) end
+        end
+        return {slug = slug, length = #slug}

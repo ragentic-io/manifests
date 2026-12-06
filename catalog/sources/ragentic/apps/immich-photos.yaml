@@ -1,0 +1,40 @@
+id: immich-photos
+kind: Connector
+title: Immich photo library
+description: >-
+  Search and organise photos in your own Immich server. Installs the Immich API as an app with fourteen
+  operations: list, read and create albums and add photos to them, search by metadata or by description,
+  read a photo's details, list people and tags, read map markers and library statistics, and check the
+  server version. It waits for your server's address and an API key.
+categories: [home, media]
+audience: household
+domain: personal-productivity
+keywords: [immich, photos, albums, self-hosted]
+workspace: home
+labels: {vendor: immich, protocol: openapi}
+params:
+  api_key:
+    label: Immich API key
+    kind: secret
+    required: true
+    help: Create an API key under Account Settings, API Keys in your Immich web app.
+    credential: {type: api_key_header, header: x-api-key}
+    link: {label: How to create one, url: 'https://docs.immich.app/features/command-line-interface/'}
+    order: 1
+  url: {label: Immich address, kind: url, help: 'The address you open Immich at, without /api.', required: true,
+    example: 'http://immich.example.lan:2283', order: 2}
+requires:
+  services:
+  - {title: Immich, url: 'https://api.immich.app/', why: The app calls your own Immich server with your
+      key. Its definition is read from the immich-app/immich repository at a pinned commit.}
+manifests:
+- kind: Connector
+  metadata: {name: immich}
+  spec:
+    type: app
+    description: Immich photo library
+    specification: {type: openapi, url: 'https://raw.githubusercontent.com/immich-app/immich/a703878dd77033f004c065951ab13622e35190bf/open-api/immich-openapi-specs.json'}
+    endpoint: '{{install.url}}/api'
+    credential: '{{install.api_key}}'
+    include: [getAllAlbums, getAlbumInfo, createAlbum, addAssetsToAlbum, searchAssets, searchSmart, getAssetInfo,
+      getAllPeople, searchPerson, getAllTags, getMapMarkers, getAssetStatistics, getMyUser, getServerVersion]

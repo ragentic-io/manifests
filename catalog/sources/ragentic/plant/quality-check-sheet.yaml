@@ -1,0 +1,198 @@
+id: quality-check-sheet
+kind: Bundle
+title: Quality check sheet
+description: >-
+  A check sheet for one measured characteristic (a diameter, a weight, a
+  torque) against its lower and upper limits: a form to enter each
+  measurement, a run chart with the limits shaded, Cp and Cpk over the last
+  fifty readings, and the list of readings out of limits. Install it again
+  under another workspace for each characteristic you check.
+categories: [industrial, operations]
+audience: plant
+domain: quality-assurance
+keywords: [quality, check sheet, spc, cpk, measurement, limits]
+workspace: plant
+params:
+  characteristic:
+    label: Characteristic
+    help: What is measured, as it is named on the drawing or control plan, in letters, digits and spaces.
+    default: Bore diameter
+    pattern: '^[A-Za-z0-9 ._()/-]{1,60}$'
+    order: 1
+  unit:
+    label: Unit
+    help: The unit every measurement is entered in.
+    default: mm
+    order: 2
+  lower:
+    label: Lower limit
+    help: The lowest value that is in specification.
+    default: "24.95"
+    pattern: '^-?\d+(\.\d+)?$'
+    order: 3
+  upper:
+    label: Upper limit
+    help: The highest value that is in specification.
+    default: "25.05"
+    pattern: '^-?\d+(\.\d+)?$'
+    order: 4
+manifests:
+  - kind: Workflow
+    metadata: {name: quality-check-record}
+    spec:
+      description: Keep one measurement of {{install.characteristic}} and work out Cp and Cpk again
+      triggers:
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger, name: Measurement from the form}
+        - id: check
+          type: lua
+          name: Check against the limits
+          config:
+            code: |
+              local i = (input.trigger or {}).input or {}
+              local value = tonumber(i.value)
+              if not value then error("the measurement must be a number") end
+              local lower, upper = tonumber("{{install.lower}}"), tonumber("{{install.upper}}")
+              local at = ragentic.now()
+              local verdict = "in"
+              if value < lower then verdict = "low" elseif value > upper then verdict = "high" end
+              return {{
+                id = ragentic.run_id ~= "" and ragentic.run_id or at,
+                characteristic = "{{install.characteristic}}",
+                value = value,
+                unit = "{{install.unit}}",
+                lower = lower,
+                upper = upper,
+                verdict = verdict,
+                out = verdict ~= "in",
+                part = tostring(i.part or ""),
+                checked_by = tostring(i.checked_by or ""),
+                at = at
+              }}
+        - id: keep
+          type: ingest
+          name: Keep the measurement
+          config: {from: check, label: QualityMeasurement, key: id}
+        - id: capability
+          type: lua
+          name: Work out Cp and Cpk
+          config:
+            code: |
+              local rows = ragentic.graph.query("MATCH (m:QualityMeasurement) WHERE m.characteristic = '{{install.characteristic}}' RETURN m.value AS value ORDER BY m.at DESC LIMIT 50") or {}
+              local lower, upper = tonumber("{{install.lower}}"), tonumber("{{install.upper}}")
+              local n, sum = 0, 0
+              for _, r in ipairs(rows) do
+                local v = tonumber(r.value)
+                if v then n = n + 1; sum = sum + v end
+              end
+              local out = {id = "{{install.characteristic}}", characteristic = "{{install.characteristic}}", n = n, lower = lower, upper = upper, unit = "{{install.unit}}", at = ragentic.now()}
+              if n >= 2 then
+                local mean = sum / n
+                local ss = 0
+                for _, r in ipairs(rows) do
+                  local v = tonumber(r.value)
+                  if v then ss = ss + (v - mean) ^ 2 end
+                end
+                local sd = math.sqrt(ss / (n - 1))
+                out.mean = math.floor(mean * 10000 + 0.5) / 10000
+                out.sd = math.floor(sd * 100000 + 0.5) / 100000
+                if sd > 0 then
+                  out.cp = math.floor((upper - lower) / (6 * sd) * 100 + 0.5) / 100
+                  out.cpk = math.floor(math.min(upper - mean, mean - lower) / (3 * sd) * 100 + 0.5) / 100
+                end
+              end
+              return {out}
+        - id: keep-capability
+          type: ingest
+          name: Keep Cp and Cpk
+          config: {from: capability, label: QualityCapability, key: id}
+      edges:
+        - {from: start, to: check}
+        - {from: check, to: keep}
+        - {from: keep, to: capability}
+        - {from: capability, to: keep-capability}
+  - kind: Site
+    metadata: {name: quality-check}
+    spec:
+      title: Quality checks
+      nav:
+        - {label: "{{install.characteristic}}", to: /}
+  - kind: Page
+    metadata: {name: quality-check-sheet}
+    spec:
+      site: quality-check
+      route: /
+      title: "{{install.characteristic}} check sheet"
+      data:
+        readings:
+          graph: "MATCH (m:QualityMeasurement) WHERE m.characteristic = '{{install.characteristic}}' RETURN m.at AS at, m.value AS value, m.part AS part, m.checked_by AS checked_by, m.verdict AS verdict ORDER BY m.at DESC LIMIT 100"
+          live: {labels: [QualityMeasurement]}
+        outside:
+          graph: "MATCH (m:QualityMeasurement) WHERE m.characteristic = '{{install.characteristic}}' AND m.out = true RETURN m.at AS at, m.value AS value, m.verdict AS verdict, m.part AS part, m.checked_by AS checked_by ORDER BY m.at DESC LIMIT 25"
+          live: {labels: [QualityMeasurement]}
+        cap:
+          graph: "MATCH (c:QualityCapability) WHERE c.characteristic = '{{install.characteristic}}' RETURN c.n AS n, c.mean AS mean, c.sd AS sd, c.cp AS cp, c.cpk AS cpk LIMIT 1"
+          one: true
+          live: {labels: [QualityCapability]}
+      actions:
+        measure:
+          workflow: "{{install.workspace}}/quality-check-record"
+          input:
+            type: object
+            required: [value]
+            properties:
+              value: {type: number}
+              part: {type: string, maxLength: 80}
+              checked_by: {type: string, maxLength: 80}
+          busy: Saving…
+          done: "{{input.value}} {{install.unit}} kept"
+      body:
+        - heading: {text: "{{install.characteristic}} check sheet", level: 1}
+        - text: {text: "Limits {{install.lower}} to {{install.upper}} {{install.unit}}.", tone: quiet}
+        - grid:
+            cols: 12
+            children:
+              - card:
+                  title: Enter a measurement
+                  span: 4
+                  children:
+                    - form:
+                        action: measure
+                        submit: Save
+                        children:
+                          - field: {name: value, label: "Measured value ({{install.unit}})", type: number, step: any}
+                          - field: {name: part, label: Part or batch, placeholder: Batch 2412-07}
+                          - field: {name: checked_by, label: Checked by, placeholder: Inspector initials}
+              - card:
+                  title: Capability, last fifty readings
+                  span: 8
+                  children:
+                    - $if: "{{not cap.cpk}}"
+                      then: [empty: {text: "Cp and Cpk show once there are two or more readings that differ."}]
+                      else:
+                        - grid:
+                            cols: 4
+                            children:
+                              - stat: {label: Readings, value: "{{cap.n}}"}
+                              - stat: {label: Mean, value: "{{cap.mean}} {{install.unit}}"}
+                              - stat: {label: Cp, value: "{{cap.cp}}"}
+                              - stat: {label: Cpk, value: "{{cap.cpk}}", detail: "{{cap.cpk >= 1.33 and 'capable' or 'below 1.33'}}"}
+        - $if: "{{not readings}}"
+          then: [empty: {text: "No measurements yet. Enter the first with the form."}]
+          else:
+            - chart:
+                kind: line
+                label: "{{install.characteristic}}"
+                unit: "{{install.unit}}"
+                rows: "{{readings}}"
+                x: at
+                y: value
+                band: {min: "{{install.lower}}", max: "{{install.upper}}", label: Specification}
+        - section:
+            title: Out of limits
+            children:
+              - table:
+                  rows: "{{outside}}"
+                  columns: [{key: at, label: When}, {key: value, label: Value}, {key: verdict, label: Side}, {key: part, label: Part or batch}, {key: checked_by, label: Checked by}]
+                  empty: Every reading is within the limits.

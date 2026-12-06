@@ -1,0 +1,80 @@
+id: github-open-issues
+kind: Workflow
+title: Open issues of a GitHub repository
+description: >-
+  Reads the open issues of one GitHub repository every hour and keeps them in
+  the workspace graph as Issue nodes with title, author, labels and dates, so
+  agents and pages can query them. It works on public repositories with a
+  token of no scopes, and on private ones with a token that can read issues.
+categories: [software-development, productivity]
+audience: developer
+domain: source-control
+keywords: [github, issues, backlog, graph]
+workspace: engineering
+labels: {vendor: github}
+params:
+  repository:
+    label: Repository
+    help: The owner and name, as in the repository's address.
+    required: true
+    example: octocat/Hello-World
+    placeholder: owner/name
+    pattern: '^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$'
+    order: 1
+  token:
+    label: GitHub token
+    kind: secret
+    required: true
+    help: A fine-grained personal access token. For a private repository give it read access to Issues.
+    credential: {type: static_bearer}
+    link: {label: Create one, url: "https://github.com/settings/personal-access-tokens/new"}
+    order: 2
+requires:
+  services:
+    - title: GitHub REST API
+      url: https://docs.github.com/en/rest/issues/issues#list-repository-issues
+      why: The workflow calls the list repository issues endpoint.
+manifests:
+  - kind: Workflow
+    metadata: {name: github-open-issues}
+    spec:
+      description: Keep the open issues of {{install.repository}} in the graph
+      triggers:
+        - {type: manual}
+        - {type: cron, schedule: "5 * * * *"}
+      nodes:
+        - {id: start, type: trigger}
+        - id: issues
+          type: http
+          config:
+            url: "https://api.github.com/repos/{{install.repository}}/issues?state=open&per_page=100"
+            credential: "{{install.token}}"
+        - id: rows
+          type: lua
+          config:
+            code: |
+              local out = {}
+              for _, issue in ipairs(input.issues.body or {}) do
+                if not issue.pull_request then
+                  local labels = {}
+                  for i, l in ipairs(issue.labels or {}) do labels[i] = l.name end
+                  out[#out + 1] = {
+                    id = issue.number,
+                    title = issue.title,
+                    author = issue.user and issue.user.login,
+                    labels = table.concat(labels, ", "),
+                    comments = issue.comments,
+                    created = issue.created_at,
+                    updated = issue.updated_at,
+                    url = issue.html_url
+                  }
+                end
+              end
+              return out
+        - id: keep
+          type: ingest
+          config: {from: rows, label: Issue, key: id}
+      edges:
+        - {from: start, to: issues}
+        - {from: issues, to: rows}
+        - {from: rows, to: keep}

@@ -1,0 +1,45 @@
+id: coolify-deploys
+kind: Connector
+title: Coolify deployments
+description: >-
+  Deploy and look after the applications on a Coolify server. Installs the Coolify API as an app with
+  fourteen operations: list servers, projects, resources, applications and services, read an application
+  and its logs, deploy by tag or uuid, list and read deployments, and start, stop or restart an application.
+  It waits for an API token and, when you host Coolify yourself, its address.
+categories: [cloud, software-development]
+audience: developer
+domain: hosting
+keywords: [coolify, deploy, self-hosting, paas]
+workspace: engineering
+labels: {vendor: coolify, protocol: openapi}
+params:
+  token:
+    label: Coolify API token
+    kind: secret
+    required: true
+    help: Create an API token under Keys & Tokens, API tokens in Coolify.
+    credential: {type: static_bearer}
+    link: {label: How to create one, url: 'https://coolify.io/docs/api/authorization'}
+    order: 1
+  url: {label: Coolify address, kind: url, help: 'The address you open Coolify at, without /api.', default: 'https://app.coolify.io',
+    order: 2}
+requires:
+  services:
+  - {title: Coolify, url: 'https://coolify.io/docs/api-reference/', why: The app calls your Coolify instance with
+      your token. Its definition is read from the coollabsio/coolify repository at a pinned commit.}
+manifests:
+- kind: Connector
+  metadata: {name: coolify}
+  spec:
+    type: app
+    description: Coolify deployments
+    specification:
+      type: openapi
+      url: https://raw.githubusercontent.com/coollabsio/coolify/d79e91c97e90f9dbf2de907a9a2708fbdba9544b/openapi.yaml
+      include: [/servers, /projects, /resources, /services, /deploy, /deployments/**, /applications, /applications/*,
+        /applications/*/logs, /applications/*/start, /applications/*/stop, /applications/*/restart]
+    endpoint: '{{install.url}}/api/v1'
+    credential: '{{install.token}}'
+    include: [list-servers, list-projects, list-resources, list-applications, get-application-by-uuid,
+      get-application-logs-by-uuid, list-services, deploy-by-tag-or-uuid, list-deployments, get-deployment-by-uuid,
+      list-deployments-by-app-uuid, start-application-by-uuid, stop-application-by-uuid, restart-application-by-uuid]

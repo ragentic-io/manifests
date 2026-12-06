@@ -1,0 +1,42 @@
+---
+apiVersion: ragentic.io/v1
+kind: Connector
+metadata:
+  name: coolify
+  namespace: engineering
+spec:
+  credential: '{{install.token}}'
+  description: Coolify deployments
+  endpoint: '{{install.url}}/api/v1'
+  include:
+    - list-servers
+    - list-projects
+    - list-resources
+    - list-applications
+    - get-application-by-uuid
+    - get-application-logs-by-uuid
+    - list-services
+    - deploy-by-tag-or-uuid
+    - list-deployments
+    - get-deployment-by-uuid
+    - list-deployments-by-app-uuid
+    - start-application-by-uuid
+    - stop-application-by-uuid
+    - restart-application-by-uuid
+  specification:
+    include:
+      - /servers
+      - /projects
+      - /resources
+      - /services
+      - /deploy
+      - /deployments/**
+      - /applications
+      - /applications/*
+      - /applications/*/logs
+      - /applications/*/start
+      - /applications/*/stop
+      - /applications/*/restart
+    type: openapi
+    url: https://raw.githubusercontent.com/coollabsio/coolify/d79e91c97e90f9dbf2de907a9a2708fbdba9544b/openapi.yaml
+  type: app

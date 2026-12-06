@@ -1,0 +1,38 @@
+id: deepgram-speech
+kind: Connector
+title: Deepgram speech to text and text to speech
+description: >-
+  Turn recordings into text and text into speech with Deepgram. Installs the Deepgram API as an app with
+  eight operations: transcribe audio, speak text, analyse text, list and read models, and list projects,
+  their usage and their balances. It waits for a Deepgram API key.
+categories: [ai, media]
+audience: developer
+domain: model-serving
+keywords: [deepgram, transcription, speech, text to speech]
+workspace: integrations
+labels: {vendor: deepgram, protocol: openapi}
+params:
+  api_key:
+    label: Deepgram API key
+    kind: secret
+    required: true
+    help: Create an API key in the Deepgram console for your project.
+    credential: {type: api_key_header, header: Authorization, prefix: Token}
+    link: {label: How to create one, url: 'https://developers.deepgram.com/docs/create-additional-api-keys'}
+    order: 1
+requires:
+  services:
+  - {title: Deepgram, url: 'https://developers.deepgram.com/reference/deepgram-api-overview', why: The
+      app calls the Deepgram API with your key. Its definition is read from Deepgram's own deepgram-api-specs
+      repository at a pinned commit.}
+manifests:
+- kind: Connector
+  metadata: {name: deepgram}
+  spec:
+    type: app
+    description: Deepgram speech to text and text to speech
+    specification: {type: openapi, url: 'https://raw.githubusercontent.com/deepgram/deepgram-api-specs/d7c1ce7a5ccb0a9a0859ee1892cd1075e570a141/openapi.yml'}
+    endpoint: https://api.deepgram.com
+    credential: '{{install.api_key}}'
+    include: [media_transcribe, audio_generate, text_analyze, models_list_3, models_get_2, projects_list,
+      usage_get, balances_list]

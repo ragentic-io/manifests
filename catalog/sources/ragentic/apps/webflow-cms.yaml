@@ -1,0 +1,38 @@
+id: webflow-cms
+kind: Connector
+title: Webflow sites and CMS
+description: >-
+  Manage a Webflow site's CMS content and forms. Installs Webflow's Data API (v2) as an app with thirteen
+  operations: list and read sites, publish a site, list and read collections, list, read, create and update
+  items, list pages, list forms, and list or read a site's form submissions. It waits for a site API token.
+categories: [marketing]
+audience: marketing
+domain: marketing
+keywords: [webflow, cms, website, forms]
+workspace: integrations
+labels: {vendor: webflow, protocol: openapi}
+params:
+  token:
+    label: Webflow site API token
+    kind: secret
+    required: true
+    help: Generate an API token in the site's settings with CMS, pages, forms and sites scopes.
+    credential: {type: static_bearer}
+    link: {label: How to create one, url: 'https://developers.webflow.com/data/reference/authentication/site-token'}
+    order: 1
+requires:
+  services:
+  - {title: Webflow, url: 'https://developers.webflow.com/data/reference/rest-introduction', why: The
+      app calls Webflow's Data API with your site token. Its definition is read from Webflow's own openapi-spec
+      repository at a pinned commit.}
+manifests:
+- kind: Connector
+  metadata: {name: webflow}
+  spec:
+    type: app
+    description: Webflow sites and CMS
+    specification: {type: openapi, url: 'https://raw.githubusercontent.com/webflow/openapi-spec/f6db607359a412dd6aa6cd304674731d7f2dbe10/openapi/v2.yml'}
+    endpoint: https://api.webflow.com/v2
+    credential: '{{install.token}}'
+    include: [list-sites, get-site, site-publish, list-collections, collection-details, list-collection-items,
+      Get-Item, create-item, update-item, list-pages, list-forms, list-submissions-by-site, get-form-submission]

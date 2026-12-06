@@ -34,14 +34,20 @@ const liveSocket = new LiveSocket("/live", Socket, {
 })
 
 // Show progress bar on live navigation and form submits
-topbar.config({barColors: {0: "#29d"}, shadowColor: "rgba(0, 0, 0, .3)"})
-// Copy buttons: <button data-copy="..." phx-click={JS.dispatch("manifests:copy")}>
+topbar.config({barColors: {0: "#5b5bd6"}, shadowColor: "rgba(0, 0, 0, .2)"})
+// Copy buttons: <button data-copy="..." phx-click={JS.dispatch("manifests:copy")}>.
+// "Copied" shows on the button for a moment, and is said to a screen reader.
 window.addEventListener("manifests:copy", e => {
   const button = e.target.closest("[data-copy]")
   if (!button) return
   navigator.clipboard.writeText(button.dataset.copy).then(() => {
-    button.classList.add("text-success")
-    setTimeout(() => button.classList.remove("text-success"), 1200)
+    const status = button.querySelector("[data-copied-status]")
+    button.setAttribute("data-copied", "")
+    if (status) status.textContent = "Copied"
+    setTimeout(() => {
+      button.removeAttribute("data-copied")
+      if (status) status.textContent = ""
+    }, 1600)
   })
 })
 

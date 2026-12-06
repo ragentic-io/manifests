@@ -1,0 +1,71 @@
+id: sql-rows-to-graph
+kind: Workflow
+title: SQL query rows to graph nodes
+description: >-
+  Runs one SELECT on a SQL connection every hour and keeps each row as a node
+  in the workspace graph, so agents and pages can use the data without the
+  database. The connection, query, label and key are settings.
+categories: [analytics, cloud]
+audience: data
+domain: data
+keywords: [sql, postgres, mysql, sqlite, sync, graph]
+workspace: automation
+params:
+  connector:
+    label: SQL connection
+    help: The name of the SQL connection in Ragentic to query.
+    required: true
+    example: warehouse
+    order: 1
+  query:
+    label: Query
+    help: One SELECT; every column becomes a property of the node.
+    required: true
+    example: SELECT id, name, status, updated_at FROM customers
+    order: 2
+  label:
+    label: Graph label
+    help: The label the nodes get in the graph, such as Customer.
+    default: SqlRow
+    pattern: '^[A-Z][A-Za-z0-9]*$'
+    order: 3
+  key:
+    label: Key column
+    help: The column that names a node; the next run updates the node with the same value.
+    default: id
+    pattern: '^[A-Za-z_][A-Za-z0-9_]*$'
+    order: 4
+  schedule:
+    label: Schedule
+    help: When it runs, as a cron expression in UTC.
+    default: "0 * * * *"
+    order: 5
+requires:
+  connectors:
+    - kind: sql
+      title: A SQL connection
+      why: The workflow runs the query through it. Postgres, MySQL, SQL Server, ClickHouse, SQLite and the warehouses all answer queries.
+manifests:
+  - kind: Workflow
+    metadata: {name: sql-rows-to-graph}
+    spec:
+      description: Keep the rows of a query on {{install.connector}} as {{install.label}} nodes
+      summary: "Kept {{keep.nodes}} rows"
+      triggers:
+        - {type: manual}
+        - {type: cron, schedule: "{{install.schedule}}", overlap: skip}
+      nodes:
+        - {id: start, type: trigger}
+        - id: rows
+          type: sql
+          name: Run the query
+          config:
+            connector: "{{install.connector}}"
+            query: "{{install.query}}"
+        - id: keep
+          type: ingest
+          name: Keep the rows
+          config: {from: rows, label: "{{install.label}}", key: "{{install.key}}"}
+      edges:
+        - {from: start, to: rows}
+        - {from: rows, to: keep}

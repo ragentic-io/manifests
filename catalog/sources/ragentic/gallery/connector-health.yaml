@@ -1,0 +1,80 @@
+id: connector-health
+kind: Artifact
+title: Connector health
+description: >-
+  A Gallery page that lists the connectors of your organization with their
+  kind, driver and last known health, and the apps with how many operations
+  each exposes. It reads the graph and needs no setup; it is empty until you
+  add a connector.
+categories: [cloud, operations]
+audience: operations
+domain: system-health
+keywords: [connectors, health, apps, integrations]
+workspace: default
+manifests:
+  - kind: Artifact
+    metadata: {name: connector-health}
+    spec:
+      title: Connector health
+      description: Connectors and apps with their health, from the graph
+      visibility: private
+      body:
+        view:
+          title: Connector health
+          dashboard: {refresh: 5m}
+          data:
+            data:
+              graph: MATCH (c:DataConnector) RETURN c.name AS name, c.ws AS workspace, c.type AS driver, coalesce(c.health, 'unknown') AS health ORDER BY health, name
+              live: {labels: [DataConnector]}
+            health:
+              graph: MATCH (c:DataConnector) RETURN coalesce(c.health, 'unknown') AS health, count(c) AS connectors ORDER BY connectors DESC
+              live: {labels: [DataConnector]}
+            apps:
+              graph: MATCH (a:App) RETURN a.name AS name, a.ws AS workspace, a.specification AS definition, a.operations AS operations ORDER BY name
+              live: {labels: [App]}
+            devices:
+              graph: MATCH (d:Device) RETURN d.name AS name, d.ws AS workspace, coalesce(d.health, 'unknown') AS health ORDER BY name
+              live: {labels: [Device]}
+          body:
+            - heading: {text: Connector health, level: 1}
+            - grid:
+                cols: 12
+                children:
+                  - stat: {label: Data connectors, value: "{{data | length}}", span: 4}
+                  - stat: {label: Apps, value: "{{apps | length}}", span: 4}
+                  - stat: {label: Devices, value: "{{devices | length}}", span: 4}
+                  - chart: {kind: bar, label: Data connectors by health, rows: "{{health}}", x: health, y: connectors, span: 12}
+            - section:
+                title: Data connectors
+                subtitle: Databases, buses and stores. Health is what the last connection test said.
+                children:
+                  - table:
+                      rows: "{{data}}"
+                      columns:
+                        - {key: name, label: Connector}
+                        - {key: workspace, label: Workspace}
+                        - {key: driver, label: Driver}
+                        - {key: health, label: Health}
+                      empty: No data connectors yet.
+            - section:
+                title: Apps
+                subtitle: Outside APIs read from their definitions.
+                children:
+                  - table:
+                      rows: "{{apps}}"
+                      columns:
+                        - {key: name, label: App}
+                        - {key: workspace, label: Workspace}
+                        - {key: definition, label: Definition}
+                        - {key: operations, label: Operations}
+                      empty: No apps yet.
+            - section:
+                title: Devices
+                children:
+                  - table:
+                      rows: "{{devices}}"
+                      columns:
+                        - {key: name, label: Device}
+                        - {key: workspace, label: Workspace}
+                        - {key: health, label: Health}
+                      empty: No devices yet.

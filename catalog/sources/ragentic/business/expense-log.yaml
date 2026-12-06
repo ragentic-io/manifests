@@ -1,0 +1,169 @@
+id: expense-log
+kind: Bundle
+title: Expense log with charts by category and month
+description: >-
+  Log business expenses from a form, with a photo of the receipt if you have
+  one, and see where the money goes: totals by month, a chart of each
+  category across the months and the latest entries. A starting point for
+  your bookkeeping, not a replacement for it.
+categories: [finance, business]
+audience: small-business
+domain: finance
+keywords: [expenses, receipts, spending, bookkeeping, chart]
+workspace: office
+params:
+  currency:
+    label: Currency
+    help: The three-letter code used to show amounts, such as NZD, AUD, GBP or USD.
+    default: NZD
+    pattern: '^[A-Z]{3}$'
+    order: 1
+manifests:
+  - kind: Workflow
+    metadata: {name: expense-add}
+    spec:
+      description: Keep one expense from the expense form
+      summary: "{{shape.said}}"
+      triggers:
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger}
+        - id: shape
+          name: Check the expense
+          type: lua
+          config:
+            code: |
+              local t = input.trigger or {}
+              local f = t.input or t
+              local amount = tonumber((tostring(f.amount or ""):gsub("[^%d%.%-]", "")))
+              if not amount or amount == 0 then error("an expense needs an amount") end
+              local date = tostring(f.date or ""):match("^%d%d%d%d%-%d%d%-%d%d") or ragentic.now():sub(1, 10)
+              local category = tostring(f.category or ""):match("^%s*(.-)%s*$")
+              if category == "" then category = "Other" end
+              local receipt = type(f.receipt) == "table" and f.receipt.url or nil
+              local row = {
+                id = date .. "-" .. ragentic.run_id:sub(1, 8),
+                date = date,
+                month = date:sub(1, 7),
+                amount = math.floor(amount * 100 + 0.5) / 100,
+                category = category:sub(1, 60),
+                supplier = tostring(f.supplier or ""):sub(1, 120),
+                note = tostring(f.note or ""):sub(1, 1000),
+                receipt = receipt,
+                added = ragentic.now()
+              }
+              return { said = "Logged " .. row.amount .. " for " .. row.category, rows = { row } }
+        - id: keep
+          name: Keep the expense
+          type: ingest
+          config: {from: shape, label: LoggedExpense, key: id}
+      edges:
+        - {from: start, to: shape}
+        - {from: shape, to: keep}
+  - kind: Site
+    metadata: {name: expenses}
+    spec:
+      title: Expenses
+      nav:
+        - {label: Expenses, to: /}
+  - kind: Page
+    metadata: {name: expenses-overview}
+    spec:
+      site: expenses
+      route: /
+      title: Expenses
+      data:
+        months:
+          graph: "MATCH (e:LoggedExpense) WHERE e.ws = '{{install.workspace}}' RETURN e.month AS month, sum(e.amount) AS total, count(e) AS entries ORDER BY month DESC LIMIT 24"
+          live: {labels: [LoggedExpense]}
+        grid:
+          graph: "MATCH (e:LoggedExpense) WHERE e.ws = '{{install.workspace}}' RETURN e.month AS month, e.category AS category, sum(e.amount) AS total ORDER BY month LIMIT 1000"
+          live: {labels: [LoggedExpense]}
+        categories:
+          graph: "MATCH (e:LoggedExpense) WHERE e.ws = '{{install.workspace}}' RETURN e.category AS category, sum(e.amount) AS total ORDER BY total DESC"
+          live: {labels: [LoggedExpense]}
+        recent:
+          graph: "MATCH (e:LoggedExpense) WHERE e.ws = '{{install.workspace}}' RETURN e.date AS date, e.category AS category, e.supplier AS supplier, e.amount AS amount, e.note AS note, e.receipt AS receipt ORDER BY e.date DESC, e.added DESC LIMIT 30"
+          live: {labels: [LoggedExpense]}
+      actions:
+        add:
+          workflow: "{{install.workspace}}/expense-add"
+          input:
+            type: object
+            required: [amount]
+            properties:
+              date: {type: string, maxLength: 10}
+              amount: {type: [string, number]}
+              category: {type: string, maxLength: 60}
+              supplier: {type: string, maxLength: 120}
+              note: {type: string, maxLength: 1000}
+              receipt: {type: object, format: blob}
+          busy: Saving…
+          done: "Logged {{input.amount}}"
+      body:
+        - heading: {text: Expenses, level: 1}
+        - grid:
+            cols: 12
+            children:
+              - card:
+                  title: Log an expense
+                  span: 4
+                  children:
+                    - form:
+                        action: add
+                        submit: Log expense
+                        children:
+                          - field: {name: date, type: date, label: Date}
+                          - field: {name: amount, type: number, label: "Amount ({{install.currency}})"}
+                          - field:
+                              name: category
+                              type: select
+                              label: Category
+                              value: Supplies
+                              options:
+                                - {value: Supplies, label: Supplies and materials}
+                                - {value: Stock, label: Stock for resale}
+                                - {value: Rent, label: Rent}
+                                - {value: Utilities, label: Power, water and gas}
+                                - {value: Phone and internet, label: Phone and internet}
+                                - {value: Software, label: Software and subscriptions}
+                                - {value: Vehicle, label: Vehicle and fuel}
+                                - {value: Travel, label: Travel}
+                                - {value: Equipment, label: Tools and equipment}
+                                - {value: Repairs, label: Repairs and maintenance}
+                                - {value: Advertising, label: Advertising}
+                                - {value: Insurance, label: Insurance}
+                                - {value: Fees, label: Bank and professional fees}
+                                - {value: Other, label: Other}
+                          - field: {name: supplier, label: Paid to}
+                          - field: {name: note, label: Note}
+                          - field: {name: receipt, type: file, label: Receipt photo, accept: [image/*]}
+              - stack:
+                  span: 8
+                  children:
+                    - $if: "{{not months}}"
+                      then:
+                        - empty: {text: "No expenses yet. Log the first with the form."}
+                      else:
+                        - grid:
+                            cols: 3
+                            children:
+                              - $each: months
+                                as: m
+                                do:
+                                  - stat: {label: "{{m.month}}", value: "{{m.total | currency: '{{install.currency}}'}}", detail: "{{m.entries}} entries"}
+                        - chart: {kind: bar, label: "Total by month ({{install.currency}})", rows: "{{months}}", x: month, y: total}
+                        - chart: {kind: heatmap, label: Categories by month, rows: "{{grid}}", x: month, y: category, value: total}
+                        - chart: {kind: bar, label: "By category, all time ({{install.currency}})", rows: "{{categories}}", x: category, y: total}
+        - section:
+            title: Latest entries
+            children:
+              - table:
+                  rows: "{{recent}}"
+                  columns:
+                    - {key: date, label: Date}
+                    - {key: category, label: Category}
+                    - {key: supplier, label: Paid to}
+                    - {key: amount, label: Amount}
+                    - {key: note, label: Note}
+                  empty: Nothing logged yet.

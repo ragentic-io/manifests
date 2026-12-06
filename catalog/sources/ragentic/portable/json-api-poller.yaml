@@ -1,0 +1,113 @@
+id: json-api-poller
+kind: Workflow
+title: JSON API list to graph nodes
+description: >-
+  Fetches a JSON address on a schedule, picks the list at a path you give and
+  keeps each item as a node, keyed by one of its fields, with nested fields
+  flattened one level. The address, path, label and key are settings. It suits
+  APIs that need no key, such as the USGS earthquake feed or GitHub's releases
+  API.
+categories: [open-data, analytics]
+audience: data
+domain: data
+keywords: [json, api, poll, rest, graph]
+workspace: automation
+params:
+  url:
+    label: Address
+    help: The https address that answers JSON.
+    required: true
+    example: https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_month.geojson
+    kind: url
+    pattern: '^https://\S+$'
+    order: 1
+  path:
+    label: Path to the list
+    help: Dot-separated fields from the top of the answer to the list, such as data.items, or $ when the answer is the list.
+    default: features
+    order: 2
+  key:
+    label: Key field
+    help: The item field that names a node; the next run updates the node with the same value.
+    default: id
+    pattern: '^[A-Za-z_][A-Za-z0-9_]*$'
+    order: 3
+  label:
+    label: Graph label
+    help: The label the nodes get in the graph, such as Earthquake.
+    default: ApiItem
+    pattern: '^[A-Z][A-Za-z0-9]*$'
+    order: 4
+  schedule:
+    label: Schedule
+    help: When it fetches, as a cron expression in UTC.
+    default: "*/30 * * * *"
+    order: 5
+requires:
+  services:
+    - title: The JSON API you name
+      url: https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON
+      why: The workflow sends one GET request to the address on each run. Use an API whose terms allow it, such as the USGS earthquake feeds, which are public domain.
+manifests:
+  - kind: Workflow
+    metadata: {name: json-api-poller}
+    spec:
+      description: Keep the list at {{install.path}} of {{install.url}} as {{install.label}} nodes
+      summary: "Kept {{keep.nodes}} items"
+      triggers:
+        - {type: manual}
+        - {type: cron, schedule: "{{install.schedule}}", overlap: skip}
+      nodes:
+        - {id: start, type: trigger}
+        - id: fetch
+          type: http
+          name: Fetch the JSON
+          config: {url: "{{install.url}}", timeout_ms: 30000}
+        - id: items
+          type: lua
+          name: Pick the list
+          config:
+            code: |
+              if input.fetch.status >= 400 then
+                error("the address answered " .. tostring(input.fetch.status))
+              end
+              local node = input.fetch.body
+              if type(node) == "string" then node = ragentic.json.decode(node) end
+              local path = [==[{{install.path}}]==]
+              for part in string.gmatch(path, "[^%.%$]+") do
+                if type(node) ~= "table" then break end
+                local n = tonumber(part)
+                if n then node = node[n + 1] else node = node[part] end
+              end
+              if type(node) ~= "table" then
+                error("no list at '" .. path .. "' in the answer")
+              end
+              local now = ragentic.now()
+              local out = {}
+              for _, item in ipairs(node) do
+                if type(item) == "table" then
+                  local row = {}
+                  for k, v in pairs(item) do
+                    if type(v) == "table" then
+                      for k2, v2 in pairs(v) do
+                        if type(v2) ~= "table" then row[k .. "_" .. tostring(k2)] = v2 end
+                      end
+                    else
+                      row[k] = v
+                    end
+                  end
+                  if row["{{install.key}}"] ~= nil then
+                    row.fetched_at = now
+                    out[#out + 1] = row
+                  end
+                end
+              end
+              return out
+        - id: keep
+          type: ingest
+          name: Keep the items
+          config: {from: items, label: "{{install.label}}", key: "{{install.key}}"}
+      edges:
+        - {from: start, to: fetch}
+        - {from: fetch, to: items}
+        - {from: items, to: keep}

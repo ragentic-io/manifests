@@ -1,0 +1,267 @@
+---
+apiVersion: ragentic.io/v1
+kind: PlcSimulator
+metadata:
+  name: press-sim
+  namespace: plant
+spec:
+  bind: 0.0.0.0
+  cpu:
+    moduleType: CPU 1214C DC/DC/DC
+    name: PRESS_1
+    orderCode: 6ES7 214-1AG40-0XB0
+  dbs:
+    '1': 16
+  description: Press 1, a simulated S7-1200 running the press cell program
+  plant:
+    - lua: if Running then return 52 + 8 * math.sin(t / 180) + 1.5 * math.sin(t / 7) else return 45 + 3 * math.sin(t / 60) end
+      var: OilTemp
+    - lua: if Running then return 28 + math.floor(3 * math.sin(t / 40)) else return 0 end
+      var: Spm
+    - lua: if Running then return Strokes + 1 else return Strokes end
+      var: Strokes
+  port: 0
+  scanMs: 100
+  sources:
+    - lang: st
+      name: press.st
+      source: |
+        VAR_GLOBAL
+          OilTemp    AT %ID0 : REAL;            (* hydraulic oil temperature, degC *)
+          Running    AT %QX0.0 : BOOL := TRUE;  (* the press is stroking *)
+          Fault      AT %QX0.1 : BOOL;          (* oil over temperature *)
+          HmiStart   AT %MX0.0 : BOOL;          (* push buttons an HMI or a workflow sets; *)
+          HmiStop    AT %MX0.1 : BOOL;          (* the program clears them *)
+          Strokes    AT %DB1.DBD0 : DINT;       (* strokes since start *)
+          Spm        AT %DB1.DBW4 : INT;        (* strokes a minute *)
+        END_VAR
+
+        PROGRAM Press
+          IF HmiStart AND NOT Fault THEN
+            Running := TRUE;
+          END_IF;
+          IF HmiStop THEN
+            Running := FALSE;
+          END_IF;
+          HmiStart := FALSE;
+          HmiStop := FALSE;
+          (* over 62 degC the press stops on a fault until the oil cools below 55 *)
+          IF OilTemp > 62.0 THEN
+            Fault := TRUE;
+            Running := FALSE;
+          ELSIF OilTemp < 55.0 THEN
+            Fault := FALSE;
+          END_IF;
+        END_PROGRAM
+---
+apiVersion: ragentic.io/v1
+kind: Connector
+metadata:
+  name: press-plc
+  namespace: plant
+spec:
+  driver: s7
+  options:
+    allowControl: true
+    rack: 0
+    slot: 1
+    tags:
+      fault: Q0.1
+      oil_temp: ID0:REAL
+      running: Q0.0
+      spm: DB1.DBW4:INT
+      start: M0.0
+      stop: M0.1
+      strokes: DB1.DBD0:DINT
+    timeoutMs: 2000
+  type: data
+  url: s7://sim/{{install.workspace}}/press-sim
+---
+apiVersion: ragentic.io/v1
+kind: Stream
+metadata:
+  name: press-tags
+  namespace: plant
+spec:
+  description: The press tags every two seconds, kept as one PressStatus node
+  input:
+    plc:
+      as: record
+      connector: press-plc
+      intervalMs: 2000
+      tags:
+        - oil_temp
+        - running
+        - fault
+        - strokes
+        - spm
+  output:
+    graph:
+      key: id
+      label: PressStatus
+  pipeline:
+    processors:
+      - lua:
+          code: |
+            local v = input.message.values or {}
+            local temp = tonumber(v.oil_temp)
+            return {
+              id = "press-1",
+              running = v.running == true,
+              fault = v.fault == true,
+              oil_temp = temp and (math.floor(temp * 10 + 0.5) / 10) or nil,
+              strokes = v.strokes,
+              spm = v.spm,
+              at = input.message.ts or ragentic.now()
+            }
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: press-start
+  namespace: plant
+spec:
+  description: Press the simulated press's Start button (M0.0)
+  edges:
+    - from: start
+      to: press
+  nodes:
+    - id: start
+      type: trigger
+    - config:
+        connector: press-plc
+        op: write
+        writes:
+          start: true
+      id: press
+      name: Press Start
+      type: plc
+  triggers:
+    - type: manual
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: press-stop
+  namespace: plant
+spec:
+  description: Press the simulated press's Stop button (M0.1)
+  edges:
+    - from: start
+      to: press
+  nodes:
+    - id: start
+      type: trigger
+    - config:
+        connector: press-plc
+        op: write
+        writes:
+          stop: true
+      id: press
+      name: Press Stop
+      type: plc
+  triggers:
+    - type: manual
+---
+apiVersion: ragentic.io/v1
+kind: Site
+metadata:
+  name: press-hmi
+  namespace: plant
+spec:
+  nav:
+    - label: HMI
+      to: /
+  title: Press 1
+---
+apiVersion: ragentic.io/v1
+kind: Page
+metadata:
+  name: press-hmi
+  namespace: plant
+spec:
+  actions:
+    start:
+      busy: Starting…
+      workflow: '{{install.workspace}}/press-start'
+    stop:
+      busy: Stopping…
+      confirm: Stop the press?
+      workflow: '{{install.workspace}}/press-stop'
+  body:
+    - heading:
+        level: 1
+        text: Press 1
+    - $if: '{{not press}}'
+      else:
+        - grid:
+            children:
+              - card:
+                  children:
+                    - led:
+                        label: Running
+                        size: lg
+                        state: "{{press.running and 'on' or 'off'}}"
+                    - led:
+                        color: bad
+                        label: Oil overheat
+                        size: lg
+                        state: "{{press.fault and 'blink' or 'off'}}"
+              - gauge:
+                  label: Oil temperature
+                  limit:
+                    cite: Trips at 62 °C
+                    max: 62
+                  max: 80
+                  min: 20
+                  unit: °C
+                  value: '{{press.oil_temp}}'
+              - stat:
+                  label: Strokes a minute
+                  value: '{{press.spm}}'
+              - stat:
+                  label: Strokes since start
+                  value: '{{press.strokes | number}}'
+            cols: 4
+        - chart:
+            band:
+              label: Below the trip point
+              max: 62
+              min: 20
+            label: Oil temperature
+            rows: '{{recent}}'
+            unit: °C
+            x: at
+            'y': oil_temp
+      then:
+        - empty:
+            text: No reading yet. The stream press-tags reads the PLC every two seconds once the simulator and the connector are Ready.
+    - stack:
+        children:
+          - button:
+              action: start
+              text: Start
+              tone: primary
+          - button:
+              action: stop
+              text: Stop
+          - text:
+              text: Start does nothing while the oil overheat fault is on; the fault clears below 55 °C.
+              tone: quiet
+        direction: row
+        gap: sm
+  dashboard:
+    refresh: 5s
+  data:
+    press:
+      graph: "MATCH (p:PressStatus) WHERE p.id = 'press-1' RETURN p.running AS running, p.fault AS fault, p.oil_temp AS oil_temp, p.strokes AS strokes, p.spm AS spm, p.at AS at"
+      live:
+        labels:
+          - PressStatus
+      one: true
+    recent:
+      last: 300
+      stream_window: press-tags
+  route: /
+  site: press-hmi
+  title: Press 1

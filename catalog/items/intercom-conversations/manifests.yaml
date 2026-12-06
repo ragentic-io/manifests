@@ -1,0 +1,28 @@
+---
+apiVersion: ragentic.io/v1
+kind: Connector
+metadata:
+  name: intercom
+  namespace: integrations
+spec:
+  credential: '{{install.token}}'
+  description: Intercom conversations and contacts
+  endpoint: https://api.intercom.io
+  include:
+    - listConversations
+    - searchConversations
+    - retrieveConversation
+    - replyConversation
+    - ListContacts
+    - SearchContacts
+    - ShowContact
+    - CreateContact
+    - UpdateContact
+    - createNote
+    - listAdmins
+    - listArticles
+    - searchArticles
+  specification:
+    type: openapi
+    url: https://raw.githubusercontent.com/intercom/Intercom-OpenAPI/43011e3953a4478d6ffe5911f8867c94cd509b9d/descriptions/2.14/api.intercom.io.yaml
+  type: app

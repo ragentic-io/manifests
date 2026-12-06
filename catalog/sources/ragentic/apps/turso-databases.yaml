@@ -1,0 +1,60 @@
+id: turso-databases
+kind: Connector
+title: Turso databases
+description: >-
+  Create and look after Turso databases. Installs the Turso Platform API as an app with twelve operations:
+  list organizations, locations, groups and databases, read, create and delete a database, read its usage
+  and stats, mint a database token, and create a group. It waits for a platform API token and your organization's
+  slug.
+categories: [cloud, software-development]
+audience: developer
+domain: data
+keywords: [turso, libsql, sqlite, databases]
+workspace: engineering
+labels: {vendor: turso, protocol: openapi}
+params:
+  token:
+    label: Turso platform API token
+    kind: secret
+    required: true
+    help: Mint a platform API token with turso auth api-tokens mint, or in the Turso dashboard.
+    credential: {type: static_bearer}
+    link: {label: How to create one, url: 'https://docs.turso.tech/api-reference/authentication'}
+    order: 1
+  organization: {label: Organization slug, help: 'Your Turso organization''s slug, which is your username
+      for a personal account.', required: true, example: example-org, pattern: '^[a-z0-9-]+$', order: 2}
+requires:
+  services:
+  - {title: Turso, url: 'https://docs.turso.tech/api-reference/introduction', why: The app calls the Turso
+      Platform API with your token. Its definition is read from Turso's own turso-docs repository at a
+      pinned commit.}
+manifests:
+- kind: Connector
+  metadata: {name: turso}
+  spec:
+    type: app
+    description: Turso databases
+    specification: {type: openapi, url: 'https://raw.githubusercontent.com/tursodatabase/turso-docs/fa4dfe27d86fc52fb11914bc4fb9eb180d3701a3/api-reference/openapi.json'}
+    endpoint: https://api.turso.tech
+    credential: '{{install.token}}'
+    include: [listOrganizations, listLocations, listGroups, createGroup, listDatabases, getDatabase, createDatabase,
+      deleteDatabase, getDatabaseUsage, getDatabaseStats, createDatabaseToken, validateAPIToken]
+    operations:
+      listGroups:
+        defaults: {organizationSlug: '{{install.organization}}'}
+      createGroup:
+        defaults: {organizationSlug: '{{install.organization}}'}
+      listDatabases:
+        defaults: {organizationSlug: '{{install.organization}}'}
+      getDatabase:
+        defaults: {organizationSlug: '{{install.organization}}'}
+      createDatabase:
+        defaults: {organizationSlug: '{{install.organization}}'}
+      deleteDatabase:
+        defaults: {organizationSlug: '{{install.organization}}'}
+      getDatabaseUsage:
+        defaults: {organizationSlug: '{{install.organization}}'}
+      getDatabaseStats:
+        defaults: {organizationSlug: '{{install.organization}}'}
+      createDatabaseToken:
+        defaults: {organizationSlug: '{{install.organization}}'}

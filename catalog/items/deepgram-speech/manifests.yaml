@@ -1,0 +1,23 @@
+---
+apiVersion: ragentic.io/v1
+kind: Connector
+metadata:
+  name: deepgram
+  namespace: integrations
+spec:
+  credential: '{{install.api_key}}'
+  description: Deepgram speech to text and text to speech
+  endpoint: https://api.deepgram.com
+  include:
+    - media_transcribe
+    - audio_generate
+    - text_analyze
+    - models_list_3
+    - models_get_2
+    - projects_list
+    - usage_get
+    - balances_list
+  specification:
+    type: openapi
+    url: https://raw.githubusercontent.com/deepgram/deepgram-api-specs/d7c1ce7a5ccb0a9a0859ee1892cd1075e570a141/openapi.yml
+  type: app

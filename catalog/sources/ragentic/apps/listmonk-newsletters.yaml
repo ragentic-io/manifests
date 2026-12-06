@@ -1,0 +1,43 @@
+id: listmonk-newsletters
+kind: Connector
+title: Listmonk newsletters
+description: >-
+  Run newsletters and mailing lists on your own listmonk server. Installs the listmonk API as an app with
+  thirteen operations: list, read and create subscribers and lists, list, read and create campaigns, start
+  or pause a campaign, send a test, send a transactional message, and check health. It waits for your
+  server's address and an API user with its token.
+categories: [marketing, communication]
+audience: marketing
+domain: marketing
+keywords: [listmonk, newsletter, mailing list, self-hosted]
+workspace: office
+labels: {vendor: listmonk, protocol: openapi}
+params:
+  auth:
+    label: listmonk API user and token
+    kind: secret
+    required: true
+    help: Create an API user under Admin, Users in listmonk; use its name as the username and its token
+      as the password.
+    credential: {type: basic, usernameLabel: API user}
+    link: {label: How API users work, url: 'https://listmonk.app/docs/apis/apis/'}
+    order: 1
+  url: {label: listmonk address, kind: url, help: 'The address you open listmonk at, without /api.', required: true,
+    example: 'https://lists.example.com', order: 2}
+requires:
+  services:
+  - {title: listmonk, url: 'https://listmonk.app/docs/apis/apis/', why: The app calls your own listmonk
+      server with your API user. Its definition is read from the knadh/listmonk repository at a pinned
+      commit.}
+manifests:
+- kind: Connector
+  metadata: {name: listmonk}
+  spec:
+    type: app
+    description: Listmonk newsletters
+    specification: {type: openapi, url: 'https://raw.githubusercontent.com/knadh/listmonk/185b0a6fd2a939bb8590900f16f2e3aa7b2e0e48/docs/swagger/collections.yaml'}
+    endpoint: '{{install.url}}/api'
+    credential: '{{install.auth}}'
+    include: [getSubscribers, getSubscriberById, createSubscriber, getLists, getListById, createList,
+      getCampaigns, getCampaignById, createCampaign, updateCampaignStatusById, testCampaignById, transactWithSubscriber,
+      getHealthCheck]

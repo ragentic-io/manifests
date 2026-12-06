@@ -1,0 +1,149 @@
+---
+apiVersion: ragentic.io/v1
+kind: Artifact
+metadata:
+  name: survey-results
+  namespace: office
+spec:
+  body:
+    view:
+      body:
+        - heading:
+            level: 1
+            text: '{{summary.survey}}'
+        - grid:
+            children:
+              - stat:
+                  detail: of {{summary.invited}} invited
+                  label: Answered
+                  value: '{{summary.answered}}'
+              - stat:
+                  label: Average score
+                  value: '{{summary.score}}'
+              - stat:
+                  label: Comments
+                  value: '{{comments | length}}'
+            cols: 3
+        - chart:
+            kind: heatmap
+            label: Answers per question
+            rows: '{{answers}}'
+            value: count
+            x: answer
+            'y': question
+        - heading:
+            level: 2
+            text: '{{vars.question}}'
+        - grid:
+            children:
+              - $each: answers
+                as: a
+                do:
+                  - $if: '{{a.question == vars.question}}'
+                    then:
+                      - stat:
+                          label: '{{a.answer}}'
+                          value: '{{a.count}}'
+            cols: 5
+        - chart:
+            by: question
+            kind: bar
+            label: All questions side by side
+            rows: '{{answers}}'
+            x: answer
+            'y': count
+        - section:
+            children:
+              - list:
+                  empty: No comments.
+                  items: '{{comments}}'
+            title: What people wrote
+      dashboard:
+        vars:
+          question:
+            default: Ease
+            label: Question
+            options:
+              - Ease
+              - Speed
+              - Support
+              - Price
+      data:
+        answers:
+          value:
+            - answer: 1 Poor
+              count: 6
+              question: Ease
+            - answer: '2'
+              count: 11
+              question: Ease
+            - answer: '3'
+              count: 34
+              question: Ease
+            - answer: '4'
+              count: 88
+              question: Ease
+            - answer: 5 Great
+              count: 75
+              question: Ease
+            - answer: 1 Poor
+              count: 9
+              question: Speed
+            - answer: '2'
+              count: 19
+              question: Speed
+            - answer: '3'
+              count: 51
+              question: Speed
+            - answer: '4'
+              count: 80
+              question: Speed
+            - answer: 5 Great
+              count: 55
+              question: Speed
+            - answer: 1 Poor
+              count: 4
+              question: Support
+            - answer: '2'
+              count: 8
+              question: Support
+            - answer: '3'
+              count: 29
+              question: Support
+            - answer: '4'
+              count: 70
+              question: Support
+            - answer: 5 Great
+              count: 103
+              question: Support
+            - answer: 1 Poor
+              count: 21
+              question: Price
+            - answer: '2'
+              count: 37
+              question: Price
+            - answer: '3'
+              count: 68
+              question: Price
+            - answer: '4'
+              count: 57
+              question: Price
+            - answer: 5 Great
+              count: 31
+              question: Price
+        comments:
+          value:
+            - The new checkout is much quicker than before.
+            - Support answered on a Sunday, which I did not expect.
+            - Delivery took a week longer than the page said.
+            - A little expensive for what it is.
+        summary:
+          value:
+            answered: 214
+            invited: 600
+            score: 4.1 of 5
+            survey: Customer survey, November
+      title: Survey results
+  description: A short survey summed up; example answers
+  title: Survey results
+  visibility: private

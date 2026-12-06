@@ -1,0 +1,44 @@
+---
+apiVersion: ragentic.io/v1
+kind: Site
+metadata:
+  name: table-browser
+  namespace: automation
+spec:
+  nav:
+    - label: Rows
+      to: /
+  title: '{{install.table}}'
+---
+apiVersion: ragentic.io/v1
+kind: Page
+metadata:
+  name: table-browser-rows
+  namespace: automation
+spec:
+  body:
+    - heading:
+        level: 1
+        text: '{{install.table}}'
+    - text:
+        text: On the connection {{install.connector}}. The first fifty rows, read again after a minute.
+        tone: quiet
+    - stat:
+        label: Rows
+        value: '{{total.n | number}}'
+    - table:
+        empty: The table has no rows.
+        rows: '{{rows}}'
+  data:
+    rows:
+      cache: 1m
+      connector: '{{install.connector}}'
+      sql: SELECT * FROM {{install.table}} LIMIT 50
+    total:
+      cache: 1m
+      connector: '{{install.connector}}'
+      one: true
+      sql: SELECT count(*) AS n FROM {{install.table}}
+  route: /
+  site: table-browser
+  title: '{{install.table}} on {{install.connector}}'

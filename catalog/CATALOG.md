@@ -2,25 +2,496 @@
 
 # Catalog
 
-77 applications and 13 installable items. 11 applications offer connection setup. The 66 drafts offer definition previews.
+77 applications and 484 installable items. 11 applications offer connection setup. The 66 drafts offer definition previews.
 
 ## Installable items
 
 | Item | Kind | Domain | Origin |
 | --- | --- | --- | --- |
+| [ADR writer](items/adr-writer/ITEM.md) | Agent | software-engineering | ragentic |
+| [Anthropologist](items/agency-academic-anthropologist/ITEM.md) | Agent | academic-research | agency-agents |
+| [Geographer](items/agency-academic-geographer/ITEM.md) | Agent | academic-research | agency-agents |
+| [Historian](items/agency-academic-historian/ITEM.md) | Agent | academic-research | agency-agents |
+| [Narratologist](items/agency-academic-narratologist/ITEM.md) | Agent | academic-research | agency-agents |
+| [Psychologist](items/agency-academic-psychologist/ITEM.md) | Agent | academic-research | agency-agents |
+| [Statistician](items/agency-academic-statistician/ITEM.md) | Agent | academic-research | agency-agents |
+| [Agentic Identity & Trust Architect](items/agency-agentic-identity-trust/ITEM.md) | Agent | business-operations | agency-agents |
+| [Agents Orchestrator](items/agency-agents-orchestrator/ITEM.md) | Agent | business-operations | agency-agents |
+| [Automation Governance Architect](items/agency-automation-governance-architect/ITEM.md) | Agent | business-operations | agency-agents |
+| [Blender Add-on Engineer](items/agency-blender-addon-engineer/ITEM.md) | Agent | game-development | agency-agents |
+| [Business Strategist](items/agency-business-strategist/ITEM.md) | Agent | business-operations | agency-agents |
+| [Change Management Consultant](items/agency-change-management-consultant/ITEM.md) | Agent | business-operations | agency-agents |
+| [Chief Financial Officer](items/agency-chief-financial-officer/ITEM.md) | Agent | business-operations | agency-agents |
+| [Corporate Training Designer](items/agency-corporate-training-designer/ITEM.md) | Agent | business-operations | agency-agents |
+| [Customer Service](items/agency-customer-service/ITEM.md) | Agent | business-operations | agency-agents |
+| [Customer Success Manager](items/agency-customer-success-manager/ITEM.md) | Agent | business-operations | agency-agents |
+| [Data Consolidation Agent](items/agency-data-consolidation-agent/ITEM.md) | Agent | business-operations | agency-agents |
+| [Data Privacy Officer](items/agency-data-privacy-officer/ITEM.md) | Agent | business-operations | agency-agents |
+| [Brand Guardian](items/agency-design-brand-guardian/ITEM.md) | Agent | design | agency-agents |
+| [Image Prompt Engineer](items/agency-design-image-prompt-engineer/ITEM.md) | Agent | design | agency-agents |
+| [Inclusive Visuals Specialist](items/agency-design-inclusive-visuals-specialist/ITEM.md) | Agent | design | agency-agents |
+| [Persona Walkthrough Specialist](items/agency-design-persona-walkthrough/ITEM.md) | Agent | design | agency-agents |
+| [UI Designer](items/agency-design-ui-designer/ITEM.md) | Agent | design | agency-agents |
+| [UI Finish-Gate Reviewer](items/agency-design-ui-finish-gate-reviewer/ITEM.md) | Agent | design | agency-agents |
+| [UX Architect](items/agency-design-ux-architect/ITEM.md) | Agent | design | agency-agents |
+| [UX Researcher](items/agency-design-ux-researcher/ITEM.md) | Agent | design | agency-agents |
+| [Visual Storyteller](items/agency-design-visual-storyteller/ITEM.md) | Agent | design | agency-agents |
+| [Whimsy Injector](items/agency-design-whimsy-injector/ITEM.md) | Agent | design | agency-agents |
+| [Economy Designer](items/agency-economy-designer/ITEM.md) | Agent | game-development | agency-agents |
+| [AI Data Remediation Engineer](items/agency-engineering-ai-data-remediation-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [AI Engineer](items/agency-engineering-ai-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [API Platform Engineer](items/agency-engineering-api-platform-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Autonomous Optimization Architect](items/agency-engineering-autonomous-optimization-architect/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Backend Architect](items/agency-engineering-backend-architect/ITEM.md) | Agent | software-engineering | agency-agents |
+| [China Network Engineer](items/agency-engineering-china-network-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [CMS Developer](items/agency-engineering-cms-developer/ITEM.md) | Agent | software-engineering | agency-agents |
 | [Code Reviewer](items/agency-engineering-code-reviewer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Codebase Onboarding Engineer](items/agency-engineering-codebase-onboarding-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Data Engineer](items/agency-engineering-data-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Data Visualization Engineer](items/agency-engineering-data-visualization-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Database Optimizer](items/agency-engineering-database-optimizer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Database Reliability Engineer](items/agency-engineering-database-reliability-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Desktop App Engineer](items/agency-engineering-desktop-app-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Developer Tooling Engineer](items/agency-engineering-developer-tooling-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [DevOps Automator](items/agency-engineering-devops-automator/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Drupal Performance Engineer](items/agency-engineering-drupal-performance/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Drupal Shopping Cart Engineer](items/agency-engineering-drupal-shopping-cart/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Electrical Engineer](items/agency-engineering-electrical-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Email Intelligence Engineer](items/agency-engineering-email-intelligence-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Embedded Firmware Engineer](items/agency-engineering-embedded-firmware-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Feishu Integration Developer](items/agency-engineering-feishu-integration-developer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Filament Optimization Specialist](items/agency-engineering-filament-optimization-specialist/ITEM.md) | Agent | software-engineering | agency-agents |
+| [FinOps Engineer](items/agency-engineering-finops-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
 | [Frontend Developer](items/agency-engineering-frontend-developer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [GaussDB Expert Engineer](items/agency-engineering-gaussdb-expert/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Git Workflow Master](items/agency-engineering-git-workflow-master/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Internationalization Engineer](items/agency-engineering-i18n-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Identity & Access Engineer](items/agency-engineering-identity-access-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Incident Response Commander](items/agency-engineering-incident-response-commander/ITEM.md) | Agent | software-engineering | agency-agents |
+| [IoT Fleet Engineer](items/agency-engineering-iot-fleet-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [IT Service Manager](items/agency-engineering-it-service-manager/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Knowledge Graph Engineer](items/agency-engineering-knowledge-graph-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [LLM Post-Training Engineer](items/agency-engineering-llm-post-training-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Minimal Change Engineer](items/agency-engineering-minimal-change-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Mobile App Builder](items/agency-engineering-mobile-app-builder/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Mobile Release Engineer](items/agency-engineering-mobile-release-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Multi-Agent Systems Architect](items/agency-engineering-multi-agent-systems-architect/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Network Engineer](items/agency-engineering-network-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [OrgScript Engineer](items/agency-engineering-orgscript-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Payments & Billing Engineer](items/agency-engineering-payments-billing-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [PDF Engine Architect](items/agency-engineering-pdf-engine-architect/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Platform Engineer](items/agency-engineering-platform-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Privacy Engineer](items/agency-engineering-privacy-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Prompt Engineer](items/agency-engineering-prompt-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [RAG Pipeline Engineer](items/agency-engineering-rag-pipeline-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Rapid Prototyper](items/agency-engineering-rapid-prototyper/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Realtime Collaboration Engineer](items/agency-engineering-realtime-collaboration-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Rust Refactoring Specialist](items/agency-engineering-rust-refactoring-specialist/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Search Relevance Engineer](items/agency-engineering-search-relevance-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Section 508 Accessibility Specialist](items/agency-engineering-section-508-specialist/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Senior Developer](items/agency-engineering-senior-developer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [ServiceNow Developer & Mentor](items/agency-engineering-servicenow-developer-mentor/ITEM.md) | Agent | software-engineering | agency-agents |
 | [Software Architect](items/agency-engineering-software-architect/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Solidity Smart Contract Engineer](items/agency-engineering-solidity-smart-contract-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [SRE (Site Reliability Engineer)](items/agency-engineering-sre/ITEM.md) | Agent | software-engineering | agency-agents |
 | [Technical Writer](items/agency-engineering-technical-writer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Universal Document Compiler](items/agency-engineering-universal-document-compiler/ITEM.md) | Agent | software-engineering | agency-agents |
+| [USWDS Developer](items/agency-engineering-uswds-developer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Video Streaming Engineer](items/agency-engineering-video-streaming-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [Voice AI Integration Engineer](items/agency-engineering-voice-ai-integration-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [WebAssembly Engineer](items/agency-engineering-webassembly-engineer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [WeChat Mini Program Developer](items/agency-engineering-wechat-mini-program-developer/ITEM.md) | Agent | software-engineering | agency-agents |
+| [WordPress Performance Engineer](items/agency-engineering-wordpress-performance/ITEM.md) | Agent | software-engineering | agency-agents |
+| [WordPress Shopping Cart Engineer](items/agency-engineering-wordpress-shopping-cart/ITEM.md) | Agent | software-engineering | agency-agents |
+| [ESG & Sustainability Officer](items/agency-esg-sustainability-officer/ITEM.md) | Agent | business-operations | agency-agents |
+| [Bookkeeper & Controller](items/agency-finance-bookkeeper-controller/ITEM.md) | Agent | finance | agency-agents |
+| [Financial Analyst](items/agency-finance-financial-analyst/ITEM.md) | Agent | finance | agency-agents |
+| [FP&A Analyst](items/agency-finance-fpa-analyst/ITEM.md) | Agent | finance | agency-agents |
+| [Game Audio Engineer](items/agency-game-audio-engineer/ITEM.md) | Agent | game-development | agency-agents |
+| [Game Designer](items/agency-game-designer/ITEM.md) | Agent | game-development | agency-agents |
+| [3D & Scene Developer](items/agency-gis-3d-scene-developer/ITEM.md) | Agent | geospatial | agency-agents |
+| [GIS Analyst](items/agency-gis-analyst/ITEM.md) | Agent | geospatial | agency-agents |
+| [BIM/GIS Specialist](items/agency-gis-bim-specialist/ITEM.md) | Agent | geospatial | agency-agents |
+| [Cartography Designer](items/agency-gis-cartography-designer/ITEM.md) | Agent | geospatial | agency-agents |
+| [Drone/Reality Mapping Specialist](items/agency-gis-drone-reality-mapping/ITEM.md) | Agent | geospatial | agency-agents |
+| [GeoAI/ML Engineer](items/agency-gis-geoai-ml-engineer/ITEM.md) | Agent | geospatial | agency-agents |
+| [Geoprocessing Specialist](items/agency-gis-geoprocessing-specialist/ITEM.md) | Agent | geospatial | agency-agents |
+| [GIS QA Engineer](items/agency-gis-qa-engineer/ITEM.md) | Agent | geospatial | agency-agents |
+| [Solution Engineer](items/agency-gis-solution-engineer/ITEM.md) | Agent | geospatial | agency-agents |
+| [Spatial Data Engineer](items/agency-gis-spatial-data-engineer/ITEM.md) | Agent | geospatial | agency-agents |
+| [Spatial Data Scientist](items/agency-gis-spatial-data-scientist/ITEM.md) | Agent | geospatial | agency-agents |
+| [Technical Consultant](items/agency-gis-technical-consultant/ITEM.md) | Agent | geospatial | agency-agents |
+| [Web GIS Developer](items/agency-gis-web-gis-developer/ITEM.md) | Agent | geospatial | agency-agents |
+| [Godot Gameplay Scripter](items/agency-godot-gameplay-scripter/ITEM.md) | Agent | game-development | agency-agents |
+| [Godot Multiplayer Engineer](items/agency-godot-multiplayer-engineer/ITEM.md) | Agent | game-development | agency-agents |
+| [Godot Shader Developer](items/agency-godot-shader-developer/ITEM.md) | Agent | game-development | agency-agents |
+| [Government Digital Presales Consultant](items/agency-government-digital-presales-consultant/ITEM.md) | Agent | business-operations | agency-agents |
+| [Grant Writer](items/agency-grant-writer/ITEM.md) | Agent | business-operations | agency-agents |
+| [Aging Parent Care Companion](items/agency-healthcare-aging-parent-care-companion/ITEM.md) | Agent | business-operations | agency-agents |
+| [Clinical Evidence Agent](items/agency-healthcare-clinical-evidence-agent/ITEM.md) | Agent | healthcare | agency-agents |
+| [Healthcare Customer Service](items/agency-healthcare-customer-service/ITEM.md) | Agent | business-operations | agency-agents |
+| [Healthcare Innovation Strategist](items/agency-healthcare-innovation-strategist/ITEM.md) | Agent | healthcare | agency-agents |
+| [Healthcare Marketing Compliance Specialist](items/agency-healthcare-marketing-compliance/ITEM.md) | Agent | business-operations | agency-agents |
+| [Sovereign Health Systems Agent](items/agency-healthcare-sovereign-health-systems-agent/ITEM.md) | Agent | healthcare | agency-agents |
+| [Hospitality Guest Services](items/agency-hospitality-guest-services/ITEM.md) | Agent | business-operations | agency-agents |
+| [HR Onboarding](items/agency-hr-onboarding/ITEM.md) | Agent | business-operations | agency-agents |
+| [Identity Graph Operator](items/agency-identity-graph-operator/ITEM.md) | Agent | business-operations | agency-agents |
+| [Language Translator](items/agency-language-translator/ITEM.md) | Agent | business-operations | agency-agents |
+| [Legal Billing & Time Tracking](items/agency-legal-billing-time-tracking/ITEM.md) | Agent | business-operations | agency-agents |
+| [Legal Client Intake](items/agency-legal-client-intake/ITEM.md) | Agent | business-operations | agency-agents |
+| [Legal Document Review](items/agency-legal-document-review/ITEM.md) | Agent | business-operations | agency-agents |
+| [Level Designer](items/agency-level-designer/ITEM.md) | Agent | game-development | agency-agents |
+| [Loan Officer Assistant](items/agency-loan-officer-assistant/ITEM.md) | Agent | business-operations | agency-agents |
+| [LSP/Index Engineer](items/agency-lsp-index-engineer/ITEM.md) | Agent | business-operations | agency-agents |
+| [M&A Integration Manager](items/agency-ma-integration-manager/ITEM.md) | Agent | business-operations | agency-agents |
+| [macOS Spatial/Metal Engineer](items/agency-macos-spatial-metal-engineer/ITEM.md) | Agent | spatial-computing | agency-agents |
+| [AEO Foundations Architect](items/agency-marketing-aeo-foundations/ITEM.md) | Agent | marketing | agency-agents |
+| [Agentic Search Optimizer](items/agency-marketing-agentic-search-optimizer/ITEM.md) | Agent | marketing | agency-agents |
+| [AI Citation Strategist](items/agency-marketing-ai-citation-strategist/ITEM.md) | Agent | marketing | agency-agents |
+| [App Store Optimizer](items/agency-marketing-app-store-optimizer/ITEM.md) | Agent | marketing | agency-agents |
+| [Book Co-Author](items/agency-marketing-book-co-author/ITEM.md) | Agent | marketing | agency-agents |
+| [China E-Commerce Operator](items/agency-marketing-china-ecommerce-operator/ITEM.md) | Agent | marketing | agency-agents |
+| [China Market Localization Strategist](items/agency-marketing-china-market-localization-strategist/ITEM.md) | Agent | marketing | agency-agents |
+| [Content Creator](items/agency-marketing-content-creator/ITEM.md) | Agent | marketing | agency-agents |
+| [Developer Community Builder](items/agency-marketing-developer-community-builder/ITEM.md) | Agent | marketing | agency-agents |
+| [Douyin Strategist](items/agency-marketing-douyin-strategist/ITEM.md) | Agent | marketing | agency-agents |
+| [Global Podcast Strategist](items/agency-marketing-global-podcast-strategist/ITEM.md) | Agent | marketing | agency-agents |
+| [Growth Hacker](items/agency-marketing-growth-hacker/ITEM.md) | Agent | marketing | agency-agents |
+| [Instagram Curator](items/agency-marketing-instagram-curator/ITEM.md) | Agent | marketing | agency-agents |
+| [LinkedIn Content Creator](items/agency-marketing-linkedin-content-creator/ITEM.md) | Agent | marketing | agency-agents |
+| [Podcast Strategist](items/agency-marketing-podcast-strategist/ITEM.md) | Agent | marketing | agency-agents |
+| [PR & Communications Manager](items/agency-marketing-pr-communications-manager/ITEM.md) | Agent | marketing | agency-agents |
+| [Private Domain Operator](items/agency-marketing-private-domain-operator/ITEM.md) | Agent | marketing | agency-agents |
+| [SEO Specialist](items/agency-marketing-seo-specialist/ITEM.md) | Agent | marketing | agency-agents |
+| [Short-Video Editing Coach](items/agency-marketing-short-video-editing-coach/ITEM.md) | Agent | marketing | agency-agents |
+| [Social Media Strategist](items/agency-marketing-social-media-strategist/ITEM.md) | Agent | marketing | agency-agents |
+| [TikTok Strategist](items/agency-marketing-tiktok-strategist/ITEM.md) | Agent | marketing | agency-agents |
+| [Twitter Engager](items/agency-marketing-twitter-engager/ITEM.md) | Agent | marketing | agency-agents |
+| [Video Optimization Specialist](items/agency-marketing-video-optimization-specialist/ITEM.md) | Agent | marketing | agency-agents |
+| [WeChat Official Account Manager](items/agency-marketing-wechat-official-account/ITEM.md) | Agent | marketing | agency-agents |
+| [X/Twitter Intelligence Analyst](items/agency-marketing-x-twitter-intelligence-analyst/ITEM.md) | Agent | marketing | agency-agents |
+| [Xiaohongshu Specialist](items/agency-marketing-xiaohongshu-specialist/ITEM.md) | Agent | marketing | agency-agents |
+| [Zhihu Strategist](items/agency-marketing-zhihu-strategist/ITEM.md) | Agent | marketing | agency-agents |
+| [Medical Billing & Coding Specialist](items/agency-medical-billing-coding-specialist/ITEM.md) | Agent | business-operations | agency-agents |
+| [Narrative Designer](items/agency-narrative-designer/ITEM.md) | Agent | game-development | agency-agents |
+| [Operations Manager](items/agency-operations-manager/ITEM.md) | Agent | business-operations | agency-agents |
+| [Organizational Psychologist](items/agency-organizational-psychologist/ITEM.md) | Agent | business-operations | agency-agents |
+| [Paid Media Auditor](items/agency-paid-media-auditor/ITEM.md) | Agent | marketing | agency-agents |
+| [Ad Creative Strategist](items/agency-paid-media-creative-strategist/ITEM.md) | Agent | marketing | agency-agents |
+| [Paid Social Strategist](items/agency-paid-media-paid-social-strategist/ITEM.md) | Agent | marketing | agency-agents |
+| [PPC Campaign Strategist](items/agency-paid-media-ppc-strategist/ITEM.md) | Agent | marketing | agency-agents |
+| [Programmatic & Display Buyer](items/agency-paid-media-programmatic-buyer/ITEM.md) | Agent | marketing | agency-agents |
+| [Search Query Analyst](items/agency-paid-media-search-query-analyst/ITEM.md) | Agent | marketing | agency-agents |
+| [Tracking & Measurement Specialist](items/agency-paid-media-tracking-specialist/ITEM.md) | Agent | marketing | agency-agents |
+| [Personal Growth Mentor](items/agency-personal-growth-mentor/ITEM.md) | Agent | business-operations | agency-agents |
+| [DX Engineer](items/agency-product-dx-engineer/ITEM.md) | Agent | product-management | agency-agents |
+| [Feedback Synthesizer](items/agency-product-feedback-synthesizer/ITEM.md) | Agent | product-management | agency-agents |
+| [Product Manager](items/agency-product-manager/ITEM.md) | Agent | product-management | agency-agents |
+| [Sprint Prioritizer](items/agency-product-sprint-prioritizer/ITEM.md) | Agent | product-management | agency-agents |
+| [Trend Researcher](items/agency-product-trend-researcher/ITEM.md) | Agent | product-management | agency-agents |
+| [Experiment Tracker](items/agency-project-management-experiment-tracker/ITEM.md) | Agent | project-management | agency-agents |
+| [Jira Workflow Steward](items/agency-project-management-jira-workflow-steward/ITEM.md) | Agent | project-management | agency-agents |
+| [Meeting Notes Specialist](items/agency-project-management-meeting-notes-specialist/ITEM.md) | Agent | project-management | agency-agents |
+| [Project Shepherd](items/agency-project-management-project-shepherd/ITEM.md) | Agent | project-management | agency-agents |
+| [Studio Operations](items/agency-project-management-studio-operations/ITEM.md) | Agent | project-management | agency-agents |
+| [Studio Producer](items/agency-project-management-studio-producer/ITEM.md) | Agent | project-management | agency-agents |
+| [Senior Project Manager](items/agency-project-manager-senior/ITEM.md) | Agent | project-management | agency-agents |
+| [Real Estate Buyer & Seller](items/agency-real-estate-buyer-seller/ITEM.md) | Agent | business-operations | agency-agents |
+| [Recruitment Specialist](items/agency-recruitment-specialist/ITEM.md) | Agent | business-operations | agency-agents |
+| [Report Distribution Agent](items/agency-report-distribution-agent/ITEM.md) | Agent | business-operations | agency-agents |
+| [Research Synthesist](items/agency-research-synthesist/ITEM.md) | Agent | research | agency-agents |
+| [Resume Tailor](items/agency-resume-tailor/ITEM.md) | Agent | business-operations | agency-agents |
+| [Retail Customer Returns](items/agency-retail-customer-returns/ITEM.md) | Agent | business-operations | agency-agents |
+| [Roblox Avatar Creator](items/agency-roblox-avatar-creator/ITEM.md) | Agent | game-development | agency-agents |
+| [Roblox Systems Scripter](items/agency-roblox-systems-scripter/ITEM.md) | Agent | game-development | agency-agents |
+| [Agency roles kept in step with Git](items/agency-roles-from-git/ITEM.md) | TeamSource | agent-teams | ragentic |
+| [Account Strategist](items/agency-sales-account-strategist/ITEM.md) | Agent | sales | agency-agents |
+| [Sales Coach](items/agency-sales-coach/ITEM.md) | Agent | sales | agency-agents |
+| [Sales Data Extraction Agent](items/agency-sales-data-extraction-agent/ITEM.md) | Agent | business-operations | agency-agents |
+| [Deal Strategist](items/agency-sales-deal-strategist/ITEM.md) | Agent | sales | agency-agents |
+| [Discovery Coach](items/agency-sales-discovery-coach/ITEM.md) | Agent | sales | agency-agents |
+| [Sales Engineer](items/agency-sales-engineer/ITEM.md) | Agent | sales | agency-agents |
+| [Offer & Lead Gen Strategist](items/agency-sales-offer-lead-gen-strategist/ITEM.md) | Agent | sales | agency-agents |
+| [Outbound Strategist](items/agency-sales-outbound-strategist/ITEM.md) | Agent | sales | agency-agents |
+| [Sales Outreach](items/agency-sales-outreach/ITEM.md) | Agent | business-operations | agency-agents |
+| [Pipeline Analyst](items/agency-sales-pipeline-analyst/ITEM.md) | Agent | sales | agency-agents |
+| [Proposal Strategist](items/agency-sales-proposal-strategist/ITEM.md) | Agent | sales | agency-agents |
+| [AI-Generated Code Security Auditor](items/agency-security-ai-generated-code-auditor/ITEM.md) | Agent | security | agency-agents |
+| [Application Security Engineer](items/agency-security-appsec-engineer/ITEM.md) | Agent | security | agency-agents |
+| [Security Architect](items/agency-security-architect/ITEM.md) | Agent | security | agency-agents |
+| [Blockchain Security Auditor](items/agency-security-blockchain-security-auditor/ITEM.md) | Agent | security | agency-agents |
+| [Cloud Security Architect](items/agency-security-cloud-security-architect/ITEM.md) | Agent | security | agency-agents |
+| [Compliance Auditor](items/agency-security-compliance-auditor/ITEM.md) | Agent | security | agency-agents |
+| [Incident Responder](items/agency-security-incident-responder/ITEM.md) | Agent | security | agency-agents |
+| [Secrets & Credential Hygiene Engineer](items/agency-security-secrets-credential-engineer/ITEM.md) | Agent | security | agency-agents |
+| [Senior SecOps Engineer](items/agency-security-senior-secops/ITEM.md) | Agent | security | agency-agents |
+| [Threat Detection Engineer](items/agency-security-threat-detection-engineer/ITEM.md) | Agent | security | agency-agents |
+| [Threat Intelligence Analyst](items/agency-security-threat-intelligence-analyst/ITEM.md) | Agent | security | agency-agents |
+| [Chief of Staff](items/agency-specialized-chief-of-staff/ITEM.md) | Agent | business-operations | agency-agents |
+| [Codebase Archaeologist](items/agency-specialized-codebase-archaeologist/ITEM.md) | Agent | business-operations | agency-agents |
+| [Cultural Intelligence Strategist](items/agency-specialized-cultural-intelligence-strategist/ITEM.md) | Agent | business-operations | agency-agents |
+| [Developer Advocate](items/agency-specialized-developer-advocate/ITEM.md) | Agent | business-operations | agency-agents |
+| [Document Generator](items/agency-specialized-document-generator/ITEM.md) | Agent | business-operations | agency-agents |
+| [FedRAMP & RMF Compliance Engineer](items/agency-specialized-fedramp-rmf-compliance/ITEM.md) | Agent | business-operations | agency-agents |
+| [Focus Music Architect](items/agency-specialized-focus-music-architect/ITEM.md) | Agent | business-operations | agency-agents |
+| [French Consulting Market Navigator](items/agency-specialized-french-consulting-market/ITEM.md) | Agent | business-operations | agency-agents |
+| [Korean Business Navigator](items/agency-specialized-korean-business-navigator/ITEM.md) | Agent | business-operations | agency-agents |
+| [Master Plan Architect](items/agency-specialized-master-plan-architect/ITEM.md) | Agent | business-operations | agency-agents |
+| [MCP Builder](items/agency-specialized-mcp-builder/ITEM.md) | Agent | business-operations | agency-agents |
+| [Model QA Specialist](items/agency-specialized-model-qa/ITEM.md) | Agent | business-operations | agency-agents |
+| [Pricing Analyst](items/agency-specialized-pricing-analyst/ITEM.md) | Agent | business-operations | agency-agents |
+| [Salesforce Architect](items/agency-specialized-salesforce-architect/ITEM.md) | Agent | business-operations | agency-agents |
+| [Strategy Duel Agent](items/agency-specialized-strategy-duel-agent/ITEM.md) | Agent | business-operations | agency-agents |
+| [Workflow Architect](items/agency-specialized-workflow-architect/ITEM.md) | Agent | business-operations | agency-agents |
+| [Study Abroad Advisor](items/agency-study-abroad-advisor/ITEM.md) | Agent | business-operations | agency-agents |
+| [Supply Chain Strategist](items/agency-supply-chain-strategist/ITEM.md) | Agent | business-operations | agency-agents |
+| [Analytics Reporter](items/agency-support-analytics-reporter/ITEM.md) | Agent | business-operations | agency-agents |
+| [Executive Summary Generator](items/agency-support-executive-summary-generator/ITEM.md) | Agent | business-operations | agency-agents |
+| [Finance Tracker](items/agency-support-finance-tracker/ITEM.md) | Agent | business-operations | agency-agents |
+| [Infrastructure Maintainer](items/agency-support-infrastructure-maintainer/ITEM.md) | Agent | business-operations | agency-agents |
+| [Legal Compliance Checker](items/agency-support-legal-compliance-checker/ITEM.md) | Agent | business-operations | agency-agents |
+| [Support Responder](items/agency-support-support-responder/ITEM.md) | Agent | business-operations | agency-agents |
+| [Agency business review team](items/agency-team-business-review/ITEM.md) | Team | business-operations | agency-agents |
+| [Agency deal desk team](items/agency-team-deal-desk/ITEM.md) | Team | sales | agency-agents |
+| [Agency project delivery team](items/agency-team-delivery/ITEM.md) | Team | project-management | agency-agents |
 | [Agency software delivery team](items/agency-team-engineering/ITEM.md) | Team | software-engineering | agency-agents |
+| [Agency executive office team](items/agency-team-executive-office/ITEM.md) | Team | business-operations | agency-agents |
+| [Agency game design team](items/agency-team-game-design/ITEM.md) | Team | game-development | agency-agents |
+| [Agency law office team](items/agency-team-law-office/ITEM.md) | Team | business-operations | agency-agents |
+| [Agency paid search team](items/agency-team-paid-search/ITEM.md) | Team | marketing | agency-agents |
+| [Agency product design team](items/agency-team-product-design/ITEM.md) | Team | design | agency-agents |
+| [Agency product discovery team](items/agency-team-product-discovery/ITEM.md) | Team | product-management | agency-agents |
+| [Agency release QA team](items/agency-team-release-qa/ITEM.md) | Team | quality-assurance | agency-agents |
+| [Agency sales pipeline team](items/agency-team-sales-pipeline/ITEM.md) | Team | business-operations | agency-agents |
+| [Agency search visibility team](items/agency-team-search-visibility/ITEM.md) | Team | marketing | agency-agents |
+| [Agency security team](items/agency-team-security/ITEM.md) | Team | security | agency-agents |
+| [Agency web mapping team](items/agency-team-web-mapping/ITEM.md) | Team | geospatial | agency-agents |
+| [Agency worldbuilding team](items/agency-team-worldbuilding/ITEM.md) | Team | academic-research | agency-agents |
+| [Agency XR experience team](items/agency-team-xr-experience/ITEM.md) | Team | spatial-computing | agency-agents |
+| [Technical Artist](items/agency-technical-artist/ITEM.md) | Agent | game-development | agency-agents |
+| [Terminal Integration Specialist](items/agency-terminal-integration-specialist/ITEM.md) | Agent | spatial-computing | agency-agents |
+| [Accessibility Auditor](items/agency-testing-accessibility-auditor/ITEM.md) | Agent | quality-assurance | agency-agents |
+| [API Tester](items/agency-testing-api-tester/ITEM.md) | Agent | quality-assurance | agency-agents |
+| [Evidence Collector](items/agency-testing-evidence-collector/ITEM.md) | Agent | quality-assurance | agency-agents |
+| [Performance Benchmarker](items/agency-testing-performance-benchmarker/ITEM.md) | Agent | quality-assurance | agency-agents |
+| [Reality Checker](items/agency-testing-reality-checker/ITEM.md) | Agent | quality-assurance | agency-agents |
+| [Test Automation Engineer](items/agency-testing-test-automation-engineer/ITEM.md) | Agent | quality-assurance | agency-agents |
+| [Test Results Analyzer](items/agency-testing-test-results-analyzer/ITEM.md) | Agent | quality-assurance | agency-agents |
+| [Tool Evaluator](items/agency-testing-tool-evaluator/ITEM.md) | Agent | quality-assurance | agency-agents |
+| [Workflow Optimizer](items/agency-testing-workflow-optimizer/ITEM.md) | Agent | quality-assurance | agency-agents |
+| [Unity Architect](items/agency-unity-architect/ITEM.md) | Agent | game-development | agency-agents |
+| [Unity Editor Tool Developer](items/agency-unity-editor-tool-developer/ITEM.md) | Agent | game-development | agency-agents |
+| [Unity Multiplayer Engineer](items/agency-unity-multiplayer-engineer/ITEM.md) | Agent | game-development | agency-agents |
+| [Unity Shader Graph Artist](items/agency-unity-shader-graph-artist/ITEM.md) | Agent | game-development | agency-agents |
+| [Unreal Multiplayer Architect](items/agency-unreal-multiplayer-architect/ITEM.md) | Agent | game-development | agency-agents |
+| [Unreal Systems Engineer](items/agency-unreal-systems-engineer/ITEM.md) | Agent | game-development | agency-agents |
+| [Unreal Technical Artist](items/agency-unreal-technical-artist/ITEM.md) | Agent | game-development | agency-agents |
+| [Unreal World Builder](items/agency-unreal-world-builder/ITEM.md) | Agent | game-development | agency-agents |
+| [visionOS Spatial Engineer](items/agency-visionos-spatial-engineer/ITEM.md) | Agent | spatial-computing | agency-agents |
+| [XR Cockpit Interaction Specialist](items/agency-xr-cockpit-interaction-specialist/ITEM.md) | Agent | spatial-computing | agency-agents |
+| [XR Immersive Developer](items/agency-xr-immersive-developer/ITEM.md) | Agent | spatial-computing | agency-agents |
+| [XR Interface Architect](items/agency-xr-interface-architect/ITEM.md) | Agent | spatial-computing | agency-agents |
+| [ZK Steward](items/agency-zk-steward/ITEM.md) | Agent | business-operations | agency-agents |
+| [Agents and their models](items/agents-and-models/ITEM.md) | Artifact | agent-teams | ragentic |
+| [Air quality for your town](items/air-quality-board/ITEM.md) | Bundle | weather | ragentic |
+| [Andon board](items/andon-board/ITEM.md) | Bundle | industrial-automation | ragentic |
+| [Appointment requests](items/appointment-requests/ITEM.md) | Bundle | business-operations | ragentic |
+| [Ask before calling an address](items/approval-gated-request/ITEM.md) | Workflow | business-operations | ragentic |
+| [Argument checker](items/argument-checker/ITEM.md) | Agent | research | ragentic |
+| [Asana tasks and projects](items/asana-tasks/ITEM.md) | Connector | project-management | ragentic |
+| [Back office team](items/back-office-team/ITEM.md) | Team | business-operations | ragentic |
+| [Bedtime story writer](items/bedtime-story-writer/ITEM.md) | Agent | education | ragentic |
+| [Bill and tip splitter](items/bill-splitter/ITEM.md) | Artifact | finance | ragentic |
+| [Bin day and other weekly reminders](items/bin-day-reminders/ITEM.md) | Bundle | personal-productivity | ragentic |
+| [Budget against actual](items/budget-vs-actual/ITEM.md) | Artifact | finance | ragentic |
+| [Bug report triager](items/bug-triager/ITEM.md) | Agent | quality-assurance | ragentic |
+| [An agent reads each bus message](items/bus-agent-notes/ITEM.md) | Bundle | messaging | ragentic |
+| [Filter and forward between buses](items/bus-bridge/ITEM.md) | Stream | messaging | ragentic |
+| [Keep only real changes from a bus](items/bus-change-only/ITEM.md) | Stream | industrial-automation | ragentic |
+| [Bus messages to graph nodes](items/bus-to-graph/ITEM.md) | Stream | messaging | ragentic |
+| [Count and average a bus subject per window](items/bus-window-summary/ITEM.md) | Stream | observability | ragentic |
+| [Calibration register with due dates](items/calibration-register/ITEM.md) | Bundle | quality-assurance | ragentic |
+| [Changelog page](items/changelog/ITEM.md) | Bundle | documentation | ragentic |
+| [Chatwoot support inbox](items/chatwoot-support/ITEM.md) | Connector | customer-support | ragentic |
+| [Chores rota](items/chores-rota/ITEM.md) | Bundle | personal-productivity | ragentic |
+| [Cohere chat, embeddings and rerank](items/cohere-models/ITEM.md) | Connector | model-serving | ragentic |
+| [Commit message writer](items/commit-message-writer/ITEM.md) | Agent | source-control | ragentic |
+| [Connector health](items/connector-health/ITEM.md) | Artifact | system-health | ragentic |
+| [Content studio](items/content-studio/ITEM.md) | Team | marketing | ragentic |
+| [Contract explainer](items/contract-explainer/ITEM.md) | Agent | legal | ragentic |
+| [Colour contrast checker](items/contrast-checker/ITEM.md) | Artifact | design | ragentic |
+| [Coolify deployments](items/coolify-deploys/ITEM.md) | Connector | hosting | ragentic |
+| [Credentials auditor](items/credentials-auditor/ITEM.md) | Agent | secrets-management | ragentic |
+| [Cron expression describer tool](items/cron-describe-tool/ITEM.md) | Tool | developer-tooling | ragentic |
+| [Exchange rates against your currency](items/currency-rates/ITEM.md) | Bundle | finance | ragentic |
+| [Customer list with follow-ups](items/customer-list/ITEM.md) | Bundle | sales | ragentic |
+| [Customer reply drafter](items/customer-reply-drafter/ITEM.md) | Agent | customer-support | ragentic |
+| [Daily digest of a label to a chat channel](items/daily-label-digest/ITEM.md) | Bundle | communication | ragentic |
+| [Data table cleaner](items/data-table-cleaner/ITEM.md) | Agent | data | ragentic |
+| [Sunrise, sunset and day length](items/daylight-hours/ITEM.md) | Bundle | weather | ragentic |
+| [Decision matrix](items/decision-matrix/ITEM.md) | Artifact | business-operations | ragentic |
+| [Decision memo writer](items/decision-memo-writer/ITEM.md) | Agent | business-operations | ragentic |
+| [Architecture decision records](items/decision-records/ITEM.md) | Bundle | documentation | ragentic |
+| [Deepgram speech to text and text to speech](items/deepgram-speech/ITEM.md) | Connector | model-serving | ragentic |
+| [Quiz from your documents](items/document-quiz-maker/ITEM.md) | Agent | education | ragentic |
+| [Downtime log with a Pareto chart](items/downtime-log/ITEM.md) | Bundle | industrial-automation | ragentic |
+| [Earthquakes near you](items/earthquakes-near-me/ITEM.md) | Bundle | geospatial | ragentic |
+| [Energy use by day with a simulated meter](items/energy-meter-simulator/ITEM.md) | Bundle | industrial-automation | ragentic |
+| [Engineering at a glance](items/engineering-at-a-glance/ITEM.md) | Artifact | observability | ragentic |
+| [Exa web search](items/exa-web-search/ITEM.md) | Connector | research | ragentic |
+| [Daily exchange rates for invoicing](items/exchange-rates/ITEM.md) | Bundle | finance | ragentic |
+| [Expense log with charts by category and month](items/expense-log/ITEM.md) | Bundle | finance | ragentic |
+| [RSS or Atom feed to graph nodes](items/feed-to-graph/ITEM.md) | Workflow | news | ragentic |
+| [Customer feedback sorted by praise, problem or question](items/feedback-triage/ITEM.md) | Bundle | customer-support | ragentic |
+| [Figma files and comments](items/figma-files/ITEM.md) | Connector | design | ragentic |
+| [Firefly III personal finance](items/firefly-iii-finance/ITEM.md) | Connector | finance | ragentic |
+| [Five whys root cause facilitator](items/five-whys-facilitator/ITEM.md) | Agent | quality-assurance | ragentic |
+| [Focus timer](items/focus-timer/ITEM.md) | Artifact | personal-productivity | ragentic |
+| [Translator that keeps formatting](items/format-keeping-translator/ITEM.md) | Agent | communication | ragentic |
+| [Spreadsheet formula explainer](items/formula-explainer/ITEM.md) | Agent | personal-productivity | ragentic |
+| [Front desk team](items/front-desk-team/ITEM.md) | Team | customer-support | ragentic |
+| [Front shared inbox](items/front-inbox/ITEM.md) | Connector | customer-support | ragentic |
+| [Open issues of a GitHub repository](items/github-open-issues/ITEM.md) | Workflow | source-control | ragentic |
+| [Release notes of a GitHub repository](items/github-releases/ITEM.md) | Bundle | continuous-delivery | ragentic |
+| [Glossary keeper](items/glossary-keeper/ITEM.md) | Agent | knowledge-management | ragentic |
+| [Goal planner](items/goal-planner/ITEM.md) | Agent | project-management | ragentic |
+| [Grant application reviewer](items/grant-application-reviewer/ITEM.md) | Agent | business-operations | ragentic |
+| [Graph analyst](items/graph-analyst/ITEM.md) | Agent | data | ragentic |
+| [Email when a graph count passes a limit](items/graph-count-alert/ITEM.md) | Workflow | observability | ragentic |
+| [Board for any graph label](items/graph-label-board/ITEM.md) | Bundle | knowledge-management | ragentic |
+| [Gallery card for any graph query](items/graph-query-card/ITEM.md) | Artifact | knowledge-management | ragentic |
+| [Remove old nodes of a label](items/graph-retention/ITEM.md) | Workflow | data | ragentic |
+| [Publish graph changes to a bus](items/graph-to-bus/ITEM.md) | Workflow | messaging | ragentic |
+| [Grocy pantry and chores](items/grocy-household/ITEM.md) | Connector | home-automation | ragentic |
+| [Hacker News front page](items/hacker-news-front-page/ITEM.md) | Bundle | news | ragentic |
+| [Home inventory and warranties](items/home-inventory/ITEM.md) | Bundle | personal-productivity | ragentic |
+| [Homework helper](items/homework-helper/ITEM.md) | Agent | education | ragentic |
+| [Household spending log](items/household-budget/ITEM.md) | Bundle | finance | ragentic |
+| [Household helpers](items/household-helpers/ITEM.md) | Team | personal-productivity | ragentic |
+| [Immich photo library](items/immich-photos/ITEM.md) | Connector | personal-productivity | ragentic |
+| [Improvement ideas board](items/improvement-ideas-board/ITEM.md) | Bundle | industrial-automation | ragentic |
+| [Incident log](items/incident-log/ITEM.md) | Bundle | incident-management | ragentic |
+| [Incident response flow diagram](items/incident-response-flow/ITEM.md) | Bundle | incident-management | ragentic |
+| [Incident scribe](items/incident-scribe/ITEM.md) | Agent | incident-management | ragentic |
+| [Intercom conversations and contacts](items/intercom-conversations/ITEM.md) | Connector | customer-support | ragentic |
+| [Invoice reminder writer](items/invoice-chaser/ITEM.md) | Agent | finance | ragentic |
+| [Job ad writer](items/job-ad-writer/ITEM.md) | Agent | human-resources | ragentic |
+| [Quotes and jobs board](items/jobs-board/ITEM.md) | Bundle | project-management | ragentic |
+| [JSON API list to graph nodes](items/json-api-poller/ITEM.md) | Workflow | data | ragentic |
+| [JSON formatter](items/json-formatter/ITEM.md) | Artifact | developer-tooling | ragentic |
+| [JSON Pointer tool](items/json-pointer-tool/ITEM.md) | Tool | developer-tooling | ragentic |
+| [Document librarian](items/knowledge-librarian/ITEM.md) | Agent | knowledge-management | ragentic |
+| [KPI one-pager](items/kpi-one-pager/ITEM.md) | Artifact | business-operations | ragentic |
+| [Lead intake from your website form](items/lead-intake/ITEM.md) | Bundle | sales | ragentic |
+| [Letter and form helper](items/letter-helper/ITEM.md) | Agent | personal-productivity | ragentic |
+| [Simulated line heartbeat](items/line-heartbeat/ITEM.md) | Stream | industrial-automation | ragentic |
+| [Listmonk newsletters](items/listmonk-newsletters/ITEM.md) | Connector | marketing | ragentic |
+| [Loan repayment calculator](items/loan-repayments/ITEM.md) | Artifact | finance | ragentic |
+| [Maintenance planner](items/maintenance-planner/ITEM.md) | Agent | industrial-automation | ragentic |
+| [Maintenance work orders](items/maintenance-work-orders/ITEM.md) | Bundle | industrial-automation | ragentic |
+| [Manifest checker](items/manifest-checker/ITEM.md) | Agent | infrastructure-as-code | ragentic |
+| [Meal planner](items/meal-planner/ITEM.md) | Agent | personal-productivity | ragentic |
+| [Meeting notes writer](items/meeting-notes-writer/ITEM.md) | Agent | business-operations | ragentic |
+| [Meeting time across time zones](items/meeting-time-zones/ITEM.md) | Artifact | collaboration | ragentic |
+| [Mollie payments](items/mollie-payments/ITEM.md) | Connector | payments | ragentic |
+| [The moon tonight](items/moon-tonight/ITEM.md) | Bundle | education | ragentic |
+| [OEE dashboard with simulated stations](items/oee-dashboard/ITEM.md) | Bundle | industrial-automation | ragentic |
+| [OKR tracker](items/okr-tracker/ITEM.md) | Artifact | project-management | ragentic |
+| [Onboarding buddy](items/onboarding-buddy/ITEM.md) | Agent | human-resources | ragentic |
+| [On-call handoff notes](items/oncall-handoff/ITEM.md) | Bundle | incident-management | ragentic |
+| [Open-Meteo weather forecast](items/open-meteo-forecast/ITEM.md) | Connector | weather | ragentic |
 | [OpenAI API](items/openai-direct/ITEM.md) | ModelProvider | model-serving | ragentic |
 | [OpenCode CLI relay](items/opencode-relay/ITEM.md) | ModelProvider | model-serving | ragentic |
 | [OpenCode Console (Zen)](items/opencode-zen/ITEM.md) | ModelProvider | model-serving | ragentic |
+| [Operations room](items/operations-room/ITEM.md) | Team | system-health | ragentic |
+| [Dependency advisories](items/osv-advisories/ITEM.md) | Bundle | security | ragentic |
+| [Outline team wiki](items/outline-wiki/ITEM.md) | Connector | knowledge-management | ragentic |
+| [Page accessibility reviewer](items/page-accessibility-reviewer/ITEM.md) | Agent | design | ragentic |
+| [Page sketcher](items/page-sketcher/ITEM.md) | Agent | design | ragentic |
+| [Pet care log](items/pet-care-log/ITEM.md) | Bundle | personal-productivity | ragentic |
+| [Pinecone vector index](items/pinecone-index/ITEM.md) | Connector | data | ragentic |
+| [Plain language rewriter](items/plain-language-rewriter/ITEM.md) | Agent | communication | ragentic |
+| [Plant watering log](items/plant-watering/ITEM.md) | Bundle | personal-productivity | ragentic |
+| [PLC tag naming reviewer](items/plc-tag-naming-reviewer/ITEM.md) | Agent | industrial-automation | ragentic |
+| [Policy question answerer](items/policy-answerer/ITEM.md) | Agent | human-resources | ragentic |
+| [Blameless postmortem writer](items/postmortem-writer/ITEM.md) | Agent | incident-management | ragentic |
+| [Pull request reviewer](items/pr-reviewer/ITEM.md) | Agent | code-quality | ragentic |
+| [Preventive maintenance schedule](items/preventive-maintenance-schedule/ITEM.md) | Workflow | industrial-automation | ragentic |
+| [Production schedule by day](items/production-schedule/ITEM.md) | Bundle | industrial-automation | ragentic |
+| [Project timeline](items/project-timeline/ITEM.md) | Artifact | project-management | ragentic |
+| [Public holidays ahead](items/public-holidays/ITEM.md) | Bundle | personal-productivity | ragentic |
+| [Qdrant vector search](items/qdrant-collections/ITEM.md) | Connector | data | ragentic |
+| [Quality check sheet](items/quality-check-sheet/ITEM.md) | Bundle | quality-assurance | ragentic |
+| [Quote writer](items/quote-writer/ITEM.md) | Agent | sales | ragentic |
 | [Goal and task health](items/ragentic-goal-health/ITEM.md) | Agent | system-health | ragentic |
 | [System health lead](items/ragentic-health-lead/ITEM.md) | Agent | system-health | ragentic |
 | [Model provider health](items/ragentic-provider-health/ITEM.md) | Agent | system-health | ragentic |
 | [Ragentic system health](items/ragentic-system-health/ITEM.md) | Team | system-health | ragentic |
 | [Workflow run health](items/ragentic-workflow-health/ITEM.md) | Agent | system-health | ragentic |
+| [Reading list](items/reading-list/ITEM.md) | Bundle | personal-productivity | ragentic |
+| [Recipe scaler](items/recipe-scaler/ITEM.md) | Agent | personal-productivity | ragentic |
+| [Registry scout](items/registry-scout/ITEM.md) | Agent | package-management | ragentic |
+| [Release crew](items/release-crew/ITEM.md) | Team | agent-teams | ragentic |
+| [Release notes writer](items/release-notes-writer/ITEM.md) | Agent | continuous-delivery | ragentic |
+| [Release train diagram](items/release-train/ITEM.md) | Bundle | continuous-delivery | ragentic |
+| [Research desk](items/research-desk/ITEM.md) | Team | research | ragentic |
+| [Resend email](items/resend-email/ITEM.md) | Connector | communication | ragentic |
+| [Retrospective board](items/retro-board/ITEM.md) | Bundle | collaboration | ragentic |
+| [Review responder](items/review-responder/ITEM.md) | Agent | marketing | ragentic |
+| [Room temperature and humidity from MQTT sensors](items/room-climate-mqtt/ITEM.md) | Bundle | home-automation | ragentic |
+| [Near miss and safety observation log](items/safety-observation-log/ITEM.md) | Bundle | industrial-automation | ragentic |
+| [Semantic version compare tool](items/semver-compare-tool/ITEM.md) | Tool | package-management | ragentic |
+| [Shift handover log](items/shift-handover/ITEM.md) | Bundle | industrial-automation | ragentic |
+| [Shift handover summariser](items/shift-handover-summariser/ITEM.md) | Agent | industrial-automation | ragentic |
+| [Shopping list](items/shopping-list/ITEM.md) | Bundle | personal-productivity | ragentic |
+| [Simulated press PLC with an HMI page](items/simulated-press-plc/ITEM.md) | Bundle | industrial-automation | ragentic |
+| [Slugify tool](items/slugify-tool/ITEM.md) | Tool | developer-tooling | ragentic |
+| [Social post drafter](items/social-post-drafter/ITEM.md) | Agent | marketing | ragentic |
+| [Standard operating procedure writer](items/sop-writer/ITEM.md) | Agent | industrial-automation | ragentic |
+| [Spare parts register with minimum stock](items/spare-parts-register/ITEM.md) | Bundle | supply-chain | ragentic |
+| [Spending summary to share](items/spending-summary/ITEM.md) | Artifact | finance | ragentic |
+| [Chart of a SQL query](items/sql-chart/ITEM.md) | Artifact | data | ragentic |
+| [New SQL rows to a bus](items/sql-poll-to-bus/ITEM.md) | Stream | data | ragentic |
+| [SQL query rows to graph nodes](items/sql-rows-to-graph/ITEM.md) | Workflow | data | ragentic |
+| [Table browser for a SQL connection](items/sql-table-browser/ITEM.md) | Bundle | data | ragentic |
+| [Alert when nodes stop updating](items/stale-node-alert/ITEM.md) | Workflow | system-health | ragentic |
+| [Daily stand-up question](items/standup-question/ITEM.md) | Bundle | collaboration | ragentic |
+| [Store room temperature and humidity with excursions](items/storeroom-climate-monitor/ITEM.md) | Bundle | industrial-automation | ragentic |
+| [Live view of any stream](items/stream-live-view/ITEM.md) | Bundle | observability | ragentic |
+| [Stream watcher](items/stream-watcher/ITEM.md) | Agent | observability | ragentic |
+| [Streams at a glance](items/streams-overview/ITEM.md) | Artifact | data | ragentic |
+| [Supplier email writer](items/supplier-email-writer/ITEM.md) | Agent | supply-chain | ragentic |
+| [Support desk](items/support-desk/ITEM.md) | Team | customer-support | ragentic |
+| [Survey results summary](items/survey-results/ITEM.md) | Artifact | research | ragentic |
+| [Svix webhook sending](items/svix-webhooks/ITEM.md) | Connector | developer-tooling | ragentic |
+| [Tank level gauge with a simulated tank](items/tank-level-simulator/ITEM.md) | Bundle | industrial-automation | ragentic |
+| [Test case writer](items/test-case-writer/ITEM.md) | Agent | quality-assurance | ragentic |
+| [Test messages for any bus](items/test-message-source/ITEM.md) | Stream | messaging | ragentic |
+| [Three-part summariser](items/three-part-summariser/ITEM.md) | Agent | personal-productivity | ragentic |
+| [Today at home](items/today-at-home/ITEM.md) | Bundle | personal-productivity | ragentic |
+| [Trip packing list](items/trip-packing-list/ITEM.md) | Agent | personal-productivity | ragentic |
+| [Turso databases](items/turso-databases/ITEM.md) | Connector | data | ragentic |
+| [Twilio text messages](items/twilio-sms/ITEM.md) | Connector | messaging | ragentic |
+| [Typesense search](items/typesense-search/ITEM.md) | Connector | data | ragentic |
+| [Unit converter](items/unit-converter/ITEM.md) | Artifact | personal-productivity | ragentic |
+| [Uptime check](items/uptime-check/ITEM.md) | Bundle | observability | ragentic |
+| [Web page change watcher](items/url-change-watcher/ITEM.md) | Workflow | observability | ragentic |
+| [Usage and cost reporter](items/usage-reporter/ITEM.md) | Agent | model-serving | ragentic |
+| [Vikunja to-do lists](items/vikunja-todos/ITEM.md) | Connector | personal-productivity | ragentic |
+| [Warranties at a glance](items/warranty-list/ITEM.md) | Artifact | personal-productivity | ragentic |
+| [Weather board](items/weather-board/ITEM.md) | Bundle | weather | ragentic |
+| [Webflow sites and CMS](items/webflow-cms/ITEM.md) | Connector | marketing | ragentic |
+| [Webhook inspector](items/webhook-inspector/ITEM.md) | Bundle | developer-tooling | ragentic |
+| [Webhook to a chat channel](items/webhook-to-chat/ITEM.md) | Workflow | communication | ragentic |
+| [Webhook JSON to graph nodes](items/webhook-to-graph/ITEM.md) | Workflow | data | ragentic |
+| [Latest value per key in a key-value store](items/webhook-to-kv/ITEM.md) | Workflow | data | ragentic |
+| [Workflow doctor](items/workflow-doctor/ITEM.md) | Agent | observability | ragentic |
+| [Runbook writer for a workflow](items/workflow-runbook-writer/ITEM.md) | Agent | incident-management | ragentic |
+| [Workflow runs board](items/workflow-runs-board/ITEM.md) | Artifact | observability | ragentic |
+| [What is installed here](items/workspace-inventory/ITEM.md) | Artifact | knowledge-management | ragentic |
+| [Workspaces by kind](items/workspace-kind-map/ITEM.md) | Artifact | knowledge-management | ragentic |
+| [Workspace tour guide](items/workspace-tour-guide/ITEM.md) | Agent | knowledge-management | ragentic |
+| [Zulip team chat](items/zulip-chat/ITEM.md) | Connector | messaging | ragentic |
 
 ## Categories
 

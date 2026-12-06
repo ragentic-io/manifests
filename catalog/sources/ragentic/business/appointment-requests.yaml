@@ -1,0 +1,195 @@
+id: appointment-requests
+kind: Bundle
+title: Appointment requests
+description: >-
+  Keeps every appointment request in one list, whether it comes from your
+  website's booking form through a webhook or is typed in from a phone call.
+  The page shows open requests by the day the customer prefers, with buttons
+  to confirm, decline or mark them done once you have replied.
+categories: [productivity, business]
+audience: small-business
+domain: business-operations
+keywords: [appointments, bookings, requests, calendar, webhook]
+workspace: office
+manifests:
+  - kind: Workflow
+    metadata: {name: appointment-request}
+    spec:
+      description: Keep an appointment request from the booking form or the page
+      summary: "{{shape.said}}"
+      triggers:
+        - {type: webhook}
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger}
+        - id: shape
+          name: Read the request
+          type: lua
+          config:
+            code: |
+              local t = input.trigger or {}
+              local f = t.input or t
+              local function pick(...)
+                for _, k in ipairs({...}) do
+                  local v = f[k]
+                  if v ~= nil and tostring(v):match("%S") then return tostring(v):match("^%s*(.-)%s*$"):sub(1, 1000) end
+                end
+                return nil
+              end
+              local name = pick("name", "full_name", "customer")
+              if not name then error("a request needs the customer's name") end
+              local day = pick("date", "preferred_date", "day")
+              if day and not day:match("^%d%d%d%d%-%d%d%-%d%d") then day = nil end
+              local row = {
+                id = ragentic.now():sub(1, 10) .. "-" .. ragentic.run_id:sub(1, 8),
+                name = name,
+                contact = pick("email", "phone", "contact"),
+                service = pick("service", "reason", "what") or "not stated",
+                day = day and day:sub(1, 10) or "any",
+                time = pick("time", "preferred_time") or "any time",
+                notes = pick("notes", "message", "comments"),
+                status = "requested",
+                channel = t.input and "entered by hand" or "booking form",
+                received = ragentic.now()
+              }
+              return { said = "Request from " .. name .. " for " .. row.day, rows = { row } }
+        - id: keep
+          name: Keep the request
+          type: ingest
+          config: {from: shape, label: AppointmentRequest, key: id}
+      edges:
+        - {from: start, to: shape}
+        - {from: shape, to: keep}
+  - kind: Workflow
+    metadata: {name: appointment-status}
+    spec:
+      description: Confirm, decline or close an appointment request
+      summary: "{{set.said}}"
+      triggers:
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger}
+        - id: set
+          name: Set the status
+          type: lua
+          config:
+            code: |
+              local t = input.trigger or {}
+              local a = t.args or t
+              local id = tostring(a.request or "")
+              local status = tostring(a.status or "")
+              local allowed = { requested = true, confirmed = true, declined = true, done = true }
+              if not id:match("^[%w-]+$") or not allowed[status] then error("give a request and one of requested, confirmed, declined, done") end
+              local rows = ragentic.graph.query("MATCH (r:AppointmentRequest) WHERE r.id = '" .. id .. "' RETURN r.name AS name")
+              if not (rows and rows[1]) then return { said = "No request " .. id } end
+              ragentic.graph.put_node("AppointmentRequest", { id = id, status = status, updated = ragentic.now() })
+              return { said = tostring(rows[1].name) .. ": " .. status }
+      edges:
+        - {from: start, to: set}
+  - kind: Site
+    metadata: {name: appointments}
+    spec:
+      title: Appointments
+      nav:
+        - {label: Requests, to: /}
+  - kind: Page
+    metadata: {name: appointment-requests}
+    spec:
+      site: appointments
+      route: /
+      title: Appointment requests
+      data:
+        open:
+          graph: "MATCH (r:AppointmentRequest) WHERE r.ws = '{{install.workspace}}' AND (r.status = 'requested' OR r.status = 'confirmed') RETURN r.id AS id, r.name AS name, r.contact AS contact, r.service AS service, r.day AS day, r.time AS time, r.notes AS notes, r.status AS status, r.channel AS channel, r.received AS received ORDER BY r.day, r.received LIMIT 300"
+          live: {labels: [AppointmentRequest]}
+        closed:
+          graph: "MATCH (r:AppointmentRequest) WHERE r.ws = '{{install.workspace}}' AND (r.status = 'declined' OR r.status = 'done') RETURN r.name AS name, r.service AS service, r.day AS day, r.status AS status ORDER BY r.updated DESC LIMIT 30"
+          live: {labels: [AppointmentRequest]}
+      actions:
+        add:
+          workflow: "{{install.workspace}}/appointment-request"
+          input:
+            type: object
+            required: [name]
+            properties:
+              name: {type: string, minLength: 1, maxLength: 120}
+              contact: {type: string, maxLength: 200}
+              service: {type: string, maxLength: 200}
+              date: {type: string, maxLength: 10}
+              time: {type: string, maxLength: 40}
+              notes: {type: string, maxLength: 2000}
+          busy: Saving…
+          done: "Kept the request from {{input.name}}"
+        status:
+          workflow: "{{install.workspace}}/appointment-status"
+          args: {request: "{{input.request}}", status: "{{input.status}}"}
+          input:
+            type: object
+            required: [request, status]
+            properties:
+              request: {type: string, pattern: "^[A-Za-z0-9-]+$"}
+              status: {type: string, enum: [requested, confirmed, declined, done]}
+          busy: Saving…
+      body:
+        - heading: {text: Appointment requests, level: 1}
+        - text: {text: "Requests from your booking form (send it to the appointment-request workflow's webhook) and from the form here, by the day the customer prefers. Reply to the customer, then mark the request.", tone: quiet}
+        - grid:
+            cols: 12
+            children:
+              - stack:
+                  span: 8
+                  children:
+                    - $if: "{{not open}}"
+                      then:
+                        - empty: {text: "No open requests."}
+                    - $each: open
+                      as: r
+                      do:
+                        - card:
+                            title: "{{r.day}}, {{r.time}}: {{r.name}}"
+                            tone: "{{r.status == 'confirmed' and 'ok' or 'info'}}"
+                            children:
+                              - stack:
+                                  direction: row
+                                  gap: sm
+                                  align: center
+                                  children:
+                                    - tag: {text: "{{r.status}}", tone: "{{r.status == 'confirmed' and 'ok' or 'wait'}}"}
+                                    - text: {text: "{{r.service}} · {{r.contact | default: 'no contact given'}}", tone: quiet}
+                              - $if: r.notes
+                                then: [text: {text: "{{r.notes}}"}]
+                              - stack:
+                                  direction: row
+                                  gap: sm
+                                  children:
+                                    - $if: "{{r.status == 'requested'}}"
+                                      then:
+                                        - button: {text: Confirmed, action: status, args: {request: "{{r.id}}", status: confirmed}, tone: primary}
+                                        - button: {text: Declined, action: status, args: {request: "{{r.id}}", status: declined}}
+                                    - button: {text: Done, action: status, args: {request: "{{r.id}}", status: done}}
+              - stack:
+                  span: 4
+                  children:
+                    - card:
+                        title: Add a request
+                        children:
+                          - form:
+                              action: add
+                              submit: Keep request
+                              children:
+                                - field: {name: name, label: Name}
+                                - field: {name: contact, label: Phone or email}
+                                - field: {name: service, label: What for}
+                                - field: {name: date, type: date, label: Preferred day}
+                                - field: {name: time, label: Preferred time, placeholder: Morning}
+                                - field: {name: notes, type: textarea, label: Notes}
+                    - section:
+                        title: Recently closed
+                        children:
+                          - table:
+                              rows: "{{closed}}"
+                              columns:
+                                - {key: day, label: Day}
+                                - {key: name, label: Name}
+                                - {key: status, label: Status}
+                              empty: Nothing closed yet.

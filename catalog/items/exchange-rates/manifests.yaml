@@ -1,0 +1,141 @@
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: exchange-rates-fetch
+  namespace: office
+spec:
+  description: Read today's reference rates from {{install.base}} and keep them in the graph
+  edges:
+    - from: start
+      to: rates
+    - from: rates
+      to: rows
+    - from: rows
+      to: keep
+  nodes:
+    - id: start
+      type: trigger
+    - config:
+        url: https://api.frankfurter.dev/v2/rates?base={{install.base}}&quotes={{install.quotes}}
+      id: rates
+      name: Read the rates
+      type: http
+    - config:
+        code: |
+          local out, date = {}, nil
+          for _, r in ipairs(input.rates.body or {}) do
+            if r.quote and r.rate and r.rate ~= 0 then
+              date = r.date
+              out[#out + 1] = {
+                id = r.date .. "-" .. r.base .. "-" .. r.quote,
+                date = r.date,
+                base = r.base,
+                quote = r.quote,
+                rate = r.rate,
+                inverse = math.floor(10000 / r.rate + 0.5) / 10000
+              }
+            end
+          end
+          if #out == 0 then error("the rates answer had no rates: check the currency codes") end
+          return { rows = out, count = #out, date = date }
+      id: rows
+      name: One row a currency
+      type: lua
+    - config:
+        from: rows
+        key: id
+        label: ExchangeRate
+      id: keep
+      name: Keep the rates
+      type: ingest
+  summary: Kept {{rows.count}} rates for {{rows.date}}
+  triggers:
+    - type: manual
+    - schedule: 30 16 * * 1-5
+      type: cron
+---
+apiVersion: ragentic.io/v1
+kind: Site
+metadata:
+  name: rates
+  namespace: office
+spec:
+  nav:
+    - label: Rates
+      to: /
+  title: Exchange rates
+---
+apiVersion: ragentic.io/v1
+kind: Page
+metadata:
+  name: rates-today
+  namespace: office
+spec:
+  body:
+    - heading:
+        level: 1
+        text: Exchange rates from {{install.base}}
+    - text:
+        text: Central bank reference rates, read each weekday afternoon (UTC) from Frankfurter. Use them as a guide for invoices; your bank's rate will differ.
+        tone: quiet
+    - $if: '{{not rates}}'
+      else:
+        - heading:
+            level: 2
+            text: Rates on {{latest.date}}
+        - grid:
+            children:
+              - $each: rates
+                as: r
+                do:
+                  - $if: '{{r.date == latest.date}}'
+                    then:
+                      - stat:
+                          detail: '1 {{r.quote}} costs {{r.inverse | number: 4}} {{install.base}}'
+                          label: 1 {{install.base}} in {{r.quote}}
+                          value: '{{r.rate | number: 4}}'
+            cols: 4
+        - chart:
+            kind: line
+            label: '{{install.base}} to {{install.chart_quote}}'
+            rows: '{{line}}'
+            x: date
+            'y': rate
+        - table:
+            columns:
+              - key: date
+                label: Date
+              - key: quote
+                label: Currency
+              - key: rate
+                label: Per 1 {{install.base}}
+              - key: inverse
+                label: '{{install.base}} per 1'
+            empty: No rates yet.
+            rows: '{{rates}}'
+      then:
+        - empty:
+            text: No rates yet. Run the workflow exchange-rates-fetch once, or wait for the next weekday.
+  data:
+    latest:
+      graph: "MATCH (r:ExchangeRate) WHERE r.ws = '{{install.workspace}}' AND r.base = '{{install.base}}' RETURN r.date AS date ORDER BY r.date DESC LIMIT 1"
+      live:
+        labels:
+          - ExchangeRate
+      one: true
+    line:
+      graph: "MATCH (r:ExchangeRate) WHERE r.ws = '{{install.workspace}}' AND r.base = '{{install.base}}' AND r.quote = '{{install.chart_quote}}' RETURN r.date AS date, r.rate AS rate ORDER BY r.date LIMIT 400"
+      limit: 400
+      live:
+        labels:
+          - ExchangeRate
+    rates:
+      graph: "MATCH (r:ExchangeRate) WHERE r.ws = '{{install.workspace}}' AND r.base = '{{install.base}}' RETURN r.date AS date, r.quote AS quote, r.rate AS rate, r.inverse AS inverse ORDER BY r.date DESC, r.quote LIMIT 400"
+      limit: 400
+      live:
+        labels:
+          - ExchangeRate
+  route: /
+  site: rates
+  title: Exchange rates from {{install.base}}

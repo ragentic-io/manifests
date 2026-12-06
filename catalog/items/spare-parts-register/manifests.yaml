@@ -1,0 +1,314 @@
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: spare-part-add
+  namespace: plant
+spec:
+  description: Add a spare part to the register, or correct one
+  edges:
+    - from: start
+      to: part
+    - from: part
+      to: keep
+  nodes:
+    - id: start
+      name: Part from the form
+      type: trigger
+    - config:
+        code: |
+          local i = (input.trigger or {}).input or {}
+          local function text(v) if v == nil then return "" end return (tostring(v):gsub("^%s+", ""):gsub("%s+$", "")) end
+          local no = string.upper(text(i.part_no))
+          if not no:match("^[%w%-%._/]+$") then error("the part number takes letters, digits and - . _ /") end
+          local on_hand, minimum = tonumber(i.on_hand), tonumber(i.minimum)
+          if not on_hand or on_hand < 0 then error("on hand must be 0 or more") end
+          if not minimum or minimum < 0 then error("minimum must be 0 or more") end
+          return {{
+            part_no = no,
+            description = text(i.description),
+            location = text(i.location),
+            on_hand = on_hand,
+            minimum = minimum,
+            short = math.max(minimum - on_hand, 0),
+            below = on_hand < minimum,
+            updated_at = ragentic.now()
+          }}
+      id: part
+      name: Check the part
+      type: lua
+    - config:
+        from: part
+        key: part_no
+        label: SparePart
+      id: keep
+      name: Keep the part
+      type: ingest
+  triggers:
+    - type: manual
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: spare-part-book
+  namespace: plant
+spec:
+  description: Book spare parts out of stores or back in
+  edges:
+    - from: start
+      to: move
+    - from: move
+      to: keep
+  nodes:
+    - id: start
+      name: Movement from the form
+      type: trigger
+    - config:
+        code: |
+          local i = (input.trigger or {}).input or {}
+          local no = string.upper(tostring(i.part_no or ""):gsub("%s", ""))
+          if not no:match("^[%w%-%._/]+$") then error("the part number takes letters, digits and - . _ /") end
+          local qty = tonumber(i.quantity)
+          if not qty or qty <= 0 then error("the quantity must be above 0") end
+          local rows = ragentic.graph.query("MATCH (p:SparePart) WHERE p.part_no = '" .. no .. "' RETURN p.on_hand AS on_hand, p.minimum AS minimum") or {}
+          if not rows[1] then error("no part " .. no .. " in the register: add it first") end
+          local on_hand = tonumber(rows[1].on_hand) or 0
+          local minimum = tonumber(rows[1].minimum) or 0
+          if i.direction == "in" then on_hand = on_hand + qty else
+            if qty > on_hand then error("only " .. on_hand .. " of " .. no .. " on hand") end
+            on_hand = on_hand - qty
+          end
+          return {{part_no = no, on_hand = on_hand, short = math.max(minimum - on_hand, 0), below = on_hand < minimum, updated_at = ragentic.now()}}
+      id: move
+      name: Change the stock
+      type: lua
+    - config:
+        from: move
+        key: part_no
+        label: SparePart
+      id: keep
+      name: Keep the new stock
+      type: ingest
+  triggers:
+    - type: manual
+---
+apiVersion: ragentic.io/v1
+kind: Site
+metadata:
+  name: spares
+  namespace: plant
+spec:
+  nav:
+    - label: Register
+      to: /
+  title: Spare parts
+---
+apiVersion: ragentic.io/v1
+kind: Page
+metadata:
+  labels:
+    register: spare-parts
+  name: spare-parts
+  namespace: plant
+spec:
+  actions:
+    move:
+      busy: Booking…
+      done: '{{input.quantity}} of {{input.part_no}} booked {{input.direction}}'
+      input:
+        properties:
+          direction:
+            enum:
+              - out
+              - in
+            type: string
+          part_no:
+            maxLength: 40
+            minLength: 1
+            type: string
+          quantity:
+            minimum: 1
+            type: integer
+        required:
+          - part_no
+          - quantity
+          - direction
+        type: object
+      workflow: '{{install.workspace}}/spare-part-book'
+    save:
+      busy: Saving…
+      done: '{{input.part_no}} saved'
+      input:
+        properties:
+          description:
+            maxLength: 200
+            type: string
+          location:
+            maxLength: 60
+            type: string
+          minimum:
+            minimum: 0
+            type: integer
+          on_hand:
+            minimum: 0
+            type: integer
+          part_no:
+            maxLength: 40
+            minLength: 1
+            type: string
+        required:
+          - part_no
+          - on_hand
+          - minimum
+        type: object
+      workflow: '{{install.workspace}}/spare-part-add'
+  body:
+    - heading:
+        level: 1
+        text: Spare parts
+    - grid:
+        children:
+          - stat:
+              label: Parts in the register
+              value: '{{parts | length}}'
+          - stat:
+              label: Below minimum
+              value: '{{below | length}}'
+        cols: 2
+    - section:
+        children:
+          - table:
+              columns:
+                - key: part_no
+                  label: Part
+                - key: description
+                  label: Description
+                - key: location
+                  label: Location
+                - key: on_hand
+                  label: On hand
+                - key: minimum
+                  label: Minimum
+                - key: short
+                  label: Short by
+              empty: Every part is at or above its minimum.
+              rows: '{{below}}'
+        title: Below minimum
+    - grid:
+        children:
+          - card:
+              children:
+                - form:
+                    action: move
+                    children:
+                      - field:
+                          label: Part number
+                          name: part_no
+                          placeholder: BRG-6204-2RS
+                      - field:
+                          label: Quantity
+                          min: 1
+                          name: quantity
+                          type: number
+                          value: 1
+                      - field:
+                          label: Direction
+                          name: direction
+                          options:
+                            - label: Out of stores
+                              value: out
+                            - label: Into stores
+                              value: in
+                          type: select
+                    submit: Book
+              title: Book parts out or in
+          - card:
+              children:
+                - form:
+                    action: save
+                    children:
+                      - field:
+                          label: Part number
+                          name: part_no
+                          placeholder: BRG-6204-2RS
+                      - field:
+                          label: Description
+                          name: description
+                          placeholder: Deep groove ball bearing 6204-2RS
+                      - field:
+                          label: Location
+                          name: location
+                          placeholder: Stores A, bin 12
+                      - field:
+                          label: On hand
+                          min: 0
+                          name: on_hand
+                          type: number
+                      - field:
+                          label: Minimum to hold
+                          min: 0
+                          name: minimum
+                          type: number
+                    submit: Save the part
+              title: Add or correct a part
+        cols: 2
+    - section:
+        children:
+          - table:
+              columns:
+                - key: part_no
+                  label: Part
+                - key: description
+                  label: Description
+                - key: location
+                  label: Location
+                - key: on_hand
+                  label: On hand
+                - key: minimum
+                  label: Minimum
+                - key: updated_at
+                  label: Updated
+              empty: No parts yet. Add the first with the form above.
+              rows: '{{parts}}'
+        title: Register
+  data:
+    below:
+      graph: MATCH (p:SparePart) WHERE p.below = true RETURN p.part_no AS part_no, p.description AS description, p.location AS location, p.on_hand AS on_hand, p.minimum AS minimum, p.short AS short ORDER BY p.short DESC
+      live:
+        labels:
+          - SparePart
+    parts:
+      graph: MATCH (p:SparePart) RETURN p.part_no AS part_no, p.description AS description, p.location AS location, p.on_hand AS on_hand, p.minimum AS minimum, p.updated_at AS updated_at ORDER BY p.part_no LIMIT 500
+      live:
+        labels:
+          - SparePart
+  route: /
+  site: spares
+  title: Spare parts
+---
+apiVersion: ragentic.io/v1
+kind: Rule
+metadata:
+  name: spare-parts-below-minimum
+  namespace: plant
+spec:
+  actions:
+    - condition:
+        message: '{{vars.n}} spare parts are below their minimum'
+        reason: BelowMinimum
+        type: PartsBelowMinimum
+    - event:
+        message: '{{vars.n}} spare parts fell below their minimum'
+        reason: BelowMinimum
+        type: warning
+  condition:
+    cypher: MATCH (p:SparePart) WHERE p.below = true RETURN count(p) AS n
+  description: Marks the spare parts page while any part is below its minimum
+  selector:
+    kinds:
+      - Page
+    labels:
+      register: spare-parts
+  watch:
+    graph:
+      label: SparePart

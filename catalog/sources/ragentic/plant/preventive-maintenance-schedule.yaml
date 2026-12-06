@@ -1,0 +1,75 @@
+id: preventive-maintenance-schedule
+kind: Workflow
+title: Preventive maintenance schedule
+description: >-
+  Every Monday morning it raises the preventive maintenance work orders that
+  fall due that week, from a task list you keep in the workflow (task,
+  machine, every how many weeks). Orders are WorkOrder nodes, so they show on
+  the maintenance work orders board; running it twice in a week raises
+  nothing new.
+categories: [industrial, operations]
+audience: plant
+domain: industrial-automation
+keywords: [preventive maintenance, pm, schedule, work orders, planned maintenance]
+workspace: plant
+manifests:
+  - kind: Workflow
+    metadata: {name: pm-schedule}
+    spec:
+      description: Raise this week's preventive maintenance work orders
+      summary: "{{due.count}} preventive orders due this week"
+      triggers:
+        - {type: manual}
+        - {type: cron, schedule: "0 5 * * 1", overlap: skip}
+      nodes:
+        - {id: start, type: trigger}
+        - id: due
+          type: lua
+          name: Work out what is due
+          config:
+            code: |
+              -- Your preventive tasks. "every" is in weeks; "week" (0 to every-1)
+              -- spreads tasks with the same interval over different weeks.
+              local tasks = {
+                {key = "comp-1-filters",  task = "Check and clean intake filters", asset = "Compressor 1",   every = 1,  week = 0},
+                {key = "press-1-lube",    task = "Lubricate slide and gibs",       asset = "Press 1",        every = 2,  week = 0},
+                {key = "cv-03-belt",      task = "Inspect belt tension and tracking", asset = "Conveyor CV-03", every = 2, week = 1},
+                {key = "forklift-checks", task = "Brakes, horn, chains and forks",  asset = "Forklift FL-2",  every = 4,  week = 1},
+                {key = "eyewash",         task = "Flush and tag eyewash stations",  asset = "All areas",      every = 1,  week = 0},
+                {key = "chiller-coils",   task = "Clean condenser coils",          asset = "Chiller CH-1",   every = 13, week = 3},
+              }
+              -- weeks since 1970-01-05, a Monday, so a week runs Monday to Sunday
+              local week = math.floor((os.time() - 345600) / 604800)
+              local monday = os.date("!%Y-%m-%d", 345600 + week * 604800)
+              local at = ragentic.now()
+              local out = {}
+              for _, t in ipairs(tasks) do
+                if week % t.every == (t.week or 0) % t.every then
+                  out[#out + 1] = {
+                    id = "PM-" .. t.key .. "-" .. monday,
+                    title = t.task,
+                    asset = t.asset,
+                    priority = "P3",
+                    type = "Preventive",
+                    detail = "Every " .. t.every .. " week(s). Week of " .. monday .. ".",
+                    requested_by = "PM schedule",
+                    status = "open",
+                    opened_at = at,
+                    updated_at = at
+                  }
+                end
+              end
+              -- an order already on the board this week is left as it is
+              local fresh = {}
+              for _, o in ipairs(out) do
+                local seen = ragentic.graph.query("MATCH (w:WorkOrder) WHERE w.id = '" .. o.id .. "' RETURN w.id AS id") or {}
+                if not seen[1] then fresh[#fresh + 1] = o end
+              end
+              return {count = #fresh, rows = fresh}
+        - id: raise
+          type: ingest
+          name: Raise the work orders
+          config: {from: due, label: WorkOrder, key: id}
+      edges:
+        - {from: start, to: due}
+        - {from: due, to: raise}

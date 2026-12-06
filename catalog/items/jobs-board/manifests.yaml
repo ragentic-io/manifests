@@ -1,0 +1,345 @@
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: job-save
+  namespace: office
+spec:
+  description: Add a job to the board, or change one, from the job form
+  edges:
+    - from: start
+      to: shape
+    - from: shape
+      to: keep
+  nodes:
+    - id: start
+      type: trigger
+    - config:
+        code: |
+          local t = input.trigger or {}
+          local f = t.input or t
+          local function clean(v)
+            if v == nil then return nil end
+            v = tostring(v):match("^%s*(.-)%s*$")
+            if v == "" then return nil end
+            return v
+          end
+          local title = clean(f.title)
+          local customer = clean(f.customer)
+          if not title or not customer then error("a job needs a customer and what the job is") end
+          local value = tonumber((tostring(f.value or ""):gsub("[^%d%.%-]", "")))
+          local status = clean(f.status) or "quoted"
+          local allowed = { quoted = true, booked = true, done = true, invoiced = true }
+          if not allowed[status] then status = "quoted" end
+          local job = {
+            id = "J" .. ragentic.now():sub(3, 4) .. ragentic.now():sub(6, 7) .. "-" .. ragentic.run_id:sub(1, 6),
+            title = title:sub(1, 200),
+            customer = customer:sub(1, 120),
+            value = value or 0,
+            date = clean(f.date),
+            notes = clean(f.notes),
+            status = status,
+            added = ragentic.now(),
+            moved = ragentic.now()
+          }
+          return { said = "Added " .. job.title .. " for " .. job.customer, rows = { job } }
+      id: shape
+      name: Shape the job
+      type: lua
+    - config:
+        from: shape
+        key: id
+        label: BoardJob
+      id: keep
+      name: Keep the job
+      type: ingest
+  summary: '{{shape.said}}'
+  triggers:
+    - type: manual
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: job-move
+  namespace: office
+spec:
+  description: Move a job to another column of the board
+  edges:
+    - from: start
+      to: move
+  nodes:
+    - id: start
+      type: trigger
+    - config:
+        code: |
+          local t = input.trigger or {}
+          local a = t.args or t
+          local id = tostring(a.job or "")
+          local status = tostring(a.status or "")
+          local allowed = { quoted = true, booked = true, done = true, invoiced = true, archived = true }
+          if not id:match("^[%w-]+$") or not allowed[status] then error("give a job and one of quoted, booked, done, invoiced, archived") end
+          local rows = ragentic.graph.query("MATCH (j:BoardJob) WHERE j.id = '" .. id .. "' RETURN j.title AS title")
+          if not (rows and rows[1]) then return { said = "No job " .. id } end
+          ragentic.graph.put_node("BoardJob", { id = id, status = status, moved = ragentic.now() })
+          return { said = tostring(rows[1].title) .. " is " .. status }
+      id: move
+      name: Move the job
+      type: lua
+  summary: '{{move.said}}'
+  triggers:
+    - type: manual
+---
+apiVersion: ragentic.io/v1
+kind: Site
+metadata:
+  name: jobs
+  namespace: office
+spec:
+  nav:
+    - label: Board
+      to: /
+  title: Jobs
+---
+apiVersion: ragentic.io/v1
+kind: Page
+metadata:
+  name: jobs-board
+  namespace: office
+spec:
+  actions:
+    add:
+      busy: Adding…
+      done: Added {{input.title}}
+      input:
+        properties:
+          customer:
+            maxLength: 120
+            minLength: 1
+            type: string
+          date:
+            maxLength: 10
+            type: string
+          notes:
+            maxLength: 2000
+            type: string
+          status:
+            enum:
+              - quoted
+              - booked
+              - done
+              - invoiced
+            type: string
+          title:
+            maxLength: 200
+            minLength: 1
+            type: string
+          value:
+            type:
+              - string
+              - number
+        required:
+          - customer
+          - title
+        type: object
+      workflow: '{{install.workspace}}/job-save'
+    move:
+      args:
+        job: '{{input.job}}'
+        status: '{{input.status}}'
+      busy: Moving…
+      input:
+        properties:
+          job:
+            pattern: ^[A-Za-z0-9-]+$
+            type: string
+          status:
+            enum:
+              - quoted
+              - booked
+              - done
+              - invoiced
+              - archived
+            type: string
+        required:
+          - job
+          - status
+        type: object
+      workflow: '{{install.workspace}}/job-move'
+  body:
+    - heading:
+        level: 1
+        text: Jobs board
+    - grid:
+        children:
+          - $each: totals
+            as: t
+            do:
+              - stat:
+                  label: '{{t.status}} ({{t.jobs}})'
+                  value: "{{t.value | currency: '{{install.currency}}'}}"
+        cols: 4
+    - $if: '{{not jobs}}'
+      then:
+        - empty:
+            text: No jobs yet. Add the first with the form below.
+    - grid:
+        children:
+          - section:
+              children:
+                - $each: jobs
+                  as: j
+                  do:
+                    - $if: "{{j.status == 'quoted'}}"
+                      then:
+                        - card:
+                            children:
+                              - text:
+                                  text: "{{j.customer}} · {{j.value | currency: '{{install.currency}}'}}"
+                              - $if: j.date
+                                then:
+                                  - text:
+                                      text: '{{j.date}}'
+                                      tone: quiet
+                              - stack:
+                                  children:
+                                    - button:
+                                        action: move
+                                        args:
+                                          job: '{{j.id}}'
+                                          status: booked
+                                        text: Booked
+                                        tone: primary
+                                    - button:
+                                        action: move
+                                        args:
+                                          job: '{{j.id}}'
+                                          status: archived
+                                        text: Lost
+                                  direction: row
+                                  gap: sm
+                            title: '{{j.title}}'
+              title: Quoted
+          - section:
+              children:
+                - $each: jobs
+                  as: j
+                  do:
+                    - $if: "{{j.status == 'booked'}}"
+                      then:
+                        - card:
+                            children:
+                              - text:
+                                  text: "{{j.customer}} · {{j.value | currency: '{{install.currency}}'}}"
+                              - $if: j.date
+                                then:
+                                  - text:
+                                      text: '{{j.date}}'
+                                      tone: quiet
+                              - button:
+                                  action: move
+                                  args:
+                                    job: '{{j.id}}'
+                                    status: done
+                                  text: Done
+                                  tone: primary
+                            title: '{{j.title}}'
+              title: Booked
+          - section:
+              children:
+                - $each: jobs
+                  as: j
+                  do:
+                    - $if: "{{j.status == 'done'}}"
+                      then:
+                        - card:
+                            children:
+                              - text:
+                                  text: "{{j.customer}} · {{j.value | currency: '{{install.currency}}'}}"
+                              - button:
+                                  action: move
+                                  args:
+                                    job: '{{j.id}}'
+                                    status: invoiced
+                                  text: Invoiced
+                                  tone: primary
+                            title: '{{j.title}}'
+                            tone: warn
+              title: Done, to invoice
+          - section:
+              children:
+                - $each: jobs
+                  as: j
+                  do:
+                    - $if: "{{j.status == 'invoiced'}}"
+                      then:
+                        - card:
+                            children:
+                              - text:
+                                  text: "{{j.customer}} · {{j.value | currency: '{{install.currency}}'}}"
+                              - button:
+                                  action: move
+                                  args:
+                                    job: '{{j.id}}'
+                                    status: archived
+                                  text: Archive
+                            title: '{{j.title}}'
+                            tone: ok
+              title: Invoiced
+        cols: 4
+    - card:
+        children:
+          - form:
+              action: add
+              children:
+                - grid:
+                    children:
+                      - field:
+                          label: Customer
+                          name: customer
+                      - field:
+                          label: The job
+                          name: title
+                          placeholder: Replace kitchen tap
+                      - field:
+                          label: Value
+                          name: value
+                          type: number
+                      - field:
+                          label: Date
+                          name: date
+                          type: date
+                      - field:
+                          label: Column
+                          name: status
+                          options:
+                            - label: Quoted
+                              value: quoted
+                            - label: Booked
+                              value: booked
+                            - label: Done
+                              value: done
+                            - label: Invoiced
+                              value: invoiced
+                          type: select
+                          value: quoted
+                      - field:
+                          label: Notes
+                          name: notes
+                    cols: 3
+              submit: Add job
+        title: Add a job
+  data:
+    jobs:
+      graph: "MATCH (j:BoardJob) WHERE j.ws = '{{install.workspace}}' AND j.status <> 'archived' RETURN j.id AS id, j.title AS title, j.customer AS customer, j.value AS value, j.date AS date, j.notes AS notes, j.status AS status ORDER BY j.date, j.added LIMIT 500"
+      limit: 500
+      live:
+        labels:
+          - BoardJob
+    totals:
+      graph: "MATCH (j:BoardJob) WHERE j.ws = '{{install.workspace}}' AND j.status <> 'archived' RETURN j.status AS status, count(j) AS jobs, sum(j.value) AS value"
+      live:
+        labels:
+          - BoardJob
+  route: /
+  site: jobs
+  title: Jobs board

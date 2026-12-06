@@ -1,0 +1,121 @@
+{
+  "id": "daily-label-digest",
+  "item": {
+    "categories": [
+      "communication",
+      "ai"
+    ],
+    "description": "Every evening it collects the nodes of one label written in the last day, has an agent write a short digest of them and posts it to a channel; on a quiet day it posts one line saying so. The label, time field, chat connection and channel are settings, so it reports on whatever another item keeps, in Slack, Discord or Teams. It needs a model and a chat connection.",
+    "keywords": [
+      "digest",
+      "daily",
+      "summary",
+      "slack",
+      "report"
+    ],
+    "kind": "Bundle",
+    "labels": {
+      "audience": "operations",
+      "category": "communication",
+      "domain": "communication",
+      "kind": "bundle",
+      "needs.connection": "true",
+      "needs.model": "true",
+      "origin": "ragentic",
+      "tested": "installed"
+    },
+    "params": {
+      "channel": {
+        "example": "C0123ABCD",
+        "help": "The channel id to post in, such as C0123ABCD in Slack.",
+        "label": "Channel",
+        "order": 4,
+        "required": true
+      },
+      "connector": {
+        "example": "team-chat",
+        "help": "The name of the Slack, Discord or Teams connection in Ragentic.",
+        "label": "Chat connection",
+        "order": 3,
+        "required": true
+      },
+      "label": {
+        "example": "BusMessage",
+        "help": "The label of the nodes to report on, such as Order.",
+        "label": "Graph label",
+        "order": 1,
+        "pattern": "^[A-Z][A-Za-z0-9]*$",
+        "required": true
+      },
+      "schedule": {
+        "default": "0 17 * * *",
+        "help": "When it posts, as a cron expression in UTC.",
+        "label": "Schedule",
+        "order": 5
+      },
+      "time_field": {
+        "default": "received_at",
+        "help": "The node property that holds when it was written, as UTC ISO 8601 text.",
+        "label": "Time field",
+        "order": 2,
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+      },
+      "workspace": {
+        "default": "automation",
+        "description": "the workspace its manifests live in"
+      }
+    },
+    "provides": [],
+    "publisher": "ragentic",
+    "requires": {
+      "connectors": [
+        {
+          "kind": "chat",
+          "link": {
+            "label": "Connect a chat",
+            "url": "https://api.slack.com/apps"
+          },
+          "title": "A chat connection",
+          "why": "The digest is posted through it. Slack, Discord and Microsoft Teams connections work."
+        }
+      ],
+      "items": [],
+      "ragentic": ">= 2026.12.0"
+    },
+    "title": "Daily digest of a label to a chat channel"
+  },
+  "models": {
+    "label-digest-writer": {
+      "examples": {
+        "anthropic": [
+          "claude-sonnet-5-5"
+        ],
+        "google": [
+          "gemini-2.5-flash"
+        ],
+        "ollama": [
+          "qwen3:32b",
+          "gpt-oss:20b"
+        ],
+        "openai": [
+          "gpt-5-mini"
+        ]
+      },
+      "tier": "medium",
+      "tools": false,
+      "why": "Turns up to a hundred records into a short, exact digest"
+    }
+  },
+  "provenance": {
+    "path": "catalog/sources/ragentic/portable/daily-label-digest.yaml",
+    "repository": "ragentic-io/manifests",
+    "sha256": "cde594c612de8077e1e77af977f67cf19b1e1427fe66a59a50c1308c0bbeac88"
+  },
+  "rights": {
+    "attribution": "Ragentic",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "licenseUrl": "https://polyformproject.org/licenses/noncommercial/1.0.0",
+    "notice": "Required Notice: Copyright 2026 Ragentic.\nRequired Notice: For a commercial license, contact licenses@openbot.run."
+  },
+  "version": "1.0.2"
+}

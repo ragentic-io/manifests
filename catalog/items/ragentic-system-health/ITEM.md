@@ -2,13 +2,13 @@
 title: "Ragentic system health"
 kind: "Team"
 categories: ["operations","ai"]
-labels: {"audience":"operations","category":"operations","domain":"system-health","kind":"team","origin":"ragentic"}
+labels: {"audience":"operations","category":"operations","domain":"system-health","kind":"team","needs.model":"true","origin":"ragentic","tested":"exercised"}
 ---
 # Ragentic system health
 
 Inspect task pickup, provider readiness and workflow runs with four read-only agents. The lead reports evidence and unanswered checks.
 
-Install: `ragentic install ragentic-system-health` (version 1.0.1, publisher ragentic).
+Install: `ragentic install ragentic-system-health` (version 1.0.2, publisher ragentic).
 
 ## Contents
 

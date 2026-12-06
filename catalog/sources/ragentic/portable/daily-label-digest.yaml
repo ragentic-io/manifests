@@ -1,0 +1,121 @@
+id: daily-label-digest
+kind: Bundle
+title: Daily digest of a label to a chat channel
+description: >-
+  Every evening it collects the nodes of one label written in the last day,
+  has an agent write a short digest of them and posts it to a channel; on a
+  quiet day it posts one line saying so. The label, time field, chat
+  connection and channel are settings, so it reports on whatever another item
+  keeps, in Slack, Discord or Teams. It needs a model and a chat connection.
+categories: [communication, ai]
+audience: operations
+domain: communication
+keywords: [digest, daily, summary, slack, report]
+workspace: automation
+params:
+  label:
+    label: Graph label
+    help: The label of the nodes to report on, such as Order.
+    required: true
+    example: BusMessage
+    pattern: '^[A-Z][A-Za-z0-9]*$'
+    order: 1
+  time_field:
+    label: Time field
+    help: The node property that holds when it was written, as UTC ISO 8601 text.
+    default: received_at
+    pattern: '^[A-Za-z_][A-Za-z0-9_]*$'
+    order: 2
+  connector:
+    label: Chat connection
+    help: The name of the Slack, Discord or Teams connection in Ragentic.
+    required: true
+    example: team-chat
+    order: 3
+  channel:
+    label: Channel
+    help: The channel id to post in, such as C0123ABCD in Slack.
+    required: true
+    example: C0123ABCD
+    order: 4
+  schedule:
+    label: Schedule
+    help: When it posts, as a cron expression in UTC.
+    default: "0 17 * * *"
+    order: 5
+requires:
+  connectors:
+    - kind: chat
+      title: A chat connection
+      why: The digest is posted through it. Slack, Discord and Microsoft Teams connections work.
+      link: {label: Connect a chat, url: "https://api.slack.com/apps"}
+models:
+  label-digest-writer: {tier: medium, tools: false, why: "Turns up to a hundred records into a short, exact digest"}
+manifests:
+  - kind: Agent
+    metadata: {name: label-digest-writer}
+    spec:
+      description: Writes a short daily digest of the records it is given
+      profile: {displayName: Digest writer, emoji: "🗞️", color: amber}
+      context: false
+      memory: false
+      system: |
+        You write a daily digest for a chat channel from records given to you as JSON lines. Each request names the kind of record and how many there are.
+
+        Write at most eight lines:
+        - The first line says how many records came in and over what period.
+        - Then the three to five things a reader should know: counts by a state or type field when there is one, the highest and lowest values of numeric fields, anything that appears only once or looks out of line.
+        - Name records by the values in them, never by guesses.
+
+        Rules:
+        - Use only what the records contain. If a field's meaning is unclear, report its values without explaining them.
+        - If more records exist than you were given, say the digest covers the first hundred.
+        - Plain text that reads well in Slack. No headings, no closing remarks.
+  - kind: Workflow
+    metadata: {name: daily-label-digest}
+    spec:
+      description: Post a digest of the day's {{install.label}} nodes to {{install.channel}}
+      triggers:
+        - {type: manual}
+        - {type: cron, schedule: "{{install.schedule}}", overlap: skip}
+      nodes:
+        - {id: start, type: trigger}
+        - id: collect
+          type: lua
+          name: Collect the day's nodes
+          config:
+            code: |
+              local since = os.date("!%Y-%m-%dT%H:%M:%SZ", os.time() - 86400)
+              local rows = ragentic.graph.query("MATCH (n:{{install.label}}) WHERE n.{{install.time_field}} >= '" .. since .. "' RETURN n ORDER BY n.{{install.time_field}} DESC LIMIT 101")
+              local lines = {}
+              for i, r in ipairs(rows) do
+                if i <= 100 then lines[#lines + 1] = ragentic.json.encode(r.n or r) end
+              end
+              return {
+                count = #rows, since = since, more = #rows > 100,
+                prompt = "Records of kind {{install.label}} written since " .. since .. ": " .. #rows .. (#rows > 100 and " (only the first 100 follow)" or "") .. "\n" .. table.concat(lines, "\n")
+              }
+        - id: any
+          type: gate
+          name: Anything today?
+          config:
+            check:
+              lua: "return { pass = input.collect.count > 0, note = input.collect.count .. ' nodes' }"
+        - id: write
+          type: agent
+          name: Write the digest
+          config: {agent: label-digest-writer, prompt: "{{collect.prompt}}"}
+        - id: post
+          type: chat
+          name: Post the digest
+          config: {connector: "{{install.connector}}", channel: "{{install.channel}}", text: "{{write.text}}"}
+        - id: quiet
+          type: chat
+          name: Post a quiet day
+          config: {connector: "{{install.connector}}", channel: "{{install.channel}}", text: "No new {{install.label}} records since {{collect.since}}."}
+      edges:
+        - {from: start, to: collect}
+        - {from: collect, to: any}
+        - {from: any, to: write, from_handle: pass}
+        - {from: write, to: post}
+        - {from: any, to: quiet, from_handle: stop}

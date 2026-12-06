@@ -1,0 +1,218 @@
+id: feedback-triage
+kind: Bundle
+title: Customer feedback sorted by praise, problem or question
+description: >-
+  Collect customer feedback from a form on its page or from a webhook, and an
+  agent labels each one as praise, a problem or a question with a one-line
+  gist. The page shows problems and questions first so nothing waits, and
+  praise beside them for your reviews and team meetings.
+categories: [support, business]
+audience: small-business
+domain: customer-support
+keywords: [feedback, complaints, triage, customer service]
+workspace: office
+models:
+  feedback-labeller: {tier: small, tools: false, why: "Labels one short message and writes one line"}
+manifests:
+  - kind: Agent
+    metadata: {name: feedback-labeller}
+    spec:
+      description: Labels customer feedback as praise, problem or question with a one-line gist
+      profile: {displayName: Feedback labeller, emoji: "🏷️", color: cyan}
+      context: false
+      memory: false
+      system: |
+        You label one piece of customer feedback for a small business.
+
+        Answer in exactly two lines and nothing else:
+        label: praise | problem | question
+        gist: what it is about, in under 15 words
+
+        praise: the customer is happy about something and asks nothing.
+        problem: something went wrong or they are unhappy, even if they also ask something.
+        question: they want information or an answer and nothing went wrong.
+        If it is mixed, choose problem over question over praise. If the text is empty or not
+        feedback, answer "label: question" and "gist: unclear, read it".
+  - kind: Workflow
+    metadata: {name: feedback-intake}
+    spec:
+      description: Keep a piece of customer feedback and label it praise, problem or question
+      summary: "{{label.said}}"
+      triggers:
+        - {type: webhook}
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger}
+        - id: shape
+          name: Read the feedback
+          type: lua
+          config:
+            code: |
+              local t = input.trigger or {}
+              local f = t.input or t
+              local text = tostring(f.feedback or f.message or f.text or f.comments or ""):sub(1, 4000)
+              if not text:match("%S") then error("no feedback text: send feedback, message or text") end
+              local row = {
+                id = ragentic.now():sub(1, 10) .. "-" .. ragentic.run_id:sub(1, 8),
+                text = text,
+                customer = tostring(f.name or f.customer or "Anonymous"):sub(1, 120),
+                contact = f.email or f.phone,
+                channel = tostring(f.channel or f.source or (t.input and "feedback page" or "webhook")),
+                label = "unsorted",
+                received = ragentic.now()
+              }
+              return { id = row.id, text = text, rows = { row } }
+        - id: keep
+          name: Keep it
+          type: ingest
+          config: {from: shape, label: CustomerFeedback, key: id}
+        - id: ask
+          name: Label it
+          type: agent
+          config:
+            agent: feedback-labeller
+            on_error: output
+            prompt: "{{shape.text}}"
+        - id: label
+          name: Keep the label
+          type: lua
+          config:
+            code: |
+              local text = (input.ask and input.ask.text or ""):lower()
+              local label = text:match("label:%s*(%a+)")
+              if label ~= "praise" and label ~= "problem" and label ~= "question" then label = "unsorted" end
+              local gist = (input.ask and input.ask.text or ""):match("[Gg]ist:%s*([^\n]+)") or ""
+              ragentic.graph.put_node("CustomerFeedback", { id = input.shape.id, label = label, gist = gist:sub(1, 200) })
+              return { label = label, said = "Feedback labelled " .. label }
+      edges:
+        - {from: start, to: shape}
+        - {from: shape, to: keep}
+        - {from: keep, to: ask}
+        - {from: shape, to: ask}
+        - {from: ask, to: label}
+        - {from: shape, to: label}
+  - kind: Workflow
+    metadata: {name: feedback-done}
+    spec:
+      description: Mark a piece of feedback as dealt with, or open it again
+      summary: "{{mark.said}}"
+      triggers:
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger}
+        - id: mark
+          name: Mark it
+          type: lua
+          config:
+            code: |
+              local t = input.trigger or {}
+              local a = t.args or t
+              local id = tostring(a.feedback or "")
+              if not id:match("^[%w-]+$") then error("which feedback? none was given") end
+              local rows = ragentic.graph.query("MATCH (f:CustomerFeedback) WHERE f.id = '" .. id .. "' RETURN f.id AS id")
+              if not (rows and rows[1]) then return { said = "No feedback " .. id } end
+              local done = a.done ~= false and a.done ~= "false"
+              ragentic.graph.put_node("CustomerFeedback", { id = id, done = done, done_at = done and ragentic.now() or "" })
+              return { said = (done and "Dealt with " or "Opened again ") .. id }
+      edges:
+        - {from: start, to: mark}
+  - kind: Site
+    metadata: {name: feedback}
+    spec:
+      title: Feedback
+      nav:
+        - {label: Feedback, to: /}
+  - kind: Page
+    metadata: {name: feedback-board}
+    spec:
+      site: feedback
+      route: /
+      title: Customer feedback
+      data:
+        open:
+          graph: "MATCH (f:CustomerFeedback) WHERE f.ws = '{{install.workspace}}' AND (f.done IS NULL OR f.done = false) AND f.label <> 'praise' RETURN f.id AS id, f.label AS label, f.gist AS gist, f.text AS text, f.customer AS customer, f.contact AS contact, f.channel AS channel, f.received AS received ORDER BY f.received DESC LIMIT 200"
+          live: {labels: [CustomerFeedback]}
+        praise:
+          graph: "MATCH (f:CustomerFeedback) WHERE f.ws = '{{install.workspace}}' AND f.label = 'praise' RETURN f.id AS id, f.gist AS gist, f.text AS text, f.customer AS customer, f.received AS received ORDER BY f.received DESC LIMIT 50"
+          live: {labels: [CustomerFeedback]}
+        counts:
+          graph: "MATCH (f:CustomerFeedback) WHERE f.ws = '{{install.workspace}}' RETURN f.label AS label, count(f) AS n ORDER BY n DESC"
+          live: {labels: [CustomerFeedback]}
+      actions:
+        add:
+          workflow: "{{install.workspace}}/feedback-intake"
+          input:
+            type: object
+            required: [feedback]
+            properties:
+              feedback: {type: string, minLength: 1, maxLength: 4000}
+              name: {type: string, maxLength: 120}
+              email: {type: string, maxLength: 200}
+          busy: Saving…
+          done: Kept. It is labelled in a moment.
+        done:
+          workflow: "{{install.workspace}}/feedback-done"
+          args: {feedback: "{{input.feedback}}", done: true}
+          input:
+            type: object
+            required: [feedback]
+            properties:
+              feedback: {type: string, pattern: "^[A-Za-z0-9-]+$"}
+          busy: Saving…
+      body:
+        - heading: {text: Customer feedback, level: 1}
+        - $if: counts
+          then:
+            - chart: {kind: bar, label: Feedback by label, rows: "{{counts}}", x: label, y: n, height: 160}
+        - grid:
+            cols: 12
+            children:
+              - section:
+                  title: Problems and questions
+                  span: 8
+                  children:
+                    - $if: "{{not open}}"
+                      then:
+                        - empty: {text: "Nothing waiting. New feedback lands here once it is labelled."}
+                    - $each: open
+                      as: f
+                      do:
+                        - card:
+                            title: "{{f.gist | default: 'Not labelled yet'}}"
+                            tone: "{{f.label == 'problem' and 'bad' or f.label == 'question' and 'info' or ''}}"
+                            children:
+                              - stack:
+                                  direction: row
+                                  gap: sm
+                                  align: center
+                                  children:
+                                    - tag: {text: "{{f.label}}", tone: "{{f.label == 'problem' and 'bad' or 'info'}}"}
+                                    - text: {text: "{{f.customer}} · {{f.received | date: 'd MMM h:mm a'}} · {{f.channel}}", tone: quiet}
+                              - text: {text: "{{f.text}}"}
+                              - $if: f.contact
+                                then:
+                                  - text: {text: "Contact: {{f.contact}}", tone: quiet}
+                              - button: {text: Dealt with, action: done, args: {feedback: "{{f.id}}"}}
+              - stack:
+                  span: 4
+                  children:
+                    - card:
+                        title: Add feedback
+                        children:
+                          - form:
+                              action: add
+                              submit: Keep feedback
+                              children:
+                                - field: {name: feedback, type: textarea, label: What the customer said}
+                                - field: {name: name, label: Customer name}
+                                - field: {name: email, type: email, label: Email or phone}
+                    - section:
+                        title: Praise
+                        children:
+                          - $if: "{{not praise}}"
+                            then:
+                              - empty: {text: "No praise kept yet."}
+                          - $each: praise
+                            as: p
+                            do:
+                              - text: {text: "“{{p.text}}” ({{p.customer}})"}

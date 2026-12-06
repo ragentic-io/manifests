@@ -1,0 +1,104 @@
+id: room-climate-mqtt
+kind: Bundle
+title: Room temperature and humidity from MQTT sensors
+description: >-
+  Keeps the latest temperature, humidity and battery of each room sensor that
+  publishes to your MQTT broker, such as Zigbee sensors through
+  Zigbee2MQTT, and shows them on a page with the last readings drawn as a
+  chart. It waits for an MQTT connection in Ragentic and for your sensors to
+  publish.
+categories: [iot, home]
+audience: household
+domain: home-automation
+keywords: [mqtt, zigbee2mqtt, temperature, humidity, sensors]
+workspace: home
+params:
+  connector:
+    label: MQTT connection
+    help: The name of the MQTT connector in this workspace that reaches your broker.
+    default: home-mqtt
+    pattern: '^[a-z0-9][a-z0-9-]*$'
+    order: 1
+  topic:
+    label: Topic
+    help: The topic your sensors publish to; a + matches one level, so zigbee2mqtt/+ reads every device.
+    default: "zigbee2mqtt/+"
+    order: 2
+requires:
+  connectors:
+    - kind: mqtt
+      title: An MQTT connection to your home broker
+      why: The stream subscribes to your sensors' topic through it.
+      link: {label: Zigbee2MQTT topics and messages, url: "https://www.zigbee2mqtt.io/guide/usage/mqtt_topics_and_messages.html"}
+manifests:
+  - kind: Stream
+    metadata: {name: room-climate}
+    spec:
+      description: The latest temperature and humidity of each room sensor
+      input:
+        bus: {connector: "{{install.connector}}", subject: "{{install.topic}}"}
+      pipeline:
+        processors:
+          - lua:
+              code: |
+                local m = input.message
+                if type(m) ~= "table" then return nil end
+                local t = tonumber(m.temperature)
+                local h = tonumber(m.humidity)
+                if t == nil and h == nil then return nil end
+                local subject = input.subject or ""
+                local room = m.room or m.device or string.match(subject, "([^/]+)$") or "sensor"
+                return {
+                  id = room,
+                  room = room,
+                  temperature = t,
+                  humidity = h,
+                  battery = tonumber(m.battery),
+                  at = os.date("!%Y-%m-%dT%H:%M:%SZ", os.time())
+                }
+      output:
+        graph: {label: RoomClimate, key: id}
+  - kind: Site
+    metadata: {name: rooms}
+    spec:
+      title: Rooms
+      nav:
+        - {label: Rooms, to: /}
+  - kind: Page
+    metadata: {name: rooms-climate}
+    spec:
+      site: rooms
+      route: /
+      title: Rooms
+      data:
+        rooms:
+          graph: MATCH (r:RoomClimate) RETURN r.room AS room, r.temperature AS temperature, r.humidity AS humidity, r.battery AS battery, r.at AS at ORDER BY r.room
+          live: {labels: [RoomClimate]}
+        recent:
+          stream_window: "{{install.workspace}}/room-climate"
+          last: 500
+      body:
+        - heading: {text: Rooms, level: 1}
+        - $if: "{{not rooms}}"
+          then:
+            - empty: {text: "No readings yet. Check that the MQTT connection {{install.connector}} is Ready and that your sensors publish to {{install.topic}}."}
+          else:
+            - grid:
+                cols: 3
+                children:
+                  - $each: rooms
+                    as: r
+                    do:
+                      - card:
+                          title: "{{r.room}}"
+                          children:
+                            - stat: {label: Temperature, value: "{{r.temperature | round: 1}}", detail: "°C"}
+                            - stat: {label: Humidity, value: "{{r.humidity | round: 0}}", detail: "%"}
+                            - text: {text: "Battery {{r.battery | default: 'unknown'}} %. Updated {{r.at | date: 'EEE HH:mm'}} UTC.", tone: quiet}
+            - chart:
+                kind: line
+                label: Temperature, last readings
+                unit: "°C"
+                rows: "{{recent}}"
+                x: at
+                y: temperature

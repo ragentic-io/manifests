@@ -1,0 +1,93 @@
+id: bus-agent-notes
+kind: Bundle
+title: An agent reads each bus message
+description: >-
+  Hands every message of a bus subject to an agent with an instruction you
+  write, and keeps the agent's answer beside the message as a node in the
+  graph. Install it in two workspaces with different instructions to get two
+  views of the same feed, such as a plain summary and a check for anything
+  unusual. It needs a model.
+categories: [ai, analytics]
+audience: operations
+domain: messaging
+keywords: [agent, bus, enrich, summarise, graph]
+workspace: automation
+params:
+  connector:
+    label: Bus connection
+    help: The name of the bus connection in Ragentic to read from.
+    required: true
+    example: bus
+    order: 1
+  subject:
+    label: Subject
+    help: The subject or topic to read, with the wildcards your bus allows.
+    default: "events.>"
+    order: 2
+  instruction:
+    label: Instruction
+    help: What the agent should say about each message, in one or two sentences.
+    default: Say in one sentence what this message reports, and name anything in it that looks wrong.
+    order: 3
+  key:
+    label: Key field
+    help: The message field that names the node the answer is kept on.
+    default: id
+    pattern: '^[A-Za-z_][A-Za-z0-9_]*$'
+    order: 4
+  label:
+    label: Graph label
+    help: The label of the nodes that keep the answers, such as EventNote.
+    default: AgentNote
+    pattern: '^[A-Z][A-Za-z0-9]*$'
+    order: 5
+requires:
+  connectors:
+    - kind: bus
+      title: A message bus connection
+      why: The stream reads its subject through it. NATS, MQTT, Kafka, Redis and the in-memory bus all work.
+models:
+  bus-message-reader: {tier: small, tools: false, why: "Reads one short message at a time and answers in a sentence or two"}
+manifests:
+  - kind: Agent
+    metadata: {name: bus-message-reader}
+    spec:
+      description: Reads one message from a data feed and answers an instruction about it
+      profile: {displayName: Message reader, emoji: "📨", color: teal}
+      context: false
+      memory: false
+      system: |
+        You read one message from a data feed at a time. Each request gives an instruction and the message as JSON.
+
+        Answer the instruction in at most two plain sentences, about this message only.
+
+        Rules:
+        - Use the field names, values and units exactly as the message has them.
+        - Do not guess what a field means when its name does not say; write "unclear field" and its name.
+        - If the message is empty or not readable, answer "No readable message."
+        - No preamble, no lists, no advice beyond what the instruction asks.
+  - kind: Stream
+    metadata: {name: bus-agent-notes}
+    spec:
+      description: Ask bus-message-reader about each message of {{install.subject}}
+      input:
+        bus: {connector: "{{install.connector}}", subject: "{{install.subject}}"}
+      pipeline:
+        processors:
+          - lua:
+              code: |
+                local m = input.message
+                if type(m) ~= "table" or m["{{install.key}}"] == nil then return nil end
+                local out = {}
+                for k, v in pairs(m) do out[k] = v end
+                out.ask = [==[{{install.instruction}}]==] .. "\n\nMessage:\n" .. ragentic.json.encode(m)
+                return out
+          - agent: {agent: bus-message-reader, prompt: "{{ask}}", into: note}
+          - lua:
+              code: |
+                local m = input.message
+                m.ask = nil
+                m.noted_at = ragentic.now()
+                return m
+      output:
+        graph: {label: "{{install.label}}", key: "{{install.key}}"}

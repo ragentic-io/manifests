@@ -1,0 +1,285 @@
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: plants-update
+  namespace: home
+spec:
+  description: Add a plant, record that one was watered, or remove one
+  edges:
+    - from: start
+      to: update
+  nodes:
+    - config:
+        example:
+          input:
+            every_days: '7'
+            name: Fiddle leaf fig
+            spot: Lounge window
+      id: start
+      type: trigger
+    - config:
+        code: |
+          local function trim(s) return (tostring(s or ""):gsub("^%s+", ""):gsub("%s+$", "")) end
+          local function dstr(z)
+            z = z + 719468
+            local era = math.floor(z / 146097)
+            local doe = z - era * 146097
+            local yoe = math.floor((doe - math.floor(doe / 1460) + math.floor(doe / 36524) - math.floor(doe / 146096)) / 365)
+            local y = yoe + era * 400
+            local doy = doe - (365 * yoe + math.floor(yoe / 4) - math.floor(yoe / 100))
+            local mp = math.floor((5 * doy + 2) / 153)
+            local d = doy - math.floor((153 * mp + 2) / 5) + 1
+            local m = mp < 10 and mp + 3 or mp - 9
+            if m <= 2 then y = y + 1 end
+            return string.format("%04d-%02d-%02d", y, m, d)
+          end
+          local offset = tonumber("{{install.utc_offset}}") or 0
+          local today = math.floor((os.time() + offset * 3600) / 86400)
+          local f = (input.trigger and input.trigger.input) or {}
+          if f.remove and f.remove ~= "" then
+            ragentic.graph.delete_node("Plant", tostring(f.remove))
+            return {removed = f.remove}
+          end
+          if f.watered and f.watered ~= "" then
+            local rows = ragentic.graph.query("MATCH (p:Plant) WHERE p.ws = '{{install.workspace}}' RETURN p.id AS id, p.every_days AS every") or {}
+            local every
+            for _, r in ipairs(rows) do if r.id == f.watered then every = tonumber(r.every) end end
+            if not every then error("No such plant: " .. tostring(f.watered)) end
+            local key, err = ragentic.graph.put_node("Plant", {
+              id = f.watered, last_watered = dstr(today), next_due = dstr(today + every), due = false,
+              watered_by = (input.trigger.viewer and input.trigger.viewer.name) or ""
+            })
+            if not key then error(err) end
+            return {watered = f.watered, next_due = dstr(today + every)}
+          end
+          local name = trim(f.name)
+          if name == "" then error("Write the plant's name.") end
+          local every = math.floor(tonumber(f.every_days) or 7)
+          if every < 1 then every = 1 end
+          local key, err = ragentic.graph.put_node("Plant", {
+            id = string.lower(name), name = name, spot = trim(f.spot), every_days = every,
+            last_watered = "", next_due = dstr(today), due = true
+          })
+          if not key then error(err) end
+          return {added = name, every_days = every}
+      id: update
+      name: Update the plant
+      type: lua
+  triggers:
+    - type: manual
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: plants-check
+  namespace: home
+spec:
+  description: Mark the plants that are due for water today
+  edges:
+    - from: start
+      to: check
+  nodes:
+    - id: start
+      type: trigger
+    - config:
+        code: |
+          local offset = tonumber("{{install.utc_offset}}") or 0
+          local today = math.floor((os.time() + offset * 3600) / 86400)
+          local function dnum(s)
+            local y, m, d = string.match(s or "", "^(%d%d%d%d)-(%d%d)-(%d%d)")
+            if not y then return nil end
+            y, m, d = tonumber(y), tonumber(m), tonumber(d)
+            if m <= 2 then y = y - 1 end
+            local era = math.floor(y / 400)
+            local yoe = y - era * 400
+            local doy = math.floor((153 * ((m + 9) % 12) + 2) / 5) + d - 1
+            return era * 146097 + yoe * 365 + math.floor(yoe / 4) - math.floor(yoe / 100) + doy - 719468
+          end
+          local rows = ragentic.graph.query("MATCH (p:Plant) WHERE p.ws = '{{install.workspace}}' RETURN p.id AS id, p.next_due AS next_due, p.due AS due") or {}
+          local due = 0
+          for _, p in ipairs(rows) do
+            local n = dnum(p.next_due) or today
+            local now_due = n <= today
+            if now_due then due = due + 1 end
+            if now_due ~= (p.due == true) then
+              ragentic.graph.put_node("Plant", {id = p.id, due = now_due})
+            end
+          end
+          return {plants = #rows, due = due}
+      id: check
+      name: Find plants due
+      type: lua
+  summary: '{{check.due}} plants need water'
+  triggers:
+    - type: manual
+    - overlap: skip
+      schedule: 3 * * * *
+      type: cron
+---
+apiVersion: ragentic.io/v1
+kind: Site
+metadata:
+  name: plants
+  namespace: home
+spec:
+  nav:
+    - label: Watering
+      to: /
+  title: Plants
+---
+apiVersion: ragentic.io/v1
+kind: Page
+metadata:
+  name: plants-watering
+  namespace: home
+spec:
+  actions:
+    add:
+      busy: Adding…
+      done: Added {{input.name}}
+      input:
+        properties:
+          every_days:
+            maxLength: 3
+            type: string
+          name:
+            maxLength: 80
+            type: string
+          spot:
+            maxLength: 80
+            type: string
+        type: object
+      requires_any:
+        fields:
+          - name
+        message: Write the plant's name.
+      workflow: '{{install.workspace}}/plants-update'
+    remove:
+      confirm: Remove this plant?
+      input:
+        properties:
+          remove:
+            maxLength: 80
+            type: string
+        required:
+          - remove
+        type: object
+      workflow: '{{install.workspace}}/plants-update'
+    watered:
+      busy: Saving…
+      input:
+        properties:
+          watered:
+            maxLength: 80
+            type: string
+        required:
+          - watered
+        type: object
+      workflow: '{{install.workspace}}/plants-update'
+  body:
+    - heading:
+        level: 1
+        text: Plant watering
+    - card:
+        children:
+          - $if: '{{not due}}'
+            then:
+              - empty:
+                  text: Nothing needs water today.
+          - $each: due
+            as: p
+            do:
+              - stack:
+                  align: center
+                  children:
+                    - stack:
+                        children:
+                          - text:
+                              text: '{{p.name}}'
+                          - text:
+                              text: "{{p.spot}}. Last watered {{p.last | default: 'not yet recorded'}}."
+                              tone: quiet
+                    - button:
+                        action: watered
+                        args:
+                          watered: '{{p.id}}'
+                        text: Watered
+                        tone: primary
+                  direction: row
+                  justify: between
+        title: Needs water today
+        tone: info
+    - form:
+        action: add
+        children:
+          - grid:
+              children:
+                - field:
+                    label: Plant
+                    name: name
+                    placeholder: Fiddle leaf fig
+                - field:
+                    label: Where it is
+                    name: spot
+                    placeholder: Lounge window
+                - field:
+                    label: Water every how many days
+                    max: 60
+                    min: 1
+                    name: every_days
+                    type: number
+                    value: 7
+              cols: 3
+        submit: Add plant
+    - $if: '{{not plants}}'
+      else:
+        - section:
+            children:
+              - $each: plants
+                as: p
+                do:
+                  - stack:
+                      align: center
+                      children:
+                        - stack:
+                            children:
+                              - text:
+                                  text: '{{p.name}}'
+                              - text:
+                                  text: "Every {{p.every}} days. Next {{p.next_due | date: 'EEE d MMM'}}."
+                                  tone: quiet
+                        - stack:
+                            children:
+                              - button:
+                                  action: watered
+                                  args:
+                                    watered: '{{p.id}}'
+                                  text: Watered
+                              - button:
+                                  action: remove
+                                  args:
+                                    remove: '{{p.id}}'
+                                  text: Remove
+                            direction: row
+                            gap: sm
+                      direction: row
+                      justify: between
+            title: All plants
+      then:
+        - empty:
+            text: No plants yet. Add the first one with the form above; it starts as due.
+  data:
+    due:
+      graph: MATCH (p:Plant) WHERE p.due = true RETURN p.id AS id, p.name AS name, p.spot AS spot, p.last_watered AS last ORDER BY p.name
+      live:
+        labels:
+          - Plant
+    plants:
+      graph: MATCH (p:Plant) RETURN p.id AS id, p.name AS name, p.spot AS spot, p.every_days AS every, p.last_watered AS last, p.next_due AS next_due, p.due AS due ORDER BY p.next_due, p.name
+      live:
+        labels:
+          - Plant
+  route: /
+  site: plants
+  title: Plant watering

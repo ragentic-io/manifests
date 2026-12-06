@@ -1,0 +1,96 @@
+---
+apiVersion: ragentic.io/v1
+kind: Agent
+metadata:
+  name: label-digest-writer
+  namespace: automation
+spec:
+  context: false
+  description: Writes a short daily digest of the records it is given
+  memory: false
+  profile:
+    color: amber
+    displayName: Digest writer
+    emoji: 🗞️
+  system: |
+    You write a daily digest for a chat channel from records given to you as JSON lines. Each request names the kind of record and how many there are.
+
+    Write at most eight lines:
+    - The first line says how many records came in and over what period.
+    - Then the three to five things a reader should know: counts by a state or type field when there is one, the highest and lowest values of numeric fields, anything that appears only once or looks out of line.
+    - Name records by the values in them, never by guesses.
+
+    Rules:
+    - Use only what the records contain. If a field's meaning is unclear, report its values without explaining them.
+    - If more records exist than you were given, say the digest covers the first hundred.
+    - Plain text that reads well in Slack. No headings, no closing remarks.
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: daily-label-digest
+  namespace: automation
+spec:
+  description: Post a digest of the day's {{install.label}} nodes to {{install.channel}}
+  edges:
+    - from: start
+      to: collect
+    - from: collect
+      to: any
+    - from: any
+      from_handle: pass
+      to: write
+    - from: write
+      to: post
+    - from: any
+      from_handle: stop
+      to: quiet
+  nodes:
+    - id: start
+      type: trigger
+    - config:
+        code: |
+          local since = os.date("!%Y-%m-%dT%H:%M:%SZ", os.time() - 86400)
+          local rows = ragentic.graph.query("MATCH (n:{{install.label}}) WHERE n.{{install.time_field}} >= '" .. since .. "' RETURN n ORDER BY n.{{install.time_field}} DESC LIMIT 101")
+          local lines = {}
+          for i, r in ipairs(rows) do
+            if i <= 100 then lines[#lines + 1] = ragentic.json.encode(r.n or r) end
+          end
+          return {
+            count = #rows, since = since, more = #rows > 100,
+            prompt = "Records of kind {{install.label}} written since " .. since .. ": " .. #rows .. (#rows > 100 and " (only the first 100 follow)" or "") .. "\n" .. table.concat(lines, "\n")
+          }
+      id: collect
+      name: Collect the day's nodes
+      type: lua
+    - config:
+        check:
+          lua: "return { pass = input.collect.count > 0, note = input.collect.count .. ' nodes' }"
+      id: any
+      name: Anything today?
+      type: gate
+    - config:
+        agent: label-digest-writer
+        prompt: '{{collect.prompt}}'
+      id: write
+      name: Write the digest
+      type: agent
+    - config:
+        channel: '{{install.channel}}'
+        connector: '{{install.connector}}'
+        text: '{{write.text}}'
+      id: post
+      name: Post the digest
+      type: chat
+    - config:
+        channel: '{{install.channel}}'
+        connector: '{{install.connector}}'
+        text: No new {{install.label}} records since {{collect.since}}.
+      id: quiet
+      name: Post a quiet day
+      type: chat
+  triggers:
+    - type: manual
+    - overlap: skip
+      schedule: '{{install.schedule}}'
+      type: cron

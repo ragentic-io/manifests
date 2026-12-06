@@ -1,0 +1,105 @@
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: feed-to-graph
+  namespace: automation
+spec:
+  description: Keep the entries of {{install.url}} as FeedItem nodes
+  edges:
+    - from: start
+      to: fetch
+    - from: fetch
+      to: xml
+    - from: xml
+      to: entries
+    - from: entries
+      to: keep
+  nodes:
+    - id: start
+      type: trigger
+    - config:
+        timeout_ms: 30000
+        url: '{{install.url}}'
+      id: fetch
+      name: Fetch the feed
+      type: http
+    - config:
+        field: body
+        format: xml
+        from: fetch
+        mode: parse
+      id: xml
+      name: Read the XML
+      type: format
+    - config:
+        code: |
+          local feed_url = [==[{{install.url}}]==]
+          local function text(v)
+            if type(v) == "table" then v = v["#text"] end
+            if type(v) ~= "string" then return nil end
+            return v
+          end
+          local function list(v)
+            if v == nil then return {} end
+            if v[1] ~= nil then return v end
+            return { v }
+          end
+          local function href(links)
+            local first = nil
+            for _, l in ipairs(list(links)) do
+              if type(l) == "string" then return l end
+              local h = l["@href"]
+              if h and (l["@rel"] == nil or l["@rel"] == "alternate") then return h end
+              first = first or h
+            end
+            return first
+          end
+          local function short(s)
+            if s == nil then return nil end
+            s = string.gsub(s, "<[^>]*>", " ")
+            s = string.gsub(s, "%s+", " ")
+            if #s > 400 then s = string.sub(s, 1, 400) .. "..." end
+            return s
+          end
+          local doc = input.xml
+          local out = {}
+          local now = ragentic.now()
+          if doc.rss then
+            for _, item in ipairs(list(doc.rss.channel and doc.rss.channel.item)) do
+              local link = text(item.link)
+              out[#out + 1] = {
+                id = text(item.guid) or link, title = text(item.title), link = link,
+                published = text(item.pubDate), summary = short(text(item.description)),
+                feed = feed_url, read_at = now
+              }
+            end
+          elseif doc.feed then
+            for _, e in ipairs(list(doc.feed.entry)) do
+              out[#out + 1] = {
+                id = text(e.id) or href(e.link), title = text(e.title), link = href(e.link),
+                published = text(e.published) or text(e.updated),
+                summary = short(text(e.summary) or text(e.content)),
+                feed = feed_url, read_at = now
+              }
+            end
+          else
+            error("not an RSS or Atom feed")
+          end
+          return out
+      id: entries
+      name: Pick the entries
+      type: lua
+    - config:
+        from: entries
+        key: id
+        label: FeedItem
+      id: keep
+      name: Keep the entries
+      type: ingest
+  summary: Kept {{keep.nodes}} entries
+  triggers:
+    - type: manual
+    - overlap: skip
+      schedule: '{{install.schedule}}'
+      type: cron

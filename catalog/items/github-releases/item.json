@@ -1,0 +1,71 @@
+{
+  "id": "github-releases",
+  "item": {
+    "categories": [
+      "software-development",
+      "productivity"
+    ],
+    "description": "Reads the ten newest releases of one public GitHub repository every six hours and keeps each with its notes in the workspace graph, so a page shows what changed in each version. It needs no token; GitHub allows 60 such requests an hour from one address. Run the workflow github-releases-fetch once after installing.",
+    "keywords": [
+      "releases",
+      "changelog",
+      "github",
+      "versions",
+      "upgrades"
+    ],
+    "kind": "Bundle",
+    "labels": {
+      "audience": "developer",
+      "category": "software-development",
+      "domain": "continuous-delivery",
+      "kind": "bundle",
+      "needs.service": "true",
+      "origin": "ragentic",
+      "tested": "exercised",
+      "vendor": "github"
+    },
+    "params": {
+      "repository": {
+        "example": "phoenixframework/phoenix",
+        "help": "The owner and name of a public repository, as in its address.",
+        "label": "Repository",
+        "order": 1,
+        "pattern": "^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$",
+        "placeholder": "owner/name",
+        "required": true
+      },
+      "workspace": {
+        "default": "engineering",
+        "description": "the workspace its manifests live in"
+      }
+    },
+    "provides": [],
+    "publisher": "ragentic",
+    "requires": {
+      "connectors": [],
+      "items": [],
+      "ragentic": ">= 2026.12.0",
+      "services": [
+        {
+          "title": "GitHub REST API",
+          "url": "https://docs.github.com/en/rest/releases/releases#list-releases",
+          "why": "The workflow calls the list releases endpoint without a token, which GitHub allows for public repositories at 60 requests an hour."
+        }
+      ]
+    },
+    "title": "Release notes of a GitHub repository"
+  },
+  "models": {},
+  "provenance": {
+    "path": "catalog/sources/ragentic/developer/github-releases.yaml",
+    "repository": "ragentic-io/manifests",
+    "sha256": "8272df2ae08474853b59899df1830d4e0454bf2089673a7517e7187977a94a0c"
+  },
+  "rights": {
+    "attribution": "Ragentic",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "licenseUrl": "https://polyformproject.org/licenses/noncommercial/1.0.0",
+    "notice": "Required Notice: Copyright 2026 Ragentic.\nRequired Notice: For a commercial license, contact licenses@openbot.run."
+  },
+  "version": "1.0.1"
+}

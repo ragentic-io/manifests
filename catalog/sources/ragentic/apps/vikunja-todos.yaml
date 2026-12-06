@@ -1,0 +1,39 @@
+id: vikunja-todos
+kind: Connector
+title: Vikunja to-do lists
+description: >-
+  Keep household or team to-do lists in your own Vikunja. Installs the Vikunja API as an app with twelve
+  operations: list, read and create projects, list, read, create and update tasks, read and add task comments,
+  list labels, and read your user and the server info. It waits for your server's address and an API token.
+categories: [productivity, home]
+audience: household
+domain: personal-productivity
+keywords: [vikunja, to-do, tasks, self-hosted]
+workspace: home
+labels: {vendor: vikunja, protocol: openapi}
+params:
+  token:
+    label: Vikunja API token
+    kind: secret
+    required: true
+    help: Create an API token under Settings, API Tokens in Vikunja with the permissions it needs.
+    credential: {type: static_bearer}
+    link: {label: About the API, url: 'https://vikunja.io/docs/api-documentation/'}
+    order: 1
+  url: {label: Vikunja address, kind: url, help: 'The address you open Vikunja at, without /api/v1.',
+    required: true, example: 'https://todo.example.lan', order: 2}
+requires:
+  services:
+  - {title: Vikunja, url: 'https://vikunja.io/docs/api-documentation/', why: The app calls your own Vikunja
+      with your token. Its definition is read from the go-vikunja/vikunja repository at a pinned commit.}
+manifests:
+- kind: Connector
+  metadata: {name: vikunja}
+  spec:
+    type: app
+    description: Vikunja to-do lists
+    specification: {type: openapi, url: 'https://raw.githubusercontent.com/go-vikunja/vikunja/f863905af3e31bcea5e1555f976c1831075b2133/pkg/swagger/swagger.json'}
+    endpoint: '{{install.url}}/api/v1'
+    credential: '{{install.token}}'
+    include: [get_projects, get_projects_id, put_projects, get_tasks, get_tasks_id, put_projects_id_tasks,
+      post_tasks_id, get_tasks_taskID_comments, put_tasks_taskID_comments, get_labels, get_user, get_info]

@@ -1,0 +1,103 @@
+id: hacker-news-front-page
+kind: Bundle
+title: Hacker News front page
+description: >-
+  Reads the stories on the Hacker News front page every hour through the
+  Algolia search API and keeps them in the workspace graph with points and
+  comment counts, so agents can query them and a page lists them. Run the
+  workflow hacker-news-fetch once after installing.
+categories: [media, software-development]
+audience: developer
+domain: news
+keywords: [hacker news, news, front page, links]
+workspace: engineering
+labels: {vendor: algolia}
+requires:
+  services:
+    - title: Hacker News Search API by Algolia
+      url: https://hn.algolia.com/api
+      why: The front page comes from its public search endpoint, which needs no key.
+manifests:
+  - kind: Workflow
+    metadata: {name: hacker-news-fetch}
+    spec:
+      description: Keep the stories on the Hacker News front page in the graph
+      summary: "{{stories.count}} stories on the front page"
+      triggers:
+        - {type: manual}
+        - {type: cron, schedule: "7 * * * *"}
+      nodes:
+        - {id: start, type: trigger}
+        - id: front
+          name: Read the front page
+          type: http
+          config:
+            url: "https://hn.algolia.com/api/v1/search?tags=front_page&hitsPerPage=30"
+        - id: stories
+          name: Shape the stories
+          type: lua
+          config:
+            code: |
+              if input.front.status ~= 200 then error("Algolia answered HTTP " .. tostring(input.front.status)) end
+              local rows, current = {}, {}
+              for i, h in ipairs((input.front.body or {}).hits or {}) do
+                local discussion = "https://news.ycombinator.com/item?id=" .. h.objectID
+                current[h.objectID] = true
+                rows[#rows + 1] = {
+                  id = h.objectID,
+                  rank = i,
+                  title = h.title,
+                  url = (h.url ~= nil and h.url ~= "") and h.url or discussion,
+                  discussion = discussion,
+                  points = h.points or 0,
+                  comments = h.num_comments or 0,
+                  posted = h.created_at
+                }
+              end
+              -- the graph holds the current front page only
+              local old = ragentic.graph.query("MATCH (s:HnStory {ws: '{{install.workspace}}'}) RETURN s.id AS id") or {}
+              for _, r in ipairs(old) do
+                if r.id and not current[r.id] then ragentic.graph.delete_node("HnStory", r.id) end
+              end
+              return {rows = rows, count = #rows}
+        - id: keep
+          type: ingest
+          config: {from: stories, label: HnStory, key: id}
+      edges:
+        - {from: start, to: front}
+        - {from: front, to: stories}
+        - {from: stories, to: keep}
+  - kind: Site
+    metadata: {name: hacker-news}
+    spec:
+      title: Hacker News
+      nav:
+        - {label: Front page, to: /}
+  - kind: Page
+    metadata: {name: hacker-news-stories}
+    spec:
+      site: hacker-news
+      route: /
+      title: Hacker News front page
+      data:
+        stories:
+          graph: "MATCH (s:HnStory {ws: '{{install.workspace}}'}) RETURN s.id AS id, s.rank AS rank, s.title AS title, s.url AS url, s.discussion AS discussion, s.points AS points, s.comments AS comments ORDER BY s.rank LIMIT 30"
+          live: {labels: [HnStory]}
+      body:
+        - heading: {text: Hacker News front page, level: 1}
+        - text: {text: "Read every hour from the Algolia Hacker News API.", tone: quiet}
+        - $if: "{{not stories}}"
+          then:
+            - empty: {text: "No stories yet. Run the workflow hacker-news-fetch once, or wait for the hour."}
+        - $each: stories
+          as: s
+          do:
+            - stack:
+                direction: row
+                gap: sm
+                align: center
+                children:
+                  - tag: {text: "{{s.rank}}", tone: idle}
+                  - link: {text: "{{s.title}}", to: "{{s.url}}"}
+                  - text: {text: "{{s.points}} points", tone: quiet}
+                  - link: {text: "{{s.comments}} comments", to: "{{s.discussion}}"}

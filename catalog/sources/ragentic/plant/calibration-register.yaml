@@ -1,0 +1,282 @@
+id: calibration-register
+kind: Bundle
+title: Calibration register with due dates
+description: >-
+  A register of gauges and instruments with their last calibration and
+  interval, a page that shows what is overdue and what falls due in the next
+  30 days, and a button to record a calibration done today. A workflow
+  works out the days left again every morning.
+categories: [industrial, operations]
+audience: plant
+domain: quality-assurance
+keywords: [calibration, instruments, gauges, due dates, iso 9001]
+workspace: plant
+params:
+  warn_days:
+    label: Warn days ahead
+    help: An instrument is listed as due soon this many days before its due date.
+    kind: integer
+    default: 30
+    order: 1
+manifests:
+  - kind: Workflow
+    metadata: {name: calibration-save}
+    spec:
+      description: Add an instrument to the calibration register, or correct one
+      triggers:
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger, name: Instrument from the form}
+        - id: instrument
+          type: lua
+          name: Work out the due date
+          config:
+            code: |
+              local i = (input.trigger or {}).input or {}
+              local function text(v) if v == nil then return "" end return (tostring(v):gsub("^%s+", ""):gsub("%s+$", "")) end
+              local function days(s)
+                local y, m, d = string.match(s or "", "^(%d%d%d%d)-(%d%d)-(%d%d)")
+                if not y then return nil end
+                y, m, d = tonumber(y), tonumber(m), tonumber(d)
+                if m <= 2 then y = y - 1 end
+                local era = math.floor(y / 400)
+                local yoe = y - era * 400
+                local mp = (m + 9) % 12
+                local doy = math.floor((153 * mp + 2) / 5) + d - 1
+                local doe = yoe * 365 + math.floor(yoe / 4) - math.floor(yoe / 100) + doy
+                return era * 146097 + doe - 719468
+              end
+              local id = string.upper(text(i.id))
+              if not id:match("^[%w%-%._/]+$") then error("the instrument id takes letters, digits and - . _ /") end
+              local last = text(i.last_calibrated)
+              local interval = tonumber(i.interval_days)
+              if not days(last) then error("last calibrated must be a date, YYYY-MM-DD") end
+              if not interval or interval < 1 then error("the interval must be 1 day or more") end
+              local due_n = days(last) + interval
+              local due = os.date("!%Y-%m-%d", due_n * 86400)
+              local left = due_n - math.floor(os.time() / 86400)
+              local status = "ok"
+              if left < 0 then status = "overdue" elseif left <= {{install.warn_days}} then status = "due-soon" end
+              return {{
+                id = id,
+                description = text(i.description),
+                location = text(i.location),
+                last_calibrated = last,
+                interval_days = interval,
+                due = due,
+                days_left = left,
+                status = status,
+                updated_at = ragentic.now()
+              }}
+        - id: keep
+          type: ingest
+          name: Keep the instrument
+          config: {from: instrument, label: Instrument, key: id}
+      edges:
+        - {from: start, to: instrument}
+        - {from: instrument, to: keep}
+  - kind: Workflow
+    metadata: {name: calibration-done}
+    spec:
+      description: Record that an instrument was calibrated today and work out its next due date
+      triggers:
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger, name: Calibrated from the page}
+        - id: done
+          type: lua
+          name: Move the due date on
+          config:
+            code: |
+              local i = (input.trigger or {}).input or {}
+              local id = string.upper(tostring(i.id or ""))
+              if not id:match("^[%w%-%._/]+$") then error("not an instrument id: " .. id) end
+              local rows = ragentic.graph.query("MATCH (n:Instrument) WHERE n.id = '" .. id .. "' RETURN n.interval_days AS interval_days") or {}
+              if not rows[1] then
+                ragentic.log("no instrument " .. id .. " in the register")
+                return {}
+              end
+              local interval = tonumber(rows[1].interval_days) or 365
+              local today_n = math.floor(os.time() / 86400)
+              local left = interval
+              local status = "ok"
+              if left <= {{install.warn_days}} then status = "due-soon" end
+              return {{
+                id = id,
+                last_calibrated = os.date("!%Y-%m-%d", today_n * 86400),
+                due = os.date("!%Y-%m-%d", (today_n + interval) * 86400),
+                days_left = left,
+                status = status,
+                updated_at = ragentic.now()
+              }}
+        - id: keep
+          type: ingest
+          name: Keep the new due date
+          config: {from: done, label: Instrument, key: id}
+      edges:
+        - {from: start, to: done}
+        - {from: done, to: keep}
+  - kind: Workflow
+    metadata: {name: calibration-refresh}
+    spec:
+      description: Work out every instrument's days left and status again
+      triggers:
+        - {type: manual}
+        - {type: cron, schedule: "15 4 * * *", overlap: skip}
+      nodes:
+        - {id: start, type: trigger}
+        - id: refresh
+          type: lua
+          name: Count the days left
+          config:
+            code: |
+              local function days(s)
+                local y, m, d = string.match(s or "", "^(%d%d%d%d)-(%d%d)-(%d%d)")
+                if not y then return nil end
+                y, m, d = tonumber(y), tonumber(m), tonumber(d)
+                if m <= 2 then y = y - 1 end
+                local era = math.floor(y / 400)
+                local yoe = y - era * 400
+                local mp = (m + 9) % 12
+                local doy = math.floor((153 * mp + 2) / 5) + d - 1
+                local doe = yoe * 365 + math.floor(yoe / 4) - math.floor(yoe / 100) + doy
+                return era * 146097 + doe - 719468
+              end
+              local today_n = math.floor(os.time() / 86400)
+              local rows = ragentic.graph.query("MATCH (n:Instrument) RETURN n.id AS id, n.due AS due") or {}
+              local out = {}
+              for _, r in ipairs(rows) do
+                local due_n = days(r.due)
+                if r.id and due_n then
+                  local left = due_n - today_n
+                  local status = "ok"
+                  if left < 0 then status = "overdue" elseif left <= {{install.warn_days}} then status = "due-soon" end
+                  out[#out + 1] = {id = r.id, days_left = left, status = status}
+                end
+              end
+              return {count = #out, rows = out}
+        - id: keep
+          type: ingest
+          name: Keep the days left
+          config: {from: refresh, label: Instrument, key: id}
+      edges:
+        - {from: start, to: refresh}
+        - {from: refresh, to: keep}
+  - kind: Site
+    metadata: {name: calibration}
+    spec:
+      title: Calibration
+      nav:
+        - {label: Due, to: /}
+        - {label: Register, to: /register}
+  - kind: Page
+    metadata: {name: calibration-due}
+    spec:
+      site: calibration
+      route: /
+      title: Calibration due
+      data:
+        overdue:
+          graph: "MATCH (n:Instrument) WHERE n.status = 'overdue' RETURN n.id AS id, n.description AS description, n.location AS location, n.due AS due, n.days_left AS days_left ORDER BY n.days_left"
+          live: {labels: [Instrument]}
+        soon:
+          graph: "MATCH (n:Instrument) WHERE n.status = 'due-soon' RETURN n.id AS id, n.description AS description, n.location AS location, n.due AS due, n.days_left AS days_left ORDER BY n.days_left"
+          live: {labels: [Instrument]}
+        total:
+          graph: MATCH (n:Instrument) RETURN count(n) AS n
+          one: true
+          live: {labels: [Instrument]}
+      actions:
+        calibrated:
+          workflow: "{{install.workspace}}/calibration-done"
+          input:
+            type: object
+            required: [id]
+            properties:
+              id: {type: string, pattern: "^[A-Za-z0-9._/-]+$"}
+          confirm: "Record this instrument as calibrated today?"
+          busy: Recording…
+          done: "{{input.id}} calibrated today"
+      body:
+        - heading: {text: Calibration due, level: 1}
+        - grid:
+            cols: 3
+            children:
+              - stat: {label: Instruments, value: "{{total.n | default: 0}}"}
+              - stat: {label: Overdue, value: "{{overdue | length}}"}
+              - stat: {label: "Due within {{install.warn_days}} days", value: "{{soon | length}}"}
+        - $if: "{{not total.n}}"
+          then: [empty: {text: "No instruments in the register yet. Add them on the Register page."}]
+        - section:
+            title: Overdue
+            children:
+              - $if: "{{not overdue}}"
+                then: [empty: Nothing overdue.]
+              - $each: overdue
+                as: n
+                do:
+                  - card:
+                      title: "{{n.id}} {{n.description}}"
+                      tone: bad
+                      children:
+                        - text: {text: "{{n.location}}. Was due {{n.due}}, {{n.days_left}} days.", tone: quiet}
+                        - button: {text: Calibrated today, action: calibrated, args: {id: "{{n.id}}"}}
+        - section:
+            title: "Due within {{install.warn_days}} days"
+            children:
+              - $if: "{{not soon}}"
+                then: [empty: Nothing due soon.]
+              - $each: soon
+                as: n
+                do:
+                  - card:
+                      title: "{{n.id}} {{n.description}}"
+                      tone: warn
+                      children:
+                        - text: {text: "{{n.location}}. Due {{n.due}}, in {{n.days_left}} days.", tone: quiet}
+                        - button: {text: Calibrated today, action: calibrated, args: {id: "{{n.id}}"}}
+  - kind: Page
+    metadata: {name: calibration-register}
+    spec:
+      site: calibration
+      route: /register
+      title: Calibration register
+      data:
+        instruments:
+          graph: MATCH (n:Instrument) RETURN n.id AS id, n.description AS description, n.location AS location, n.last_calibrated AS last_calibrated, n.interval_days AS interval_days, n.due AS due, n.status AS status ORDER BY n.due LIMIT 500
+          live: {labels: [Instrument]}
+      actions:
+        save:
+          workflow: "{{install.workspace}}/calibration-save"
+          input:
+            type: object
+            required: [id, last_calibrated, interval_days]
+            properties:
+              id: {type: string, minLength: 1, maxLength: 40}
+              description: {type: string, maxLength: 200}
+              location: {type: string, maxLength: 80}
+              last_calibrated: {type: string, pattern: "^\\d{4}-\\d{2}-\\d{2}$"}
+              interval_days: {type: integer, minimum: 1, maximum: 3650}
+          busy: Saving…
+          done: "{{input.id}} saved"
+      body:
+        - heading: {text: Calibration register, level: 1}
+        - card:
+            title: Add or correct an instrument
+            children:
+              - form:
+                  action: save
+                  submit: Save
+                  children:
+                    - grid:
+                        cols: 2
+                        children:
+                          - field: {name: id, label: Instrument id, placeholder: PG-101}
+                          - field: {name: description, label: Description, placeholder: "Pressure gauge 0-10 bar"}
+                          - field: {name: location, label: Location, placeholder: Hydraulic unit HU-1}
+                          - field: {name: last_calibrated, label: Last calibrated, type: date}
+                          - field: {name: interval_days, label: Interval in days, type: number, min: 1, value: 365}
+        - table:
+            rows: "{{instruments}}"
+            columns: [{key: id, label: Instrument}, {key: description, label: Description}, {key: location, label: Location}, {key: last_calibrated, label: Last calibrated}, {key: interval_days, label: Interval (days)}, {key: due, label: Due}, {key: status, label: Status}]
+            empty: No instruments yet.

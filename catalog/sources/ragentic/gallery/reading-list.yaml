@@ -1,0 +1,151 @@
+id: reading-list
+kind: Bundle
+title: Reading list
+description: >-
+  A form for the books you want to read, are reading or have finished, and a
+  page for the Gallery that counts them, totals the pages you finished and
+  lists each shelf, read live from the workspace graph. Adding a title again
+  updates it; the list is empty until the first book.
+categories: [media, productivity]
+audience: household
+domain: personal-productivity
+keywords: [reading, books, list, tracker]
+workspace: home
+manifests:
+  - kind: Workflow
+    metadata: {name: reading-book-save}
+    spec:
+      description: Keep one book from the reading list form, or update it by its title
+      triggers:
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger, name: Book from the form}
+        - id: book
+          type: lua
+          name: Check the book
+          config:
+            code: |
+              local i = (input.trigger or {}).input or {}
+              local title = tostring(i.title or ""):gsub("^%s+", ""):gsub("%s+$", "")
+              if title == "" then error("write the title") end
+              local shelf = tostring(i.shelf or "want")
+              if shelf ~= "want" and shelf ~= "reading" and shelf ~= "finished" then
+                error("the shelf is want, reading or finished")
+              end
+              local pages = tonumber(i.pages) or 0
+              local rating = tonumber(i.rating)
+              return {{
+                key = title:lower(),
+                title = title,
+                author = tostring(i.author or ""),
+                shelf = shelf,
+                pages = pages,
+                rating = rating,
+                at = ragentic.now()
+              }}
+        - id: keep
+          type: ingest
+          name: Keep the book
+          config: {from: book, label: ReadingBook, key: key}
+      edges:
+        - {from: start, to: book}
+        - {from: book, to: keep}
+  - kind: Site
+    metadata: {name: reading}
+    spec:
+      title: Reading list
+      nav:
+        - {label: Add a book, to: /}
+  - kind: Page
+    metadata: {name: reading-add}
+    spec:
+      site: reading
+      route: /
+      title: Add or update a book
+      data:
+        latest:
+          graph: MATCH (b:ReadingBook) RETURN b.title AS title, b.author AS author, b.shelf AS shelf ORDER BY b.at DESC LIMIT 10
+          live: {labels: [ReadingBook]}
+      actions:
+        save:
+          workflow: "{{install.workspace}}/reading-book-save"
+          input:
+            type: object
+            required: [title, shelf]
+            properties:
+              title: {type: string, minLength: 1, maxLength: 200}
+              author: {type: string, maxLength: 120}
+              shelf: {type: string, enum: [want, reading, finished]}
+              pages: {type: number, minimum: 0, maximum: 10000}
+              rating: {type: number, minimum: 1, maximum: 5}
+          busy: Saving…
+          done: "{{input.title}} is on the {{input.shelf}} shelf"
+      body:
+        - heading: {text: Add or update a book, level: 1}
+        - text: {text: "The same title again moves it to another shelf. The Reading list page in the Gallery shows them all.", tone: quiet}
+        - form:
+            action: save
+            submit: Save the book
+            children:
+              - field: {name: title, label: Title}
+              - field: {name: author, label: Author}
+              - field: {name: shelf, label: Shelf, type: select, options: [want, reading, finished]}
+              - field: {name: pages, label: Pages, type: number, min: 0}
+              - field: {name: rating, label: "Rating, 1 to 5, when finished", type: number, min: 1, max: 5}
+        - section:
+            title: Saved lately
+            children:
+              - table:
+                  rows: "{{latest}}"
+                  columns: [{key: title, label: Title}, {key: author, label: Author}, {key: shelf, label: Shelf}]
+                  empty: No books yet.
+  - kind: Artifact
+    metadata: {name: reading-list}
+    spec:
+      title: Reading list
+      description: Books by shelf from the reading list form
+      visibility: private
+      body:
+        view:
+          title: Reading list
+          data:
+            shelves:
+              graph: MATCH (b:ReadingBook) RETURN b.shelf AS shelf, count(b) AS books ORDER BY shelf
+              live: {labels: [ReadingBook]}
+            finished:
+              graph: "MATCH (b:ReadingBook) WHERE b.shelf = 'finished' RETURN count(b) AS books, sum(b.pages) AS pages"
+              one: true
+              live: {labels: [ReadingBook]}
+            books:
+              graph: MATCH (b:ReadingBook) RETURN b.title AS title, b.author AS author, b.shelf AS shelf, b.pages AS pages, b.rating AS rating ORDER BY b.shelf, b.title
+              live: {labels: [ReadingBook]}
+          body:
+            - heading: {text: Reading list, level: 1}
+            - grid:
+                cols: 3
+                children:
+                  - stat: {label: Books, value: "{{books | length}}"}
+                  - stat: {label: Finished, value: "{{finished.books | default: 0}}"}
+                  - stat: {label: Pages finished, value: "{{finished.pages | default: 0 | number}}"}
+            - chart: {kind: bar, label: Books on each shelf, rows: "{{shelves}}", x: shelf, y: books}
+            - tabs:
+                titles: [Reading, Want to read, Finished]
+                children:
+                  - stack:
+                      children:
+                        - $each: books
+                          as: b
+                          do:
+                            - $if: "{{b.shelf == 'reading'}}"
+                              then: [text: {text: "{{b.title}}, {{b.author | default: 'author not given'}}"}]
+                  - stack:
+                      children:
+                        - $each: books
+                          as: b
+                          do:
+                            - $if: "{{b.shelf == 'want'}}"
+                              then: [text: {text: "{{b.title}}, {{b.author | default: 'author not given'}}"}]
+                  - table:
+                      rows: "{{books}}"
+                      columns: [{key: title, label: Title}, {key: author, label: Author}, {key: shelf, label: Shelf}, {key: pages, label: Pages}, {key: rating, label: Rating}]
+                      empty: No books yet. Add one on the Reading list site.

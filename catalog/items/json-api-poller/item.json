@@ -1,0 +1,96 @@
+{
+  "id": "json-api-poller",
+  "item": {
+    "categories": [
+      "open-data",
+      "analytics"
+    ],
+    "description": "Fetches a JSON address on a schedule, picks the list at a path you give and keeps each item as a node, keyed by one of its fields, with nested fields flattened one level. The address, path, label and key are settings. It suits APIs that need no key, such as the USGS earthquake feed or GitHub's releases API.",
+    "keywords": [
+      "json",
+      "api",
+      "poll",
+      "rest",
+      "graph"
+    ],
+    "kind": "Workflow",
+    "labels": {
+      "audience": "data",
+      "category": "open-data",
+      "domain": "data",
+      "kind": "workflow",
+      "needs.service": "true",
+      "origin": "ragentic",
+      "tested": "exercised"
+    },
+    "params": {
+      "key": {
+        "default": "id",
+        "help": "The item field that names a node; the next run updates the node with the same value.",
+        "label": "Key field",
+        "order": 3,
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+      },
+      "label": {
+        "default": "ApiItem",
+        "help": "The label the nodes get in the graph, such as Earthquake.",
+        "label": "Graph label",
+        "order": 4,
+        "pattern": "^[A-Z][A-Za-z0-9]*$"
+      },
+      "path": {
+        "default": "features",
+        "help": "Dot-separated fields from the top of the answer to the list, such as data.items, or $ when the answer is the list.",
+        "label": "Path to the list",
+        "order": 2
+      },
+      "schedule": {
+        "default": "*/30 * * * *",
+        "help": "When it fetches, as a cron expression in UTC.",
+        "label": "Schedule",
+        "order": 5
+      },
+      "url": {
+        "example": "https://earthquake.usgs.gov/earthquakes/feed/v1.0/summary/significant_month.geojson",
+        "help": "The https address that answers JSON.",
+        "kind": "url",
+        "label": "Address",
+        "order": 1,
+        "pattern": "^https://\\S+$",
+        "required": true
+      },
+      "workspace": {
+        "default": "automation",
+        "description": "the workspace its manifests live in"
+      }
+    },
+    "provides": [],
+    "publisher": "ragentic",
+    "requires": {
+      "connectors": [],
+      "items": [],
+      "ragentic": ">= 2026.12.0",
+      "services": [
+        {
+          "title": "The JSON API you name",
+          "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/JSON",
+          "why": "The workflow sends one GET request to the address on each run. Use an API whose terms allow it, such as the USGS earthquake feeds, which are public domain."
+        }
+      ]
+    },
+    "title": "JSON API list to graph nodes"
+  },
+  "models": {},
+  "provenance": {
+    "path": "catalog/sources/ragentic/portable/json-api-poller.yaml",
+    "repository": "ragentic-io/manifests",
+    "sha256": "b9c21c63f884834c5e9e7ff9f34b03229e29415f6b0f06f789d93d6987608a07"
+  },
+  "rights": {
+    "attribution": "Ragentic",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "licenseUrl": "https://polyformproject.org/licenses/noncommercial/1.0.0",
+    "notice": "Required Notice: Copyright 2026 Ragentic.\nRequired Notice: For a commercial license, contact licenses@openbot.run."
+  },
+  "version": "1.0.2"
+}

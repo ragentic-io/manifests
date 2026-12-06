@@ -1,0 +1,376 @@
+id: customer-list
+kind: Bundle
+title: Customer list with follow-ups
+description: >-
+  A light customer list on a site of its own: add or update a customer with a
+  form, keep notes against each one and set the date you mean to get back to
+  them. A "Due this week" page lists the follow-ups that are overdue or due in
+  the next seven days, worked out each morning.
+categories: [business, sales]
+audience: small-business
+domain: sales
+keywords: [customers, crm, contacts, follow-up, notes]
+workspace: office
+manifests:
+  - kind: Workflow
+    metadata: {name: customer-save}
+    spec:
+      description: Add a customer, or update one with the same name, from the customer form
+      summary: "Saved {{shape.name}}"
+      triggers:
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger}
+        - id: shape
+          name: Merge with what is kept
+          type: lua
+          config:
+            code: |
+              local t = input.trigger or {}
+              local f = t.input or t
+              local function clean(v)
+                if v == nil then return nil end
+                v = tostring(v):gsub("^%s+", ""):gsub("%s+$", "")
+                if v == "" then return nil end
+                return v
+              end
+              local name = clean(f.name)
+              if not name then error("a customer needs a name") end
+              local id = name:lower():gsub("[^a-z0-9]+", "-"):gsub("^-+", ""):gsub("-+$", "")
+              local function days(s)
+                local y, m, d = tostring(s or ""):match("^(%d%d%d%d)-(%d%d)-(%d%d)")
+                if not y then return nil end
+                y, m, d = tonumber(y), tonumber(m), tonumber(d)
+                if m <= 2 then y = y - 1 end
+                local era = math.floor(y / 400)
+                local yoe = y - era * 400
+                local mp = (m + 9) % 12
+                local doy = math.floor((153 * mp + 2) / 5) + d - 1
+                local doe = yoe * 365 + math.floor(yoe / 4) - math.floor(yoe / 100) + doy
+                return era * 146097 + doe
+              end
+              local kept = {}
+              local rows = ragentic.graph.query("MATCH (c:CustomerContact) WHERE c.id = '" .. id .. "' RETURN c.name AS name, c.company AS company, c.email AS email, c.phone AS phone, c.follow_up AS follow_up, c.added AS added")
+              if rows and rows[1] then kept = rows[1] end
+              local row = {
+                id = id,
+                name = name,
+                company = clean(f.company) or kept.company,
+                email = clean(f.email) or kept.email,
+                phone = clean(f.phone) or kept.phone,
+                follow_up = clean(f.follow_up) or kept.follow_up,
+                added = kept.added or ragentic.now():sub(1, 10),
+                updated = ragentic.now()
+              }
+              local due, today = days(row.follow_up), days(ragentic.now())
+              if not due then row.due = "none"
+              elseif due < today then row.due = "overdue"
+              elseif due - today <= 7 then row.due = "this week"
+              else row.due = "later" end
+              local notes = {}
+              local note = clean(f.note)
+              if note then
+                notes[1] = { id = id .. "-" .. ragentic.run_id:sub(1, 8), contact = id, text = note, at = ragentic.now() }
+              end
+              return { name = name, rows = { row }, notes = notes }
+        - id: keep
+          name: Keep the customer
+          type: ingest
+          config: {from: shape, label: CustomerContact, key: id}
+        - id: notes
+          name: Keep the note
+          type: lua
+          config:
+            code: |
+              return input.shape.notes or {}
+        - id: keep-note
+          name: Keep the note against the customer
+          type: ingest
+          config:
+            from: notes
+            label: CustomerNote
+            key: id
+            edges:
+              - {type: HAS_NOTE, from_label: CustomerContact, from: contact}
+      edges:
+        - {from: start, to: shape}
+        - {from: shape, to: keep}
+        - {from: keep, to: notes}
+        - {from: shape, to: notes}
+        - {from: notes, to: keep-note}
+  - kind: Workflow
+    metadata: {name: customer-note}
+    spec:
+      description: Add a note to one customer and, if given, move their follow-up date
+      summary: "{{shape.said}}"
+      triggers:
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger}
+        - id: shape
+          name: Shape the note
+          type: lua
+          config:
+            code: |
+              local t = input.trigger or {}
+              local f = t.input or t
+              local contact = tostring((t.args and t.args.contact) or f.contact or "")
+              if not contact:match("^[a-z0-9-]+$") then error("which customer? none was given") end
+              local text = tostring(f.text or ""):gsub("^%s+", ""):gsub("%s+$", "")
+              local follow = tostring(f.follow_up or ""):match("^%d%d%d%d%-%d%d%-%d%d$")
+              local rows = ragentic.graph.query("MATCH (c:CustomerContact) WHERE c.id = '" .. contact .. "' RETURN c.id AS id")
+              if not (rows and rows[1]) then
+                return { contact = contact, said = "No customer " .. contact .. ": nothing was kept", rows = {} }
+              end
+              local notes = {}
+              if text ~= "" then
+                notes[1] = { id = contact .. "-" .. ragentic.run_id:sub(1, 8), contact = contact, text = text, at = ragentic.now() }
+              end
+              if follow then
+                local y, m, d = follow:match("^(%d+)-(%d+)-(%d+)$")
+                local function days(y, m, d)
+                  y, m, d = tonumber(y), tonumber(m), tonumber(d)
+                  if m <= 2 then y = y - 1 end
+                  local era = math.floor(y / 400)
+                  local yoe = y - era * 400
+                  local mp = (m + 9) % 12
+                  local doy = math.floor((153 * mp + 2) / 5) + d - 1
+                  return era * 146097 + yoe * 365 + math.floor(yoe / 4) - math.floor(yoe / 100) + doy
+                end
+                local ty, tm, td = ragentic.now():match("^(%d+)-(%d+)-(%d+)")
+                local gap = days(y, m, d) - days(ty, tm, td)
+                local due = gap < 0 and "overdue" or (gap <= 7 and "this week" or "later")
+                ragentic.graph.put_node("CustomerContact", { id = contact, follow_up = follow, due = due, updated = ragentic.now() })
+              end
+              return { contact = contact, said = "Noted for " .. contact, rows = notes }
+        - id: keep
+          name: Keep the note against the customer
+          type: ingest
+          config:
+            from: shape
+            label: CustomerNote
+            key: id
+            edges:
+              - {type: HAS_NOTE, from_label: CustomerContact, from: contact}
+      edges:
+        - {from: start, to: shape}
+        - {from: shape, to: keep}
+  - kind: Workflow
+    metadata: {name: customer-followups}
+    spec:
+      description: Work out which follow-ups are overdue, due this week or later
+      summary: "{{sort.overdue}} overdue, {{sort.week}} due this week"
+      triggers:
+        - {type: manual}
+        - {type: cron, schedule: "0 5 * * *"}
+      nodes:
+        - {id: start, type: trigger}
+        - id: sort
+          name: Sort the follow-ups
+          type: lua
+          config:
+            code: |
+              local function days(s)
+                local y, m, d = tostring(s or ""):match("^(%d%d%d%d)-(%d%d)-(%d%d)")
+                if not y then return nil end
+                y, m, d = tonumber(y), tonumber(m), tonumber(d)
+                if m <= 2 then y = y - 1 end
+                local era = math.floor(y / 400)
+                local yoe = y - era * 400
+                local mp = (m + 9) % 12
+                local doy = math.floor((153 * mp + 2) / 5) + d - 1
+                return era * 146097 + yoe * 365 + math.floor(yoe / 4) - math.floor(yoe / 100) + doy
+              end
+              local today = days(ragentic.now())
+              local rows = ragentic.graph.query("MATCH (c:CustomerContact) RETURN c.id AS id, c.follow_up AS follow_up, c.due AS due LIMIT 5000") or {}
+              local overdue, week = 0, 0
+              for _, c in ipairs(rows) do
+                local due = days(c.follow_up)
+                local bucket = "none"
+                if due then
+                  if due < today then bucket = "overdue"; overdue = overdue + 1
+                  elseif due - today <= 7 then bucket = "this week"; week = week + 1
+                  else bucket = "later" end
+                end
+                if bucket ~= c.due then
+                  ragentic.graph.put_node("CustomerContact", { id = c.id, due = bucket })
+                end
+              end
+              return { customers = #rows, overdue = overdue, week = week }
+      edges:
+        - {from: start, to: sort}
+  - kind: Site
+    metadata: {name: customers}
+    spec:
+      title: Customers
+      nav:
+        - {label: Customers, to: /}
+        - {label: Due this week, to: /due}
+  - kind: Page
+    metadata: {name: customers-list}
+    spec:
+      site: customers
+      route: /
+      title: Customers
+      data:
+        contacts:
+          graph: "MATCH (c:CustomerContact) WHERE c.ws = '{{install.workspace}}' RETURN c.id AS id, c.name AS name, c.company AS company, c.email AS email, c.phone AS phone, c.follow_up AS follow_up, c.due AS due ORDER BY c.name LIMIT 500"
+          live: {labels: [CustomerContact]}
+          limit: 500
+      actions:
+        save:
+          workflow: "{{install.workspace}}/customer-save"
+          input:
+            type: object
+            required: [name]
+            properties:
+              name: {type: string, minLength: 1, maxLength: 120}
+              company: {type: string, maxLength: 120}
+              email: {type: string, maxLength: 200}
+              phone: {type: string, maxLength: 40}
+              follow_up: {type: string, maxLength: 10}
+              note: {type: string, maxLength: 4000}
+          busy: Saving…
+          done: "Saved {{input.name}}"
+      body:
+        - heading: {text: Customers, level: 1}
+        - grid:
+            cols: 12
+            children:
+              - card:
+                  title: Add or update a customer
+                  span: 4
+                  children:
+                    - text: {text: "Saving a name that is already here updates that customer. Leave a field empty to keep what is kept.", tone: quiet}
+                    - form:
+                        action: save
+                        submit: Save customer
+                        children:
+                          - field: {name: name, label: Name, placeholder: Sam Example}
+                          - field: {name: company, label: Company}
+                          - field: {name: email, type: email, label: Email}
+                          - field: {name: phone, label: Phone}
+                          - field: {name: follow_up, type: date, label: Follow up on}
+                          - field: {name: note, type: textarea, label: Note}
+              - card:
+                  title: "{{contacts | length}} customers"
+                  span: 8
+                  children:
+                    - $if: "{{not contacts}}"
+                      then:
+                        - empty: {text: "No customers yet. Add the first with the form."}
+                    - $each: contacts
+                      as: c
+                      do:
+                        - stack:
+                            direction: row
+                            gap: sm
+                            align: center
+                            children:
+                              - link: {text: "{{c.name}}", to: "/c/{{c.id}}"}
+                              - text: {text: "{{c.company | default: ''}} {{c.phone | default: ''}} {{c.email | default: ''}}", tone: quiet}
+                              - $if: c.follow_up
+                                then:
+                                  - tag: {text: "Follow up {{c.follow_up}}", tone: "{{c.due == 'overdue' and 'bad' or c.due == 'this week' and 'wait' or 'idle'}}"}
+  - kind: Page
+    metadata: {name: customers-due}
+    spec:
+      site: customers
+      route: /due
+      title: Due this week
+      data:
+        due:
+          graph: "MATCH (c:CustomerContact) WHERE c.ws = '{{install.workspace}}' AND (c.due = 'overdue' OR c.due = 'this week') RETURN c.id AS id, c.name AS name, c.company AS company, c.phone AS phone, c.email AS email, c.follow_up AS follow_up, c.due AS due ORDER BY c.follow_up LIMIT 200"
+          live: {labels: [CustomerContact]}
+      actions:
+        sort:
+          workflow: "{{install.workspace}}/customer-followups"
+          busy: Working it out…
+          done: The list is up to date
+      body:
+        - heading: {text: Due this week, level: 1}
+        - stack:
+            direction: row
+            gap: sm
+            align: center
+            children:
+              - text: {text: "Overdue follow-ups and those due in the next seven days. The list is worked out each morning.", tone: quiet}
+              - button: {text: Work it out now, action: sort}
+        - $if: "{{not due}}"
+          then:
+            - empty: {text: "Nothing due this week. Set a follow-up date on a customer to see them here."}
+        - table:
+            rows: "{{due}}"
+            columns:
+              - {key: follow_up, label: Follow up on}
+              - {key: due, label: When}
+              - {key: name, label: Customer}
+              - {key: company, label: Company}
+              - {key: phone, label: Phone}
+              - {key: email, label: Email}
+            empty: Nothing due.
+  - kind: Page
+    metadata: {name: customers-one}
+    spec:
+      site: customers
+      route: /c/:id
+      params: {id: "^[a-z0-9-]+$"}
+      title: "{{contact.name | default: 'Customer'}}"
+      data:
+        contact:
+          graph: "MATCH (c:CustomerContact) WHERE c.id = $id AND c.ws = '{{install.workspace}}' RETURN c.id AS id, c.name AS name, c.company AS company, c.email AS email, c.phone AS phone, c.follow_up AS follow_up, c.due AS due, c.added AS added"
+          params: {id: "{{params.id}}"}
+          live: {labels: [CustomerContact]}
+          one: true
+        notes:
+          graph: "MATCH (c:CustomerContact)-[:HAS_NOTE]->(n:CustomerNote) WHERE c.id = $id AND c.ws = '{{install.workspace}}' RETURN n.at AS at, n.text AS text ORDER BY n.at DESC LIMIT 100"
+          params: {id: "{{params.id}}"}
+          live: {labels: [CustomerNote]}
+      actions:
+        note:
+          workflow: "{{install.workspace}}/customer-note"
+          args: {contact: "{{params.id}}"}
+          input:
+            type: object
+            properties:
+              text: {type: string, maxLength: 4000}
+              follow_up: {type: string, maxLength: 10}
+          busy: Saving…
+          done: Noted
+      body:
+        - link: {text: "← Customers", to: /}
+        - $if: "{{not contact}}"
+          then:
+            - empty: {text: "No such customer."}
+          else:
+            - heading: {text: "{{contact.name}}", level: 1}
+            - text: {text: "{{contact.company | default: ''}} {{contact.phone | default: ''}} {{contact.email | default: ''}}"}
+            - $if: contact.follow_up
+              then:
+                - tag: {text: "Follow up {{contact.follow_up}} ({{contact.due}})", tone: "{{contact.due == 'overdue' and 'bad' or 'wait'}}"}
+            - grid:
+                cols: 12
+                children:
+                  - card:
+                      title: Add a note
+                      span: 5
+                      children:
+                        - form:
+                            action: note
+                            submit: Save note
+                            children:
+                              - field: {name: text, type: textarea, label: Note}
+                              - field: {name: follow_up, type: date, label: Next follow-up}
+                  - card:
+                      title: Notes
+                      span: 7
+                      children:
+                        - $if: "{{not notes}}"
+                          then:
+                            - empty: {text: "No notes yet."}
+                        - $each: notes
+                          as: n
+                          do:
+                            - text: {text: "{{n.at | date: 'd MMM yyyy'}}", tone: quiet}
+                            - markdown: {text: "{{n.text}}"}
+                            - divider: {}

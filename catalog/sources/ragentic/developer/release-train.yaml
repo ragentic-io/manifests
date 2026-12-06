@@ -1,0 +1,53 @@
+id: release-train
+kind: Bundle
+title: Release train diagram
+description: >-
+  A diagram of a weekly release train: freeze, cut the branch, test,
+  stage, sign off, roll out in stages, watch and publish the notes, with
+  what happens when a check fails. Open it on the Diagrams page to adapt it,
+  or turn it into a workflow; it is also in the Gallery as an artifact.
+categories: [diagrams, software-development]
+audience: developer
+domain: continuous-delivery
+keywords: [release train, release process, deploy, diagram]
+workspace: engineering
+manifests:
+  - kind: Diagram
+    metadata: {name: release-train}
+    spec:
+      title: Weekly release train
+      description: One release a week; whatever is merged by the freeze goes out, the rest waits for the next train.
+      shapes:
+        - {id: train, shape: frame, text: Every Tuesday, x: 20, y: 40, w: 2140, h: 420, color: slate}
+        - {id: freeze, shape: ellipse, text: "Freeze: Tuesday 10:00 UTC", x: 60, y: 160, w: 160, h: 80, color: blue, step: {type: trigger, trigger: {type: cron, schedule: "0 10 * * 2"}}}
+        - {id: cut, shape: rect, text: Cut the release branch and tag a release candidate, x: 280, y: 164, w: 190, h: 72, color: blue}
+        - {id: tests, shape: rect, text: Run the full test suite on the candidate, x: 530, y: 164, w: 180, h: 72, color: violet}
+        - {id: green, shape: diamond, text: "Did every test pass?", x: 770, y: 145, w: 170, h: 110, color: amber}
+        - {id: fix, shape: rect, text: Fix on main and cherry-pick into the branch, x: 770, y: 330, w: 180, h: 72, color: red}
+        - {id: staging, shape: rect, text: Deploy the candidate to staging, x: 1000, y: 164, w: 180, h: 72, color: blue}
+        - {id: signoff, shape: rect, text: Smoke test and sign off by the release lead, x: 1240, y: 164, w: 180, h: 72, color: pink}
+        - {id: rollout, shape: rect, text: "Roll out to production: 5 percent, 50 percent, then everyone", x: 1480, y: 164, w: 200, h: 72, color: green}
+        - {id: healthy, shape: diamond, text: "Error rate normal for one hour?", x: 1740, y: 145, w: 170, h: 110, color: amber}
+        - {id: rollback, shape: rect, text: Roll back and open an incident, x: 1740, y: 330, w: 180, h: 72, color: red}
+        - {id: notes, shape: rect, text: Publish the release notes, x: 1960, y: 164, w: 170, h: 72, color: green}
+        - {id: missed, shape: note, text: A change that misses the freeze waits for next week's train. Only fixes for this candidate are cherry-picked., x: 270, y: 300, w: 220, h: 130, color: amber}
+      connectors:
+        - {from: freeze, to: cut}
+        - {from: cut, to: tests}
+        - {from: tests, to: green}
+        - {from: green, to: staging, label: "yes"}
+        - {from: green, to: fix, label: "no"}
+        - {from: fix, to: tests}
+        - {from: staging, to: signoff}
+        - {from: signoff, to: rollout}
+        - {from: rollout, to: healthy}
+        - {from: healthy, to: notes, label: "yes"}
+        - {from: healthy, to: rollback, label: "no"}
+  - kind: Artifact
+    metadata: {name: release-train}
+    spec:
+      title: Weekly release train
+      description: The release train as a diagram
+      visibility: org
+      body:
+        diagram: release-train

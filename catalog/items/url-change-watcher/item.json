@@ -1,0 +1,76 @@
+{
+  "id": "url-change-watcher",
+  "item": {
+    "categories": [
+      "productivity",
+      "analytics"
+    ],
+    "description": "Fetches one address every hour, keeps a fingerprint of what it answered and records a change node when the fingerprint differs from the last one. The address is a setting, so the same workflow watches a status page, a price list or a terms page. Pages that change on every load, such as ones with a clock, report a change every time.",
+    "keywords": [
+      "watch",
+      "change",
+      "monitor",
+      "web page",
+      "diff"
+    ],
+    "kind": "Workflow",
+    "labels": {
+      "audience": "general",
+      "category": "productivity",
+      "domain": "observability",
+      "kind": "workflow",
+      "needs.service": "true",
+      "origin": "ragentic",
+      "tested": "exercised"
+    },
+    "params": {
+      "schedule": {
+        "default": "15 * * * *",
+        "help": "When it looks, as a cron expression in UTC.",
+        "label": "Schedule",
+        "order": 2
+      },
+      "url": {
+        "example": "https://example.com/",
+        "help": "The https address to fetch.",
+        "kind": "url",
+        "label": "Address",
+        "order": 1,
+        "pattern": "^https://[^\\s']+$",
+        "required": true
+      },
+      "workspace": {
+        "default": "automation",
+        "description": "the workspace its manifests live in"
+      }
+    },
+    "provides": [],
+    "publisher": "ragentic",
+    "requires": {
+      "connectors": [],
+      "items": [],
+      "ragentic": ">= 2026.12.0",
+      "services": [
+        {
+          "title": "The page you watch",
+          "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Methods/GET",
+          "why": "The workflow sends one GET request to the address you give on each run. Check that the site allows automated requests."
+        }
+      ]
+    },
+    "title": "Web page change watcher"
+  },
+  "models": {},
+  "provenance": {
+    "path": "catalog/sources/ragentic/portable/url-change-watcher.yaml",
+    "repository": "ragentic-io/manifests",
+    "sha256": "6b36831985758002e1066d7fafd9fbd182ef0ab2ad72e0b25986240571496fdc"
+  },
+  "rights": {
+    "attribution": "Ragentic",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "licenseUrl": "https://polyformproject.org/licenses/noncommercial/1.0.0",
+    "notice": "Required Notice: Copyright 2026 Ragentic.\nRequired Notice: For a commercial license, contact licenses@openbot.run."
+  },
+  "version": "1.0.2"
+}

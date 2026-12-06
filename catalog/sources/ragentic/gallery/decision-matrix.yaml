@@ -1,0 +1,190 @@
+id: decision-matrix
+kind: Artifact
+title: Decision matrix
+description: >-
+  A weighted decision matrix for the Gallery: weigh each criterion, score
+  each option, and see the options ranked as you type. The starting example
+  is kept in the artifact's data, so you can put your own question and
+  options there in Studio; it needs no setup.
+categories: [productivity, business]
+audience: general
+domain: business-operations
+keywords: [decision, matrix, weighted scoring, compare options]
+workspace: office
+manifests:
+  - kind: Artifact
+    metadata: {name: decision-matrix}
+    spec:
+      title: Decision matrix
+      description: Weighted scores for a few options, worked out in the browser
+      visibility: private
+      body:
+        html:
+          height: 1000
+          data:
+            matrix:
+              value:
+                question: Which office to rent
+                criteria:
+                  - {name: Rent, weight: 5}
+                  - {name: Commute, weight: 4}
+                  - {name: Space, weight: 3}
+                  - {name: Light, weight: 2}
+                options:
+                  - {name: Harbour Street, scores: [2, 5, 3, 4]}
+                  - {name: Mill Lane, scores: [4, 3, 4, 3]}
+                  - {name: Station Square, scores: [3, 4, 2, 5]}
+          content: |
+            <!doctype html>
+            <html lang="en">
+            <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>Decision matrix</title>
+            <style>
+            :root{color-scheme:light dark;--bg:#f6f6f4;--surface:#ffffff;--fg:#1c1d20;--muted:#55585f;--line:#d5d6da;--accent:#2450c4;--on-accent:#ffffff;--ok:#17703f;--bad:#b3261e;--warn:#8a5a00;--soft:#eef2fc}
+            @media (prefers-color-scheme:dark){:root{--bg:#131417;--surface:#1c1e22;--fg:#ececf0;--muted:#a6aab3;--line:#363940;--accent:#93b2ff;--on-accent:#0c1430;--ok:#63cf91;--bad:#ff9189;--warn:#f0c35a;--soft:#232a3d}}
+            *{box-sizing:border-box}
+            body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+            main{max-width:760px;margin:0 auto;padding:20px 16px 32px}
+            h1{font-size:1.5rem;line-height:1.25;margin:0 0 4px;letter-spacing:-.01em}
+            h2{font-size:1.05rem;margin:0 0 8px}
+            p.lead{margin:0 0 20px;color:var(--muted)}
+            .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 16px}
+            label{display:block;font-size:.875rem;font-weight:600;margin:0 0 4px}
+            input,select,textarea,button{font:inherit;color:inherit}
+            input,select,textarea{width:100%;min-height:44px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+            textarea{min-height:200px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.875rem}
+            button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer}
+            button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+            button:hover{border-color:var(--accent)}
+            button[aria-pressed="true"]{background:var(--soft);border-color:var(--accent);font-weight:600}
+            :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+            .row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+            .row>*{flex:1 1 160px}
+            .big{font-size:2rem;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+            .muted{color:var(--muted)}
+            .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+            table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+            th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+            th{font-size:.8rem;color:var(--muted);font-weight:600}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+            main{max-width:1040px}
+            .wrap{overflow-x:auto;margin:0 -4px;padding:0 4px}
+            table{min-width:560px}
+            td input,th input{min-height:40px;padding:6px 8px}
+            td input[type=number],th input[type=number]{width:60px;text-align:center}
+            th,td{padding:6px}
+            th input[type=text]{font-weight:600}
+            .total{font-weight:700;font-variant-numeric:tabular-nums}
+            tr.top td,tr.top th{background:var(--soft)}
+            .meter{height:8px;border-radius:4px;background:var(--line);margin-top:4px;min-width:60px}
+            .meter i{display:block;height:100%;border-radius:4px;background:var(--accent)}
+            .bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+            .cellhead{display:flex;gap:4px;align-items:center}
+            .cellhead input[type=text]{width:100px;min-width:0}
+            tbody .cellhead input[type=text]{width:140px}
+            .x{min-height:36px;min-width:36px;padding:0;line-height:1;font-size:1.1rem;flex:0 0 36px}
+            </style>
+            </head>
+            <body>
+            <main>
+            <h1>Decision matrix</h1>
+            <p class="lead">Give each criterion a weight from 1 to 5, score each option from 1 to 5 against it, and the options are ranked by their weighted score.</p>
+            <div class="card">
+              <div class="wrap"><table id="grid" aria-describedby="how"></table></div>
+              <p id="how" class="muted" style="margin:8px 0 0;font-size:.85rem">First row: the weight of each criterion. Each further row: one option and its scores.</p>
+              <div class="bar">
+                <button type="button" id="addOption">Add an option</button>
+                <button type="button" id="addCriterion">Add a criterion</button>
+                <button type="button" id="reset">Start again from the saved example</button>
+              </div>
+            </div>
+            <div class="card" aria-live="polite">
+              <h2>Ranking</h2>
+              <ol id="ranking" style="margin:0;padding-left:20px"></ol>
+            </div>
+            <p class="muted" id="source" style="font-size:.85rem"></p>
+            </main>
+            <script>
+            (function () {
+              var $ = function (id) { return document.getElementById(id); };
+              var FALLBACK = {
+                question: "Which office to rent",
+                criteria: [{name: "Rent", weight: 5}, {name: "Commute", weight: 4}, {name: "Space", weight: 3}, {name: "Light", weight: 2}],
+                options: [{name: "Harbour Street", scores: [2, 5, 3, 4]}, {name: "Mill Lane", scores: [4, 3, 4, 3]}, {name: "Station Square", scores: [3, 4, 2, 5]}]
+              };
+              var saved = FALLBACK, m = null, edited = false;
+              function clone(x) { return JSON.parse(JSON.stringify(x)); }
+              function clamp(v) { v = Math.round(parseFloat(v)); return isFinite(v) ? Math.min(5, Math.max(1, v)) : 1; }
+              function load(x) {
+                var ok = x && Array.isArray(x.criteria) && Array.isArray(x.options) && x.criteria.length && x.options.length;
+                saved = ok ? x : FALLBACK; m = clone(saved);
+                m.options.forEach(function (o) { o.scores = m.criteria.map(function (_, i) { return clamp((o.scores || [])[i] || 3); }); });
+                m.criteria.forEach(function (c) { c.weight = clamp(c.weight); });
+                document.querySelector("h1").textContent = m.question || "Decision matrix";
+                render();
+              }
+              function score(o) {
+                var w = 0, s = 0;
+                m.criteria.forEach(function (c, i) { w += c.weight * 5; s += c.weight * o.scores[i]; });
+                return w ? Math.round(s / w * 100) : 0;
+              }
+              function input(type, value, label, on) {
+                var e = document.createElement("input"); e.type = type; e.value = value; e.setAttribute("aria-label", label);
+                if (type === "number") { e.min = 1; e.max = 5; e.step = 1; e.inputMode = "numeric"; }
+                e.addEventListener(type === "number" ? "change" : "input", function () { edited = true; on(e.value); if (type === "number") { e.value = clamp(e.value); } update(); });
+                return e;
+              }
+              function removeBtn(label, on) { var b = document.createElement("button"); b.type = "button"; b.className = "x"; b.textContent = "\u00d7"; b.title = label; b.setAttribute("aria-label", label); b.addEventListener("click", function () { edited = true; on(); render(); }); return b; }
+              function render() {
+                var t = $("grid"); t.innerHTML = "";
+                var head = document.createElement("thead"), hr = document.createElement("tr"), corner = document.createElement("th");
+                corner.scope = "col"; corner.textContent = "Option"; hr.appendChild(corner);
+                m.criteria.forEach(function (c, i) {
+                  var th = document.createElement("th"); th.scope = "col"; var box = document.createElement("div"); box.className = "cellhead"; th.appendChild(box);
+                  box.appendChild(input("text", c.name, "Name of criterion " + (i + 1), function (v) { c.name = v; }));
+                  if (m.criteria.length > 1) box.appendChild(removeBtn("Remove criterion " + c.name, function () { m.criteria.splice(i, 1); m.options.forEach(function (o) { o.scores.splice(i, 1); }); }));
+                  hr.appendChild(th);
+                });
+                var tot = document.createElement("th"); tot.scope = "col"; tot.textContent = "Score"; hr.appendChild(tot); head.appendChild(hr);
+                var wr = document.createElement("tr"), wl = document.createElement("th"); wl.scope = "row"; wl.textContent = "Weight"; wr.appendChild(wl);
+                m.criteria.forEach(function (c) { var td = document.createElement("td"); td.appendChild(input("number", c.weight, "Weight of " + c.name, function (v) { c.weight = clamp(v); })); wr.appendChild(td); });
+                wr.appendChild(document.createElement("td")); head.appendChild(wr); t.appendChild(head);
+                var body = document.createElement("tbody");
+                m.options.forEach(function (o, k) {
+                  var tr = document.createElement("tr"), th = document.createElement("th"); th.scope = "row"; tr.dataset.k = k; var box = document.createElement("div"); box.className = "cellhead"; th.appendChild(box);
+                  box.appendChild(input("text", o.name, "Name of option " + (k + 1), function (v) { o.name = v; }));
+                  if (m.options.length > 1) box.appendChild(removeBtn("Remove option " + o.name, function () { m.options.splice(k, 1); }));
+                  tr.appendChild(th);
+                  m.criteria.forEach(function (c, i) { var td = document.createElement("td"); td.appendChild(input("number", o.scores[i], o.name + ", score for " + c.name, function (v) { o.scores[i] = clamp(v); })); tr.appendChild(td); });
+                  var s = document.createElement("td"); s.className = "total"; tr.appendChild(s); body.appendChild(tr);
+                });
+                t.appendChild(body); update();
+              }
+              function update() {
+                var ranked = m.options.map(function (o, k) { return {o: o, k: k, s: score(o)}; }).sort(function (a, b) { return b.s - a.s; });
+                var best = ranked.length ? ranked[0].s : 0;
+                Array.prototype.forEach.call(document.querySelectorAll("#grid tbody tr"), function (tr) {
+                  var o = m.options[+tr.dataset.k]; if (!o) return; var s = score(o), cell = tr.lastChild;
+                  cell.innerHTML = ""; cell.appendChild(document.createTextNode(s + "%"));
+                  var meter = document.createElement("div"); meter.className = "meter"; meter.setAttribute("aria-hidden", "true"); var i = document.createElement("i"); i.style.width = s + "%"; meter.appendChild(i); cell.appendChild(meter);
+                  tr.className = s === best && best > 0 ? "top" : "";
+                });
+                var ol = $("ranking"); ol.innerHTML = "";
+                ranked.forEach(function (r) { var li = document.createElement("li"); li.textContent = (r.o.name || "An option") + ": " + r.s + "% of the best possible score"; ol.appendChild(li); });
+              }
+              $("addOption").addEventListener("click", function () { edited = true; m.options.push({name: "Option " + (m.options.length + 1), scores: m.criteria.map(function () { return 3; })}); render(); });
+              $("addCriterion").addEventListener("click", function () { edited = true; m.criteria.push({name: "Criterion " + (m.criteria.length + 1), weight: 3}); m.options.forEach(function (o) { o.scores.push(3); }); render(); });
+              $("reset").addEventListener("click", function () { edited = false; load(saved); });
+              load(FALLBACK);
+              if (window.ragentic && window.ragentic.read) {
+                window.ragentic.read("matrix").then(function (x) {
+                  $("source").textContent = "The example comes from this artifact's data: change it in Studio, under Data.";
+                  if (!edited) load(x); else saved = x;
+                }, function () { $("source").textContent = "Showing the built-in example."; });
+              }
+            })();
+            </script>
+            </body>
+            </html>

@@ -1,0 +1,26 @@
+---
+apiVersion: ragentic.io/v1
+kind: Connector
+metadata:
+  name: zulip
+  namespace: office
+spec:
+  credential: '{{install.auth}}'
+  description: Zulip team chat
+  endpoint: '{{install.url}}/api/v1'
+  include:
+    - send-message
+    - get-messages
+    - get-message
+    - update-message
+    - add-reaction
+    - get-streams
+    - get-stream-id
+    - get-subscriptions
+    - get-stream-topics
+    - get-users
+    - get-own-user
+  specification:
+    type: openapi
+    url: https://raw.githubusercontent.com/zulip/zulip/f59fabadc7e916d5095e98b83f13a37a7aaf2adc/zerver/openapi/zulip.yaml
+  type: app

@@ -1,0 +1,66 @@
+id: okr-tracker
+kind: Artifact
+title: OKR tracker
+description: >-
+  A Gallery page with your objectives and their key results, each key
+  result as a gauge of how far it has come and a tag for whether it is on
+  track. It ships with two example objectives; open it in Studio and write
+  your own.
+categories: [productivity, operations]
+audience: general
+domain: project-management
+keywords: [okr, objectives, goals, progress]
+workspace: office
+manifests:
+  - kind: Artifact
+    metadata: {name: okr-tracker}
+    spec:
+      title: OKR tracker
+      description: Objectives and key results with their progress; examples
+      visibility: private
+      body:
+        view:
+          title: OKR tracker
+          data:
+            quarter:
+              value: {name: "First quarter", checked: "Week 6 of 13"}
+            objectives:
+              value:
+                - objective: Customers find answers without writing to us
+                  owner: Support
+                  results:
+                    - {result: Help articles for the 20 most asked questions, now: 14, target: 20, unit: articles, status: on track}
+                    - {result: Tickets answered within a day, now: 74, target: 90, unit: "%", status: at risk}
+                    - {result: Search finds an article for 8 in 10 searches, now: 71, target: 80, unit: "%", status: on track}
+                - objective: Ship orders the day they come in
+                  owner: Warehouse
+                  results:
+                    - {result: Orders before 2 pm shipped the same day, now: 88, target: 95, unit: "%", status: on track}
+                    - {result: Orders packed without a mistake, now: 97.6, target: 99.5, unit: "%", status: off track}
+          body:
+            - heading: {text: "OKRs, {{quarter.name}}", level: 1}
+            - text: {text: "{{quarter.checked}}. Example objectives: open in Studio to write your own.", tone: quiet}
+            - $each: objectives
+              as: o
+              do:
+                - section:
+                    title: "{{o.objective}}"
+                    subtitle: "{{o.owner}}"
+                    children:
+                      - grid:
+                          cols: 3
+                          children:
+                            - $each: o.results
+                              as: r
+                              do:
+                                - card:
+                                    title: "{{r.result}}"
+                                    tone: "{{r.status == 'off track' and 'bad' or (r.status == 'at risk' and 'warn' or 'ok')}}"
+                                    children:
+                                      - gauge: {label: "{{r.unit}}", value: "{{r.now}}", min: 0, max: "{{r.target}}"}
+                                      - stack:
+                                          direction: row
+                                          align: center
+                                          children:
+                                            - tag: {text: "{{r.status}}", tone: "{{r.status == 'off track' and 'bad' or (r.status == 'at risk' and 'wait' or 'ok')}}"}
+                                            - text: {text: "{{r.now}} of {{r.target}} {{r.unit}}", tone: quiet}

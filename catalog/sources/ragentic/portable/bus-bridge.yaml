@@ -1,0 +1,58 @@
+id: bus-bridge
+kind: Stream
+title: Filter and forward between buses
+description: >-
+  Forwards the messages of one bus subject to another subject, on the same
+  connection or a different one, and drops those that fail a condition you
+  write in Lua. Use it to pass MQTT readings on to NATS or Kafka, or to split
+  a noisy subject.
+categories: [cloud, iot]
+audience: operations
+domain: messaging
+keywords: [bus, bridge, forward, filter, mqtt, nats]
+workspace: automation
+params:
+  from_connector:
+    label: Read from connection
+    help: The name of the bus connection to read from.
+    required: true
+    example: bus
+    order: 1
+  from_subject:
+    label: Read subject
+    help: The subject or topic to read, with the wildcards your bus allows.
+    default: "plant.>"
+    order: 2
+  condition:
+    label: Condition
+    help: A Lua expression over input.message; a message is forwarded only when it is true.
+    default: 'input.message.level ~= "debug"'
+    order: 3
+  to_connector:
+    label: Write to connection
+    help: The name of the bus connection to write to; it may be the same as the one read.
+    required: true
+    example: bus
+    order: 4
+  to_subject:
+    label: Write subject
+    help: The subject to write to; it must not match the read subject on the same connection.
+    default: bridged.plant
+    order: 5
+requires:
+  connectors:
+    - kind: bus
+      title: One or two message bus connections
+      why: The stream reads from one and writes to the other. NATS, MQTT, Kafka, Redis and the in-memory bus all work.
+manifests:
+  - kind: Stream
+    metadata: {name: bus-bridge}
+    spec:
+      description: Forward {{install.from_subject}} on {{install.from_connector}} to {{install.to_subject}} on {{install.to_connector}}
+      input:
+        bus: {connector: "{{install.from_connector}}", subject: "{{install.from_subject}}"}
+      pipeline:
+        processors:
+          - filter: {expr: "{{install.condition}}"}
+      output:
+        bus: {connector: "{{install.to_connector}}", subject: "{{install.to_subject}}"}

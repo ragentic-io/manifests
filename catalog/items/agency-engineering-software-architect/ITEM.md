@@ -2,13 +2,13 @@
 title: "Software Architect"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","origin":"agency-agents","role":"architect"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"architect","tested":"exercised"}
 ---
 # Software Architect
 
 Expert software architect specializing in system design, domain-driven design, architectural patterns, and technical decision-making for scalable, maintainable systems.
 
-Install: `ragentic install agency-engineering-software-architect` (version 1.0.1, publisher agency-agents).
+Install: `ragentic install agency-engineering-software-architect` (version 1.0.3, publisher agency-agents).
 
 ## Contents
 

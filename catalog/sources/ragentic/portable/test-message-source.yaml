@@ -1,0 +1,63 @@
+id: test-message-source
+kind: Stream
+title: Test messages for any bus
+description: >-
+  Publishes a made-up sensor reading on a subject of any bus connection every
+  few seconds, so the other bus items can be tried before a real producer
+  exists. The connection, subject, rate and number of sensors are settings.
+  Pause or delete it when real messages arrive.
+categories: [examples, iot]
+audience: data
+domain: messaging
+keywords: [test data, generator, simulate, bus, demo]
+workspace: automation
+params:
+  connector:
+    label: Bus connection
+    help: The name of the bus connection in Ragentic to publish on.
+    required: true
+    example: bus
+    order: 1
+  subject:
+    label: Subject
+    help: The subject or topic the readings are published on.
+    default: sensors.demo
+    order: 2
+  interval_ms:
+    label: Every (milliseconds)
+    help: How often one reading is published; 5000 is every five seconds.
+    kind: integer
+    default: 5000
+    order: 3
+  sensors:
+    label: Sensors
+    help: How many made-up sensors take turns, named sensor-1 and up.
+    kind: integer
+    default: 3
+    order: 4
+requires:
+  connectors:
+    - kind: bus
+      title: A message bus connection
+      why: The readings are published through it. NATS, MQTT, Kafka, Redis and the in-memory bus all work.
+manifests:
+  - kind: Stream
+    metadata: {name: test-message-source}
+    spec:
+      description: A made-up reading on {{install.subject}} every {{install.interval_ms}} ms
+      input:
+        generate: {intervalMs: "{{install.interval_ms}}", count: 1, template: {source: test-message-source}}
+      pipeline:
+        processors:
+          - lua:
+              code: |
+                local n = math.random(1, {{install.sensors}})
+                return {
+                  id = "sensor-" .. n,
+                  value = math.floor((20 + n * 5 + math.random() * 4) * 100) / 100,
+                  unit = "C",
+                  source = input.message.source,
+                  at = ragentic.now()
+                }
+      output:
+        bus: {connector: "{{install.connector}}", subject: "{{install.subject}}"}

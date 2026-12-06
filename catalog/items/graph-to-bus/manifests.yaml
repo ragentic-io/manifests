@@ -1,0 +1,48 @@
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: graph-to-bus
+  namespace: automation
+spec:
+  description: Publish changed {{install.label}} nodes on {{install.subject}}
+  edges:
+    - from: start
+      to: collect
+    - from: collect
+      to: send
+  nodes:
+    - id: start
+      type: trigger
+    - config:
+        code: |
+          local ids = {}
+          for _, key in ipairs(input.start.keys or {}) do
+            local id = string.match(tostring(key), "/{{install.label}}/(.+)$")
+            if id then ids[#ids + 1] = "'" .. string.gsub(id, "'", "\\'") .. "'" end
+          end
+          local q
+          if #ids > 0 then
+            q = "MATCH (n:{{install.label}}) WHERE n.id IN [" .. table.concat(ids, ", ") .. "] RETURN n LIMIT 500"
+          else
+            q = "MATCH (n:{{install.label}}) RETURN n LIMIT 100"
+          end
+          local rows = ragentic.graph.query(q)
+          local nodes = {}
+          for i, r in ipairs(rows) do nodes[i] = r.n or r end
+          return { label = "{{install.label}}", count = #nodes, nodes = nodes, at = ragentic.now() }
+      id: collect
+      name: Read the nodes
+      type: lua
+    - config:
+        connector: '{{install.connector}}'
+        payload_from: collect
+        subject: '{{install.subject}}'
+      id: send
+      name: Publish them
+      type: publish
+  summary: Published {{collect.count}} nodes
+  triggers:
+    - label: '{{install.label}}'
+      type: graph_event
+    - type: manual

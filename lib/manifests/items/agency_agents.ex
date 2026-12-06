@@ -11,7 +11,7 @@ defmodule Manifests.Items.AgencyAgents do
   """
 
   alias Manifests.CatalogTools.Catalog
-  alias Manifests.Items.{AgencyRoles, Importer}
+  alias Manifests.Items.{AgencyRoles, Importer, RagenticSources}
 
   @max_archive 64 * 1024 * 1024
   @max_file 512 * 1024
@@ -22,7 +22,11 @@ defmodule Manifests.Items.AgencyAgents do
   def config(c) do
     path = config_path(c)
     notice = path |> Path.dirname() |> Path.join("LICENSE") |> File.read!()
-    path |> Importer.read_json!() |> Map.put("licenseNotice", notice)
+
+    path
+    |> Importer.read_json!()
+    |> Map.put("licenseNotice", notice)
+    |> Map.put("report", RagenticSources.report(c))
   end
 
   @doc """
@@ -35,14 +39,28 @@ defmodule Manifests.Items.AgencyAgents do
     payloads = payloads(files, cfg, Importer.model_examples(c), commit)
 
     c
-    |> Importer.write_all(payloads, &String.starts_with?(&1, @prefix))
+    |> Importer.write_all(payloads, &owned?(c, &1))
     |> Map.put(:commit, commit)
+  end
+
+  # an item this importer wrote: its id has the prefix and its origin is the
+  # upstream library (Ragentic's own items may start with "agency-" too)
+  defp owned?(c, id) do
+    String.starts_with?(id, @prefix) and
+      case File.read(Path.join(Manifests.Items.item_dir(c, id), "item.json")) do
+        {:ok, body} -> get_in(JSON.decode!(body), ["item", "labels", "origin"]) == "agency-agents"
+        _ -> true
+      end
   end
 
   @doc """
   Items from role files (`[{path, bytes}]`), without versions. Pure; the
   importer test runs it on the shared fixture.
   """
+  def payloads(files, %{"teams" => %{} = teams} = cfg, examples, commit) do
+    curated(files, cfg, teams, examples, commit)
+  end
+
   def payloads(files, cfg, examples, commit) do
     roles = roles(files, cfg)
     roles_by_path = Map.new(roles, &{&1.path, &1})
@@ -128,6 +146,131 @@ defmodule Manifests.Items.AgencyAgents do
     Enum.sort_by(role_items ++ team_items, & &1["id"])
   end
 
+  # Every selected role as its own Agent item, and the curated teams of
+  # `cfg["teams"]`: `slug => %{division, lead, members, title, description}`
+  # with `lead` and `members` as role paths of one division. A team ships only
+  # its own few roles, so installing it asks for a handful of models, not one
+  # per role of the division.
+  defp curated(files, cfg, teams, examples, commit) do
+    roles = roles(files, cfg)
+    sha = Map.new(files, fn {path, bytes} -> {path, Importer.sha256(bytes)} end)
+    ws = get_in(cfg, ["params", "workspace", "default"]) || "agency"
+    opts = [namespace: ws, source: "agency-agents", origin: "agency-agents"]
+
+    # names come from one plan over every role, so they are unique across the catalog
+    all = AgencyRoles.plan(roles, %{}, opts)
+    name_of = Map.new(all.agents, &{source_path(&1), &1["metadata"]["name"]})
+    role_of = Map.new(roles, &{&1.path, &1})
+
+    role_items =
+      for agent <- all.agents, path = source_path(agent), path != nil do
+        role = Map.fetch!(role_of, path)
+        name = agent["metadata"]["name"]
+        model = Importer.model(need(cfg, role, false), examples)
+
+        agent =
+          agent
+          |> put_in(["spec", "system"], role.body)
+          |> put_tools(model, tools(cfg, role.dir))
+
+        base(cfg)
+        |> Map.merge(%{
+          "id" => @prefix <> name,
+          "item" =>
+            item(cfg, "Agent", display(agent), description(agent), role.dir, ws)
+            |> Map.put("keywords", keywords(agent, role.dir))
+            |> put_in(["labels", "role"], get_in(cfg, ["roles", path, "role"])),
+          "manifests" => [agent],
+          "models" => %{name => model},
+          "provenance" => provenance(cfg, commit, path, sha[path])
+        })
+      end
+
+    team_items =
+      for {slug, team} <- Enum.sort(teams) do
+        paths = Enum.uniq([team["lead"] | team["members"]])
+        members = for path <- paths, do: Map.fetch!(role_of, path)
+        division = team["division"] || hd(members).dir
+        lead = Map.fetch!(name_of, team["lead"])
+
+        plan =
+          AgencyRoles.plan(
+            members,
+            %{"teams" => %{"explicit" => %{slug => paths}}, "leads" => %{slug => lead}},
+            opts
+          )
+
+        if plan.errors != [], do: raise("agency-agents: #{Enum.join(plan.errors, ", ")}")
+        [doc] = plan.teams
+
+        {agents, models} =
+          plan.agents
+          |> Enum.map(fn agent ->
+            role = Map.fetch!(role_of, source_path(agent))
+            name = agent["metadata"]["name"]
+            model = Importer.model(need(cfg, role, name == lead), examples)
+            {put_tools(agent, model, tools(cfg, role.dir)), {name, model}}
+          end)
+          |> Enum.unzip()
+
+        ordered = Enum.sort_by(agents, &(&1["metadata"]["name"] != lead))
+
+        base(cfg)
+        |> Map.merge(%{
+          "id" => @prefix <> "team-" <> slug,
+          "item" =>
+            item(cfg, "Team", team["title"], team["description"], division, ws)
+            |> Map.put("keywords", Enum.uniq([division, "team", "agency-agents"])),
+          "manifests" => ordered ++ [doc],
+          "models" => Map.new(models),
+          "provenance" =>
+            provenance(
+              cfg,
+              commit,
+              division,
+              paths
+              |> Enum.sort()
+              |> Enum.map_join("\n", &"#{sha[&1]}  #{&1}")
+              |> Importer.sha256()
+            )
+        })
+      end
+
+    (role_items ++ team_items)
+    |> Enum.map(&RagenticSources.tried(&1, cfg["report"] || %{}))
+    |> Enum.sort_by(& &1["id"])
+  end
+
+  defp source_path(agent),
+    do: get_in(agent, ["metadata", "annotations", "ragentic.io/source-path"])
+
+  # default < division < role; a team's lead also takes `lead`. A role calls
+  # tools only where its division gives it some.
+  defp need(cfg, role, lead?) do
+    [
+      cfg["default"],
+      get_in(cfg, ["divisions", role.dir, "tier"]),
+      Map.take(get_in(cfg, ["roles", role.path]) || %{}, ~w(tier why)),
+      if(lead?, do: cfg["lead"]),
+      get_in(cfg, ["overrides", role.slug])
+    ]
+    |> Enum.reject(&is_nil/1)
+    |> Enum.reduce(%{}, &Map.merge(&2, &1))
+    |> then(&if tools(cfg, role.dir) == [], do: Map.put(&1, "tools", false), else: &1)
+  end
+
+  defp tools(cfg, division) do
+    case get_in(cfg, ["divisions", division, "tools"]) do
+      list when is_list(list) -> list
+      _ -> []
+    end
+  end
+
+  defp put_tools(agent, %{"tools" => true}, [_ | _] = tools),
+    do: put_in(agent, ["spec", "tools"], tools)
+
+  defp put_tools(agent, _model, _tools), do: update_in(agent, ["spec"], &Map.delete(&1, "tools"))
+
   @doc "The Agent and Team documents of TeamSource's mapping (what the shared fixture pins)."
   def plan(roles, cfg, ws) do
     AgencyRoles.plan(roles, %{"leads" => cfg["leads"] || %{}},
@@ -183,13 +326,13 @@ defmodule Manifests.Items.AgencyAgents do
     %{
       "kind" => kind,
       "title" => String.slice(title, 0, 256),
-      "description" => String.slice(description, 0, 2000),
+      "description" => description |> plain() |> String.slice(0, 2000),
       "categories" => categories,
       "labels" => %{
         "kind" => String.downcase(kind),
         "origin" => "agency-agents",
-        "domain" => "software-engineering",
-        "audience" => "developer",
+        "domain" => get_in(cfg, ["divisions", division, "domain"]) || "software-engineering",
+        "audience" => get_in(cfg, ["divisions", division, "audience"]) || "developer",
         "category" => hd(categories)
       },
       "publisher" => "agency-agents",
@@ -203,6 +346,9 @@ defmodule Manifests.Items.AgencyAgents do
       }
     }
   end
+
+  # the catalog's listings use no em dashes: an aside set off by them becomes one set off by commas
+  defp plain(text), do: Regex.replace(~r/\s*—\s*/u, text, ", ")
 
   defp display(agent),
     do: get_in(agent, ["spec", "profile", "displayName"]) || agent["metadata"]["name"]

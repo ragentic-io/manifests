@@ -2,13 +2,13 @@
 title: "Workflow run health"
 kind: "Agent"
 categories: ["operations","ai"]
-labels: {"audience":"operations","category":"operations","domain":"system-health","kind":"agent","origin":"ragentic","role":"workflow-health"}
+labels: {"audience":"operations","category":"operations","domain":"system-health","kind":"agent","needs.model":"true","origin":"ragentic","role":"workflow-health","tested":"exercised"}
 ---
 # Workflow run health
 
 Inspect a bounded sample of workflow runs to identify failed nodes and stalled runs.
 
-Install: `ragentic install ragentic-workflow-health` (version 1.0.0, publisher ragentic).
+Install: `ragentic install ragentic-workflow-health` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

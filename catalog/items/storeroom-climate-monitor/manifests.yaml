@@ -1,0 +1,165 @@
+---
+apiVersion: ragentic.io/v1
+kind: Stream
+metadata:
+  name: storeroom-climate-sim
+  namespace: plant
+spec:
+  description: A simulated reading of {{install.room}} every minute, with excursions kept
+  input:
+    generate:
+      count: 1
+      intervalMs: 60000
+      template:
+        room: '{{install.room}}'
+  output:
+    graph:
+      key: id
+      label: StoreRoomClimate
+  pipeline:
+    processors:
+      - lua:
+          code: |
+            local now = os.time()
+            local tmin, tmax, rhmax = {{install.temp_min}}, {{install.temp_max}}, {{install.rh_max}}
+            -- a daily swing that touches the top of the range on warm afternoons, and a damp spell now and then
+            local mid = (tmin + tmax) / 2
+            local temp = mid + (tmax - tmin) * 0.55 * math.sin(now / 13751) + 0.4 * math.sin(now / 97)
+            local rh = rhmax - 12 + 14 * math.max(0, math.sin(now / 21600)) + 1.5 * math.sin(now / 311)
+            temp = math.floor(temp * 10 + 0.5) / 10
+            rh = math.floor(rh * 10 + 0.5) / 10
+            local why = nil
+            if temp > tmax then why = "too warm" elseif temp < tmin then why = "too cold" elseif rh > rhmax then why = "too damp" end
+            local room = input.message.room or "{{install.room}}"
+            local at = ragentic.now()
+            local prev = (ragentic.graph.query("MATCH (r:StoreRoomClimate) WHERE r.id = '" .. room .. "' RETURN r.excursion AS excursion") or {})[1] or {}
+            local excursion = prev.excursion or ""
+            if why then
+              if excursion == "" then
+                excursion = room .. "@" .. at
+                ragentic.graph.put_node("StoreExcursion", {id = excursion, room = room, why = why, started = at, last = at, minutes = 0, worst_temp = temp, worst_rh = rh, open = true})
+              else
+                local e = (ragentic.graph.query("MATCH (x:StoreExcursion) WHERE x.id = '" .. excursion .. "' RETURN x.started AS started, x.worst_temp AS worst_temp, x.worst_rh AS worst_rh, x.minutes AS minutes") or {})[1] or {}
+                local wt = tonumber(e.worst_temp) or temp
+                if math.abs(temp - mid) > math.abs(wt - mid) then wt = temp end
+                ragentic.graph.put_node("StoreExcursion", {id = excursion, last = at, minutes = (tonumber(e.minutes) or 0) + 1, worst_temp = wt, worst_rh = math.max(tonumber(e.worst_rh) or rh, rh), open = true})
+              end
+            elseif excursion ~= "" then
+              ragentic.graph.put_node("StoreExcursion", {id = excursion, ended = at, open = false})
+              excursion = ""
+            end
+            return {id = room, room = room, temp = temp, rh = rh, ok = why == nil, why = why or "in range", excursion = excursion, at = at}
+---
+apiVersion: ragentic.io/v1
+kind: Site
+metadata:
+  name: storeroom
+  namespace: plant
+spec:
+  nav:
+    - label: '{{install.room}}'
+      to: /
+  title: Store room
+---
+apiVersion: ragentic.io/v1
+kind: Page
+metadata:
+  name: storeroom-climate
+  namespace: plant
+spec:
+  body:
+    - heading:
+        level: 1
+        text: '{{install.room}} climate'
+    - text:
+        text: 'Allowed: {{install.temp_min}} to {{install.temp_max}} °C, up to {{install.rh_max}} % relative humidity.'
+        tone: quiet
+    - $if: '{{not now}}'
+      else:
+        - grid:
+            children:
+              - stat:
+                  label: Temperature
+                  value: '{{now.temp}} °C'
+              - stat:
+                  label: Humidity
+                  value: '{{now.rh}} %'
+              - card:
+                  children:
+                    - led:
+                        color: "{{now.ok and 'ok' or 'bad'}}"
+                        label: '{{now.why}}'
+                        size: lg
+                        state: "{{now.ok and 'on' or 'blink'}}"
+                    - text:
+                        text: "Read {{now.at | date: 'HH:mm'}}"
+                        tone: quiet
+                  tone: "{{now.ok and 'ok' or 'bad'}}"
+            cols: 3
+        - grid:
+            children:
+              - chart:
+                  band:
+                    label: Allowed
+                    max: '{{install.temp_max}}'
+                    min: '{{install.temp_min}}'
+                  kind: line
+                  label: Temperature
+                  rows: '{{recent}}'
+                  unit: °C
+                  x: at
+                  'y': temp
+              - chart:
+                  band:
+                    label: Allowed
+                    max: '{{install.rh_max}}'
+                    min: 0
+                  kind: line
+                  label: Relative humidity
+                  rows: '{{recent}}'
+                  unit: '%'
+                  x: at
+                  'y': rh
+            cols: 2
+      then:
+        - empty:
+            text: No reading yet. The stream storeroom-climate-sim writes one every minute once it runs.
+    - section:
+        children:
+          - table:
+              columns:
+                - key: started
+                  label: Started
+                - key: ended
+                  label: Ended
+                - key: why
+                  label: Why
+                - key: minutes
+                  label: Minutes
+                - key: worst_temp
+                  label: Worst °C
+                - key: worst_rh
+                  label: Worst RH %
+              empty: No excursions. The room has stayed in range.
+              rows: '{{excursions}}'
+        title: Excursions
+  dashboard:
+    refresh: 1m
+  data:
+    excursions:
+      graph: MATCH (x:StoreExcursion) RETURN x.started AS started, x.ended AS ended, x.why AS why, x.minutes AS minutes, x.worst_temp AS worst_temp, x.worst_rh AS worst_rh, x.open AS open ORDER BY x.started DESC LIMIT 30
+      live:
+        labels:
+          - StoreExcursion
+    now:
+      graph: MATCH (r:StoreRoomClimate) RETURN r.room AS room, r.temp AS temp, r.rh AS rh, r.ok AS ok, r.why AS why, r.at AS at LIMIT 1
+      live:
+        labels:
+          - StoreRoomClimate
+      one: true
+    recent:
+      last: 720
+      stream_window: storeroom-climate-sim
+  route: /
+  site: storeroom
+  title: '{{install.room}} climate'

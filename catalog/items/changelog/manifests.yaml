@@ -1,0 +1,185 @@
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: changelog-add
+  namespace: engineering
+spec:
+  description: Add one entry to the changelog
+  edges:
+    - from: start
+      to: entry
+    - from: entry
+      to: keep
+  nodes:
+    - config:
+        description: "{version, kind, text, link} at the top level (webhook) or under input (the page's form)"
+        example:
+          kind: fixed
+          link: https://example.com/pull/42
+          text: Exports no longer time out on large accounts
+          version: 1.4.0
+      id: start
+      type: trigger
+    - config:
+        code: |
+          local t = input.trigger or {}
+          local f = t.input or t
+          local kinds = {added = true, changed = true, fixed = true, removed = true, security = true}
+          local kind = string.lower(f.kind or "changed")
+          if not kinds[kind] then error("kind must be added, changed, fixed, removed or security, not " .. tostring(f.kind)) end
+          if f.version == nil or f.version == "" then error("give the version this entry belongs to") end
+          if f.text == nil or f.text == "" then error("give the entry's text") end
+          local now = ragentic.now()
+          local id = ragentic.run_id ~= "" and ragentic.run_id or now
+          return {
+            rows = {{id = id, version = tostring(f.version), kind = kind, text = f.text, link = f.link or "", at = now,
+                     by = (t.viewer and t.viewer.name) or "webhook"}},
+            summary = tostring(f.version) .. " " .. kind .. ": " .. f.text
+          }
+      id: entry
+      name: Check and shape the entry
+      type: lua
+    - config:
+        from: entry
+        key: id
+        label: ChangelogEntry
+      id: keep
+      type: ingest
+  summary: '{{entry.summary}}'
+  triggers:
+    - type: manual
+    - description: A JSON object with version, kind (added, changed, fixed, removed or security), text and optionally link
+      type: webhook
+---
+apiVersion: ragentic.io/v1
+kind: Site
+metadata:
+  name: changelog
+  namespace: engineering
+spec:
+  nav:
+    - label: Changelog
+      to: /
+  title: Changelog
+---
+apiVersion: ragentic.io/v1
+kind: Page
+metadata:
+  name: changelog-entries
+  namespace: engineering
+spec:
+  actions:
+    add:
+      busy: Adding…
+      done: Entry added
+      input:
+        properties:
+          kind:
+            enum:
+              - added
+              - changed
+              - fixed
+              - removed
+              - security
+            type: string
+          link:
+            maxLength: 500
+            type: string
+          text:
+            maxLength: 500
+            minLength: 1
+            type: string
+          version:
+            maxLength: 40
+            minLength: 1
+            type: string
+        required:
+          - version
+          - kind
+          - text
+        type: object
+      workflow: '{{install.workspace}}/changelog-add'
+  body:
+    - heading:
+        level: 1
+        text: Changelog
+    - text:
+        text: 'Add entries here, or have CI post them to the webhook of the workflow changelog-add as JSON: version, kind, text and an optional link.'
+        tone: quiet
+    - modal:
+        children:
+          - button:
+              text: Add an entry
+              tone: primary
+          - form:
+              action: add
+              children:
+                - field:
+                    label: Version
+                    name: version
+                    placeholder: 1.4.0
+                - field:
+                    label: Kind
+                    name: kind
+                    options:
+                      - label: Added
+                        value: added
+                      - label: Changed
+                        value: changed
+                      - label: Fixed
+                        value: fixed
+                      - label: Removed
+                        value: removed
+                      - label: Security
+                        value: security
+                    type: select
+                    value: changed
+                - field:
+                    label: What changed
+                    name: text
+                    placeholder: Exports no longer time out on large accounts
+                - field:
+                    label: Link (optional)
+                    name: link
+                    placeholder: https://
+                    type: url
+              submit: Add
+        title: Add an entry
+    - $if: '{{not entries}}'
+      then:
+        - empty:
+            text: No entries yet. Add the first one above.
+    - $each: entries
+      as: e
+      do:
+        - stack:
+            align: center
+            children:
+              - tag:
+                  text: '{{e.version}}'
+                  tone: info
+              - tag:
+                  text: '{{e.kind}}'
+                  tone: "{{(e.kind == 'security' or e.kind == 'removed') and 'bad' or (e.kind == 'fixed' and 'ok' or 'idle')}}"
+              - text:
+                  text: '{{e.text}}'
+              - $if: '{{e.link}}'
+                then:
+                  - link:
+                      text: Details
+                      to: '{{e.link}}'
+              - text:
+                  text: "{{e.at | date: 'd MMM yyyy'}}"
+                  tone: quiet
+            direction: row
+            gap: sm
+  data:
+    entries:
+      graph: "MATCH (e:ChangelogEntry {ws: '{{install.workspace}}'}) RETURN e.id AS id, e.version AS version, e.kind AS kind, e.text AS text, e.link AS link, e.at AS at ORDER BY e.at DESC LIMIT 200"
+      live:
+        labels:
+          - ChangelogEntry
+  route: /
+  site: changelog
+  title: Changelog

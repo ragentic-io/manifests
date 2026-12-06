@@ -1,0 +1,39 @@
+id: workspace-kind-map
+kind: Artifact
+title: Workspaces by kind
+description: >-
+  A Gallery page with a heat map of what each workspace of your organization
+  holds, workspace by kind of manifest, and a count per workspace. It reads
+  the graph and needs no setup.
+categories: [operations, analytics]
+audience: general
+domain: knowledge-management
+keywords: [workspaces, manifests, heatmap, overview]
+workspace: default
+manifests:
+  - kind: Artifact
+    metadata: {name: workspace-kind-map}
+    spec:
+      title: Workspaces by kind
+      description: A heat map of manifests by workspace and kind
+      visibility: private
+      body:
+        view:
+          title: Workspaces by kind
+          data:
+            cells:
+              graph: MATCH (m:Manifest) WHERE m.ws <> '' RETURN m.ws AS workspace, m.kind AS kind, count(m) AS manifests
+              live: {labels: [Manifest]}
+              limit: 1000
+            totals:
+              graph: MATCH (m:Manifest) WHERE m.ws <> '' RETURN m.ws AS workspace, count(m) AS manifests ORDER BY manifests DESC
+              live: {labels: [Manifest]}
+          body:
+            - heading: {text: Workspaces by kind, level: 1}
+            - text: {text: "Darker cells hold more manifests of that kind. Only manifests the graph knows about are counted.", tone: quiet}
+            - chart: {kind: heatmap, label: Manifests by workspace and kind, rows: "{{cells}}", x: kind, y: workspace, value: manifests, height: 420}
+            - chart: {kind: bar, label: Manifests per workspace, rows: "{{totals}}", x: workspace, y: manifests}
+            - table:
+                rows: "{{totals}}"
+                columns: [{key: workspace, label: Workspace}, {key: manifests, label: Manifests}]
+                empty: Nothing yet.

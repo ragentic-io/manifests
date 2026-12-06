@@ -1,0 +1,42 @@
+id: graph-query-card
+kind: Artifact
+title: Gallery card for any graph query
+description: >-
+  A card for the Gallery that runs one read-only Cypher query you write and
+  shows the rows as a table and the first two columns as a bar chart, read
+  live from the graph. The query and title are settings, so the same card
+  shows open alerts, feed items per source or anything else the other items
+  keep.
+categories: [analytics, examples]
+audience: general
+domain: knowledge-management
+keywords: [gallery, cypher, query, card, chart]
+workspace: automation
+params:
+  title:
+    label: Title
+    help: What the card is called in the Gallery.
+    default: Nodes by label
+    order: 1
+  query:
+    label: Query
+    help: A read-only Cypher query; name its first column x and its second y for the chart.
+    default: "MATCH (n) WHERE n.ws IS NOT NULL RETURN labels(n)[0] AS x, count(n) AS y ORDER BY y DESC LIMIT 20"
+    order: 2
+manifests:
+  - kind: Artifact
+    metadata: {name: graph-query-card}
+    spec:
+      title: "{{install.title}}"
+      description: Rows of a Cypher query, read live from the graph
+      visibility: private
+      body:
+        view:
+          title: "{{install.title}}"
+          data:
+            rows:
+              graph: "{{install.query}}"
+          body:
+            - heading: {text: "{{install.title}}", level: 1}
+            - chart: {kind: bar, label: "{{install.title}}", rows: "{{rows}}", x: x, y: y}
+            - table: {rows: "{{rows}}", empty: The query found nothing.}

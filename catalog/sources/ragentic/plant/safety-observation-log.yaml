@@ -1,0 +1,190 @@
+id: safety-observation-log
+kind: Bundle
+title: Near miss and safety observation log
+description: >-
+  A quick form anyone can use to report a near miss, an unsafe condition, an
+  unsafe act or a good practice, without giving a name. The page counts
+  reports by area and type, lists the ones that still need follow-up, and
+  has a button to close each once the action is done.
+categories: [industrial, operations]
+audience: plant
+domain: industrial-automation
+keywords: [near miss, safety observation, ehs, hazard report, behaviour based safety]
+workspace: plant
+manifests:
+  - kind: Workflow
+    metadata: {name: safety-observation-record}
+    spec:
+      description: Keep one safety observation from the form
+      triggers:
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger, name: Observation from the form}
+        - id: observation
+          type: lua
+          name: Check the observation
+          config:
+            code: |
+              local i = (input.trigger or {}).input or {}
+              local function text(v) if v == nil then return "" end return (tostring(v):gsub("^%s+", ""):gsub("%s+$", "")) end
+              local area, kind, what = text(i.area), text(i.kind), text(i.description)
+              if area == "" then error("say where it was") end
+              if kind == "" then error("pick what kind of observation it is") end
+              if what == "" then error("describe what you saw") end
+              local at = ragentic.now()
+              local action = text(i.action_taken)
+              return {{
+                id = ragentic.run_id ~= "" and ragentic.run_id or at,
+                area = area,
+                kind = kind,
+                description = what,
+                action_taken = action,
+                follow_up = kind ~= "Good practice" and text(i.follow_up) ~= "false",
+                at = at,
+                day = string.sub(at, 1, 10)
+              }}
+        - id: keep
+          type: ingest
+          name: Keep the observation
+          config: {from: observation, label: SafetyObservation, key: id}
+      edges:
+        - {from: start, to: observation}
+        - {from: observation, to: keep}
+  - kind: Workflow
+    metadata: {name: safety-observation-close}
+    spec:
+      description: Close the follow-up of a safety observation
+      triggers:
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger, name: Closed from the page}
+        - id: close
+          type: lua
+          name: Close the follow-up
+          config:
+            code: |
+              local i = (input.trigger or {}).input or {}
+              local id = tostring(i.id or "")
+              if not id:match("^[%w%-:%.]+$") then error("not an observation id: " .. id) end
+              local rows = ragentic.graph.query("MATCH (s:SafetyObservation) WHERE s.id = '" .. id .. "' RETURN s.id AS id") or {}
+              if not rows[1] then
+                ragentic.log("no observation " .. id)
+                return {}
+              end
+              return {{id = id, follow_up = false, closed_at = ragentic.now(), closing_note = tostring(i.note or "")}}
+        - id: keep
+          type: ingest
+          name: Keep the closing
+          config: {from: close, label: SafetyObservation, key: id}
+      edges:
+        - {from: start, to: close}
+        - {from: close, to: keep}
+  - kind: Site
+    metadata: {name: safety}
+    spec:
+      title: Safety observations
+      nav:
+        - {label: Overview, to: /}
+        - {label: Report, to: /report}
+  - kind: Page
+    metadata: {name: safety-observations}
+    spec:
+      site: safety
+      route: /
+      title: Safety observations
+      data:
+        all:
+          graph: MATCH (s:SafetyObservation) RETURN s.area AS area, s.kind AS kind, s.day AS day ORDER BY s.at DESC LIMIT 1000
+          live: {labels: [SafetyObservation]}
+        by_area:
+          graph: MATCH (s:SafetyObservation) RETURN s.area AS area, count(s) AS reports ORDER BY reports DESC
+          live: {labels: [SafetyObservation]}
+        open:
+          graph: "MATCH (s:SafetyObservation) WHERE s.follow_up = true RETURN s.id AS id, s.at AS at, s.area AS area, s.kind AS kind, s.description AS description, s.action_taken AS action_taken ORDER BY s.at LIMIT 50"
+          live: {labels: [SafetyObservation]}
+      actions:
+        close:
+          workflow: "{{install.workspace}}/safety-observation-close"
+          input:
+            type: object
+            required: [id]
+            properties:
+              id: {type: string, pattern: "^[A-Za-z0-9:.-]+$"}
+          confirm: Is the follow-up action done?
+          busy: Closing…
+          done: Follow-up closed
+      body:
+        - stack:
+            direction: row
+            justify: between
+            align: center
+            children:
+              - heading: {text: Safety observations, level: 1}
+              - button: {text: Report something, to: /report, tone: primary}
+        - $if: "{{not all}}"
+          then: [empty: {text: "No reports yet. Every near miss reported is an accident that did not happen: use Report something."}]
+          else:
+            - grid:
+                cols: 3
+                children:
+                  - stat: {label: Reports, value: "{{all | length}}"}
+                  - stat: {label: Waiting for follow-up, value: "{{open | length}}"}
+                  - stat: {label: Areas, value: "{{by_area | length}}"}
+            - grid:
+                cols: 2
+                children:
+                  - card:
+                      title: Reports by area
+                      children:
+                        - chart: {kind: bar, label: Reports, rows: "{{by_area}}", x: area, y: reports}
+                  - card:
+                      title: Area and type
+                      children:
+                        - chart: {kind: heatmap, label: Reports, rows: "{{all}}", x: area, y: kind}
+        - section:
+            title: Waiting for follow-up
+            children:
+              - $if: "{{not open}}"
+                then: [empty: Nothing waiting.]
+              - $each: open
+                as: s
+                do:
+                  - card:
+                      title: "{{s.kind}}, {{s.area}}"
+                      tone: "{{s.kind == 'Near miss' and 'bad' or 'warn'}}"
+                      children:
+                        - text: "{{s.description}}"
+                        - text: {text: "Reported {{s.at | date: 'd MMM HH:mm'}}. Done at the time: {{s.action_taken | default: 'nothing recorded'}}", tone: quiet}
+                        - button: {text: Close the follow-up, action: close, args: {id: "{{s.id}}"}}
+  - kind: Page
+    metadata: {name: safety-report}
+    spec:
+      site: safety
+      route: /report
+      title: Report a safety observation
+      actions:
+        report:
+          workflow: "{{install.workspace}}/safety-observation-record"
+          input:
+            type: object
+            required: [area, kind, description]
+            properties:
+              area: {type: string, minLength: 1, maxLength: 80}
+              kind: {type: string, enum: [Near miss, Unsafe condition, Unsafe act, Good practice]}
+              description: {type: string, minLength: 3, maxLength: 2000}
+              action_taken: {type: string, maxLength: 1000}
+              follow_up: {type: boolean}
+          busy: Sending…
+          done: Thank you. Your report is in.
+      body:
+        - heading: {text: Report a safety observation, level: 1}
+        - text: {text: "No name needed. If someone is hurt or in danger now, stop the work and call for help first.", tone: quiet}
+        - form:
+            action: report
+            submit: Send the report
+            children:
+              - field: {name: kind, label: What kind, type: select, options: [Near miss, Unsafe condition, Unsafe act, Good practice]}
+              - field: {name: area, label: Where, placeholder: "Goods in, loading bay 2"}
+              - field: {name: description, label: What you saw, type: textarea}
+              - field: {name: action_taken, label: What was done at the time, type: textarea}
+              - field: {name: follow_up, label: Someone needs to follow this up, type: checkbox, value: true}

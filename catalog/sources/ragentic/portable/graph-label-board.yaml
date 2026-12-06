@@ -1,0 +1,60 @@
+id: graph-label-board
+kind: Bundle
+title: Board for any graph label
+description: >-
+  A page that counts the nodes of one label, charts how many were written each
+  day by a time field, and lists the newest twenty, redrawn when nodes of the
+  label change. The label and time field are settings, so it shows what any
+  stream, workflow or agent keeps, such as the items in this group.
+categories: [analytics, operations]
+audience: general
+domain: knowledge-management
+keywords: [dashboard, graph, label, nodes, page]
+workspace: automation
+params:
+  label:
+    label: Graph label
+    help: The label to show, such as BusMessage or FeedItem.
+    required: true
+    example: BusMessage
+    pattern: '^[A-Z][A-Za-z0-9]*$'
+    order: 1
+  time_field:
+    label: Time field
+    help: The node property that holds when it was written, as ISO 8601 text.
+    default: received_at
+    pattern: '^[A-Za-z_][A-Za-z0-9_]*$'
+    order: 2
+manifests:
+  - kind: Site
+    metadata: {name: label-board}
+    spec:
+      title: "{{install.label}}"
+      nav:
+        - {label: Overview, to: /}
+  - kind: Page
+    metadata: {name: label-board-overview}
+    spec:
+      site: label-board
+      route: /
+      title: "{{install.label}} nodes"
+      data:
+        total:
+          graph: "MATCH (n:{{install.label}}) RETURN count(n) AS n"
+          one: true
+          live: {labels: ["{{install.label}}"]}
+        days:
+          graph: "MATCH (n:{{install.label}}) WHERE n.{{install.time_field}} IS NOT NULL RETURN substring(n.{{install.time_field}}, 0, 10) AS day, count(n) AS nodes ORDER BY day DESC LIMIT 30"
+          live: {labels: ["{{install.label}}"]}
+        newest:
+          graph: "MATCH (n:{{install.label}}) RETURN n ORDER BY n.{{install.time_field}} DESC LIMIT 20"
+          live: {labels: ["{{install.label}}"]}
+      body:
+        - heading: {text: "{{install.label}}", level: 1}
+        - $if: "{{not newest}}"
+          then:
+            - empty: {text: "No {{install.label}} nodes yet. Run the item that writes them, or wait for its next run."}
+        - stat: {label: Nodes, value: "{{total.n | number}}"}
+        - chart: {kind: bar, label: Written per day, rows: "{{days}}", x: day, y: nodes}
+        - heading: {text: Newest twenty, level: 2}
+        - table: {rows: "{{newest}}", empty: Nothing yet.}

@@ -1,0 +1,125 @@
+id: changelog
+kind: Bundle
+title: Changelog page
+description: >-
+  A changelog your team adds to from a form or from CI through a webhook.
+  Each entry is a ChangelogEntry node with its version, its kind (added,
+  changed, fixed, removed, security) and one line of text, and the page
+  lists them newest first.
+categories: [software-development, product]
+audience: developer
+domain: documentation
+keywords: [changelog, release notes, versions, webhook]
+workspace: engineering
+manifests:
+  - kind: Workflow
+    metadata: {name: changelog-add}
+    spec:
+      description: Add one entry to the changelog
+      summary: "{{entry.summary}}"
+      triggers:
+        - {type: manual}
+        - {type: webhook, description: "A JSON object with version, kind (added, changed, fixed, removed or security), text and optionally link"}
+      nodes:
+        - id: start
+          type: trigger
+          config:
+            description: "{version, kind, text, link} at the top level (webhook) or under input (the page's form)"
+            example: {version: 1.4.0, kind: fixed, text: Exports no longer time out on large accounts, link: "https://example.com/pull/42"}
+        - id: entry
+          name: Check and shape the entry
+          type: lua
+          config:
+            code: |
+              local t = input.trigger or {}
+              local f = t.input or t
+              local kinds = {added = true, changed = true, fixed = true, removed = true, security = true}
+              local kind = string.lower(f.kind or "changed")
+              if not kinds[kind] then error("kind must be added, changed, fixed, removed or security, not " .. tostring(f.kind)) end
+              if f.version == nil or f.version == "" then error("give the version this entry belongs to") end
+              if f.text == nil or f.text == "" then error("give the entry's text") end
+              local now = ragentic.now()
+              local id = ragentic.run_id ~= "" and ragentic.run_id or now
+              return {
+                rows = {{id = id, version = tostring(f.version), kind = kind, text = f.text, link = f.link or "", at = now,
+                         by = (t.viewer and t.viewer.name) or "webhook"}},
+                summary = tostring(f.version) .. " " .. kind .. ": " .. f.text
+              }
+        - id: keep
+          type: ingest
+          config: {from: entry, label: ChangelogEntry, key: id}
+      edges:
+        - {from: start, to: entry}
+        - {from: entry, to: keep}
+  - kind: Site
+    metadata: {name: changelog}
+    spec:
+      title: Changelog
+      nav:
+        - {label: Changelog, to: /}
+  - kind: Page
+    metadata: {name: changelog-entries}
+    spec:
+      site: changelog
+      route: /
+      title: Changelog
+      data:
+        entries:
+          graph: "MATCH (e:ChangelogEntry {ws: '{{install.workspace}}'}) RETURN e.id AS id, e.version AS version, e.kind AS kind, e.text AS text, e.link AS link, e.at AS at ORDER BY e.at DESC LIMIT 200"
+          live: {labels: [ChangelogEntry]}
+      actions:
+        add:
+          workflow: "{{install.workspace}}/changelog-add"
+          input:
+            type: object
+            required: [version, kind, text]
+            properties:
+              version: {type: string, minLength: 1, maxLength: 40}
+              kind: {type: string, enum: [added, changed, fixed, removed, security]}
+              text: {type: string, minLength: 1, maxLength: 500}
+              link: {type: string, maxLength: 500}
+          busy: Adding…
+          done: Entry added
+      body:
+        - heading: {text: Changelog, level: 1}
+        - text: {text: "Add entries here, or have CI post them to the webhook of the workflow changelog-add as JSON: version, kind, text and an optional link.", tone: quiet}
+        - modal:
+            title: Add an entry
+            children:
+              - button: {text: Add an entry, tone: primary}
+              - form:
+                  action: add
+                  submit: Add
+                  children:
+                    - field: {name: version, label: Version, placeholder: 1.4.0}
+                    - field:
+                        name: kind
+                        type: select
+                        label: Kind
+                        value: changed
+                        options:
+                          - {value: added, label: Added}
+                          - {value: changed, label: Changed}
+                          - {value: fixed, label: Fixed}
+                          - {value: removed, label: Removed}
+                          - {value: security, label: Security}
+                    - field: {name: text, label: What changed, placeholder: Exports no longer time out on large accounts}
+                    - field: {name: link, type: url, label: Link (optional), placeholder: "https://"}
+        - $if: "{{not entries}}"
+          then:
+            - empty: {text: "No entries yet. Add the first one above."}
+        - $each: entries
+          as: e
+          do:
+            - stack:
+                direction: row
+                gap: sm
+                align: center
+                children:
+                  - tag: {text: "{{e.version}}", tone: info}
+                  - tag: {text: "{{e.kind}}", tone: "{{(e.kind == 'security' or e.kind == 'removed') and 'bad' or (e.kind == 'fixed' and 'ok' or 'idle')}}"}
+                  - text: {text: "{{e.text}}"}
+                  - $if: "{{e.link}}"
+                    then:
+                      - link: {text: Details, to: "{{e.link}}"}
+                  - text: {text: "{{e.at | date: 'd MMM yyyy'}}", tone: quiet}

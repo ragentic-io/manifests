@@ -1,0 +1,223 @@
+id: maintenance-work-orders
+kind: Bundle
+title: Maintenance work orders
+description: >-
+  A request form and a board of maintenance work orders in three columns
+  (open, in progress, done), with a button on each card to move it along.
+  Orders are WorkOrder nodes in the graph, so a preventive maintenance
+  schedule or an agent can raise them too.
+categories: [industrial, operations]
+audience: plant
+domain: industrial-automation
+keywords: [maintenance, work orders, cmms, breakdown, repair]
+workspace: plant
+manifests:
+  - kind: Workflow
+    metadata: {name: work-order-open}
+    spec:
+      description: Raise a maintenance work order from the request form
+      triggers:
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger, name: Request from the form}
+        - id: order
+          type: lua
+          name: Check the request
+          config:
+            code: |
+              local i = (input.trigger or {}).input or {}
+              local function text(v) if v == nil then return "" end return (tostring(v):gsub("^%s+", ""):gsub("%s+$", "")) end
+              local title, asset = text(i.title), text(i.asset)
+              if title == "" then error("say what needs doing") end
+              if asset == "" then error("say which machine or area") end
+              local priority = text(i.priority)
+              if priority == "" then priority = "P3" end
+              local at = ragentic.now()
+              local run = ragentic.run_id ~= "" and ragentic.run_id or tostring(os.time())
+              return {{
+                id = "WO-" .. string.upper(string.sub((run:gsub("%W", "")), 1, 6)),
+                title = title,
+                asset = asset,
+                priority = priority,
+                type = text(i.type) ~= "" and text(i.type) or "Breakdown",
+                detail = text(i.detail),
+                requested_by = text(i.requested_by),
+                status = "open",
+                opened_at = at,
+                updated_at = at
+              }}
+        - id: keep
+          type: ingest
+          name: Keep the work order
+          config: {from: order, label: WorkOrder, key: id}
+      edges:
+        - {from: start, to: order}
+        - {from: order, to: keep}
+  - kind: Workflow
+    metadata: {name: work-order-move}
+    spec:
+      description: Move a work order to open, in progress or done
+      triggers:
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger, name: Move from the board}
+        - id: move
+          type: lua
+          name: Move the work order
+          config:
+            code: |
+              local i = (input.trigger or {}).input or {}
+              local id, status = tostring(i.id or ""), tostring(i.status or "")
+              if not id:match("^[%w%-]+$") then error("not a work order id: " .. id) end
+              if status ~= "open" and status ~= "in-progress" and status ~= "done" then error("status must be open, in-progress or done") end
+              local rows = ragentic.graph.query("MATCH (w:WorkOrder) WHERE w.id = '" .. id .. "' RETURN w.id AS id") or {}
+              if not rows[1] then
+                ragentic.log("no work order " .. id .. ": nothing moved")
+                return {}
+              end
+              local at = ragentic.now()
+              local row = {id = id, status = status, updated_at = at}
+              if status == "done" then row.closed_at = at end
+              if status == "in-progress" then row.started_at = at end
+              return {row}
+        - id: keep
+          type: ingest
+          name: Keep the new status
+          config: {from: move, label: WorkOrder, key: id}
+      edges:
+        - {from: start, to: move}
+        - {from: move, to: keep}
+  - kind: Site
+    metadata: {name: work-orders}
+    spec:
+      title: Maintenance
+      nav:
+        - {label: Board, to: /}
+        - {label: Request work, to: /request}
+  - kind: Page
+    metadata: {name: work-order-board}
+    spec:
+      site: work-orders
+      route: /
+      title: Work orders
+      data:
+        open:
+          graph: "MATCH (w:WorkOrder) WHERE w.status = 'open' RETURN w.id AS id, w.title AS title, w.asset AS asset, w.priority AS priority, w.type AS type, w.detail AS detail, w.opened_at AS opened_at ORDER BY w.priority, w.opened_at LIMIT 100"
+          live: {labels: [WorkOrder]}
+        doing:
+          graph: "MATCH (w:WorkOrder) WHERE w.status = 'in-progress' RETURN w.id AS id, w.title AS title, w.asset AS asset, w.priority AS priority, w.type AS type, w.started_at AS started_at ORDER BY w.priority, w.started_at LIMIT 100"
+          live: {labels: [WorkOrder]}
+        done:
+          graph: "MATCH (w:WorkOrder) WHERE w.status = 'done' RETURN w.id AS id, w.title AS title, w.asset AS asset, w.closed_at AS closed_at ORDER BY w.closed_at DESC LIMIT 15"
+          live: {labels: [WorkOrder]}
+      actions:
+        move:
+          workflow: "{{install.workspace}}/work-order-move"
+          input:
+            type: object
+            required: [id, status]
+            properties:
+              id: {type: string, pattern: "^[A-Za-z0-9-]+$"}
+              status: {type: string, enum: [open, in-progress, done]}
+          busy: Moving…
+          done: "{{input.id}} moved to {{input.status}}"
+      body:
+        - stack:
+            direction: row
+            justify: between
+            align: center
+            children:
+              - heading: {text: Work orders, level: 1}
+              - link: {text: Request work, to: /request}
+        - grid:
+            cols: 3
+            children:
+              - stat: {label: Open, value: "{{open | length}}"}
+              - stat: {label: In progress, value: "{{doing | length}}"}
+              - stat: {label: Done lately, value: "{{done | length}}"}
+        - grid:
+            cols: 3
+            children:
+              - section:
+                  title: Open
+                  children:
+                    - $if: "{{not open}}"
+                      then: [empty: Nothing waiting.]
+                    - $each: open
+                      as: w
+                      do:
+                        - card:
+                            title: "{{w.id}} {{w.title}}"
+                            tone: "{{w.priority == 'P1' and 'bad' or w.priority == 'P2' and 'warn' or 'info'}}"
+                            children:
+                              - stack:
+                                  direction: row
+                                  gap: sm
+                                  children:
+                                    - tag: {text: "{{w.priority}}", tone: "{{w.priority == 'P1' and 'bad' or 'wait'}}"}
+                                    - tag: {text: "{{w.type}}", tone: info}
+                              - text: {text: "{{w.asset}}. {{w.detail}}", tone: quiet}
+                              - button: {text: Start, action: move, args: {id: "{{w.id}}", status: in-progress}}
+              - section:
+                  title: In progress
+                  children:
+                    - $if: "{{not doing}}"
+                      then: [empty: Nothing in progress.]
+                    - $each: doing
+                      as: w
+                      do:
+                        - card:
+                            title: "{{w.id}} {{w.title}}"
+                            tone: info
+                            children:
+                              - text: {text: "{{w.asset}}, started {{w.started_at | date: 'd MMM HH:mm'}}", tone: quiet}
+                              - stack:
+                                  direction: row
+                                  gap: sm
+                                  children:
+                                    - button: {text: Done, action: move, args: {id: "{{w.id}}", status: done}, tone: primary}
+                                    - button: {text: Back to open, action: move, args: {id: "{{w.id}}", status: open}}
+              - section:
+                  title: Done lately
+                  children:
+                    - table:
+                        rows: "{{done}}"
+                        columns: [{key: id, label: Order}, {key: title, label: Work}, {key: asset, label: Asset}]
+                        empty: Nothing closed yet.
+  - kind: Page
+    metadata: {name: work-order-request}
+    spec:
+      site: work-orders
+      route: /request
+      title: Request work
+      actions:
+        request:
+          workflow: "{{install.workspace}}/work-order-open"
+          input:
+            type: object
+            required: [title, asset]
+            properties:
+              title: {type: string, minLength: 3, maxLength: 120}
+              asset: {type: string, minLength: 1, maxLength: 80}
+              priority: {type: string, enum: [P1, P2, P3]}
+              type: {type: string, enum: [Breakdown, Repair, Safety, Improvement, Preventive]}
+              detail: {type: string, maxLength: 2000}
+              requested_by: {type: string, maxLength: 80}
+          busy: Raising the order…
+          done: "Work order raised for {{input.asset}}"
+      body:
+        - heading: {text: Request maintenance work, level: 1}
+        - text: {text: "P1 means stopped or unsafe now, P2 within the shift, P3 when planned.", tone: quiet}
+        - form:
+            action: request
+            submit: Raise the work order
+            children:
+              - field: {name: title, label: What needs doing, placeholder: Conveyor 3 belt tracking off}
+              - grid:
+                  cols: 2
+                  children:
+                    - field: {name: asset, label: Machine or area, placeholder: CV-03}
+                    - field: {name: requested_by, label: Requested by, placeholder: Line 1 team leader}
+                    - field: {name: priority, label: Priority, type: select, options: [P3, P2, P1]}
+                    - field: {name: type, label: Type, type: select, options: [Breakdown, Repair, Safety, Improvement, Preventive]}
+              - field: {name: detail, label: Detail, type: textarea, placeholder: "What you saw, when it started, what was tried"}

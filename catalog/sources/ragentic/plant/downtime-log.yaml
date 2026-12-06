@@ -1,0 +1,195 @@
+id: downtime-log
+kind: Bundle
+title: Downtime log with a Pareto chart
+description: >-
+  A form for logging each stop (station, reason, minutes lost, a note) and a
+  page that ranks the reasons by minutes lost over the last 30 days, next to
+  the latest stops. The ranking is worked out again with every stop logged
+  and once a night, so old stops drop out on their own.
+categories: [industrial, operations]
+audience: plant
+domain: industrial-automation
+keywords: [downtime, pareto, stops, losses, reasons]
+workspace: plant
+manifests:
+  - kind: Workflow
+    metadata: {name: downtime-record}
+    spec:
+      description: Keep one stop from the downtime form and rank the reasons of the last 30 days again
+      triggers:
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger, name: Stop from the form}
+        - id: stop
+          type: lua
+          name: Check the stop
+          config:
+            code: |
+              local i = (input.trigger or {}).input or {}
+              local station = tostring(i.station or ""):gsub("^%s+", ""):gsub("%s+$", "")
+              local reason = tostring(i.reason or ""):gsub("^%s+", ""):gsub("%s+$", "")
+              local minutes = tonumber(i.minutes)
+              if station == "" then error("say which station stopped") end
+              if reason == "" then error("pick a reason") end
+              if not minutes or minutes <= 0 then error("minutes must be a number above 0") end
+              local at = ragentic.now()
+              return {{
+                id = ragentic.run_id ~= "" and ragentic.run_id or at,
+                station = station,
+                reason = reason,
+                minutes = minutes,
+                note = tostring(i.note or ""),
+                at = at,
+                day = string.sub(at, 1, 10)
+              }}
+        - id: keep
+          type: ingest
+          name: Keep the stop
+          config: {from: stop, label: DowntimeStop, key: id}
+        - id: rank
+          type: lua
+          name: Rank the reasons
+          config:
+            code: |
+              local since = os.date("!%Y-%m-%d", os.time() - 30 * 86400)
+              local rows = ragentic.graph.query("MATCH (d:DowntimeStop) RETURN d.reason AS reason, d.minutes AS minutes, d.day AS day") or {}
+              local by = {}
+              for _, r in ipairs(rows) do
+                if r.reason and r.day and r.day >= since then
+                  local b = by[r.reason] or {minutes = 0, stops = 0}
+                  b.minutes = b.minutes + (tonumber(r.minutes) or 0)
+                  b.stops = b.stops + 1
+                  by[r.reason] = b
+                end
+              end
+              local old = ragentic.graph.query("MATCH (r:DowntimeReason) RETURN r.reason AS reason") or {}
+              for _, r in ipairs(old) do
+                if r.reason and not by[r.reason] then by[r.reason] = {minutes = 0, stops = 0} end
+              end
+              local out = {}
+              for reason, b in pairs(by) do
+                out[#out + 1] = {reason = reason, minutes = b.minutes, stops = b.stops, since = since}
+              end
+              return out
+        - id: keep-rank
+          type: ingest
+          name: Keep the ranking
+          config: {from: rank, label: DowntimeReason, key: reason}
+      edges:
+        - {from: start, to: stop}
+        - {from: stop, to: keep}
+        - {from: keep, to: rank}
+        - {from: rank, to: keep-rank}
+  - kind: Workflow
+    metadata: {name: downtime-rank}
+    spec:
+      description: Rank the stop reasons of the last 30 days again, so old stops drop out
+      triggers:
+        - {type: manual}
+        - {type: cron, schedule: "10 0 * * *"}
+      nodes:
+        - {id: start, type: trigger}
+        - id: rank
+          type: lua
+          name: Rank the reasons
+          config:
+            code: |
+              local since = os.date("!%Y-%m-%d", os.time() - 30 * 86400)
+              local rows = ragentic.graph.query("MATCH (d:DowntimeStop) RETURN d.reason AS reason, d.minutes AS minutes, d.day AS day") or {}
+              local by = {}
+              for _, r in ipairs(rows) do
+                if r.reason and r.day and r.day >= since then
+                  local b = by[r.reason] or {minutes = 0, stops = 0}
+                  b.minutes = b.minutes + (tonumber(r.minutes) or 0)
+                  b.stops = b.stops + 1
+                  by[r.reason] = b
+                end
+              end
+              local old = ragentic.graph.query("MATCH (r:DowntimeReason) RETURN r.reason AS reason") or {}
+              for _, r in ipairs(old) do
+                if r.reason and not by[r.reason] then by[r.reason] = {minutes = 0, stops = 0} end
+              end
+              local out = {}
+              for reason, b in pairs(by) do
+                out[#out + 1] = {reason = reason, minutes = b.minutes, stops = b.stops, since = since}
+              end
+              return out
+        - id: keep-rank
+          type: ingest
+          name: Keep the ranking
+          config: {from: rank, label: DowntimeReason, key: reason}
+      edges:
+        - {from: start, to: rank}
+        - {from: rank, to: keep-rank}
+  - kind: Site
+    metadata: {name: downtime}
+    spec:
+      title: Downtime
+      nav:
+        - {label: Log, to: /}
+  - kind: Page
+    metadata: {name: downtime-log}
+    spec:
+      site: downtime
+      route: /
+      title: Downtime log
+      data:
+        reasons:
+          graph: "MATCH (r:DowntimeReason) WHERE r.minutes > 0 RETURN r.reason AS reason, r.minutes AS minutes, r.stops AS stops ORDER BY minutes DESC"
+          live: {labels: [DowntimeReason]}
+        latest:
+          graph: MATCH (d:DowntimeStop) RETURN d.at AS at, d.station AS station, d.reason AS reason, d.minutes AS minutes, d.note AS note ORDER BY d.at DESC LIMIT 25
+          live: {labels: [DowntimeStop]}
+      actions:
+        log:
+          workflow: "{{install.workspace}}/downtime-record"
+          input:
+            type: object
+            required: [station, reason, minutes]
+            properties:
+              station: {type: string, minLength: 1, maxLength: 80}
+              reason: {type: string, minLength: 1, maxLength: 80}
+              minutes: {type: number, exclusiveMinimum: 0, maximum: 1440}
+              note: {type: string, maxLength: 500}
+          busy: Logging…
+          done: "Logged {{input.minutes}} minutes on {{input.station}}"
+      body:
+        - heading: {text: Downtime log, level: 1}
+        - grid:
+            cols: 12
+            children:
+              - card:
+                  title: Log a stop
+                  span: 4
+                  children:
+                    - form:
+                        action: log
+                        submit: Log the stop
+                        children:
+                          - field: {name: station, label: Station, placeholder: press-1}
+                          - field:
+                              name: reason
+                              label: Reason
+                              type: select
+                              options: [Breakdown, Changeover, No material, Waiting for operator, Quality check, Planned maintenance, Other]
+                          - field: {name: minutes, label: Minutes lost, type: number, min: 1, max: 1440}
+                          - field: {name: note, label: Note, type: textarea, placeholder: "What happened, what was done"}
+                    - text: {text: "Change the reasons on offer by editing this page's form.", tone: quiet}
+              - card:
+                  title: Minutes lost by reason, last 30 days
+                  span: 8
+                  children:
+                    - $if: "{{not reasons}}"
+                      then: [empty: {text: "No stops in the last 30 days. Log one with the form."}]
+                      else:
+                        - chart: {kind: bar, label: Minutes lost, unit: min, rows: "{{reasons}}", x: reason, y: minutes}
+                        - table:
+                            rows: "{{reasons}}"
+                            columns: [{key: reason, label: Reason}, {key: minutes, label: Minutes}, {key: stops, label: Stops}]
+        - section:
+            title: Latest stops
+            children:
+              - table:
+                  rows: "{{latest}}"
+                  columns: [{key: at, label: When}, {key: station, label: Station}, {key: reason, label: Reason}, {key: minutes, label: Minutes}, {key: note, label: Note}]
+                  empty: No stops logged yet.

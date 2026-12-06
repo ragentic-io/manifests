@@ -1,0 +1,126 @@
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: github-releases-fetch
+  namespace: engineering
+spec:
+  description: Keep the newest releases of {{install.repository}} in the graph
+  edges:
+    - from: start
+      to: releases
+    - from: releases
+      to: notes
+    - from: notes
+      to: keep
+  nodes:
+    - id: start
+      type: trigger
+    - config:
+        url: https://api.github.com/repos/{{install.repository}}/releases?per_page=10
+      id: releases
+      name: Read the releases
+      type: http
+    - config:
+        code: |
+          local r = input.releases
+          if r.status == 403 or r.status == 429 then
+            error("GitHub's limit for requests without a token was reached; the next run tries again")
+          elseif r.status == 404 then
+            error("no public repository {{install.repository}}")
+          elseif r.status ~= 200 then
+            error("GitHub answered HTTP " .. tostring(r.status))
+          end
+          local rows = {}
+          for _, rel in ipairs(r.body or {}) do
+            if not rel.draft then
+              local notes = rel.body or ""
+              if #notes > 6000 then notes = string.sub(notes, 1, 6000) .. "\n\n(cut short; the rest is on GitHub)" end
+              rows[#rows + 1] = {
+                key = "{{install.repository}}@" .. rel.tag_name,
+                repository = "{{install.repository}}",
+                tag = rel.tag_name,
+                name = (rel.name ~= nil and rel.name ~= "") and rel.name or rel.tag_name,
+                published = rel.published_at,
+                prerelease = rel.prerelease == true,
+                notes = notes,
+                url = rel.html_url
+              }
+            end
+          end
+          return {rows = rows, latest = rows[1] and ("Newest: " .. rows[1].tag) or "No releases"}
+      id: notes
+      name: Shape each release
+      type: lua
+    - config:
+        from: notes
+        key: key
+        label: GitHubRelease
+      id: keep
+      type: ingest
+  summary: '{{notes.latest}}'
+  triggers:
+    - type: manual
+    - schedule: 20 */6 * * *
+      type: cron
+---
+apiVersion: ragentic.io/v1
+kind: Site
+metadata:
+  name: releases
+  namespace: engineering
+spec:
+  nav:
+    - label: What changed
+      to: /
+  title: Releases
+---
+apiVersion: ragentic.io/v1
+kind: Page
+metadata:
+  name: releases-changes
+  namespace: engineering
+spec:
+  body:
+    - heading:
+        level: 1
+        text: What changed in {{install.repository}}
+    - $if: '{{not releases}}'
+      then:
+        - empty:
+            text: No releases read yet. Run the workflow github-releases-fetch once, or wait up to six hours.
+    - $each: releases
+      as: r
+      do:
+        - card:
+            children:
+              - stack:
+                  children:
+                    - tag:
+                        text: '{{r.tag}}'
+                        tone: info
+                    - $if: '{{r.prerelease}}'
+                      then:
+                        - tag:
+                            text: pre-release
+                            tone: wait
+                    - text:
+                        text: "{{r.published | date: 'd MMM yyyy'}}"
+                        tone: quiet
+                    - link:
+                        text: On GitHub
+                        to: '{{r.url}}'
+                  direction: row
+                  gap: sm
+              - markdown:
+                  text: "{{r.notes | default: 'No notes were written for this release.'}}"
+            title: '{{r.name}}'
+  data:
+    releases:
+      graph: "MATCH (r:GitHubRelease {ws: '{{install.workspace}}', repository: '{{install.repository}}'}) RETURN r.tag AS tag, r.name AS name, r.published AS published, r.prerelease AS prerelease, r.notes AS notes, r.url AS url ORDER BY r.published DESC LIMIT 10"
+      live:
+        labels:
+          - GitHubRelease
+  route: /
+  site: releases
+  title: What changed in {{install.repository}}

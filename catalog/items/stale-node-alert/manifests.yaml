@@ -1,0 +1,64 @@
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: stale-node-alert
+  namespace: automation
+spec:
+  description: Record a StaleAlert for {{install.label}} nodes quiet for {{install.minutes}} minutes
+  edges:
+    - from: start
+      to: check
+    - from: check
+      to: pick
+    - from: pick
+      to: record
+  nodes:
+    - id: start
+      type: trigger
+    - config:
+        code: |
+          local label = "{{install.label}}"
+          local now = ragentic.now()
+          local cutoff = os.date("!%Y-%m-%dT%H:%M:%SZ", os.time() - {{install.minutes}} * 60)
+          local nodes = ragentic.graph.query("MATCH (n:" .. label .. ") WHERE n.{{install.time_field}} IS NOT NULL RETURN n.id AS id, n.{{install.time_field}} AS seen LIMIT 5000")
+          local open = {}
+          for _, a in ipairs(ragentic.graph.query("MATCH (a:StaleAlert) WHERE a.label = '" .. label .. "' AND a.state = 'stale' RETURN a.node AS node")) do
+            open[tostring(a.node)] = true
+          end
+          local alerts = {}
+          local stale, fresh = 0, 0
+          for _, n in ipairs(nodes) do
+            local id = tostring(n.id)
+            local seen = tostring(n.seen)
+            if seen < cutoff then
+              stale = stale + 1
+              if not open[id] then
+                alerts[#alerts + 1] = { id = label .. ":" .. id, label = label, node = id, state = "stale", last_seen = seen, since = now }
+              end
+            elseif open[id] then
+              fresh = fresh + 1
+              alerts[#alerts + 1] = { id = label .. ":" .. id, label = label, node = id, state = "fresh", last_seen = seen, cleared = now }
+            end
+          end
+          return { alerts = alerts, stale = stale, fresh = fresh, cutoff = cutoff }
+      id: check
+      name: Find quiet nodes
+      type: lua
+    - config:
+        code: return input.check.alerts
+      id: pick
+      type: lua
+    - config:
+        from: pick
+        key: id
+        label: StaleAlert
+      id: record
+      name: Record the alerts
+      type: ingest
+  summary: '{{check.stale}} stale, {{check.fresh}} back'
+  triggers:
+    - type: manual
+    - overlap: skip
+      schedule: '*/5 * * * *'
+      type: cron

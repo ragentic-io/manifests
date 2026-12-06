@@ -1,0 +1,20 @@
+---
+apiVersion: ragentic.io/v1
+kind: Stream
+metadata:
+  name: bus-bridge
+  namespace: automation
+spec:
+  description: Forward {{install.from_subject}} on {{install.from_connector}} to {{install.to_subject}} on {{install.to_connector}}
+  input:
+    bus:
+      connector: '{{install.from_connector}}'
+      subject: '{{install.from_subject}}'
+  output:
+    bus:
+      connector: '{{install.to_connector}}'
+      subject: '{{install.to_subject}}'
+  pipeline:
+    processors:
+      - filter:
+          expr: '{{install.condition}}'

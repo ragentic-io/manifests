@@ -1,0 +1,81 @@
+id: bus-change-only
+kind: Stream
+title: Keep only real changes from a bus
+description: >-
+  Reads readings from a bus subject and keeps one only when its value moved by
+  more than a deadband since the value kept for the same key, so a sensor that
+  reports every second leaves a node that changes only when something happens.
+  The connection, subject, key, value field and deadband are settings.
+categories: [iot, analytics]
+audience: operations
+domain: industrial-automation
+keywords: [deadband, report by exception, sensor, bus, graph]
+workspace: automation
+params:
+  connector:
+    label: Bus connection
+    help: The name of the bus connection in Ragentic to read from.
+    required: true
+    example: bus
+    order: 1
+  subject:
+    label: Subject
+    help: The subject or topic to read, with the wildcards your bus allows.
+    default: "sensors.>"
+    order: 2
+  key:
+    label: Key field
+    help: The message field that names the sensor or thing, such as sensor.
+    default: id
+    pattern: '^[A-Za-z_][A-Za-z0-9_]*$'
+    order: 3
+  field:
+    label: Value field
+    help: The numeric message field to compare, such as value.
+    default: value
+    pattern: '^[A-Za-z_][A-Za-z0-9_]*$'
+    order: 4
+  deadband:
+    label: Deadband
+    help: How far the value must move from the kept one before it is kept again.
+    default: "0.5"
+    pattern: '^\d+(\.\d+)?$'
+    order: 5
+  label:
+    label: Graph label
+    help: The label of the nodes that hold the latest kept value, such as Sensor.
+    default: ChangedReading
+    pattern: '^[A-Z][A-Za-z0-9]*$'
+    order: 6
+requires:
+  connectors:
+    - kind: bus
+      title: A message bus connection
+      why: The stream reads its subject through it. NATS, MQTT, Kafka, Redis and the in-memory bus all work.
+manifests:
+  - kind: Stream
+    metadata: {name: bus-change-only}
+    spec:
+      description: Keep {{install.field}} from {{install.subject}} when it moves more than {{install.deadband}}
+      input:
+        bus: {connector: "{{install.connector}}", subject: "{{install.subject}}"}
+      pipeline:
+        processors:
+          - lua:
+              code: |
+                local m = input.message
+                if type(m) ~= "table" then return nil end
+                local key = m["{{install.key}}"]
+                local v = tonumber(m["{{install.field}}"])
+                if key == nil or v == nil then return nil end
+                local id = string.gsub(tostring(key), "'", "\\'")
+                local rows = ragentic.graph.query("MATCH (n:{{install.label}} {id: '" .. id .. "'}) RETURN n.{{install.field}} AS v LIMIT 1")
+                local last = rows[1] and tonumber(rows[1].v)
+                if last ~= nil and math.abs(v - last) <= {{install.deadband}} then return nil end
+                local out = {}
+                for k, val in pairs(m) do out[k] = val end
+                out.previous = last
+                out.changed_at = ragentic.now()
+                return out
+      output:
+        graph: {label: "{{install.label}}", key: "{{install.key}}"}

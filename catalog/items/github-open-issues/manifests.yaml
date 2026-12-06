@@ -1,0 +1,55 @@
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: github-open-issues
+  namespace: engineering
+spec:
+  description: Keep the open issues of {{install.repository}} in the graph
+  edges:
+    - from: start
+      to: issues
+    - from: issues
+      to: rows
+    - from: rows
+      to: keep
+  nodes:
+    - id: start
+      type: trigger
+    - config:
+        credential: '{{install.token}}'
+        url: https://api.github.com/repos/{{install.repository}}/issues?state=open&per_page=100
+      id: issues
+      type: http
+    - config:
+        code: |
+          local out = {}
+          for _, issue in ipairs(input.issues.body or {}) do
+            if not issue.pull_request then
+              local labels = {}
+              for i, l in ipairs(issue.labels or {}) do labels[i] = l.name end
+              out[#out + 1] = {
+                id = issue.number,
+                title = issue.title,
+                author = issue.user and issue.user.login,
+                labels = table.concat(labels, ", "),
+                comments = issue.comments,
+                created = issue.created_at,
+                updated = issue.updated_at,
+                url = issue.html_url
+              }
+            end
+          end
+          return out
+      id: rows
+      type: lua
+    - config:
+        from: rows
+        key: id
+        label: Issue
+      id: keep
+      type: ingest
+  triggers:
+    - type: manual
+    - schedule: 5 * * * *
+      type: cron

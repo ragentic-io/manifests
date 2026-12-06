@@ -42,21 +42,42 @@ defmodule ManifestsWeb.CatalogLiveTest do
   end
 
   test "search and label filters live in the URL", %{conn: conn} do
-    {:ok, view, html} = live(conn, ~p"/?labels=category:media")
-    assert html =~ "1 application"
+    {:ok, view, html} = live(conn, ~p"/apps?labels=category:media")
+    assert has_element?(view, "#catalog-count", "application")
+    assert html =~ ~r/>1<\/span>\s*application/
     assert has_element?(view, "a[href^='/apps/tube']")
     refute has_element?(view, "a[href^='/apps/pay']")
 
     view |> element("form[role=search]") |> render_change(%{"q" => "charge"})
-    assert_patch(view, "/?labels=category%3Amedia&q=charge")
-    assert render(view) =~ "0 applications"
+    assert_patch(view, "/apps?labels=category%3Amedia&q=charge")
+    assert has_element?(view, "#catalog-empty")
 
-    {:ok, view, _} = live(conn, ~p"/?q=charge")
+    {:ok, view, _} = live(conn, ~p"/apps?q=charge")
     assert has_element?(view, "a[href^='/apps/pay']")
   end
 
+  test "operation counts are pluralised and categories show their titles", %{conn: conn} do
+    {:ok, view, _html} = live(conn, ~p"/apps?labels=category:finance")
+
+    assert has_element?(view, "a[href^='/apps/pay']", "2 operations")
+    refute has_element?(view, "a[href^='/apps/pay']", "1 operations")
+    assert has_element?(view, "details", "Finance & payments")
+    refute has_element?(view, "a[aria-label='Remove category:finance']", "finance")
+
+    {:ok, view, _html} = live(conn, ~p"/apps/pay?version=latest")
+    assert has_element?(view, "ul[aria-label=Labels]", "Finance & payments")
+    assert has_element?(view, "header", "2 operations")
+  end
+
+  test "a single operation is not pluralised", %{conn: conn} do
+    {:ok, view, _html} = live(conn, ~p"/apps")
+
+    assert has_element?(view, "a[href^='/apps/tube']", "1 operation")
+    refute has_element?(view, "a[href^='/apps/tube']", "1 operations")
+  end
+
   test "fielded selectors intersect with legacy label chips", %{conn: conn} do
-    {:ok, view, _} = live(conn, ~p"/?labels=auth:static_bearer")
+    {:ok, view, _} = live(conn, ~p"/apps?labels=auth:static_bearer")
 
     view
     |> element("#catalog-label-selector")
@@ -109,16 +130,21 @@ defmodule ManifestsWeb.CatalogLiveTest do
   end
 
   test "unknown apps and versions fall back", %{conn: conn} do
-    assert {:error, {:live_redirect, %{to: "/?q=nope"}}} =
+    assert {:error, {:live_redirect, %{to: "/apps?q=nope"}}} =
              live(conn, ~p"/apps/nope?version=latest")
 
     assert {:error, {:live_redirect, %{to: to}}} = live(conn, ~p"/apps/pay?version=9.9.9")
     assert to =~ "version=latest"
   end
 
+  test "an old catalog link at the root goes to the application catalog", %{conn: conn} do
+    assert {:error, {:live_redirect, %{to: to}}} = live(conn, ~p"/?labels=category:media&q=tube")
+    assert to == "/apps?labels=category%3Amedia&q=tube"
+  end
+
   test "download counts and the first import date update live", %{conn: conn} do
     {:ok, view, html} = live(conn, ~p"/apps/pay?version=latest")
-    assert html =~ "Latest version first imported"
+    assert html =~ "first imported"
 
     assert view |> element("#latest-release") |> render() =~
              Calendar.strftime(Date.utc_today(), "%Y-%m-%d")

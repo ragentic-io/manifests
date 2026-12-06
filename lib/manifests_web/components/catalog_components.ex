@@ -1,8 +1,6 @@
 defmodule ManifestsWeb.CatalogComponents do
   @moduledoc "Small pieces shared by the catalog and manifest pages."
   use Phoenix.Component
-  import ManifestsWeb.CoreComponents, only: [icon: 1]
-  alias Phoenix.LiveView.JS
 
   attr :manifest, :map, required: true
   attr :class, :string, default: "size-10"
@@ -11,7 +9,7 @@ defmodule ManifestsWeb.CatalogComponents do
     ~H"""
     <div class={[
       @class,
-      "grid shrink-0 place-items-center overflow-hidden rounded-field border border-base-300 bg-base-200"
+      "grid shrink-0 place-items-center overflow-hidden rounded-control border border-line bg-page"
     ]}>
       <img
         :if={@manifest.logo}
@@ -24,7 +22,7 @@ defmodule ManifestsWeb.CatalogComponents do
       />
       <span
         :if={!@manifest.logo}
-        class="font-mono text-sm font-semibold text-base-content/60"
+        class="text-body font-semibold text-ink-2"
         aria-hidden="true"
       >
         {@manifest.title
@@ -40,14 +38,9 @@ defmodule ManifestsWeb.CatalogComponents do
 
   def protocol_badge(assigns) do
     ~H"""
-    <span class={[
-      "badge badge-sm font-mono",
-      case @protocol do
-        "openapi" -> "badge-info badge-soft"
-        "graphql" -> "badge-secondary badge-soft"
-        _ -> "badge-accent badge-soft"
-      end
-    ]}>{@protocol}</span>
+    <span class="inline-flex items-center rounded-full bg-track px-2 py-0.5 font-mono text-caption font-medium text-ink-2">
+      {@protocol}
+    </span>
     """
   end
 
@@ -56,14 +49,14 @@ defmodule ManifestsWeb.CatalogComponents do
   def method_badge(assigns) do
     ~H"""
     <span class={[
-      "inline-block w-16 shrink-0 rounded-field px-1.5 py-0.5 text-center font-mono text-[11px] font-semibold uppercase",
+      "inline-block w-16 shrink-0 rounded-[0.375rem] px-1.5 py-0.5 text-center font-mono text-caption font-semibold uppercase",
       case @method do
-        "get" -> "bg-info/15 text-info"
-        "post" -> "bg-success/15 text-success"
-        "put" -> "bg-warning/15 text-warning"
-        "patch" -> "bg-warning/15 text-warning"
-        "delete" -> "bg-error/15 text-error"
-        _ -> "bg-base-300 text-base-content/70"
+        "get" -> "bg-note/10 text-note"
+        "post" -> "bg-ok/10 text-ok"
+        "put" -> "bg-warn/10 text-warn"
+        "patch" -> "bg-warn/10 text-warn"
+        "delete" -> "bg-danger/10 text-danger"
+        _ -> "bg-track text-ink-2"
       end
     ]}>{@method || "op"}</span>
     """
@@ -75,22 +68,21 @@ defmodule ManifestsWeb.CatalogComponents do
 
   def copy_button(assigns) do
     ~H"""
-    <button
-      type="button"
-      id={@id}
-      class="btn btn-ghost btn-xs"
-      data-copy={@value}
-      phx-click={JS.dispatch("manifests:copy")}
-      aria-label={@label}
-      title={@label}
-    >
-      <.icon name="hero-clipboard-document" class="size-4" />
-    </button>
+    <ManifestsWeb.UI.copy id={@id} value={@value} label={@label} />
     """
   end
 
   @doc "The value half of a `key:value` label."
-  def label_value(label), do: label |> String.split(":", parts: 2) |> List.last() |> humanize()
+  def label_value(label) do
+    case String.split(label, ":", parts: 2) do
+      ["category", id] -> ManifestsWeb.Categories.title(id)
+      parts -> parts |> List.last() |> humanize()
+    end
+  end
+
+  @doc "`1 operation`, `2 operations`."
+  def operations_count(1), do: "1 operation"
+  def operations_count(n), do: "#{n} operations"
 
   defp humanize(value), do: String.replace(value, ["_", "-"], " ")
 
@@ -140,10 +132,10 @@ defmodule ManifestsWeb.CatalogComponents do
       )
 
     ~H"""
-    <figure id={@id} class="min-w-0 rounded-box border border-base-300 bg-base-100 p-3">
-      <figcaption class="mb-2 flex items-baseline justify-between gap-2 text-xs">
-        <span class="font-semibold">{@title}</span>
-        <span class="text-base-content/60">
+    <figure id={@id} class="min-w-0 rounded-panel border border-line bg-paper p-4">
+      <figcaption class="mb-2 flex items-baseline justify-between gap-2 text-caption">
+        <span class="font-semibold text-ink">{@title}</span>
+        <span class="text-ink-2">
           {number(@total)} total · peak {number(@peak)}
         </span>
       </figcaption>
@@ -154,7 +146,7 @@ defmodule ManifestsWeb.CatalogComponents do
         role="img"
         aria-label={"#{@title}: #{number(@total)} downloads from #{@first} to #{@last}, peak #{number(@peak)}"}
       >
-        <line x1="0" y1="99.5" x2={@width} y2="99.5" class="stroke-base-300" stroke-width="1" />
+        <line x1="0" y1="99.5" x2={@width} y2="99.5" class="stroke-line" stroke-width="1" />
         <rect
           :for={bar <- @bars}
           x={bar.x}
@@ -162,17 +154,17 @@ defmodule ManifestsWeb.CatalogComponents do
           width="8"
           height={bar.h}
           rx="1"
-          class="fill-primary"
+          class="fill-accent"
         >
           <title>{bar.title}</title>
         </rect>
       </svg>
       <div
-        class="mt-1 flex justify-between font-mono text-[10px] text-base-content/50"
+        class="mt-1 flex justify-between text-caption text-ink-3"
         style={"padding-left: #{@pad}%"}
       >
         <span>{@first}</span>
-        <span>{@last}</span>
+        <span :if={@last != @first}>{@last}</span>
       </div>
     </figure>
     """

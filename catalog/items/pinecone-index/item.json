@@ -1,0 +1,85 @@
+{
+  "id": "pinecone-index",
+  "item": {
+    "categories": [
+      "ai"
+    ],
+    "description": "Store and search vectors in one Pinecone index. Installs Pinecone's data plane API as an app with ten operations: upsert, query, fetch, list, update and delete vectors, search and upsert records with integrated embedding, list namespaces and read index stats. It waits for an index host and an API key.",
+    "keywords": [
+      "pinecone",
+      "vectors",
+      "embeddings",
+      "semantic search"
+    ],
+    "kind": "Connector",
+    "labels": {
+      "audience": "developer",
+      "category": "ai",
+      "domain": "data",
+      "kind": "connector",
+      "needs.api-key": "true",
+      "needs.service": "true",
+      "origin": "ragentic",
+      "protocol": "openapi",
+      "tested": "installed",
+      "vendor": "pinecone"
+    },
+    "params": {
+      "api_key": {
+        "credential": {
+          "header": "Api-Key",
+          "type": "api_key_header"
+        },
+        "help": "Create an API key in the Pinecone console for the project that holds the index.",
+        "kind": "secret",
+        "label": "Pinecone API key",
+        "link": {
+          "label": "Open API keys",
+          "url": "https://app.pinecone.io/organizations/-/projects/-/keys"
+        },
+        "order": 1,
+        "required": true
+      },
+      "index_host": {
+        "example": "https://example-index-abc1234.svc.aped-1234-a56b.pinecone.io",
+        "help": "The host of your index as the Pinecone console shows it, with https in front.",
+        "kind": "url",
+        "label": "Index host",
+        "order": 2,
+        "required": true
+      },
+      "workspace": {
+        "default": "integrations",
+        "description": "the workspace its manifests live in"
+      }
+    },
+    "provides": [],
+    "publisher": "ragentic",
+    "requires": {
+      "connectors": [],
+      "items": [],
+      "ragentic": ">= 2026.12.0",
+      "services": [
+        {
+          "title": "Pinecone",
+          "url": "https://docs.pinecone.io/reference/api/introduction",
+          "why": "The app calls your index's data plane with your key. Its definition is read from Pinecone's own pinecone-api repository (version 2026-07) at a pinned commit."
+        }
+      ]
+    },
+    "title": "Pinecone vector index"
+  },
+  "models": {},
+  "provenance": {
+    "path": "catalog/sources/ragentic/apps/pinecone-index.yaml",
+    "repository": "ragentic-io/manifests",
+    "sha256": "833ca0179f810bcbce94770c31244d3ef400b320115085f068cf6b24c76981e1"
+  },
+  "rights": {
+    "attribution": "Ragentic",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "licenseUrl": "https://polyformproject.org/licenses/noncommercial/1.0.0",
+    "notice": "Required Notice: Copyright 2026 Ragentic.\nRequired Notice: For a commercial license, contact licenses@openbot.run."
+  },
+  "version": "1.0.1"
+}

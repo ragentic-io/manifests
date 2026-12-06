@@ -1,0 +1,85 @@
+id: stale-node-alert
+kind: Workflow
+title: Alert when nodes stop updating
+description: >-
+  Every five minutes it looks at the nodes of one label and records a
+  StaleAlert node for each one whose time field is older than the minutes you
+  allow, and marks the alert fresh again when the node updates. The label,
+  time field and minutes are settings, so it watches what any stream or
+  workflow keeps, such as the received_at of the bus items in this group.
+categories: [operations, iot]
+audience: operations
+domain: system-health
+keywords: [heartbeat, stale, watchdog, monitor, alert]
+workspace: automation
+params:
+  label:
+    label: Graph label
+    help: The label of the nodes to watch, such as Station.
+    required: true
+    example: BusMessage
+    pattern: '^[A-Z][A-Za-z0-9]*$'
+    order: 1
+  time_field:
+    label: Time field
+    help: The node property that holds when it last updated, as UTC ISO 8601 text.
+    default: received_at
+    pattern: '^[A-Za-z_][A-Za-z0-9_]*$'
+    order: 2
+  minutes:
+    label: Allowed minutes
+    help: How many minutes a node may go without an update before it counts as stale.
+    kind: integer
+    default: 15
+    order: 3
+manifests:
+  - kind: Workflow
+    metadata: {name: stale-node-alert}
+    spec:
+      description: Record a StaleAlert for {{install.label}} nodes quiet for {{install.minutes}} minutes
+      summary: "{{check.stale}} stale, {{check.fresh}} back"
+      triggers:
+        - {type: manual}
+        - {type: cron, schedule: "*/5 * * * *", overlap: skip}
+      nodes:
+        - {id: start, type: trigger}
+        - id: check
+          type: lua
+          name: Find quiet nodes
+          config:
+            code: |
+              local label = "{{install.label}}"
+              local now = ragentic.now()
+              local cutoff = os.date("!%Y-%m-%dT%H:%M:%SZ", os.time() - {{install.minutes}} * 60)
+              local nodes = ragentic.graph.query("MATCH (n:" .. label .. ") WHERE n.{{install.time_field}} IS NOT NULL RETURN n.id AS id, n.{{install.time_field}} AS seen LIMIT 5000")
+              local open = {}
+              for _, a in ipairs(ragentic.graph.query("MATCH (a:StaleAlert) WHERE a.label = '" .. label .. "' AND a.state = 'stale' RETURN a.node AS node")) do
+                open[tostring(a.node)] = true
+              end
+              local alerts = {}
+              local stale, fresh = 0, 0
+              for _, n in ipairs(nodes) do
+                local id = tostring(n.id)
+                local seen = tostring(n.seen)
+                if seen < cutoff then
+                  stale = stale + 1
+                  if not open[id] then
+                    alerts[#alerts + 1] = { id = label .. ":" .. id, label = label, node = id, state = "stale", last_seen = seen, since = now }
+                  end
+                elseif open[id] then
+                  fresh = fresh + 1
+                  alerts[#alerts + 1] = { id = label .. ":" .. id, label = label, node = id, state = "fresh", last_seen = seen, cleared = now }
+                end
+              end
+              return { alerts = alerts, stale = stale, fresh = fresh, cutoff = cutoff }
+        - id: pick
+          type: lua
+          config: {code: "return input.check.alerts"}
+        - id: record
+          type: ingest
+          name: Record the alerts
+          config: {from: pick, label: StaleAlert, key: id}
+      edges:
+        - {from: start, to: check}
+        - {from: check, to: pick}
+        - {from: pick, to: record}

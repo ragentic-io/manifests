@@ -1,0 +1,139 @@
+id: contrast-checker
+kind: Artifact
+title: Colour contrast checker
+description: >-
+  A tool for the Gallery that gives the contrast ratio of a text colour on a
+  background and says whether it meets WCAG 2 levels AA and AAA, with a
+  preview at three text sizes. It runs in your browser with nothing to set
+  up.
+categories: [design, software-development]
+audience: developer
+domain: design
+keywords: [contrast, accessibility, wcag, colour, color]
+workspace: engineering
+manifests:
+  - kind: Artifact
+    metadata: {name: contrast-checker}
+    spec:
+      title: Colour contrast checker
+      description: Contrast ratio of two colours against WCAG 2
+      visibility: private
+      body:
+        html:
+          height: 900
+          content: |
+            <!doctype html>
+            <html lang="en">
+            <head>
+            <meta charset="utf-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <title>Colour contrast checker</title>
+            <style>
+            :root{color-scheme:light dark;--bg:#f6f6f4;--surface:#ffffff;--fg:#1c1d20;--muted:#55585f;--line:#d5d6da;--accent:#2450c4;--on-accent:#ffffff;--ok:#17703f;--bad:#b3261e;--warn:#8a5a00;--soft:#eef2fc}
+            @media (prefers-color-scheme:dark){:root{--bg:#131417;--surface:#1c1e22;--fg:#ececf0;--muted:#a6aab3;--line:#363940;--accent:#93b2ff;--on-accent:#0c1430;--ok:#63cf91;--bad:#ff9189;--warn:#f0c35a;--soft:#232a3d}}
+            *{box-sizing:border-box}
+            body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+            main{max-width:760px;margin:0 auto;padding:20px 16px 32px}
+            h1{font-size:1.5rem;line-height:1.25;margin:0 0 4px;letter-spacing:-.01em}
+            h2{font-size:1.05rem;margin:0 0 8px}
+            p.lead{margin:0 0 20px;color:var(--muted)}
+            .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 16px}
+            label{display:block;font-size:.875rem;font-weight:600;margin:0 0 4px}
+            input,select,textarea,button{font:inherit;color:inherit}
+            input,select,textarea{width:100%;min-height:44px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+            textarea{min-height:200px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.875rem}
+            button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer}
+            button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+            button:hover{border-color:var(--accent)}
+            button[aria-pressed="true"]{background:var(--soft);border-color:var(--accent);font-weight:600}
+            :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+            .row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+            .row>*{flex:1 1 160px}
+            .big{font-size:2rem;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+            .muted{color:var(--muted)}
+            .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+            table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+            th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+            th{font-size:.8rem;color:var(--muted);font-weight:600}
+            @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+            .pick{display:flex;gap:8px;align-items:center}
+            .pick input[type=color]{flex:0 0 56px;width:56px;padding:4px}
+            .preview{border-radius:12px;padding:20px;border:1px solid var(--line)}
+            .preview p{margin:0 0 8px}
+            .preview .large{font-size:1.5rem;font-weight:700}
+            .checks{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:12px}
+            .checks div{border:1px solid var(--line);border-radius:10px;padding:10px}
+            .pass{color:var(--ok);font-weight:700}
+            .fail{color:var(--bad);font-weight:700}
+            </style>
+            </head>
+            <body>
+            <main>
+            <h1>Colour contrast checker</h1>
+            <p class="lead">The contrast ratio of a text colour on a background, and whether it meets WCAG 2 levels AA and AAA.</p>
+            <div class="card">
+              <div class="row">
+                <div><label for="fgText">Text colour</label><div class="pick"><input id="fgPick" type="color" value="#1f4fbf" aria-label="Pick the text colour"><input id="fgText" type="text" value="#1f4fbf" spellcheck="false" autocomplete="off"></div></div>
+                <div><label for="bgText">Background colour</label><div class="pick"><input id="bgPick" type="color" value="#ffffff" aria-label="Pick the background colour"><input id="bgText" type="text" value="#ffffff" spellcheck="false" autocomplete="off"></div></div>
+              </div>
+              <div style="margin-top:12px"><button type="button" id="swap">Swap the colours</button></div>
+              <p id="err" class="fail" role="alert" style="margin:8px 0 0"></p>
+            </div>
+            <div class="card" aria-live="polite">
+              <p class="muted" style="margin:0">Contrast ratio</p>
+              <p class="big" id="ratio" style="margin:0 0 12px">-</p>
+              <div class="preview" id="preview">
+                <p class="large">Large text, 24 px or 19 px bold</p>
+                <p>Body text: the quick brown fox jumps over the lazy dog.</p>
+                <p style="font-size:.85rem">Small print and captions.</p>
+              </div>
+              <div class="checks" id="checks"></div>
+            </div>
+            <p class="muted">AA asks 4.5 to 1 for body text and 3 to 1 for large text and for parts of the interface; AAA asks 7 to 1 and 4.5 to 1.</p>
+            </main>
+            <script>
+            (function () {
+              var $ = function (id) { return document.getElementById(id); };
+              function parse(s) {
+                s = String(s).trim().toLowerCase();
+                var m = s.match(/^#?([0-9a-f]{3}|[0-9a-f]{6})$/);
+                if (m) { var h = m[1]; if (h.length === 3) h = h[0] + h[0] + h[1] + h[1] + h[2] + h[2]; return [0, 2, 4].map(function (i) { return parseInt(h.substr(i, 2), 16); }); }
+                m = s.match(/^rgb\(\s*(\d{1,3})\s*,\s*(\d{1,3})\s*,\s*(\d{1,3})\s*\)$/);
+                if (m) { var c = [m[1], m[2], m[3]].map(Number); if (c.every(function (v) { return v <= 255; })) return c; }
+                return null;
+              }
+              function hex(c) { return "#" + c.map(function (v) { return ("0" + v.toString(16)).slice(-2); }).join(""); }
+              function lum(c) {
+                var a = c.map(function (v) { v /= 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+                return 0.2126 * a[0] + 0.7152 * a[1] + 0.0722 * a[2];
+              }
+              function update(source) {
+                if (source === "pick") { $("fgText").value = $("fgPick").value; $("bgText").value = $("bgPick").value; }
+                var fg = parse($("fgText").value), bg = parse($("bgText").value);
+                if (!fg || !bg) { $("err").textContent = "Write each colour as #rrggbb, #rgb or rgb(r, g, b)."; return; }
+                $("err").textContent = "";
+                $("fgPick").value = hex(fg); $("bgPick").value = hex(bg);
+                var l1 = lum(fg), l2 = lum(bg), ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+                var shown = Math.floor(ratio * 100) / 100;
+                $("ratio").textContent = shown.toFixed(2) + " to 1";
+                $("preview").style.color = hex(fg); $("preview").style.background = hex(bg);
+                var rules = [["Body text, AA", 4.5], ["Large text, AA", 3], ["Interface parts, AA", 3], ["Body text, AAA", 7], ["Large text, AAA", 4.5]];
+                var box = $("checks"); box.innerHTML = "";
+                rules.forEach(function (r) {
+                  var ok = ratio >= r[1], d = document.createElement("div");
+                  d.innerHTML = "<div></div><span></span>";
+                  d.firstChild.textContent = r[0] + " (" + r[1] + " to 1)";
+                  d.lastChild.className = ok ? "pass" : "fail"; d.lastChild.textContent = ok ? "Passes" : "Fails";
+                  box.appendChild(d);
+                });
+              }
+              $("fgPick").addEventListener("input", function () { update("pick"); });
+              $("bgPick").addEventListener("input", function () { update("pick"); });
+              $("fgText").addEventListener("input", function () { update("text"); });
+              $("bgText").addEventListener("input", function () { update("text"); });
+              $("swap").addEventListener("click", function () { var f = $("fgText").value; $("fgText").value = $("bgText").value; $("bgText").value = f; update("text"); });
+              update("text");
+            })();
+            </script>
+            </body>
+            </html>

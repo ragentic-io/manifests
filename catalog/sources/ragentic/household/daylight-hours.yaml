@@ -1,0 +1,132 @@
+id: daylight-hours
+kind: Bundle
+title: Sunrise, sunset and day length
+description: >-
+  Sunrise, sunset, hours of daylight and the strongest UV of each of the next
+  seven days for your town, on a page of its own. A workflow reads Open-Meteo
+  every morning and keeps the days in the workspace graph. Run the workflow
+  once after installing to fill the page.
+categories: [home, location]
+audience: household
+domain: weather
+keywords: [sunrise, sunset, daylight, uv index, open-meteo]
+workspace: home
+labels: {vendor: open-meteo}
+params:
+  place:
+    label: Place
+    help: The name shown at the top of the page.
+    default: Wellington
+    order: 1
+  latitude:
+    label: Latitude
+    help: Decimal degrees, north positive. Find yours on the Open-Meteo page linked below.
+    default: "-41.29"
+    pattern: '^-?\d{1,2}(\.\d+)?$'
+    link: {label: Find your coordinates, url: "https://open-meteo.com/en/docs"}
+    order: 2
+  longitude:
+    label: Longitude
+    help: Decimal degrees, east positive.
+    default: "174.78"
+    pattern: '^-?\d{1,3}(\.\d+)?$'
+    order: 3
+requires:
+  services:
+    - title: Open-Meteo
+      url: https://open-meteo.com/en/docs
+      why: The times come from its free forecast API, in your town's own time zone. It needs no key for non-commercial use.
+manifests:
+  - kind: Workflow
+    metadata: {name: daylight-fetch}
+    spec:
+      description: Read sunrise, sunset and daylight for {{install.place}} and keep them in the graph
+      triggers:
+        - {type: manual}
+        - {type: cron, schedule: "20 */6 * * *", overlap: skip}
+      nodes:
+        - {id: start, type: trigger}
+        - id: sun
+          name: Read Open-Meteo
+          type: http
+          config:
+            url: "https://api.open-meteo.com/v1/forecast?latitude={{install.latitude}}&longitude={{install.longitude}}&daily=sunrise,sunset,daylight_duration,uv_index_max&timezone=auto&forecast_days=7"
+        - id: days
+          name: Shape the days
+          type: lua
+          config:
+            code: |
+              local body = input.sun.body
+              if type(body) ~= "table" or not body.daily then error("Open-Meteo answered without daily times") end
+              local d = body.daily
+              local out = {}
+              for i, day in ipairs(d.time or {}) do
+                local secs = d.daylight_duration[i] or 0
+                local hours = math.floor(secs / 3600)
+                local mins = math.floor((secs % 3600) / 60 + 0.5)
+                if mins == 60 then hours = hours + 1; mins = 0 end
+                out[i] = {
+                  id = "day-" .. i,
+                  day = day,
+                  sunrise = string.sub(d.sunrise[i] or "", 12, 16),
+                  sunset = string.sub(d.sunset[i] or "", 12, 16),
+                  daylight = string.format("%d h %02d min", hours, mins),
+                  daylight_hours = math.floor(secs / 36 + 0.5) / 100,
+                  uv = d.uv_index_max[i]
+                }
+              end
+              return out
+        - id: keep
+          name: Keep the days
+          type: ingest
+          config: {from: days, label: DaylightDay, key: id}
+      edges:
+        - {from: start, to: sun}
+        - {from: sun, to: days}
+        - {from: days, to: keep}
+  - kind: Site
+    metadata: {name: daylight}
+    spec:
+      title: Daylight
+      nav:
+        - {label: This week, to: /}
+  - kind: Page
+    metadata: {name: daylight-week}
+    spec:
+      site: daylight
+      route: /
+      title: "Daylight in {{install.place}}"
+      data:
+        days:
+          graph: MATCH (d:DaylightDay) RETURN d.day AS day, d.sunrise AS sunrise, d.sunset AS sunset, d.daylight AS daylight, d.daylight_hours AS hours, d.uv AS uv ORDER BY d.day LIMIT 7
+          live: {labels: [DaylightDay]}
+      body:
+        - heading: {text: "Daylight in {{install.place}}", level: 1}
+        - $if: "{{not days}}"
+          then:
+            - empty: {text: "No days yet. Run the workflow daylight-fetch once, or wait a few hours."}
+          else:
+            - grid:
+                cols: 12
+                children:
+                  - stat: {label: Sunrise, value: "{{days.0.sunrise}}", detail: "{{days.0.day | date: 'EEE d MMM'}}", span: 3}
+                  - stat: {label: Sunset, value: "{{days.0.sunset}}", span: 3}
+                  - stat: {label: Daylight, value: "{{days.0.daylight}}", span: 3}
+                  - stat: {label: Strongest UV, value: "{{days.0.uv | round: 1}}", detail: "3 and over: wear sun protection", span: 3}
+            - table:
+                rows: "{{days}}"
+                columns:
+                  - {key: day, label: Day}
+                  - {key: sunrise, label: Sunrise}
+                  - {key: sunset, label: Sunset}
+                  - {key: daylight, label: Daylight}
+                  - {key: uv, label: UV}
+                empty: No days yet.
+            - chart:
+                kind: bar
+                label: Hours of daylight
+                unit: h
+                rows: "{{days}}"
+                x: day
+                y: hours
+            - text: {text: "Times are local to {{install.place}}. Data from Open-Meteo.", tone: quiet}

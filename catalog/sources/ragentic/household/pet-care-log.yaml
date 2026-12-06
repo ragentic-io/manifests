@@ -1,0 +1,139 @@
+id: pet-care-log
+kind: Bundle
+title: Pet care log
+description: >-
+  A shared log of feeding, walks, medicine, grooming and vet visits for the
+  animals in your home, so nobody feeds the cat twice. Record each with a
+  short form; the page shows when each thing was last done for each animal
+  and the latest entries. Entries are kept in the workspace graph.
+categories: [home, productivity]
+audience: household
+domain: personal-productivity
+keywords: [pets, dog, cat, feeding, vet, log]
+workspace: home
+manifests:
+  - kind: Workflow
+    metadata: {name: pet-care-record}
+    spec:
+      description: Record one thing done for an animal, or remove an entry
+      triggers:
+        - {type: manual}
+      nodes:
+        - {id: start, type: trigger, config: {example: {input: {animal: Biscuit, what: fed, note: Half a cup of dry food}}}}
+        - id: record
+          name: Record it
+          type: lua
+          config:
+            code: |
+              local function trim(s) return (tostring(s or ""):gsub("^%s+", ""):gsub("%s+$", "")) end
+              local f = (input.trigger and input.trigger.input) or {}
+              if f.remove and f.remove ~= "" then
+                ragentic.graph.delete_node("PetCareEntry", tostring(f.remove))
+                return {removed = f.remove}
+              end
+              local animal = trim(f.animal)
+              if animal == "" then error("Write the animal's name.") end
+              local allowed = {fed = true, walk = true, medicine = true, grooming = true, vet = true, other = true}
+              local what = allowed[f.what] and f.what or "other"
+              local now = ragentic.now()
+              local id = (ragentic.run_id ~= "" and ragentic.run_id) or (animal .. "-" .. now)
+              local key, err = ragentic.graph.put_node("PetCareEntry", {
+                id = id, animal = animal, what = what, note = trim(f.note), at = now,
+                by = (input.trigger.viewer and input.trigger.viewer.name) or ""
+              })
+              if not key then error(err) end
+              return {animal = animal, what = what}
+      edges:
+        - {from: start, to: record}
+  - kind: Site
+    metadata: {name: pet-care}
+    spec:
+      title: Pet care
+      nav:
+        - {label: Log, to: /}
+  - kind: Page
+    metadata: {name: pet-care-log}
+    spec:
+      site: pet-care
+      route: /
+      title: Pet care log
+      data:
+        last:
+          graph: MATCH (e:PetCareEntry) RETURN e.animal AS animal, e.what AS what, max(e.at) AS last ORDER BY animal, what
+          live: {labels: [PetCareEntry]}
+        recent:
+          graph: MATCH (e:PetCareEntry) RETURN e.id AS id, e.animal AS animal, e.what AS what, e.note AS note, e.at AS at, e.by AS by ORDER BY e.at DESC LIMIT 30
+          live: {labels: [PetCareEntry]}
+      actions:
+        record:
+          workflow: "{{install.workspace}}/pet-care-record"
+          input:
+            type: object
+            properties:
+              animal: {type: string, maxLength: 60}
+              what: {type: string, enum: [fed, walk, medicine, grooming, vet, other]}
+              note: {type: string, maxLength: 300}
+          requires_any: {fields: [animal], message: "Write the animal's name."}
+          busy: Recording…
+          done: "Recorded for {{input.animal}}"
+        remove:
+          workflow: "{{install.workspace}}/pet-care-record"
+          input:
+            type: object
+            required: [remove]
+            properties:
+              remove: {type: string, maxLength: 80}
+          confirm: Remove this entry?
+      body:
+        - heading: {text: Pet care log, level: 1}
+        - form:
+            action: record
+            submit: Record
+            children:
+              - grid:
+                  cols: 3
+                  children:
+                    - field: {name: animal, label: Animal, placeholder: Biscuit}
+                    - field:
+                        name: what
+                        type: select
+                        label: What was done
+                        value: fed
+                        options:
+                          - {value: fed, label: Fed}
+                          - {value: walk, label: Walked or played}
+                          - {value: medicine, label: Medicine or flea treatment}
+                          - {value: grooming, label: Groomed or bathed}
+                          - {value: vet, label: Vet visit}
+                          - {value: other, label: Something else}
+                    - field: {name: note, label: Note, placeholder: Half a cup of dry food}
+        - $if: "{{not recent}}"
+          then:
+            - empty: {text: "Nothing recorded yet. Record the first feed or walk with the form above."}
+          else:
+            - section:
+                title: Last done
+                children:
+                  - table:
+                      rows: "{{last}}"
+                      columns:
+                        - {key: animal, label: Animal}
+                        - {key: what, label: What}
+                        - {key: last, label: Last time (UTC)}
+                      empty: Nothing yet.
+            - section:
+                title: Latest entries
+                children:
+                  - $each: recent
+                    as: e
+                    do:
+                      - stack:
+                          direction: row
+                          justify: between
+                          align: center
+                          children:
+                            - stack:
+                                children:
+                                  - text: {text: "{{e.animal}}: {{e.what}}. {{e.note}}"}
+                                  - text: {text: "{{e.at | date: 'EEE d MMM HH:mm'}} UTC {{e.by}}", tone: quiet}
+                            - button: {text: Remove, action: remove, args: {remove: "{{e.id}}"}}

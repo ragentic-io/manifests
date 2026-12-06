@@ -1,0 +1,34 @@
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: graph-retention
+  namespace: automation
+spec:
+  description: Delete {{install.label}} nodes older than {{install.days}} days
+  edges:
+    - from: start
+      to: sweep
+  nodes:
+    - id: start
+      type: trigger
+    - config:
+        code: |
+          local label = "{{install.label}}"
+          local cutoff = os.date("!%Y-%m-%dT%H:%M:%SZ", os.time() - {{install.days}} * 86400)
+          local rows = ragentic.graph.query("MATCH (n:" .. label .. ") WHERE n.{{install.time_field}} < '" .. cutoff .. "' RETURN n.id AS id LIMIT 1000")
+          local deleted, skipped = 0, 0
+          for _, r in ipairs(rows) do
+            local key = ragentic.graph.delete_node(label, tostring(r.id))
+            if key then deleted = deleted + 1 else skipped = skipped + 1 end
+          end
+          return { deleted = deleted, skipped = skipped, cutoff = cutoff }
+      id: sweep
+      name: Delete old nodes
+      type: lua
+  summary: Deleted {{sweep.deleted}} nodes
+  triggers:
+    - type: manual
+    - overlap: skip
+      schedule: 30 3 * * *
+      type: cron

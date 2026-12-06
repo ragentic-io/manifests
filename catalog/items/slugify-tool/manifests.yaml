@@ -1,0 +1,50 @@
+---
+apiVersion: ragentic.io/v1
+kind: Tool
+metadata:
+  name: slugify
+  namespace: engineering
+spec:
+  description: 'Turn text into a slug: lowercase letters and digits joined by hyphens, accents folded, at most max characters (default 60).'
+  inputSchema:
+    properties:
+      max:
+        description: Longest slug to return (default 60)
+        maximum: 200
+        minimum: 8
+        type: integer
+      separator:
+        description: What joins the words (default -)
+        enum:
+          - '-'
+          - _
+        type: string
+      text:
+        description: The text, such as a title or an issue summary
+        type: string
+    required:
+      - text
+    type: object
+  lua: |
+    local text = tostring(args.text or "")
+    local max = tonumber(args.max) or 60
+    local sep = args.separator == "_" and "_" or "-"
+    -- fold the common Latin accents (UTF-8 byte pairs) to plain letters
+    local folds = {
+      ["à"]="a",["á"]="a",["â"]="a",["ä"]="a",["ã"]="a",["å"]="a",["æ"]="ae",["ç"]="c",
+      ["è"]="e",["é"]="e",["ê"]="e",["ë"]="e",["ì"]="i",["í"]="i",["î"]="i",["ï"]="i",
+      ["ñ"]="n",["ò"]="o",["ó"]="o",["ô"]="o",["ö"]="o",["õ"]="o",["ø"]="o",["œ"]="oe",
+      ["ù"]="u",["ú"]="u",["û"]="u",["ü"]="u",["ý"]="y",["ÿ"]="y",["ß"]="ss",
+      ["À"]="a",["Á"]="a",["Â"]="a",["Ä"]="a",["Å"]="a",["Ç"]="c",["È"]="e",["É"]="e",
+      ["Ê"]="e",["Ë"]="e",["Í"]="i",["Ñ"]="n",["Ó"]="o",["Ö"]="o",["Ø"]="o",["Ú"]="u",["Ü"]="u"
+    }
+    for from, to in pairs(folds) do
+      text = text:gsub(from, to)
+    end
+    local slug = text:lower():gsub("[^a-z0-9]+", sep)
+    slug = slug:gsub("^%" .. sep .. "+", ""):gsub("%" .. sep .. "+$", "")
+    if #slug > max then
+      slug = slug:sub(1, max):gsub("%" .. sep .. "[^%" .. sep .. "]*$", "")
+      if slug == "" then slug = text:lower():gsub("[^a-z0-9]+", sep):sub(1, max) end
+    end
+    return {slug = slug, length = #slug}

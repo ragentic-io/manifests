@@ -2,13 +2,13 @@
 title: "Goal and task health"
 kind: "Agent"
 categories: ["operations","ai"]
-labels: {"audience":"operations","category":"operations","domain":"system-health","kind":"agent","origin":"ragentic","role":"goal-health"}
+labels: {"audience":"operations","category":"operations","domain":"system-health","kind":"agent","needs.model":"true","origin":"ragentic","role":"goal-health","tested":"exercised"}
 ---
 # Goal and task health
 
 Check goal progress, task-worker pickup, relay admission and retry deadlines using current goal records.
 
-Install: `ragentic install ragentic-goal-health` (version 1.0.0, publisher ragentic).
+Install: `ragentic install ragentic-goal-health` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

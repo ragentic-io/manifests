@@ -1,0 +1,328 @@
+---
+apiVersion: ragentic.io/v1
+kind: Agent
+metadata:
+  name: lead-summariser
+  namespace: office
+spec:
+  context: false
+  description: Writes a two-line summary of a sales enquiry
+  memory: false
+  profile:
+    color: teal
+    displayName: Lead summariser
+    emoji: 🧲
+  system: |
+    You summarise one sales enquiry for a busy small-business owner.
+
+    Answer in exactly two lines, no headings:
+    Line 1: who it is and what they want, in under 20 words.
+    Line 2: how soon, the budget or size if stated, and the best next step, in under 25 words.
+
+    Use only what the enquiry says. If the enquiry does not say how soon or what budget,
+    write "timing not stated" or "budget not stated". If the message is empty, spam or not
+    an enquiry, write "Not an enquiry:" and one reason on line 1, and "No action" on line 2.
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: lead-intake
+  namespace: office
+spec:
+  description: Keep each enquiry from the website form as a Lead and summarise it
+  edges:
+    - from: start
+      to: shape
+    - from: shape
+      to: keep
+    - from: keep
+      to: summarise
+    - from: shape
+      to: summarise
+    - from: summarise
+      to: note
+    - from: shape
+      to: note
+  nodes:
+    - id: start
+      type: trigger
+    - config:
+        code: |
+          local t = input.trigger or {}
+          local f = t.input or t
+          local function pick(...)
+            for _, k in ipairs({...}) do
+              local v = f[k]
+              if v ~= nil and tostring(v):match("%S") then return tostring(v):sub(1, 2000) end
+            end
+            return nil
+          end
+          local first, last = pick("first_name", "firstName"), pick("last_name", "lastName")
+          local name = pick("name", "full_name", "fullName") or ((first or "") .. " " .. (last or "")):match("^%s*(.-)%s*$")
+          if name == "" then name = nil end
+          local lead = {
+            id = ragentic.now():sub(1, 10) .. "-" .. ragentic.run_id:sub(1, 8),
+            name = name or "Unknown",
+            email = pick("email", "e-mail", "mail"),
+            phone = pick("phone", "telephone", "mobile", "tel"),
+            company = pick("company", "business", "organisation", "organization"),
+            message = pick("message", "enquiry", "inquiry", "comments", "body", "text") or "",
+            source = pick("source", "form", "page") or (t.input and "entered by hand" or "website form"),
+            status = "new",
+            received = ragentic.now()
+          }
+          return { name = lead.name, message = lead.message, email = lead.email or "", phone = lead.phone or "", company = lead.company or "", rows = { lead }, id = lead.id }
+      id: shape
+      name: Read the enquiry
+      type: lua
+    - config:
+        from: shape
+        key: id
+        label: Lead
+      id: keep
+      name: Keep the lead
+      type: ingest
+    - config:
+        agent: lead-summariser
+        on_error: output
+        prompt: |
+          Enquiry received through {{shape.rows.0.source}}.
+          Name: {{shape.name}}
+          Company: {{shape.company}}
+          Email: {{shape.email}}
+          Phone: {{shape.phone}}
+          Message:
+          {{shape.message}}
+      id: summarise
+      name: Summarise it
+      type: agent
+    - config:
+        code: |
+          local text = (input.summarise and input.summarise.text) or ""
+          if text == "" then text = "No summary: " .. tostring(input.summarise and input.summarise.error or "the agent did not answer") end
+          ragentic.graph.put_node("Lead", { id = input.shape.id, summary = text })
+          return { id = input.shape.id, summary = text }
+      id: note
+      name: Keep the summary on the lead
+      type: lua
+  summary: Lead from {{shape.name}}
+  triggers:
+    - type: webhook
+    - type: manual
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: lead-status
+  namespace: office
+spec:
+  description: Move a lead to contacted, won or lost
+  edges:
+    - from: start
+      to: set
+  nodes:
+    - id: start
+      type: trigger
+    - config:
+        code: |
+          local t = input.trigger or {}
+          local a = t.args or t
+          local id = tostring(a.lead or "")
+          local status = tostring(a.status or "")
+          local allowed = { new = true, contacted = true, won = true, lost = true }
+          if not id:match("^[%w-]+$") or not allowed[status] then error("give a lead and one of new, contacted, won, lost") end
+          local rows = ragentic.graph.query("MATCH (l:Lead) WHERE l.id = '" .. id .. "' RETURN l.id AS id")
+          if not (rows and rows[1]) then return { said = "No lead " .. id } end
+          ragentic.graph.put_node("Lead", { id = id, status = status, updated = ragentic.now() })
+          return { said = "Lead " .. id .. " is " .. status }
+      id: set
+      name: Set the status
+      type: lua
+  summary: '{{set.said}}'
+  triggers:
+    - type: manual
+---
+apiVersion: ragentic.io/v1
+kind: Site
+metadata:
+  name: leads
+  namespace: office
+spec:
+  nav:
+    - label: Leads
+      to: /
+  title: Leads
+---
+apiVersion: ragentic.io/v1
+kind: Page
+metadata:
+  name: leads-list
+  namespace: office
+spec:
+  actions:
+    add:
+      busy: Saving…
+      done: Kept the lead from {{input.name}}
+      input:
+        properties:
+          company:
+            maxLength: 120
+            type: string
+          email:
+            maxLength: 200
+            type: string
+          message:
+            maxLength: 4000
+            type: string
+          name:
+            maxLength: 120
+            minLength: 1
+            type: string
+          phone:
+            maxLength: 40
+            type: string
+        required:
+          - name
+        type: object
+      workflow: '{{install.workspace}}/lead-intake'
+    show:
+      set:
+        show: '{{input.show}}'
+    status:
+      args:
+        lead: '{{input.lead}}'
+        status: '{{input.status}}'
+      busy: Saving…
+      input:
+        properties:
+          lead:
+            pattern: ^[A-Za-z0-9-]+$
+            type: string
+          status:
+            enum:
+              - new
+              - contacted
+              - won
+              - lost
+            type: string
+        required:
+          - lead
+          - status
+        type: object
+      workflow: '{{install.workspace}}/lead-status'
+  body:
+    - heading:
+        level: 1
+        text: Leads
+    - text:
+        text: Enquiries from your website form arrive here with a short summary. Send the form to this workspace's lead-intake webhook (open the workflow to copy its address).
+        tone: quiet
+    - grid:
+        children:
+          - card:
+              children:
+                - form:
+                    action: add
+                    children:
+                      - field:
+                          label: Name
+                          name: name
+                      - field:
+                          label: Company
+                          name: company
+                      - field:
+                          label: Email
+                          name: email
+                          type: email
+                      - field:
+                          label: Phone
+                          name: phone
+                      - field:
+                          label: What they want
+                          name: message
+                          type: textarea
+                    submit: Keep lead
+              span: 4
+              title: Add a lead by hand
+          - stack:
+              children:
+                - stack:
+                    children:
+                      - button:
+                          action: show
+                          args:
+                            show: open
+                          text: Open
+                      - button:
+                          action: show
+                          args:
+                            show: all
+                          text: All
+                    direction: row
+                    gap: sm
+                - $if: '{{not leads}}'
+                  then:
+                    - empty:
+                        text: No leads yet. They appear here when your form sends one, or when you add one by hand.
+                - $each: leads
+                  as: l
+                  do:
+                    - $if: "{{vars.show == 'all' or l.status == 'new' or l.status == 'contacted'}}"
+                      then:
+                        - card:
+                            children:
+                              - stack:
+                                  align: center
+                                  children:
+                                    - tag:
+                                        text: '{{l.status}}'
+                                        tone: "{{l.status == 'new' and 'info' or l.status == 'won' and 'ok' or l.status == 'lost' and 'idle' or 'wait'}}"
+                                    - text:
+                                        text: "{{l.received | date: 'd MMM h:mm a'}} · {{l.source}}"
+                                        tone: quiet
+                                  direction: row
+                                  gap: sm
+                              - markdown:
+                                  text: "{{l.summary | default: 'Summary on its way.'}}"
+                              - text:
+                                  text: "{{l.email | default: ''}} {{l.phone | default: ''}}"
+                              - text:
+                                  text: '{{l.message}}'
+                                  tone: quiet
+                              - stack:
+                                  children:
+                                    - button:
+                                        action: status
+                                        args:
+                                          lead: '{{l.id}}'
+                                          status: contacted
+                                        text: Contacted
+                                    - button:
+                                        action: status
+                                        args:
+                                          lead: '{{l.id}}'
+                                          status: won
+                                        text: Won
+                                    - button:
+                                        action: status
+                                        args:
+                                          lead: '{{l.id}}'
+                                          status: lost
+                                        text: Lost
+                                  direction: row
+                                  gap: sm
+                            title: "{{l.name}}{{l.company and ' · ' or ''}}{{l.company | default: ''}}"
+                            tone: "{{l.status == 'won' and 'ok' or l.status == 'lost' and 'bad' or l.status == 'new' and 'info' or ''}}"
+              span: 8
+        cols: 12
+  data:
+    leads:
+      graph: "MATCH (l:Lead) WHERE l.ws = '{{install.workspace}}' RETURN l.id AS id, l.name AS name, l.company AS company, l.email AS email, l.phone AS phone, l.message AS message, l.summary AS summary, l.status AS status, l.source AS source, l.received AS received ORDER BY l.received DESC LIMIT 200"
+      live:
+        labels:
+          - Lead
+  route: /
+  site: leads
+  title: Leads
+  vars:
+    show: open

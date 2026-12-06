@@ -1,0 +1,29 @@
+---
+apiVersion: ragentic.io/v1
+kind: Artifact
+metadata:
+  name: graph-query-card
+  namespace: automation
+spec:
+  body:
+    view:
+      body:
+        - heading:
+            level: 1
+            text: '{{install.title}}'
+        - chart:
+            kind: bar
+            label: '{{install.title}}'
+            rows: '{{rows}}'
+            x: x
+            'y': 'y'
+        - table:
+            empty: The query found nothing.
+            rows: '{{rows}}'
+      data:
+        rows:
+          graph: '{{install.query}}'
+      title: '{{install.title}}'
+  description: Rows of a Cypher query, read live from the graph
+  title: '{{install.title}}'
+  visibility: private

@@ -1,0 +1,77 @@
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: json-api-poller
+  namespace: automation
+spec:
+  description: Keep the list at {{install.path}} of {{install.url}} as {{install.label}} nodes
+  edges:
+    - from: start
+      to: fetch
+    - from: fetch
+      to: items
+    - from: items
+      to: keep
+  nodes:
+    - id: start
+      type: trigger
+    - config:
+        timeout_ms: 30000
+        url: '{{install.url}}'
+      id: fetch
+      name: Fetch the JSON
+      type: http
+    - config:
+        code: |
+          if input.fetch.status >= 400 then
+            error("the address answered " .. tostring(input.fetch.status))
+          end
+          local node = input.fetch.body
+          if type(node) == "string" then node = ragentic.json.decode(node) end
+          local path = [==[{{install.path}}]==]
+          for part in string.gmatch(path, "[^%.%$]+") do
+            if type(node) ~= "table" then break end
+            local n = tonumber(part)
+            if n then node = node[n + 1] else node = node[part] end
+          end
+          if type(node) ~= "table" then
+            error("no list at '" .. path .. "' in the answer")
+          end
+          local now = ragentic.now()
+          local out = {}
+          for _, item in ipairs(node) do
+            if type(item) == "table" then
+              local row = {}
+              for k, v in pairs(item) do
+                if type(v) == "table" then
+                  for k2, v2 in pairs(v) do
+                    if type(v2) ~= "table" then row[k .. "_" .. tostring(k2)] = v2 end
+                  end
+                else
+                  row[k] = v
+                end
+              end
+              if row["{{install.key}}"] ~= nil then
+                row.fetched_at = now
+                out[#out + 1] = row
+              end
+            end
+          end
+          return out
+      id: items
+      name: Pick the list
+      type: lua
+    - config:
+        from: items
+        key: '{{install.key}}'
+        label: '{{install.label}}'
+      id: keep
+      name: Keep the items
+      type: ingest
+  summary: Kept {{keep.nodes}} items
+  triggers:
+    - type: manual
+    - overlap: skip
+      schedule: '{{install.schedule}}'
+      type: cron

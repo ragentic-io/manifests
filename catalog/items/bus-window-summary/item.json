@@ -1,0 +1,94 @@
+{
+  "id": "bus-window-summary",
+  "item": {
+    "categories": [
+      "analytics",
+      "iot"
+    ],
+    "description": "Collects the messages of a bus subject for a time window and keeps one summary node per window with how many arrived and the lowest, highest and average value of one numeric field. The connection, subject, field and window length are settings.",
+    "keywords": [
+      "window",
+      "aggregate",
+      "average",
+      "rate",
+      "bus"
+    ],
+    "kind": "Stream",
+    "labels": {
+      "audience": "data",
+      "category": "analytics",
+      "domain": "observability",
+      "kind": "stream",
+      "needs.connection": "true",
+      "origin": "ragentic",
+      "tested": "installed"
+    },
+    "params": {
+      "connector": {
+        "example": "bus",
+        "help": "The name of the bus connection in Ragentic to read from.",
+        "label": "Bus connection",
+        "order": 1,
+        "required": true
+      },
+      "field": {
+        "default": "value",
+        "help": "The numeric message field to summarise, such as value.",
+        "label": "Value field",
+        "order": 3,
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+      },
+      "label": {
+        "default": "WindowSummary",
+        "help": "The label of the summary nodes, such as FlowMinute.",
+        "label": "Graph label",
+        "order": 5,
+        "pattern": "^[A-Z][A-Za-z0-9]*$"
+      },
+      "subject": {
+        "default": "sensors.>",
+        "help": "The subject or topic to read, with the wildcards your bus allows.",
+        "label": "Subject",
+        "order": 2
+      },
+      "window_ms": {
+        "default": 60000,
+        "help": "How long one window collects messages; 60000 is a minute.",
+        "kind": "integer",
+        "label": "Window (milliseconds)",
+        "order": 4
+      },
+      "workspace": {
+        "default": "automation",
+        "description": "the workspace its manifests live in"
+      }
+    },
+    "provides": [],
+    "publisher": "ragentic",
+    "requires": {
+      "connectors": [
+        {
+          "kind": "bus",
+          "title": "A message bus connection",
+          "why": "The stream reads its subject through it. NATS, MQTT, Kafka, Redis and the in-memory bus all work."
+        }
+      ],
+      "items": [],
+      "ragentic": ">= 2026.12.0"
+    },
+    "title": "Count and average a bus subject per window"
+  },
+  "models": {},
+  "provenance": {
+    "path": "catalog/sources/ragentic/portable/bus-window-summary.yaml",
+    "repository": "ragentic-io/manifests",
+    "sha256": "cb4aa225d7fd1196389800fc07bcf699af3ed408d3bd4f9325da955606a58e7b"
+  },
+  "rights": {
+    "attribution": "Ragentic",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "licenseUrl": "https://polyformproject.org/licenses/noncommercial/1.0.0",
+    "notice": "Required Notice: Copyright 2026 Ragentic.\nRequired Notice: For a commercial license, contact licenses@openbot.run."
+  },
+  "version": "1.0.2"
+}

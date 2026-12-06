@@ -1,0 +1,132 @@
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: public-holidays-fetch
+  namespace: home
+spec:
+  description: Keep the public holidays of {{install.country}} for the next twelve months in the graph
+  edges:
+    - from: start
+      to: holidays
+    - from: holidays
+      to: keep
+  nodes:
+    - id: start
+      type: trigger
+    - config:
+        url: https://date.nager.at/api/v3/NextPublicHolidays/{{install.country}}
+      id: holidays
+      name: Read Nager.Date
+      type: http
+    - config:
+        code: |
+          local body = input.holidays.body
+          if input.holidays.status ~= 200 or type(body) ~= "table" then
+            error("Nager.Date answered " .. tostring(input.holidays.status) .. ": is {{install.country}} a supported country code?")
+          end
+          local function dnum(s)
+            local y, m, d = string.match(s or "", "^(%d%d%d%d)-(%d%d)-(%d%d)")
+            if not y then return nil end
+            y, m, d = tonumber(y), tonumber(m), tonumber(d)
+            if m <= 2 then y = y - 1 end
+            local era = math.floor(y / 400)
+            local yoe = y - era * 400
+            local doy = math.floor((153 * ((m + 9) % 12) + 2) / 5) + d - 1
+            return era * 146097 + yoe * 365 + math.floor(yoe / 4) - math.floor(yoe / 100) + doy - 719468
+          end
+          local names = {"Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"}
+          local seen = {}
+          local n = 0
+          for _, h in ipairs(body) do
+            local id = h.date .. "-" .. string.lower(string.gsub(h.name or "", "[^%w]+", "-"))
+            local regions = ""
+            if type(h.counties) == "table" then regions = table.concat(h.counties, ", ") end
+            local num = dnum(h.date)
+            local key, err = ragentic.graph.put_node("PublicHoliday", {
+              id = id,
+              date = h.date,
+              weekday = num and names[((num + 3) % 7) + 1] or "",
+              name = h.name,
+              local_name = h.localName,
+              country = h.countryCode,
+              scope = (h.global == false) and ("Regional: " .. regions) or "Nationwide"
+            })
+            if not key then error(err) end
+            seen[id] = true
+            n = n + 1
+          end
+          local old = ragentic.graph.query("MATCH (h:PublicHoliday) WHERE h.ws = '{{install.workspace}}' RETURN h.id AS id") or {}
+          for _, r in ipairs(old) do
+            if not seen[r.id] then ragentic.graph.delete_node("PublicHoliday", r.id) end
+          end
+          return {kept = n}
+      id: keep
+      name: Keep the list
+      type: lua
+  summary: '{{keep.kept}} holidays ahead'
+  triggers:
+    - type: manual
+    - overlap: skip
+      schedule: 0 3 * * 1
+      type: cron
+---
+apiVersion: ragentic.io/v1
+kind: Site
+metadata:
+  name: holidays
+  namespace: home
+spec:
+  nav:
+    - label: Ahead
+      to: /
+  title: Holidays
+---
+apiVersion: ragentic.io/v1
+kind: Page
+metadata:
+  name: public-holidays-ahead
+  namespace: home
+spec:
+  body:
+    - heading:
+        level: 1
+        text: Public holidays ahead
+    - $if: '{{not holidays}}'
+      else:
+        - card:
+            children:
+              - stat:
+                  detail: '{{holidays.0.scope}}'
+                  label: '{{holidays.0.name}}'
+                  value: "{{holidays.0.date | date: 'EEE d MMM'}}"
+            title: Next
+        - table:
+            columns:
+              - key: date
+                label: Date
+              - key: weekday
+                label: Day
+              - key: name
+                label: Holiday
+              - key: local_name
+                label: Local name
+              - key: scope
+                label: Where
+            empty: No holidays yet.
+            rows: '{{holidays}}'
+        - text:
+            text: From Nager.Date. Check regional holidays with your local council or employer.
+            tone: quiet
+      then:
+        - empty:
+            text: No holidays yet. Run the workflow public-holidays-fetch once, or wait for Monday.
+  data:
+    holidays:
+      graph: MATCH (h:PublicHoliday) RETURN h.date AS date, h.weekday AS weekday, h.name AS name, h.local_name AS local_name, h.scope AS scope ORDER BY h.date LIMIT 60
+      live:
+        labels:
+          - PublicHoliday
+  route: /
+  site: holidays
+  title: Public holidays ahead

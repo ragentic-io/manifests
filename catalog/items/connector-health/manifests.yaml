@@ -1,0 +1,107 @@
+---
+apiVersion: ragentic.io/v1
+kind: Artifact
+metadata:
+  name: connector-health
+  namespace: default
+spec:
+  body:
+    view:
+      body:
+        - heading:
+            level: 1
+            text: Connector health
+        - grid:
+            children:
+              - stat:
+                  label: Data connectors
+                  span: 4
+                  value: '{{data | length}}'
+              - stat:
+                  label: Apps
+                  span: 4
+                  value: '{{apps | length}}'
+              - stat:
+                  label: Devices
+                  span: 4
+                  value: '{{devices | length}}'
+              - chart:
+                  kind: bar
+                  label: Data connectors by health
+                  rows: '{{health}}'
+                  span: 12
+                  x: health
+                  'y': connectors
+            cols: 12
+        - section:
+            children:
+              - table:
+                  columns:
+                    - key: name
+                      label: Connector
+                    - key: workspace
+                      label: Workspace
+                    - key: driver
+                      label: Driver
+                    - key: health
+                      label: Health
+                  empty: No data connectors yet.
+                  rows: '{{data}}'
+            subtitle: Databases, buses and stores. Health is what the last connection test said.
+            title: Data connectors
+        - section:
+            children:
+              - table:
+                  columns:
+                    - key: name
+                      label: App
+                    - key: workspace
+                      label: Workspace
+                    - key: definition
+                      label: Definition
+                    - key: operations
+                      label: Operations
+                  empty: No apps yet.
+                  rows: '{{apps}}'
+            subtitle: Outside APIs read from their definitions.
+            title: Apps
+        - section:
+            children:
+              - table:
+                  columns:
+                    - key: name
+                      label: Device
+                    - key: workspace
+                      label: Workspace
+                    - key: health
+                      label: Health
+                  empty: No devices yet.
+                  rows: '{{devices}}'
+            title: Devices
+      dashboard:
+        refresh: 5m
+      data:
+        apps:
+          graph: MATCH (a:App) RETURN a.name AS name, a.ws AS workspace, a.specification AS definition, a.operations AS operations ORDER BY name
+          live:
+            labels:
+              - App
+        data:
+          graph: "MATCH (c:DataConnector) RETURN c.name AS name, c.ws AS workspace, c.type AS driver, coalesce(c.health, 'unknown') AS health ORDER BY health, name"
+          live:
+            labels:
+              - DataConnector
+        devices:
+          graph: "MATCH (d:Device) RETURN d.name AS name, d.ws AS workspace, coalesce(d.health, 'unknown') AS health ORDER BY name"
+          live:
+            labels:
+              - Device
+        health:
+          graph: "MATCH (c:DataConnector) RETURN coalesce(c.health, 'unknown') AS health, count(c) AS connectors ORDER BY connectors DESC"
+          live:
+            labels:
+              - DataConnector
+      title: Connector health
+  description: Connectors and apps with their health, from the graph
+  title: Connector health
+  visibility: private

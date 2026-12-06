@@ -1,0 +1,68 @@
+---
+apiVersion: ragentic.io/v1
+kind: Connector
+metadata:
+  name: chatwoot
+  namespace: integrations
+spec:
+  credential: '{{install.token}}'
+  description: Chatwoot support inbox
+  endpoint: '{{install.url}}'
+  include:
+    - conversationList
+    - get-details-of-a-conversation
+    - newConversation
+    - list-all-messages
+    - create-a-new-message-in-a-conversation
+    - assign-a-conversation
+    - toggle-status-of-a-conversation
+    - listAllInboxes
+    - get-account-agents
+    - contactList
+    - contactSearch
+    - contactDetails
+    - contactCreate
+  operations:
+    assign-a-conversation:
+      defaults:
+        account_id: '{{install.account_id}}'
+    contactCreate:
+      defaults:
+        account_id: '{{install.account_id}}'
+    contactDetails:
+      defaults:
+        account_id: '{{install.account_id}}'
+    contactList:
+      defaults:
+        account_id: '{{install.account_id}}'
+    contactSearch:
+      defaults:
+        account_id: '{{install.account_id}}'
+    conversationList:
+      defaults:
+        account_id: '{{install.account_id}}'
+    create-a-new-message-in-a-conversation:
+      defaults:
+        account_id: '{{install.account_id}}'
+    get-account-agents:
+      defaults:
+        account_id: '{{install.account_id}}'
+    get-details-of-a-conversation:
+      defaults:
+        account_id: '{{install.account_id}}'
+    list-all-messages:
+      defaults:
+        account_id: '{{install.account_id}}'
+    listAllInboxes:
+      defaults:
+        account_id: '{{install.account_id}}'
+    newConversation:
+      defaults:
+        account_id: '{{install.account_id}}'
+    toggle-status-of-a-conversation:
+      defaults:
+        account_id: '{{install.account_id}}'
+  specification:
+    type: openapi
+    url: https://raw.githubusercontent.com/chatwoot/chatwoot/c9204f1e8481c1b4268f26751048e1e8c897b675/swagger/swagger.json
+  type: app

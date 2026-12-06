@@ -1,12 +1,13 @@
 defmodule ManifestsWeb.CatalogLive do
   @moduledoc """
-  The catalog: search plus label filters. Every bit of state lives in the URL
+  The application catalog at `/apps`: search plus label filters. Every bit of state lives in the URL
   (`q`, `labels`, `protocol`, `catalog`, `sort`, `page`), so any view can be
   linked to and reloaded.
   """
   use ManifestsWeb, :live_view
   alias Manifests.Registry
   alias Manifests.Registry.Lookup
+  alias ManifestsWeb.UI
   import ManifestsWeb.CatalogComponents
 
   @per_page 48
@@ -30,21 +31,7 @@ defmodule ManifestsWeb.CatalogLive do
         )
       )
 
-    {results, total, facets, label_error} =
-      case Lookup.label_filter(params) do
-        {:ok, labels} ->
-          filters = Map.put(filters, :label_requirements, labels)
-
-          result =
-            Registry.search_manifests!(filters,
-              page: [limit: @per_page, offset: (page - 1) * @per_page, count: true]
-            )
-
-          {result.results, result.count, order(Lookup.facets(filters)), nil}
-
-        {:error, reason} ->
-          {[], 0, [], reason}
-      end
+    {results, total, facets, label_error, failed} = read(filters, params, page)
 
     {:noreply,
      socket
@@ -57,8 +44,28 @@ defmodule ManifestsWeb.CatalogLive do
        results: results,
        facets: facets,
        label_error: label_error,
-       label_form: to_form(%{"selector" => filters.selector})
+       failed: failed
      )}
+  end
+
+  # Results (maybe none), a selector that cannot be parsed, or a database that did not answer.
+  defp read(filters, params, page) do
+    case Lookup.label_filter(params) do
+      {:ok, labels} ->
+        filters = Map.put(filters, :label_requirements, labels)
+
+        result =
+          Registry.search_manifests!(filters,
+            page: [limit: @per_page, offset: (page - 1) * @per_page, count: true]
+          )
+
+        {result.results, result.count, order(Lookup.facets(filters)), nil, false}
+
+      {:error, reason} ->
+        {[], 0, [], reason, false}
+    end
+  rescue
+    _ -> {[], 0, [], nil, true}
   end
 
   @impl true
@@ -81,7 +88,7 @@ defmodule ManifestsWeb.CatalogLive do
     known ++ Enum.sort(Map.drop(facets, @facet_order))
   end
 
-  defp title(%{q: nil, labels: []}), do: "Manifest catalog"
+  defp title(%{q: nil, labels: []}), do: "API definitions"
   defp title(%{q: q, labels: labels}), do: Enum.join(Enum.reject([q | labels], &is_nil/1), " · ")
 
   @doc "The catalog URL for `filters`, dropping empty ones so links stay short."
@@ -99,7 +106,7 @@ defmodule ManifestsWeb.CatalogLive do
       ]
       |> Enum.reject(fn {_, v} -> v in [nil, "", []] end)
 
-    ~p"/?#{query}"
+    ~p"/apps?#{query}"
   end
 
   defp toggle(filters, label) do
@@ -120,20 +127,26 @@ defmodule ManifestsWeb.CatalogLive do
 
   attr :facets, :list, required: true
   attr :filters, :map, required: true
+  attr :prefix, :string, required: true
 
   defp facet_list(assigns) do
     ~H"""
-    <div class="space-y-6">
+    <div class="space-y-5">
       <div :if={@filters.labels != []} class="flex flex-wrap gap-1.5">
         <.link
           :for={label <- @filters.labels}
           patch={catalog_path(toggle(@filters, label))}
-          class="badge badge-primary gap-1 font-mono text-xs"
+          class="rg-press inline-flex items-center gap-1 rounded-full bg-accent/10 px-2 py-0.5 text-caption font-medium text-accent-strong hover:bg-accent/20"
           aria-label={"Remove #{label}"}
         >
-          {label} <.icon name="hero-x-mark-micro" class="size-3" />
+          {label_value(label)} <.icon name="hero-x-mark-micro" class="size-3.5" />
         </.link>
-        <.link patch={catalog_path(%{@filters | labels: []})} class="badge badge-ghost text-xs">Clear</.link>
+        <.link
+          patch={catalog_path(%{@filters | labels: []})}
+          class="rounded-full px-2 py-0.5 text-caption font-medium text-ink-2 hover:bg-hover hover:text-ink"
+        >
+          Clear
+        </.link>
       </div>
 
       <details
@@ -141,25 +154,70 @@ defmodule ManifestsWeb.CatalogLive do
         open={key in ~w(category protocol catalog)}
         class="group"
       >
-        <summary class="flex cursor-pointer list-none items-center justify-between text-xs font-semibold tracking-wide text-base-content/60 uppercase">
+        <summary class="flex cursor-pointer list-none items-center justify-between rounded-control py-1 text-small font-semibold text-ink">
           {facet_title(key)}
-          <.icon name="hero-chevron-down-micro" class="size-4 transition group-open:rotate-180" />
+          <.icon
+            name="hero-chevron-down-micro"
+            class="size-4 text-ink-2 transition group-open:rotate-180"
+          />
         </summary>
-        <ul class="mt-2 space-y-0.5">
+        <ul class="mt-1 space-y-0.5">
           <li :for={{label, count} <- pairs}>
             <.link
               patch={catalog_path(toggle(@filters, label))}
               class={[
-                "flex items-center justify-between rounded-field px-2 py-1 text-sm hover:bg-base-200",
-                label in @filters.labels && "bg-primary/10 font-medium text-primary"
+                "rg-press rg-touch flex items-center gap-2 rounded-control px-2 py-1.5 text-small transition-colors",
+                label in @filters.labels && "bg-selected font-semibold text-ink",
+                label not in @filters.labels && "text-ink-2 hover:bg-hover hover:text-ink"
               ]}
               aria-pressed={to_string(label in @filters.labels)}
             >
-              <span class="truncate">{label_value(label)}</span>
-              <span class="text-xs tabular-nums text-base-content/50">{count}</span>
+              <span class={[
+                "grid size-4 shrink-0 place-items-center rounded-[0.3rem] border",
+                label in @filters.labels && "border-accent bg-accent text-on-accent",
+                label not in @filters.labels && "border-ink-3"
+              ]}>
+                <.icon :if={label in @filters.labels} name="hero-check-micro" class="size-3" />
+              </span>
+              <span class="min-w-0 flex-1 truncate">{label_value(label)}</span>
+              <span class="text-caption tabular-nums text-ink-3">{count}</span>
             </.link>
           </li>
         </ul>
+      </details>
+
+      <details class="group" open={@filters.selector != nil}>
+        <summary class="flex cursor-pointer list-none items-center justify-between rounded-control py-1 text-small font-semibold text-ink">
+          Label selector
+          <.icon
+            name="hero-chevron-down-micro"
+            class="size-4 text-ink-2 transition group-open:rotate-180"
+          />
+        </summary>
+        <form id={"#{@prefix}-label-selector"} phx-submit="label-selector" class="mt-2 space-y-2">
+          <label for={"#{@prefix}-label-selector-input"} class="block text-caption text-ink-2">
+            The same expression the API takes.
+          </label>
+          <input
+            id={"#{@prefix}-label-selector-input"}
+            type="text"
+            name="selector"
+            value={@filters.selector}
+            placeholder="category=finance,auth=bearer"
+            maxlength="1024"
+            class="h-10 w-full rounded-control border border-line bg-paper px-3 font-mono text-[16px] text-ink placeholder:text-ink-3 hover:border-ink-3 focus:outline-2 focus:outline-offset-0 focus:outline-accent sm:text-small"
+          />
+          <div class="flex items-center gap-2">
+            <UI.button intent="secondary" size="sm" type="submit">Apply</UI.button>
+            <UI.button
+              :if={@filters.selector || @filters.field_labels != []}
+              size="sm"
+              patch={catalog_path(%{@filters | selector: nil, field_labels: []})}
+            >
+              Clear selector
+            </UI.button>
+          </div>
+        </form>
       </details>
     </div>
     """
@@ -168,72 +226,58 @@ defmodule ManifestsWeb.CatalogLive do
   @impl true
   def render(assigns) do
     ~H"""
-    <Layouts.app flash={@flash}>
-      <:search>
-        <form id="search" phx-change="search" phx-submit="search" role="search" class="w-full">
-          <label class="input input-sm w-full bg-base-100">
-            <.icon name="hero-magnifying-glass" class="size-4 opacity-60" />
-            <input
-              type="search"
-              name="q"
-              value={@filters.q}
-              placeholder="Search apps, endpoints, operations…"
-              phx-debounce="200"
-              autocomplete="off"
-              aria-label="Search the catalog"
-            />
-          </label>
-        </form>
-      </:search>
+    <Layouts.app flash={@flash} current="apps">
+      <UI.page_header title="API definitions">
+        <:description>
+          Connector definitions for outside services: their operations, the credential they take and how a connection is tested. Published apps offer connection setup in Ragentic. Drafts are previews.
+        </:description>
+      </UI.page_header>
 
-      <.form
-        for={@label_form}
-        id="catalog-label-selector"
-        phx-submit="label-selector"
-        class="mb-4 flex items-end gap-2"
-      >
-        <.input
-          field={@label_form[:selector]}
-          type="text"
-          label="Label selector"
-          placeholder="category=finance,auth=bearer"
-          maxlength="1024"
+      <div class="mt-6">
+        <UI.search
+          id="search"
+          value={@filters.q}
+          label="Search apps"
+          placeholder="Search apps and operations"
+          phx-change="search"
+          phx-submit="search"
         />
-        <.button>Filter</.button>
-        <.link
-          :if={@filters.selector || @filters.field_labels != []}
-          patch={catalog_path(%{@filters | selector: nil, field_labels: []})}
-          class="px-2 py-2 text-sm underline"
-        >Clear selector</.link>
-      </.form>
-      <p :if={@label_error} role="alert" class="mb-4 text-error">{@label_error}</p>
+      </div>
 
-      <div class="grid gap-6 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-8">
+      <div class="mt-6 grid gap-6 lg:grid-cols-[15rem_minmax(0,1fr)] lg:gap-8">
         <details id="filters" class="group/filters min-w-0 lg:hidden">
-          <summary class="btn btn-sm w-full justify-between">
-            <span>Filters
-            <span :if={@filters.labels != []} class="badge badge-xs badge-primary">{length(
-              @filters.labels
-            )}</span></span>
-            <.icon name="hero-adjustments-horizontal" class="size-4" />
+          <summary class="rg-touch flex cursor-pointer list-none items-center justify-between rounded-control border border-line bg-paper px-3 py-2 text-small font-semibold text-ink">
+            <span class="flex items-center gap-2">
+              <.icon name="hero-adjustments-horizontal" class="size-5 text-ink-2" /> Filters
+              <UI.chip :if={@filters.labels != []} tone="accent">
+                {length(@filters.labels)} on
+              </UI.chip>
+            </span>
+            <.icon
+              name="hero-chevron-down-micro"
+              class="size-4 text-ink-2 transition group-open/filters:rotate-180"
+            />
           </summary>
-          <div class="mt-4"><.facet_list facets={@facets} filters={@filters} /></div>
+          <div class="mt-4"><.facet_list prefix="phone" facets={@facets} filters={@filters} /></div>
         </details>
         <aside class="hidden min-w-0 lg:block" aria-label="Filters">
-          <.facet_list facets={@facets} filters={@filters} />
+          <.facet_list prefix="catalog" facets={@facets} filters={@filters} />
         </aside>
 
-        <section class="min-w-0" aria-live="polite">
-          <div class="mb-4 flex flex-wrap items-baseline justify-between gap-3">
-            <h1 class="text-lg font-semibold">
-              {@total} {if @total == 1, do: "application", else: "applications"}
-              <span :if={@filters.q} class="font-normal text-base-content/60">
-                matching “{@filters.q}”
-              </span>
-            </h1>
-            <form id="sort-form" phx-change="sort" class="flex items-center gap-2 text-sm">
-              <label for="sort" class="text-base-content/60">Sort</label>
-              <select id="sort" name="sort" class="select select-sm w-auto">
+        <section class="rg-results min-w-0" aria-live="polite" aria-label="Results">
+          <div class="mb-4 flex flex-wrap items-center justify-between gap-3">
+            <p id="catalog-count" class="text-small text-ink-2">
+              <span class="font-semibold text-ink">{@total}</span>
+              {if @total == 1, do: "application", else: "applications"}
+              <span :if={@filters.q}>matching “{@filters.q}”</span>
+            </p>
+            <form id="sort-form" phx-change="sort" class="flex items-center gap-2 text-small">
+              <label for="sort" class="text-ink-2">Sort by</label>
+              <select
+                id="sort"
+                name="sort"
+                class="h-9 rounded-control border border-line bg-paper py-0 pr-8 pl-3 text-small text-ink hover:border-ink-3 focus:outline-2 focus:outline-offset-0 focus:outline-accent"
+              >
                 {Phoenix.HTML.Form.options_for_select(
                   [
                     {"Name", "name"},
@@ -246,61 +290,87 @@ defmodule ManifestsWeb.CatalogLive do
             </form>
           </div>
 
-          <div
-            :if={@results == []}
-            class="rounded-box border border-dashed border-base-300 p-12 text-center"
+          <UI.empty_state
+            :if={@label_error}
+            id="catalog-problem"
+            title="That label selector cannot be read"
+            icon="hero-exclamation-circle"
           >
-            <p class="font-medium">Nothing matches.</p>
-            <p class="mt-1 text-sm text-base-content/60">
-              Try fewer words or <.link patch={~p"/"} class="link">clear every filter</.link>.
-            </p>
-          </div>
+            <span role="alert">{@label_error}</span>
+          </UI.empty_state>
+
+          <UI.error_state
+            :if={@failed}
+            id="catalog-error"
+            title="The catalog could not be read"
+            retry={~p"/apps"}
+          >
+            The registry's database did not answer. Nothing is wrong with your search.
+          </UI.error_state>
+
+          <UI.empty_state
+            :if={@results == [] and is_nil(@label_error) and not @failed}
+            id="catalog-empty"
+            title="Nothing matches"
+          >
+            Try fewer words.
+            <:action>
+              <UI.button intent="secondary" size="sm" patch={~p"/apps"}>Clear every filter</UI.button>
+            </:action>
+          </UI.empty_state>
 
           <ul class="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            <li :for={m <- @results}>
+            <li :for={m <- @results} class="min-w-0">
               <.link
                 navigate={~p"/apps/#{m.id}?#{[version: "latest"]}"}
-                class="card card-border h-full bg-base-100 transition hover:border-primary/50 hover:shadow-sm"
+                class="rg-press group flex h-full flex-col gap-3 rounded-panel border border-line bg-paper p-4 transition hover:border-accent/50 hover:shadow-raised"
               >
-                <div class="card-body gap-3 p-4">
-                  <div class="flex items-start gap-3">
-                    <.app_logo manifest={m} />
-                    <div class="min-w-0">
-                      <h2 class="truncate font-semibold leading-tight">{m.title}</h2>
-                      <p class="truncate font-mono text-xs text-base-content/60">{m.id}</p>
-                    </div>
+                <div class="flex items-start gap-3">
+                  <.app_logo manifest={m} />
+                  <div class="min-w-0">
+                    <h2 class="truncate text-body leading-snug font-semibold text-ink group-hover:text-accent-strong">
+                      {m.title}
+                    </h2>
+                    <p class="truncate font-mono text-caption text-ink-2">{m.id}</p>
                   </div>
-                  <p :if={m.endpoint} class="truncate font-mono text-xs text-base-content/70">
-                    {m.endpoint}
-                  </p>
-                  <div class="mt-auto flex flex-wrap items-center gap-1.5 text-xs">
-                    <.protocol_badge protocol={m.protocol} />
-                    <span :if={m.catalog == "draft"} class="badge badge-sm badge-warning badge-soft">draft</span>
-                    <span
-                      class="badge badge-sm badge-ghost max-w-28 truncate font-mono"
-                      title={m.latest_version}
-                    >{m.latest_version}</span>
-                    <span class="ml-auto tabular-nums text-base-content/60">{m.operation_count} ops</span>
-                  </div>
+                </div>
+                <p :if={m.endpoint} class="truncate font-mono text-caption text-ink-2">
+                  {m.endpoint}
+                </p>
+                <div class="mt-auto flex flex-wrap items-center gap-1.5">
+                  <.protocol_badge protocol={m.protocol} />
+                  <UI.chip :if={m.catalog == "draft"} tone="warn" icon="hero-eye-micro">
+                    Draft: preview only
+                  </UI.chip>
+                  <UI.chip :if={m.catalog != "draft"} tone="ok" icon="hero-check-circle-micro">
+                    Connects
+                  </UI.chip>
+                  <span class="ml-auto text-caption tabular-nums text-ink-2">
+                    {operations_count(m.operation_count)}
+                  </span>
                 </div>
               </.link>
             </li>
           </ul>
 
-          <nav :if={@pages > 1} class="mt-8 flex justify-center" aria-label="Pages">
-            <div class="join">
-              <.link
-                :if={@page > 1}
-                patch={catalog_path(@filters, @page - 1)}
-                class="join-item btn btn-sm"
-              >«</.link>
-              <span class="join-item btn btn-sm btn-disabled tabular-nums">Page {@page} of {@pages}</span>
-              <.link
-                :if={@page < @pages}
-                patch={catalog_path(@filters, @page + 1)}
-                class="join-item btn btn-sm"
-              >»</.link>
-            </div>
+          <nav :if={@pages > 1} class="mt-8 flex items-center justify-center gap-2" aria-label="Pages">
+            <UI.button
+              :if={@page > 1}
+              intent="secondary"
+              size="sm"
+              patch={catalog_path(@filters, @page - 1)}
+            >
+              <.icon name="hero-chevron-left-micro" class="size-4" /> Previous
+            </UI.button>
+            <span class="px-2 text-small tabular-nums text-ink-2">Page {@page} of {@pages}</span>
+            <UI.button
+              :if={@page < @pages}
+              intent="secondary"
+              size="sm"
+              patch={catalog_path(@filters, @page + 1)}
+            >
+              Next <.icon name="hero-chevron-right-micro" class="size-4" />
+            </UI.button>
           </nav>
         </section>
       </div>
