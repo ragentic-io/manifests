@@ -33,6 +33,7 @@ defmodule ManifestsWeb.ItemLiveTest do
           ]
         }
       }),
+      place_payload(),
       payload("installed-note", "installed", %{}),
       payload("validated-note", "validated", %{})
     ]
@@ -52,6 +53,24 @@ defmodule ManifestsWeb.ItemLiveTest do
 
     {:ok, _} = Catalog.import_dir(tmp)
     :ok
+  end
+
+  defp place_payload do
+    base =
+      payload("place-note", "exercised", %{
+        "params" => %{
+          "workspace" => %{"default" => "home"},
+          "place" => %{"label" => "Place", "default" => "Wellington"},
+          "unit" => %{"label" => "Unit"}
+        }
+      })
+
+    manifests =
+      Enum.map(base["manifests"], fn doc ->
+        put_in(doc, ["spec", "description"], "Weather in {{install.place}} in {{ install.unit }}")
+      end)
+
+    Map.put(base, "manifests", manifests)
   end
 
   # the fixture's payload, with the pieces it cannot express added
@@ -110,6 +129,15 @@ defmodule ManifestsWeb.ItemLiveTest do
     assert has_element?(view, "#item-manifests")
     assert has_element?(view, "#item-yaml", "kind: Agent")
     assert has_element?(view, "#item-yaml", "weather-note")
+  end
+
+  test "placeholders in manifest text show the default or label, the YAML stays as published",
+       %{conn: conn} do
+    {:ok, view, _html} = live(conn, ~p"/items/place-note")
+
+    assert has_element?(view, "#item-installs", "Weather in Wellington in ‹Unit›")
+    refute has_element?(view, "#item-installs", "{{install.place}}")
+    assert has_element?(view, "#item-yaml", "{{install.place}}")
   end
 
   test "how far it was tried follows the tested label", %{conn: conn} do

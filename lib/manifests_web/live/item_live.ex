@@ -64,11 +64,11 @@ defmodule ManifestsWeb.ItemLive do
 
   defp yaml(_), do: ""
 
-  defp manifest_line(doc) do
+  defp manifest_line(doc, meta) do
     spec = doc["spec"] || %{}
 
     case spec["description"] || spec["title"] do
-      text when is_binary(text) and text != "" -> text
+      text when is_binary(text) and text != "" -> ItemText.fill(text, meta["params"])
       _ -> nil
     end
   end
@@ -132,7 +132,9 @@ defmodule ManifestsWeb.ItemLive do
           <header id="item-header" class="flex items-start gap-4">
             <UI.kind_tile kind={@item.kind} class="size-12" />
             <div class="min-w-0 space-y-2">
-              <h1 class="text-heading font-semibold text-ink sm:text-display">{@item.title}</h1>
+              <h1 class="text-heading font-semibold text-ink sm:text-display">
+                {ItemText.fill(@item.title, @meta["params"])}
+              </h1>
               <p class="text-small text-ink-2">
                 {UI.kind_name(@item.kind)}
                 <span :if={@item.publisher}>· published by {ItemText.origin(@item.publisher)}</span>
@@ -141,7 +143,9 @@ defmodule ManifestsWeb.ItemLive do
             </div>
           </header>
 
-          <p id="item-description" class="max-w-3xl text-body text-ink">{@item.description}</p>
+          <p id="item-description" class="max-w-3xl text-body text-ink">
+            {ItemText.fill(@item.description, @meta["params"])}
+          </p>
 
           <UI.button intent="primary" href="#item-install" class="lg:hidden">
             How to install it <.icon name="hero-arrow-down-micro" class="size-4" />
@@ -160,8 +164,8 @@ defmodule ManifestsWeb.ItemLive do
                       {get_in(doc, ["metadata", "name"])}
                     </code>
                   </p>
-                  <p :if={manifest_line(doc)} class="line-clamp-2 text-small text-ink-2">
-                    {manifest_line(doc)}
+                  <p :if={manifest_line(doc, @meta)} class="line-clamp-2 text-small text-ink-2">
+                    {manifest_line(doc, @meta)}
                   </p>
                 </div>
               </li>
@@ -294,7 +298,7 @@ defmodule ManifestsWeb.ItemLive do
               <li class="flex gap-3">
                 <span class="grid size-6 shrink-0 place-items-center rounded-full bg-accent/10 text-caption font-semibold text-accent-strong">1</span>
                 <span>
-                  In Ragentic, open <span class="font-semibold">Build</span>, then <span class="font-semibold">Registry</span>, and choose <span class="font-semibold">{@item.title}</span>.
+                  In Ragentic, open <span class="font-semibold">Build</span>, then <span class="font-semibold">Registry</span>, and choose <span class="font-semibold">{ItemText.fill(@item.title, @meta["params"])}</span>.
                 </span>
               </li>
               <li class="flex gap-3">

@@ -56,6 +56,26 @@ defmodule ManifestsWeb.CatalogLiveTest do
     assert has_element?(view, "a[href^='/apps/pay']")
   end
 
+  test "operation counts are pluralised and categories show their titles", %{conn: conn} do
+    {:ok, view, _html} = live(conn, ~p"/apps?labels=category:finance")
+
+    assert has_element?(view, "a[href^='/apps/pay']", "2 operations")
+    refute has_element?(view, "a[href^='/apps/pay']", "1 operations")
+    assert has_element?(view, "details", "Finance & payments")
+    refute has_element?(view, "a[aria-label='Remove category:finance']", "finance")
+
+    {:ok, view, _html} = live(conn, ~p"/apps/pay?version=latest")
+    assert has_element?(view, "ul[aria-label=Labels]", "Finance & payments")
+    assert has_element?(view, "header", "2 operations")
+  end
+
+  test "a single operation is not pluralised", %{conn: conn} do
+    {:ok, view, _html} = live(conn, ~p"/apps")
+
+    assert has_element?(view, "a[href^='/apps/tube']", "1 operation")
+    refute has_element?(view, "a[href^='/apps/tube']", "1 operations")
+  end
+
   test "fielded selectors intersect with legacy label chips", %{conn: conn} do
     {:ok, view, _} = live(conn, ~p"/apps?labels=auth:static_bearer")
 

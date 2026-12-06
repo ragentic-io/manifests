@@ -346,7 +346,7 @@ defmodule ManifestsWeb.CatalogLive do
                     Connects
                   </UI.chip>
                   <span class="ml-auto text-caption tabular-nums text-ink-2">
-                    {m.operation_count} operations
+                    {operations_count(m.operation_count)}
                   </span>
                 </div>
               </.link>

@@ -73,7 +73,16 @@ defmodule ManifestsWeb.CatalogComponents do
   end
 
   @doc "The value half of a `key:value` label."
-  def label_value(label), do: label |> String.split(":", parts: 2) |> List.last() |> humanize()
+  def label_value(label) do
+    case String.split(label, ":", parts: 2) do
+      ["category", id] -> ManifestsWeb.Categories.title(id)
+      parts -> parts |> List.last() |> humanize()
+    end
+  end
+
+  @doc "`1 operation`, `2 operations`."
+  def operations_count(1), do: "1 operation"
+  def operations_count(n), do: "#{n} operations"
 
   defp humanize(value), do: String.replace(value, ["_", "-"], " ")
 

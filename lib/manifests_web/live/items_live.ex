@@ -246,7 +246,7 @@ defmodule ManifestsWeb.ItemsLive do
           id="items-search"
           value={@filters.q}
           label="Search what you want to do"
-          placeholder="What do you want to do? Try “review code” or “weather”"
+          placeholder="What do you want to do?"
           phx-change="search"
           phx-submit="search"
         />

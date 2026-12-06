@@ -189,6 +189,9 @@ defmodule ManifestsWeb.ManifestLive do
 
   defp date(dt), do: Calendar.strftime(dt, "%Y-%m-%d")
 
+  defp label_chip("category:" <> id), do: ManifestsWeb.Categories.title(id)
+  defp label_chip(label), do: label
+
   # The earliest import of the latest version string.
   defp latest_release(assigns) do
     assigns.versions
@@ -234,7 +237,7 @@ defmodule ManifestsWeb.ManifestLive do
               <UI.chip :if={@version.catalog == "draft"} tone="warn" icon="hero-eye-micro">
                 Draft: preview only
               </UI.chip>
-              <span>{length(@operations)} operations</span>
+              <span>{operations_count(length(@operations))}</span>
             </div>
             <ul class="flex flex-wrap gap-1.5" aria-label="Labels">
               <li :for={label <- @manifest.labels}>
@@ -243,7 +246,7 @@ defmodule ManifestsWeb.ManifestLive do
                   class="rg-press inline-flex rounded-full bg-track px-2.5 py-0.5 text-caption font-medium text-ink-2 hover:bg-selected hover:text-ink"
                   title={"Every application labelled #{label}"}
                 >
-                  {label}
+                  {label_chip(label)}
                 </.link>
               </li>
             </ul>
@@ -397,7 +400,7 @@ defmodule ManifestsWeb.ManifestLive do
               <span class="font-mono text-caption text-ink-2">{@version.readiness}</span>
             </dd>
             <dt class="text-ink-2">Graph</dt>
-            <dd class="text-ink">{length(@operations)} operations · {@schemas} schemas</dd>
+            <dd class="text-ink">{operations_count(length(@operations))} · {@schemas} schemas</dd>
           </dl>
         </UI.panel>
 
@@ -565,7 +568,7 @@ defmodule ManifestsWeb.ManifestLive do
           phx-submit="filter_ops"
         />
         <p class="mt-3 mb-2 text-caption text-ink-2">
-          {length(@shown_ops)} of {length(@operations)} operations
+          {length(@shown_ops)} of {operations_count(length(@operations))}
         </p>
         <UI.empty_state :if={@shown_ops == []} id="ops-empty" title="No operation matches">
           Try a method such as get, or part of a path.

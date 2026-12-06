@@ -100,6 +100,28 @@ defmodule ManifestsWeb.ItemText do
   def origin("agency-agents"), do: "The Agency"
   def origin(value), do: humanize(value)
 
+  @doc """
+  Manifest text as a person reads it: each `{{install.NAME}}` placeholder (spaces
+  inside the braces allowed) becomes the parameter's declared default, else its
+  label in angle quotes (`‹Place›`), else the name in angle quotes. `params` is
+  the item's `params` map; `{{install.workspace}}` uses its workspace default.
+  Not for the published YAML, which stays exactly as written.
+  """
+  def fill(text, params) when is_binary(text) do
+    params = if is_map(params), do: params, else: %{}
+
+    Regex.replace(~r/\{\{\s*install\.([\w.-]+)\s*\}\}/, text, fn _, name ->
+      case params[name] do
+        %{"default" => d} when is_binary(d) and d != "" -> d
+        %{"default" => d} when is_number(d) or is_boolean(d) -> to_string(d)
+        %{"label" => l} when is_binary(l) and l != "" -> "‹#{l}›"
+        _ -> "‹#{name}›"
+      end
+    end)
+  end
+
+  def fill(text, _params), do: text
+
   @doc "A slug as words: `software-development` is Software development."
   def humanize(value) when is_binary(value) do
     value |> String.replace(["-", "_"], " ") |> String.capitalize()

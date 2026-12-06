@@ -16,8 +16,9 @@ became Ready, and whether what it installed ran.
              needs your own key or connection, its fixture is a documentation
              sample, or it is waiting for something only you can supply
 
-An item that did not apply is left out, so it stays `validated`, and is listed
-under `failed` with the reason.
+An item that did not apply, or that applied and then stayed not Ready for any
+reason other than waiting for the person's own key, is left out, so it stays
+`validated`, and is listed under `failed` with the reason.
 """
 import json
 import sys
@@ -35,6 +36,11 @@ def needs_account(item_id):
     return "needs.api-key" in labels or "needs.connection" in labels
 
 
+def credential_wait(problem):
+    """A problem that only says a credential must be bound, as a model provider reports it."""
+    return "CredentialRequired" in problem or "bind a credential" in problem
+
+
 def main():
     args = sys.argv[1:]
     commit = None
@@ -50,8 +56,11 @@ def main():
                 rows[row["id"]] = row
     items, failed = {}, {}
     for item_id, row in sorted(rows.items()):
-        if not row.get("applied"):
-            failed[item_id] = row.get("problems", [])
+        problems = row.get("problems", [])
+        # applied but not Ready counts only when all it waits for is the person's own key
+        waiting = not row.get("installed") and not all(credential_wait(p) for p in problems)
+        if not row.get("applied") or waiting:
+            failed[item_id] = problems
             continue
         live = row.get("exercised") and not row.get("sample") and not needs_account(item_id)
         items[item_id] = {

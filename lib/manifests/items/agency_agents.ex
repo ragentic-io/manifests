@@ -316,7 +316,7 @@ defmodule Manifests.Items.AgencyAgents do
     %{
       "kind" => kind,
       "title" => String.slice(title, 0, 256),
-      "description" => String.slice(description, 0, 2000),
+      "description" => description |> plain() |> String.slice(0, 2000),
       "categories" => categories,
       "labels" => %{
         "kind" => String.downcase(kind),
@@ -336,6 +336,9 @@ defmodule Manifests.Items.AgencyAgents do
       }
     }
   end
+
+  # the catalog's listings use no em dashes: an aside set off by them becomes one set off by commas
+  defp plain(text), do: Regex.replace(~r/\s*—\s*/u, text, ", ")
 
   defp display(agent),
     do: get_in(agent, ["spec", "profile", "displayName"]) || agent["metadata"]["name"]
