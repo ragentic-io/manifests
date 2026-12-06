@@ -32,7 +32,7 @@ defmodule Manifests.Items.Setup do
   @credential_types ~w(static_bearer api_key_header basic)
   @param ~r/\A[a-z][a-z0-9_]{0,39}\z/
   @placeholder ~r/\{\{\s*install\.([A-Za-z0-9_.-]*)\s*\}\}/
-  @param_keys ~w(label kind help description default required options pattern placeholder order link credential)
+  @param_keys ~w(label kind help description default required options pattern placeholder example order link credential)
   @connector_kind ~r/\A[a-z0-9][a-z0-9._-]{0,63}\z/
 
   def kinds, do: @kinds
@@ -263,8 +263,9 @@ defmodule Manifests.Items.Setup do
             "#{where}.required must be true or false"
           ),
           need(
-            decl["required"] == true or not is_nil(decl["default"]) or kind == "secret",
-            "#{where}: give a default or mark it required, so an install never substitutes nothing"
+            (decl["required"] == true and (is_binary(decl["example"]) or kind == "secret")) or
+              not is_nil(decl["default"]),
+            "#{where}: give a default, or mark it required with an example, so an install never substitutes nothing and can be tried"
           ),
           need(is_nil(decl["order"]) or is_integer(decl["order"]), "#{where}.order: a number"),
           need(

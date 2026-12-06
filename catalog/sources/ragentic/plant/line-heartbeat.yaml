@@ -1,0 +1,37 @@
+id: line-heartbeat
+kind: Stream
+title: Simulated line heartbeat
+description: >-
+  A stand-in production line for trying dashboards and rules before real
+  machines are connected. Every five seconds it makes one reading per station
+  (state, cycle time, parts made) and keeps the latest in the workspace graph
+  as Station nodes. Replace its input with a PLC or message bus when you have one.
+categories: [industrial, examples]
+audience: plant
+domain: industrial-automation
+keywords: [simulator, stations, heartbeat, demo]
+workspace: plant
+manifests:
+  - kind: Stream
+    metadata: {name: line-heartbeat}
+    spec:
+      description: Simulated station readings every five seconds
+      input:
+        generate: {intervalMs: 5000, count: 1, template: {line: demo}}
+      pipeline:
+        processors:
+          - lua:
+              code: |
+                local names = {"press-1", "weld-2", "paint-3", "pack-4"}
+                local i = (os.time() % #names) + 1
+                local running = (os.time() % 11) ~= 0
+                return {
+                  id = names[i],
+                  name = names[i],
+                  line = input.message.line,
+                  state = running and "run" or "down",
+                  cycle_s = 20 + (os.time() % 7),
+                  parts = os.time() % 1000
+                }
+      output:
+        graph: {label: Station, key: id}

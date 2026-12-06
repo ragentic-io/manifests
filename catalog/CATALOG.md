@@ -2,7 +2,7 @@
 
 # Catalog
 
-77 applications and 13 installable items. 11 applications offer connection setup. The 66 drafts offer definition previews.
+77 applications and 19 installable items. 11 applications offer connection setup. The 66 drafts offer definition previews.
 
 ## Installable items
 
@@ -13,6 +13,9 @@
 | [Software Architect](items/agency-engineering-software-architect/ITEM.md) | Agent | software-engineering | agency-agents |
 | [Technical Writer](items/agency-engineering-technical-writer/ITEM.md) | Agent | software-engineering | agency-agents |
 | [Agency software delivery team](items/agency-team-engineering/ITEM.md) | Team | software-engineering | agency-agents |
+| [Open issues of a GitHub repository](items/github-open-issues/ITEM.md) | Workflow | source-control | ragentic |
+| [Simulated line heartbeat](items/line-heartbeat/ITEM.md) | Stream | industrial-automation | ragentic |
+| [Meeting notes writer](items/meeting-notes-writer/ITEM.md) | Agent | business-operations | ragentic |
 | [OpenAI API](items/openai-direct/ITEM.md) | ModelProvider | model-serving | ragentic |
 | [OpenCode CLI relay](items/opencode-relay/ITEM.md) | ModelProvider | model-serving | ragentic |
 | [OpenCode Console (Zen)](items/opencode-zen/ITEM.md) | ModelProvider | model-serving | ragentic |
@@ -21,6 +24,9 @@
 | [Model provider health](items/ragentic-provider-health/ITEM.md) | Agent | system-health | ragentic |
 | [Ragentic system health](items/ragentic-system-health/ITEM.md) | Team | system-health | ragentic |
 | [Workflow run health](items/ragentic-workflow-health/ITEM.md) | Agent | system-health | ragentic |
+| [Resend email](items/resend-email/ITEM.md) | Connector | communication | ragentic |
+| [Weather board](items/weather-board/ITEM.md) | Bundle | weather | ragentic |
+| [What is installed here](items/workspace-inventory/ITEM.md) | Artifact | knowledge-management | ragentic |
 
 ## Categories
 

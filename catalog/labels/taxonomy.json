@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "description": "Reviewed labels for developer applications and installable Ragentic manifests. See TAXONOMY.md for selector examples.",
   "value_pattern": "^[a-z0-9]([-a-z0-9_.]{0,61}[a-z0-9])?$",
   "keys": {
@@ -9,7 +9,7 @@
     },
     "domain": {
       "description": "The developer task or operational domain this entry serves.",
-      "values": ["cloud-infrastructure", "code-quality", "coding-assistance", "collaboration", "communication", "continuous-delivery", "data", "developer-tooling", "documentation", "feature-management", "hosting", "identity", "incident-management", "infrastructure-as-code", "messaging", "model-serving", "networking", "observability", "package-management", "payments", "secrets-management", "software-engineering", "source-control", "supply-chain", "system-health"]
+      "values": ["academic-research", "agent-teams", "business-operations", "cloud-infrastructure", "code-quality", "coding-assistance", "collaboration", "communication", "continuous-delivery", "customer-support", "data", "design", "developer-tooling", "documentation", "education", "feature-management", "finance", "game-development", "geospatial", "healthcare", "home-automation", "hosting", "human-resources", "identity", "incident-management", "industrial-automation", "infrastructure-as-code", "knowledge-management", "legal", "logistics", "marketing", "messaging", "model-serving", "networking", "news", "observability", "package-management", "payments", "personal-productivity", "product-management", "project-management", "quality-assurance", "research", "sales", "secrets-management", "security", "software-engineering", "source-control", "spatial-computing", "supply-chain", "system-health", "weather"]
     },
     "origin": {
       "description": "Source of the definition, such as ragentic, upstream, or agency-agents. Vendor identifies the product separately.",
@@ -55,7 +55,7 @@
     },
     "audience": {
       "description": "Who mainly uses it.",
-      "values": ["developer", "marketing", "operations", "finance", "sales", "support", "data", "security", "general"]
+      "values": ["developer", "marketing", "operations", "finance", "sales", "support", "data", "security", "small-business", "household", "plant", "general"]
     },
     "region": {
       "description": "Only when the API serves one jurisdiction or market (a national government API, a regional bank). Omit for global services.",
@@ -73,6 +73,15 @@
       "description": "Catalog state: published or draft. Set from the listing's catalog field, never by the model.",
       "values": ["published", "draft"],
       "derived": true
+    },
+    "tested": {
+      "description": "How far an installable item was tried, from the install report: exercised (installed into a fresh Ragentic organization and run in a test), installed (its manifests apply there; it was not run against the live outside service), validated (it passes the catalog checks; nobody installed it).",
+      "values": ["exercised", "installed", "validated"]
+    },
+    "needs": {
+      "description": "What an installable item needs from the person, derived from its declarations: needs.model, needs.api-key, needs.connection, needs.service, or needs.nothing when it runs as installed. Each is its own key with the value \"true\".",
+      "multi": true,
+      "values": ["model", "api-key", "connection", "service", "nothing"]
     }
   }
 }

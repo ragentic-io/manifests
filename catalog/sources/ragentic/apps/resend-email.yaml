@@ -1,0 +1,48 @@
+id: resend-email
+kind: Connector
+title: Resend email
+description: >-
+  Send email and read what was sent through your Resend account. Installs the
+  Resend API as an app with eight operations: send one or a batch, list and
+  read emails, and list and read domains. Agents and workflows call them as
+  resend.<operation>. Sending needs a domain verified in Resend.
+categories: [communication]
+audience: small-business
+domain: communication
+keywords: [email, resend, send, transactional]
+workspace: integrations
+labels: {vendor: resend, protocol: openapi}
+params:
+  api_key:
+    label: Resend API key
+    kind: secret
+    required: true
+    help: Create a key with sending access. It starts with re_.
+    credential: {type: static_bearer}
+    link: {label: Get one, url: "https://resend.com/api-keys"}
+    order: 1
+requires:
+  services:
+    - title: Resend
+      url: https://resend.com/docs/api-reference/introduction
+      why: The app calls the Resend API with your key. Its definition is read from Resend's own OpenAPI repository at a pinned commit.
+manifests:
+  - kind: Connector
+    metadata: {name: resend}
+    spec:
+      type: app
+      description: Resend, for sending email
+      specification:
+        type: openapi
+        url: https://raw.githubusercontent.com/resend/resend-openapi/5ac8a5faa228424374675a9444054cd12aef1c0e/resend.yaml
+      endpoint: https://api.resend.com
+      credential: "{{install.api_key}}"
+      include:
+        - emails/send
+        - emails/send-batch
+        - emails/list
+        - emails/get
+        - emails/cancel
+        - domains/list
+        - domains/get
+        - domains/verify

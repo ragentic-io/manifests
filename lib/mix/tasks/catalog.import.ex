@@ -8,8 +8,12 @@ defmodule Mix.Tasks.Catalog.Import do
 
   With a source, refresh the reviewed items listed under `catalog/sources/`:
 
+      mix catalog.import ragentic
       mix catalog.import agency-agents [--from DIR] [--commit SHA]
       mix catalog.import ragentic-examples --from DIR [--commit SHA]
+
+  `ragentic` reads the items authored here, one YAML file each under
+  `catalog/sources/ragentic/` (`Manifests.Items.RagenticSources`).
 
   `agency-agents` downloads the pinned upstream commit or reads it from a
   checkout (`--from`). `ragentic-examples` reads a pinned commit from a Ragentic
@@ -20,7 +24,7 @@ defmodule Mix.Tasks.Catalog.Import do
 
   alias Manifests.CatalogTools.{Catalog, CLI, Docs, Json, Py}
 
-  @usage "mix catalog.import [agency-agents | ragentic-examples] [--from DIR] [--commit SHA] [--root DIR]"
+  @usage "mix catalog.import [ragentic | agency-agents | ragentic-examples] [--from DIR] [--commit SHA] [--root DIR]"
 
   @impl Mix.Task
   def run(args) do
@@ -30,6 +34,7 @@ defmodule Mix.Tasks.Catalog.Import do
       [] -> import_apps(c)
       ["agency-agents"] -> import_items(c, Manifests.Items.AgencyAgents, opts)
       ["ragentic-examples"] -> import_items(c, Manifests.Items.RagenticExamples, opts)
+      ["ragentic"] -> import_items(c, Manifests.Items.RagenticSources, opts)
       other -> CLI.usage_error!(@usage, "unrecognized arguments: #{Enum.join(other, " ")}")
     end
   end

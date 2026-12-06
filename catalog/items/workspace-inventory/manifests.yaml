@@ -1,0 +1,55 @@
+---
+apiVersion: ragentic.io/v1
+kind: Artifact
+metadata:
+  name: workspace-inventory
+  namespace: default
+spec:
+  body:
+    view:
+      body:
+        - heading:
+            level: 1
+            text: What is installed here
+        - text:
+            text: Manifests of this organization, by kind.
+            tone: quiet
+        - chart:
+            kind: bar
+            label: Manifests by kind
+            rows: '{{kinds}}'
+            x: kind
+            'y': manifests
+        - table:
+            columns:
+              - key: kind
+                label: Kind
+              - key: manifests
+                label: Manifests
+            empty: Nothing yet.
+            rows: '{{kinds}}'
+        - heading:
+            level: 2
+            text: Twenty of them
+        - table:
+            columns:
+              - key: kind
+                label: Kind
+              - key: name
+                label: Name
+              - key: workspace
+                label: Workspace
+            empty: Nothing yet.
+            rows: '{{newest}}'
+      data:
+        kinds:
+          graph: MATCH (m:Manifest) RETURN m.kind AS kind, count(m) AS manifests ORDER BY manifests DESC
+          live:
+            labels:
+              - Manifest
+        newest:
+          graph: MATCH (m:Manifest) RETURN m.kind AS kind, m.name AS name, m.ws AS workspace ORDER BY m.name LIMIT 20
+      title: What is installed here
+  description: Manifests by kind, read from the graph
+  title: What is installed here
+  visibility: private

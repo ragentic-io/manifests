@@ -1,0 +1,110 @@
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: weather-fetch
+  namespace: home
+spec:
+  description: Read the three-day forecast for {{install.place}} and keep it in the graph
+  edges:
+    - from: start
+      to: forecast
+    - from: forecast
+      to: days
+    - from: days
+      to: keep
+  nodes:
+    - id: start
+      type: trigger
+    - config:
+        url: https://api.open-meteo.com/v1/forecast?latitude={{install.latitude}}&longitude={{install.longitude}}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto&forecast_days=3
+      id: forecast
+      type: http
+    - config:
+        code: |
+          local d = input.forecast.body.daily
+          local out = {}
+          for i, day in ipairs(d.time) do
+            out[i] = {
+              day = day,
+              high = d.temperature_2m_max[i],
+              low = d.temperature_2m_min[i],
+              rain = d.precipitation_sum[i],
+              wind = d.wind_speed_10m_max[i]
+            }
+          end
+          return out
+      id: days
+      type: lua
+    - config:
+        from: days
+        key: day
+        label: ForecastDay
+      id: keep
+      type: ingest
+  triggers:
+    - type: manual
+    - schedule: 0 6 * * *
+      type: cron
+---
+apiVersion: ragentic.io/v1
+kind: Site
+metadata:
+  name: weather
+  namespace: home
+spec:
+  nav:
+    - label: Forecast
+      to: /
+  title: Weather
+---
+apiVersion: ragentic.io/v1
+kind: Page
+metadata:
+  name: weather-forecast
+  namespace: home
+spec:
+  body:
+    - heading:
+        level: 1
+        text: Weather in {{install.place}}
+    - $if: '{{not days}}'
+      then:
+        - empty:
+            text: No forecast yet. Run the workflow weather-fetch once, or wait for six in the morning.
+    - grid:
+        children:
+          - $each: days
+            as: d
+            do:
+              - card:
+                  children:
+                    - stat:
+                        detail: °C
+                        label: High
+                        value: '{{d.high}}'
+                    - stat:
+                        detail: °C
+                        label: Low
+                        value: '{{d.low}}'
+                    - text:
+                        text: Rain {{d.rain}} mm. Wind up to {{d.wind}} km/h.
+                        tone: quiet
+                  title: '{{d.day}}'
+        cols: 3
+    - chart:
+        kind: line
+        label: Daily high
+        rows: '{{days}}'
+        unit: °C
+        x: day
+        'y': high
+  data:
+    days:
+      graph: MATCH (d:ForecastDay) RETURN d.day AS day, d.high AS high, d.low AS low, d.rain AS rain, d.wind AS wind ORDER BY d.day LIMIT 7
+      live:
+        labels:
+          - ForecastDay
+  route: /
+  site: weather
+  title: Weather in {{install.place}}

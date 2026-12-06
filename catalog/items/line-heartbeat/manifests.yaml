@@ -1,0 +1,33 @@
+---
+apiVersion: ragentic.io/v1
+kind: Stream
+metadata:
+  name: line-heartbeat
+  namespace: plant
+spec:
+  description: Simulated station readings every five seconds
+  input:
+    generate:
+      count: 1
+      intervalMs: 5000
+      template:
+        line: demo
+  output:
+    graph:
+      key: id
+      label: Station
+  pipeline:
+    processors:
+      - lua:
+          code: |
+            local names = {"press-1", "weld-2", "paint-3", "pack-4"}
+            local i = (os.time() % #names) + 1
+            local running = (os.time() % 11) ~= 0
+            return {
+              id = names[i],
+              name = names[i],
+              line = input.message.line,
+              state = running and "run" or "down",
+              cycle_s = 20 + (os.time() % 7),
+              parts = os.time() % 1000
+            }

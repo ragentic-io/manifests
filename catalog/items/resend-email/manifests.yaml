@@ -1,0 +1,23 @@
+---
+apiVersion: ragentic.io/v1
+kind: Connector
+metadata:
+  name: resend
+  namespace: integrations
+spec:
+  credential: '{{install.api_key}}'
+  description: Resend, for sending email
+  endpoint: https://api.resend.com
+  include:
+    - emails/send
+    - emails/send-batch
+    - emails/list
+    - emails/get
+    - emails/cancel
+    - domains/list
+    - domains/get
+    - domains/verify
+  specification:
+    type: openapi
+    url: https://raw.githubusercontent.com/resend/resend-openapi/5ac8a5faa228424374675a9444054cd12aef1c0e/resend.yaml
+  type: app

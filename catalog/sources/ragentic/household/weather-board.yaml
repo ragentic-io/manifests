@@ -1,0 +1,113 @@
+id: weather-board
+kind: Bundle
+title: Weather board
+description: >-
+  A three-day forecast for your town on a page of its own. A workflow reads
+  Open-Meteo every morning at six and keeps each day in the workspace graph;
+  the page shows highs, lows, rain and wind. Run the workflow once after
+  installing to fill the page.
+categories: [home, location]
+audience: household
+domain: weather
+keywords: [weather, forecast, open-meteo, dashboard]
+workspace: home
+params:
+  place:
+    label: Place
+    help: The name shown at the top of the page.
+    default: Wellington
+    order: 1
+  latitude:
+    label: Latitude
+    help: Decimal degrees, north positive. Find yours on the Open-Meteo page linked below.
+    default: "-41.29"
+    pattern: '^-?\d{1,2}(\.\d+)?$'
+    order: 2
+  longitude:
+    label: Longitude
+    help: Decimal degrees, east positive.
+    default: "174.78"
+    pattern: '^-?\d{1,3}(\.\d+)?$'
+    order: 3
+requires:
+  services:
+    - title: Open-Meteo
+      url: https://open-meteo.com/en/docs
+      why: The forecast comes from its free API. It needs no key for non-commercial use.
+manifests:
+  - kind: Workflow
+    metadata: {name: weather-fetch}
+    spec:
+      description: Read the three-day forecast for {{install.place}} and keep it in the graph
+      triggers:
+        - {type: manual}
+        - {type: cron, schedule: "0 6 * * *"}
+      nodes:
+        - {id: start, type: trigger}
+        - id: forecast
+          type: http
+          config:
+            url: "https://api.open-meteo.com/v1/forecast?latitude={{install.latitude}}&longitude={{install.longitude}}&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,wind_speed_10m_max&timezone=auto&forecast_days=3"
+        - id: days
+          type: lua
+          config:
+            code: |
+              local d = input.forecast.body.daily
+              local out = {}
+              for i, day in ipairs(d.time) do
+                out[i] = {
+                  day = day,
+                  high = d.temperature_2m_max[i],
+                  low = d.temperature_2m_min[i],
+                  rain = d.precipitation_sum[i],
+                  wind = d.wind_speed_10m_max[i]
+                }
+              end
+              return out
+        - id: keep
+          type: ingest
+          config: {from: days, label: ForecastDay, key: day}
+      edges:
+        - {from: start, to: forecast}
+        - {from: forecast, to: days}
+        - {from: days, to: keep}
+  - kind: Site
+    metadata: {name: weather}
+    spec:
+      title: Weather
+      nav:
+        - {label: Forecast, to: /}
+  - kind: Page
+    metadata: {name: weather-forecast}
+    spec:
+      site: weather
+      route: /
+      title: "Weather in {{install.place}}"
+      data:
+        days:
+          graph: MATCH (d:ForecastDay) RETURN d.day AS day, d.high AS high, d.low AS low, d.rain AS rain, d.wind AS wind ORDER BY d.day LIMIT 7
+          live: {labels: [ForecastDay]}
+      body:
+        - heading: {text: "Weather in {{install.place}}", level: 1}
+        - $if: "{{not days}}"
+          then:
+            - empty: {text: "No forecast yet. Run the workflow weather-fetch once, or wait for six in the morning."}
+        - grid:
+            cols: 3
+            children:
+              - $each: days
+                as: d
+                do:
+                  - card:
+                      title: "{{d.day}}"
+                      children:
+                        - stat: {label: High, value: "{{d.high}}", detail: "°C"}
+                        - stat: {label: Low, value: "{{d.low}}", detail: "°C"}
+                        - text: {text: "Rain {{d.rain}} mm. Wind up to {{d.wind}} km/h.", tone: quiet}
+        - chart:
+            kind: line
+            label: Daily high
+            unit: "°C"
+            rows: "{{days}}"
+            x: day
+            y: high
