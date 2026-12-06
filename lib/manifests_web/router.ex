@@ -46,9 +46,11 @@ defmodule ManifestsWeb.Router do
   scope "/", ManifestsWeb do
     pipe_through :browser
 
-    live "/", CatalogLive, :index
-    live "/apps/:id", ManifestLive, :show
+    live "/", ItemsLive, :index
     live "/items", ItemsLive, :index
+    live "/items/:id", ItemLive, :show
+    live "/apps", CatalogLive, :index
+    live "/apps/:id", ManifestLive, :show
   end
 
   # Enable LiveDashboard and Swoosh mailbox preview in development

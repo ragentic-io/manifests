@@ -11,6 +11,7 @@ defmodule ManifestsWeb.ManifestLive do
   use ManifestsWeb, :live_view
   alias Manifests.Analytics
   alias Manifests.Registry.Lookup
+  alias ManifestsWeb.UI
   import ManifestsWeb.CatalogComponents
 
   @tabs [
@@ -51,7 +52,7 @@ defmodule ManifestsWeb.ManifestLive do
         {:noreply,
          socket
          |> put_flash(:error, "No application called “#{id}”.")
-         |> push_navigate(to: ~p"/?#{[q: id]}")}
+         |> push_navigate(to: ~p"/apps?#{[q: id]}")}
     end
   end
 
@@ -212,37 +213,34 @@ defmodule ManifestsWeb.ManifestLive do
     assigns = assign(assigns, tabs: @tabs)
 
     ~H"""
-    <Layouts.app flash={@flash}>
-      <:search>
-        <form action={~p"/"} method="get" role="search" class="w-full">
-          <label class="input input-sm w-full bg-base-100">
-            <.icon name="hero-magnifying-glass" class="size-4 opacity-60" />
-            <input
-              type="search"
-              name="q"
-              placeholder="Search the catalog…"
-              aria-label="Search the catalog"
-            />
-          </label>
-        </form>
-      </:search>
-      <nav class="mb-4 text-sm" aria-label="Breadcrumb">
-        <.link navigate={~p"/"} class="link link-hover text-base-content/60">Catalog</.link>
-        <span class="text-base-content/40">/</span>
-        <span class="font-mono">{@manifest.id}</span>
+    <Layouts.app flash={@flash} current="apps">
+      <nav class="mb-4 flex items-center gap-1 text-small text-ink-2" aria-label="Breadcrumb">
+        <.link navigate={~p"/apps"} class="rounded-control hover:text-ink hover:underline">
+          Apps
+        </.link>
+        <.icon name="hero-chevron-right-micro" class="size-4 text-ink-3" />
+        <span class="font-mono text-ink">{@manifest.id}</span>
       </nav>
 
-      <header class="flex flex-col gap-5 border-b border-base-300 pb-6 md:flex-row md:items-start md:justify-between">
+      <header class="flex flex-col gap-5 md:flex-row md:items-start md:justify-between">
         <div class="flex min-w-0 items-start gap-4">
-          <.app_logo manifest={@manifest} class="size-14" />
+          <.app_logo manifest={@manifest} class="size-12" />
           <div class="min-w-0 space-y-2">
-            <h1 class="text-2xl font-semibold leading-tight">{@manifest.title}</h1>
-            <p class="font-mono text-sm text-base-content/60">{@manifest.id}</p>
+            <h1 class="text-heading font-semibold text-ink sm:text-display">{@manifest.title}</h1>
+            <div class="flex flex-wrap items-center gap-2 text-small text-ink-2">
+              <UI.chip :if={@version.catalog == "published"} tone="ok" icon="hero-check-circle-micro">
+                Connects in Ragentic
+              </UI.chip>
+              <UI.chip :if={@version.catalog == "draft"} tone="warn" icon="hero-eye-micro">
+                Draft: preview only
+              </UI.chip>
+              <span>{length(@operations)} operations</span>
+            </div>
             <ul class="flex flex-wrap gap-1.5" aria-label="Labels">
               <li :for={label <- @manifest.labels}>
                 <.link
-                  navigate={~p"/?#{[labels: label]}"}
-                  class="badge badge-sm badge-outline font-mono hover:badge-primary"
+                  navigate={~p"/apps?#{[labels: label]}"}
+                  class="rg-press inline-flex rounded-full bg-track px-2.5 py-0.5 text-caption font-medium text-ink-2 hover:bg-selected hover:text-ink"
                   title={"Every application labelled #{label}"}
                 >
                   {label}
@@ -254,11 +252,12 @@ defmodule ManifestsWeb.ManifestLive do
 
         <div class="w-full shrink-0 space-y-2 md:w-80">
           <form id="version-picker" phx-change="version">
-            <label
-              for="version"
-              class="text-xs font-semibold tracking-wide text-base-content/60 uppercase"
-            >Version</label>
-            <select id="version" name="version" class="select select-sm mt-1 w-full font-mono">
+            <label for="version" class="text-small font-semibold text-ink">Version</label>
+            <select
+              id="version"
+              name="version"
+              class="mt-1 h-10 w-full rounded-control border border-line bg-paper py-0 pr-8 pl-3 font-mono text-[16px] text-ink hover:border-ink-3 focus:outline-2 focus:outline-offset-0 focus:outline-accent sm:text-small"
+            >
               <option :if={@manifest.listed} value="latest" selected={@requested == "latest"}>
                 latest ({@manifest.latest_version})
               </option>
@@ -271,11 +270,11 @@ defmodule ManifestsWeb.ManifestLive do
               </option>
             </select>
           </form>
-          <div class="flex items-center gap-1 rounded-field bg-base-200 px-2 py-1">
-            <span
-              class="min-w-0 flex-1 truncate font-mono text-xs"
-              title="Permalink to exactly this Git bundle"
-            >
+          <div
+            class="flex min-w-0 items-center gap-1 rounded-control border border-line bg-page py-1 pr-1 pl-3"
+            title="Permalink to exactly this Git bundle"
+          >
+            <span class="min-w-0 flex-1 truncate font-mono text-caption text-ink-2">
               {URI.decode(permalink(assigns))}
             </span>
             <.copy_button
@@ -291,41 +290,50 @@ defmodule ManifestsWeb.ManifestLive do
         :if={not @manifest.listed}
         id="application-retired"
         role="status"
-        class="alert alert-warning alert-soft mt-4"
+        class="mt-4 flex items-center gap-2 rounded-panel border border-warn/30 bg-warn/5 px-4 py-3 text-small text-ink"
       >
+        <.icon name="hero-archive-box" class="size-5 shrink-0 text-warn" />
         This application has been retired. You are viewing an archived version.
       </p>
       <div
         :if={@manifest.listed and not latest?(assigns)}
         role="status"
-        class="alert alert-warning alert-soft mt-4"
+        class="mt-4 flex flex-wrap items-center gap-3 rounded-panel border border-warn/30 bg-warn/5 px-4 py-3 text-small text-ink"
       >
-        <.icon name="hero-clock" class="size-5" />
-        <span>
+        <.icon name="hero-clock" class="size-5 shrink-0 text-warn" />
+        <span class="min-w-0 flex-1">
           You're viewing <span class="font-mono">{@version.version}</span>, imported {date(
             @version.inserted_at
           )}.
           The latest is <span class="font-mono">{@manifest.latest_version}</span>.
         </span>
-        <.link patch={here(assigns, %{"version" => "latest"})} class="btn btn-sm">View latest</.link>
+        <UI.button intent="secondary" size="sm" patch={here(assigns, %{"version" => "latest"})}>
+          View latest
+        </UI.button>
       </div>
 
-      <div role="tablist" class="tabs tabs-border mt-4">
-        <.link
-          :for={{key, name} <- @tabs}
-          patch={here(assigns, %{"tab" => key, "op" => nil})}
-          role="tab"
-          class={["tab", @tab == key && "tab-active"]}
-          aria-selected={to_string(@tab == key)}
-        >
-          {name}
-          <span :if={key == "operations"} class="ml-1.5 text-xs tabular-nums opacity-60">{length(
-            @operations
-          )}</span>
-          <span :if={key == "versions"} class="ml-1.5 text-xs tabular-nums opacity-60">{length(
-            @versions
-          )}</span>
-        </.link>
+      <div class="mt-6 max-w-full overflow-x-auto">
+        <div role="tablist" class="inline-flex gap-0.5 rounded-control bg-track p-[3px]">
+          <.link
+            :for={{key, name} <- @tabs}
+            patch={here(assigns, %{"tab" => key, "op" => nil})}
+            role="tab"
+            class={[
+              "rg-press rg-touch inline-flex items-center gap-1.5 rounded-[0.4375rem] px-3 py-1.5 text-small whitespace-nowrap transition-colors",
+              @tab == key && "bg-paper font-semibold text-ink shadow-resting",
+              @tab != key && "font-medium text-ink-2 hover:text-ink"
+            ]}
+            aria-selected={to_string(@tab == key)}
+          >
+            {name}
+            <span :if={key == "operations"} class="text-caption tabular-nums text-ink-3">{length(
+              @operations
+            )}</span>
+            <span :if={key == "versions"} class="text-caption tabular-nums text-ink-3">{length(
+              @versions
+            )}</span>
+          </.link>
+        </div>
       </div>
 
       <section class="pt-6">
@@ -333,23 +341,27 @@ defmodule ManifestsWeb.ManifestLive do
         <.operations :if={@tab == "operations"} {assigns} />
         <.versions :if={@tab == "versions"} {assigns} />
         <div :if={@tab == "manifest"} class="space-y-3">
-          <div class="flex flex-wrap items-center gap-2 text-sm">
-            <a
+          <div class="flex flex-wrap items-center gap-2">
+            <UI.button
+              intent="secondary"
+              size="sm"
               href={
                 ~p"/api/v1/manifests/#{@manifest.id}/bundle?#{[version: "sha256:" <> @version.digest]}"
               }
-              class="btn btn-sm"
             >
               <.icon name="hero-arrow-down-tray" class="size-4" /> Git bundle
-            </a>
-            <a
+            </UI.button>
+            <UI.button
+              size="sm"
               href={~p"/api/v1/manifests/#{@manifest.id}?#{[version: "sha256:" <> @version.digest]}"}
-              class="btn btn-sm btn-ghost"
             >
               <.icon name="hero-code-bracket" class="size-4" /> API
-            </a>
+            </UI.button>
           </div>
-          <pre class="max-h-[70vh] overflow-auto rounded-box bg-base-200 p-4 font-mono text-xs leading-relaxed"><code>{@manifest_json}</code></pre>
+          <pre
+            class="max-h-[70vh] overflow-auto rounded-panel border border-line bg-paper p-4 font-mono text-caption leading-relaxed text-ink"
+            tabindex="0"
+          ><code>{@manifest_json}</code></pre>
         </div>
       </section>
     </Layouts.app>
@@ -360,159 +372,169 @@ defmodule ManifestsWeb.ManifestLive do
     assigns = assign(assigns, release: latest_release(assigns))
 
     ~H"""
-    <section id="downloads" aria-labelledby="downloads-heading" class="mb-8 space-y-4">
-      <h2 id="downloads-heading" class="sr-only">Downloads</h2>
-      <div class="stats stats-vertical w-full border border-base-300 bg-base-100 sm:stats-horizontal">
-        <div class="stat">
-          <div class="stat-title flex items-center gap-2">
-            Downloads
-            <span class="relative flex size-2" title="Updates live">
-              <span class="absolute inline-flex size-full animate-ping rounded-full bg-success opacity-60"></span>
-              <span class="relative inline-flex size-2 rounded-full bg-success"></span>
-            </span>
-          </div>
-          <div id="downloads-total" class="stat-value tabular-nums" aria-live="polite">
-            {number(@downloads.total)}
-          </div>
-          <div class="stat-desc">{number(@downloads.on_day)} today (UTC)</div>
-        </div>
-        <div class="stat">
-          <div class="stat-title">This version</div>
-          <div id="downloads-version" class="stat-value tabular-nums">
-            {number(Map.get(@downloads.by_digest, @version.digest, 0))}
-          </div>
-          <div class="stat-desc font-mono">
-            {@version.version} · {String.slice(@version.digest, 0, 8)}
-          </div>
-        </div>
-        <div :if={@manifest.listed} class="stat">
-          <div class="stat-title">Latest version first imported</div>
-          <div id="latest-release" class="stat-value text-2xl">
-            {if @release, do: date(@release.inserted_at), else: "—"}
-          </div>
-          <div :if={@release} class="stat-desc">
-            <.link
-              patch={link_to(@manifest.id, %{"version" => "latest"})}
-              class="link link-hover font-mono"
-            >{@manifest.latest_version}</.link>
-            · {ago(@release.inserted_at)}
-          </div>
-        </div>
-      </div>
-      <div class="grid gap-4 md:grid-cols-3">
-        <.bar_chart
-          id="downloads-daily"
-          title="Daily · last 30 days"
-          series={@downloads.days}
-          label={&day_label/1}
-          slots={30}
-        />
-        <.bar_chart
-          id="downloads-weekly"
-          title="Weekly · last 26 weeks"
-          series={@downloads.weeks}
-          label={&week_label/1}
-          slots={26}
-        />
-        <.bar_chart
-          id="downloads-yearly"
-          title="Yearly"
-          series={@downloads.years}
-          label={&year_label/1}
-        />
-      </div>
-    </section>
+    <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-8">
+      <div class="min-w-0 space-y-6">
+        <UI.panel id="app-facts" title="What it connects to">
+          <dl class="grid grid-cols-1 gap-x-6 gap-y-3 text-small sm:grid-cols-[9rem_minmax(0,1fr)]">
+            <dt class="text-ink-2">Endpoint</dt>
+            <dd class="font-mono break-all text-ink">{@version.endpoint || "Set at connection"}</dd>
+            <dt class="text-ink-2">Protocol</dt>
+            <dd><.protocol_badge protocol={@version.protocol} /></dd>
+            <dt class="text-ink-2">Credential</dt>
+            <dd class="font-mono text-ink">{@version.credential || "none"}</dd>
+            <dt :if={@setup["probe"]} class="text-ink-2">Connection test</dt>
+            <dd :if={@setup["probe"]} class="font-mono break-all text-ink">
+              {@setup["probe"]["method"]} {@setup["probe"]["endpoint"]}
+            </dd>
+            <dt class="text-ink-2">Status</dt>
+            <dd class="flex flex-wrap items-center gap-2">
+              <UI.chip :if={@version.catalog == "published"} tone="ok" icon="hero-check-circle-micro">
+                published
+              </UI.chip>
+              <UI.chip :if={@version.catalog == "draft"} tone="warn" icon="hero-eye-micro">
+                draft
+              </UI.chip>
+              <span class="font-mono text-caption text-ink-2">{@version.readiness}</span>
+            </dd>
+            <dt class="text-ink-2">Graph</dt>
+            <dd class="text-ink">{length(@operations)} operations · {@schemas} schemas</dd>
+          </dl>
+        </UI.panel>
 
-    <div class="grid gap-6 lg:grid-cols-3">
-      <dl class="grid grid-cols-[8rem_1fr] gap-x-4 gap-y-3 text-sm lg:col-span-2">
-        <dt class="text-base-content/60">Endpoint</dt>
-        <dd class="break-all font-mono">{@version.endpoint || "—"}</dd>
-        <dt class="text-base-content/60">Protocol</dt>
-        <dd><.protocol_badge protocol={@version.protocol} /></dd>
-        <dt class="text-base-content/60">Credential</dt>
-        <dd class="font-mono">{@version.credential || "none"}</dd>
-        <dt :if={@setup["probe"]} class="text-base-content/60">Connection test</dt>
-        <dd :if={@setup["probe"]} class="break-all font-mono">
-          {@setup["probe"]["method"]} {@setup["probe"]["endpoint"]}
-        </dd>
-        <dt class="text-base-content/60">Status</dt>
-        <dd>
-          <span class={[
-            "badge badge-sm",
-            @version.catalog == "published" && "badge-success badge-soft",
-            @version.catalog == "draft" && "badge-warning badge-soft"
-          ]}>
-            {@version.catalog}
-          </span>
-          <span class="ml-2 font-mono text-xs text-base-content/60">{@version.readiness}</span>
-        </dd>
-        <dt class="text-base-content/60">Graph</dt>
-        <dd>{length(@operations)} operations · {@schemas} schemas</dd>
-        <dt :if={@provenance["url"]} class="text-base-content/60">Source</dt>
-        <dd :if={@provenance["url"]} class="break-all">
-          <a
-            href={@provenance["url"]}
-            class="link font-mono text-xs"
-            rel="noopener noreferrer"
-            target="_blank"
-          >{@provenance["url"]}</a>
-        </dd>
-        <dt :if={@provenance["license"]} class="text-base-content/60">License</dt>
-        <dd :if={@provenance["license"]}>{license(@provenance["license"])}</dd>
-        <dt :if={@rights["brand"]["attribution"]} class="text-base-content/60">Brand</dt>
-        <dd :if={@rights["brand"]["attribution"]} class="text-base-content/80">
-          {@rights["brand"]["attribution"]}
-        </dd>
-      </dl>
-
-      <aside class="space-y-4">
-        <div class="card card-border bg-base-100">
-          <div class="card-body gap-2 p-4 text-sm">
-            <h2 class="font-semibold">Git content</h2>
-            <p class="text-base-content/70">Imported {date(@version.inserted_at)}</p>
-            <p
-              class="break-all font-mono text-xs text-base-content/60"
+        <UI.panel id="app-publisher" title="Where the definition comes from">
+          <dl class="grid grid-cols-1 gap-x-6 gap-y-3 text-small sm:grid-cols-[9rem_minmax(0,1fr)]">
+            <dt :if={@provenance["url"]} class="text-ink-2">Source</dt>
+            <dd :if={@provenance["url"]} class="min-w-0">
+              <a
+                href={@provenance["url"]}
+                class="font-mono break-all text-accent-strong underline underline-offset-2"
+                rel="noopener noreferrer"
+                target="_blank"
+              >{@provenance["url"]}</a>
+            </dd>
+            <dt :if={@provenance["license"]} class="text-ink-2">Licence</dt>
+            <dd :if={@provenance["license"]} class="text-ink">{license(@provenance["license"])}</dd>
+            <dt :if={@rights["brand"]["attribution"]} class="text-ink-2">Brand</dt>
+            <dd :if={@rights["brand"]["attribution"]} class="text-ink">
+              {@rights["brand"]["attribution"]}
+            </dd>
+            <dt class="text-ink-2">Imported</dt>
+            <dd class="text-ink">{date(@version.inserted_at)}</dd>
+            <dt class="text-ink-2">Bundle</dt>
+            <dd
+              class="font-mono break-all text-caption text-ink-2"
               title="SHA-256 of the exact bundle file bytes"
             >
               sha256:{@version.digest}
-            </p>
-            <p :if={@version.commit} class="font-mono text-xs text-base-content/60">
+            </dd>
+            <dt :if={@version.commit} class="text-ink-2">Commit</dt>
+            <dd :if={@version.commit} class="font-mono text-caption text-ink-2">
               commit {String.slice(@version.commit, 0, 12)}
-            </p>
-          </div>
-        </div>
+            </dd>
+          </dl>
+        </UI.panel>
 
-        <div :if={@review != %{}} class="card card-border bg-base-100">
-          <div class="card-body gap-2 p-4 text-sm">
-            <h2 class="font-semibold">Review before publishing</h2>
-            <ul class="space-y-1.5">
-              <li :for={{check, value} <- Enum.sort(@review)}>
-                <span class="flex items-center gap-2">
-                  <.icon
-                    name={
-                      if pending?(value), do: "hero-exclamation-circle", else: "hero-check-circle"
-                    }
-                    class={[
-                      "size-4 shrink-0",
-                      if(pending?(value), do: "text-warning", else: "text-success")
-                    ]}
-                  />
-                  {String.replace(check, "_", " ")}
-                  <span class="sr-only">{if pending?(value), do: "needs review", else: "reviewed"}</span>
+        <UI.panel :if={@review != %{}} id="app-review" title="Review before publishing">
+          <ul class="space-y-2 text-small text-ink">
+            <li :for={{check, value} <- Enum.sort(@review)}>
+              <span class="flex items-center gap-2">
+                <.icon
+                  name={if pending?(value), do: "hero-exclamation-circle", else: "hero-check-circle"}
+                  class={[
+                    "size-5 shrink-0",
+                    if(pending?(value), do: "text-warn", else: "text-ok")
+                  ]}
+                />
+                {String.replace(check, "_", " ")}
+                <span class="text-caption text-ink-2">
+                  {if pending?(value), do: "needs review", else: "reviewed"}
                 </span>
-                <ul
-                  :if={is_list(value) and value != []}
-                  class="mt-1 ml-6 list-disc space-y-1 text-xs text-base-content/70"
+              </span>
+              <ul
+                :if={is_list(value) and value != []}
+                class="mt-1 ml-7 list-disc space-y-1 text-caption text-ink-2"
+              >
+                <li :for={note <- value}>{note}</li>
+              </ul>
+              <p :if={is_map(value)} class="mt-1 ml-7 font-mono text-caption text-ink-2">
+                {Enum.map_join(value, ", ", fn {k, v} -> "#{String.replace(k, "_", " ")}: #{v}" end)}
+              </p>
+            </li>
+          </ul>
+        </UI.panel>
+      </div>
+
+      <aside class="min-w-0 space-y-4">
+        <UI.panel id="app-connect" title="Connect it">
+          <p :if={@version.catalog == "published"} class="text-small text-ink">
+            In Ragentic, open <span class="font-semibold">Settings</span>, then <span class="font-semibold">Connections</span>, and choose <span class="font-semibold">{@manifest.title}</span>. Ragentic asks for the credential, tests it and saves the connection.
+          </p>
+          <p :if={@version.catalog != "published"} class="text-small text-ink">
+            This is a draft. Ragentic shows its definition, and does not offer connection setup until its setup has been reviewed with the provider.
+          </p>
+        </UI.panel>
+
+        <section id="downloads" aria-labelledby="downloads-heading" class="space-y-3">
+          <UI.panel title="Downloads">
+            <h2 id="downloads-heading" class="sr-only">Downloads</h2>
+            <dl class="grid grid-cols-2 gap-4">
+              <div>
+                <dt class="flex items-center gap-1.5 text-caption text-ink-2">
+                  All versions <span class="size-1.5 rounded-full bg-ok" title="Updates live"></span>
+                </dt>
+                <dd
+                  id="downloads-total"
+                  class="text-heading font-semibold text-ink tabular-nums"
+                  aria-live="polite"
                 >
-                  <li :for={note <- value}>{note}</li>
-                </ul>
-                <p :if={is_map(value)} class="mt-1 ml-6 font-mono text-xs text-base-content/70">
-                  {Enum.map_join(value, ", ", fn {k, v} -> "#{String.replace(k, "_", " ")}: #{v}" end)}
-                </p>
-              </li>
-            </ul>
-          </div>
-        </div>
+                  {number(@downloads.total)}
+                </dd>
+                <dd class="text-caption text-ink-2">{number(@downloads.on_day)} today (UTC)</dd>
+              </div>
+              <div>
+                <dt class="text-caption text-ink-2">This version</dt>
+                <dd id="downloads-version" class="text-heading font-semibold text-ink tabular-nums">
+                  {number(Map.get(@downloads.by_digest, @version.digest, 0))}
+                </dd>
+                <dd class="font-mono text-caption text-ink-2">
+                  {@version.version}
+                </dd>
+              </div>
+            </dl>
+            <p
+              :if={@manifest.listed and @release}
+              id="latest-release"
+              class="mt-4 text-caption text-ink-2"
+            >
+              Latest version
+              <.link
+                patch={link_to(@manifest.id, %{"version" => "latest"})}
+                class="font-mono text-accent-strong underline underline-offset-2"
+              >{@manifest.latest_version}</.link>
+              first imported {date(@release.inserted_at)}, {ago(@release.inserted_at)}.
+            </p>
+          </UI.panel>
+          <.bar_chart
+            id="downloads-daily"
+            title="Daily · last 30 days"
+            series={@downloads.days}
+            label={&day_label/1}
+            slots={30}
+          />
+          <.bar_chart
+            id="downloads-weekly"
+            title="Weekly · last 26 weeks"
+            series={@downloads.weeks}
+            label={&week_label/1}
+            slots={26}
+          />
+          <.bar_chart
+            id="downloads-yearly"
+            title="Yearly"
+            series={@downloads.years}
+            label={&year_label/1}
+          />
+        </section>
       </aside>
     </div>
     """
@@ -533,59 +555,64 @@ defmodule ManifestsWeb.ManifestLive do
     ~H"""
     <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_minmax(0,1fr)]">
       <div class="min-w-0">
-        <form id="filter-ops" phx-change="filter_ops" phx-submit="filter_ops" class="mb-3">
-          <label class="input input-sm w-full">
-            <.icon name="hero-funnel" class="size-4 opacity-60" />
-            <input
-              type="search"
-              name="ops"
-              value={@ops_q}
-              placeholder="Filter by method, path, name or tag"
-              phx-debounce="150"
-              aria-label="Filter operations"
-            />
-          </label>
-        </form>
-        <p class="mb-2 text-xs text-base-content/60">
+        <UI.search
+          id="filter-ops"
+          name="ops"
+          value={@ops_q}
+          label="Filter operations"
+          placeholder="Filter by method, path, name or tag"
+          phx-change="filter_ops"
+          phx-submit="filter_ops"
+        />
+        <p class="mt-3 mb-2 text-caption text-ink-2">
           {length(@shown_ops)} of {length(@operations)} operations
         </p>
-        <ul class="divide-y divide-base-300 rounded-box border border-base-300">
+        <UI.empty_state :if={@shown_ops == []} id="ops-empty" title="No operation matches">
+          Try a method such as get, or part of a path.
+        </UI.empty_state>
+        <ul
+          :if={@shown_ops != []}
+          class="rg-results divide-y divide-line overflow-hidden rounded-panel border border-line bg-paper"
+        >
           <li :for={op <- Enum.take(@shown_ops, 400)}>
             <.link
               patch={here(assigns, %{"op" => op["id"], "tab" => "operations"})}
+              aria-current={@op && @op["id"] == op["id"] && "true"}
               class={[
-                "flex items-center gap-3 px-3 py-2 text-sm hover:bg-base-200",
-                @op && @op["id"] == op["id"] && "bg-primary/10"
+                "flex items-center gap-3 px-3 py-2 text-small transition-colors hover:bg-hover",
+                @op && @op["id"] == op["id"] && "bg-selected"
               ]}
             >
               <.method_badge method={op["method"]} />
               <span class="min-w-0 flex-1">
-                <span class="block truncate font-mono text-xs">{op["path"] || op["name"]}</span>
-                <span :if={op["summary"]} class="block truncate text-xs text-base-content/60">{op[
+                <span class="block truncate font-mono text-caption text-ink">
+                  {op["path"] || op["name"]}
+                </span>
+                <span :if={op["summary"]} class="block truncate text-caption text-ink-2">{op[
                   "summary"
                 ]}</span>
               </span>
-              <span :if={op["deprecated"]} class="badge badge-xs badge-ghost">deprecated</span>
+              <UI.chip :if={op["deprecated"]} tone="warn">deprecated</UI.chip>
             </.link>
           </li>
         </ul>
-        <p :if={length(@shown_ops) > 400} class="mt-2 text-xs text-base-content/60">
+        <p :if={length(@shown_ops) > 400} class="mt-2 text-caption text-ink-2">
           Showing the first 400. Narrow the filter to see the rest.
         </p>
       </div>
 
       <div class="min-w-0">
-        <div
-          :if={!@op}
-          class="rounded-box border border-dashed border-base-300 p-8 text-center text-sm text-base-content/60"
+        <UI.empty_state :if={!@op} title="Pick an operation" icon="hero-cursor-arrow-rays">
+          Its parameters and responses show here. The link is shareable.
+        </UI.empty_state>
+        <article
+          :if={@op}
+          class="sticky top-20 space-y-4 rounded-panel border border-line bg-paper p-4 sm:p-5"
         >
-          Pick an operation to see its parameters and responses. Its link is shareable.
-        </div>
-        <article :if={@op} class="sticky top-20 space-y-4">
-          <header class="space-y-1">
+          <header class="space-y-2">
             <div class="flex items-center gap-2">
               <.method_badge method={@op["method"]} />
-              <h2 class="min-w-0 truncate font-mono text-sm font-semibold">
+              <h2 class="min-w-0 flex-1 truncate font-mono text-small font-semibold text-ink">
                 {@op["path"] || @op["name"]}
               </h2>
               <.copy_button
@@ -602,40 +629,41 @@ defmodule ManifestsWeb.ManifestLive do
                 label="Copy link to this operation"
               />
             </div>
-            <p class="font-mono text-xs text-base-content/60">{@op["name"]}</p>
-            <p :if={@op["summary"]} class="text-sm">{@op["summary"]}</p>
-            <div class="flex flex-wrap gap-1.5 text-xs">
-              <span :if={@op["safe"]} class="badge badge-sm badge-success badge-soft">read only</span>
-              <span :if={@op["safe"] == false} class="badge badge-sm badge-warning badge-soft">writes</span>
-              <span :for={tag <- @op["tags"] || []} class="badge badge-sm badge-ghost">{tag}</span>
+            <p class="font-mono text-caption text-ink-2">{@op["name"]}</p>
+            <p :if={@op["summary"]} class="text-small text-ink">{@op["summary"]}</p>
+            <div class="flex flex-wrap gap-1.5">
+              <UI.chip :if={@op["safe"]} tone="ok" icon="hero-eye-micro">read only</UI.chip>
+              <UI.chip :if={@op["safe"] == false} tone="warn" icon="hero-pencil-micro">
+                writes
+              </UI.chip>
+              <UI.chip :for={tag <- @op["tags"] || []}>{tag}</UI.chip>
             </div>
           </header>
 
           <div :if={(@op["parameters"] || []) != []}>
-            <h3 class="mb-2 text-xs font-semibold tracking-wide text-base-content/60 uppercase">
-              Parameters
-            </h3>
-            <table class="table table-sm">
-              <tbody>
-                <tr :for={p <- @op["parameters"]}>
-                  <td class="font-mono text-xs">
-                    {p["name"]}<span :if={p["required"]} class="text-error" title="required">*</span>
-                  </td>
-                  <td class="text-xs text-base-content/60">{p["in"]}</td>
-                  <td class="font-mono text-xs">{p["type"]}</td>
-                  <td class="text-xs">{p["description"]}</td>
-                </tr>
-              </tbody>
-            </table>
+            <h3 class="mb-2 text-small font-semibold text-ink">Parameters</h3>
+            <div class="overflow-x-auto">
+              <table class="w-full text-left text-caption">
+                <tbody class="divide-y divide-line">
+                  <tr :for={p <- @op["parameters"]}>
+                    <td class="py-1.5 pr-3 font-mono text-ink">
+                      {p["name"]}
+                      <span :if={p["required"]} class="text-ink-2">(required)</span>
+                    </td>
+                    <td class="py-1.5 pr-3 text-ink-2">{p["in"]}</td>
+                    <td class="py-1.5 pr-3 font-mono text-ink-2">{p["type"]}</td>
+                    <td class="py-1.5 text-ink-2">{p["description"]}</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
           </div>
 
           <div :if={@op["request"]}>
-            <h3 class="mb-2 text-xs font-semibold tracking-wide text-base-content/60 uppercase">
-              Request body
-            </h3>
-            <p class="font-mono text-xs">
+            <h3 class="mb-2 text-small font-semibold text-ink">Request body</h3>
+            <p class="font-mono text-caption text-ink">
               {@op["request"]["type"]}
-              <span class="text-base-content/60">{Enum.join(
+              <span class="text-ink-2">{Enum.join(
                 @op["request"]["content_types"] || [],
                 ", "
               )}</span>
@@ -643,14 +671,12 @@ defmodule ManifestsWeb.ManifestLive do
           </div>
 
           <div :if={(@op["responses"] || []) != []}>
-            <h3 class="mb-2 text-xs font-semibold tracking-wide text-base-content/60 uppercase">
-              Responses
-            </h3>
-            <ul class="space-y-1 font-mono text-xs">
+            <h3 class="mb-2 text-small font-semibold text-ink">Responses</h3>
+            <ul class="space-y-1 font-mono text-caption text-ink">
               <li :for={r <- @op["responses"]}>
                 <span class={[
-                  "mr-2",
-                  String.starts_with?(to_string(r["status"]), "2") && "text-success"
+                  "mr-2 font-semibold",
+                  String.starts_with?(to_string(r["status"]), "2") && "text-ok"
                 ]}>{r["status"]}</span>
                 {r["type"]}
               </li>
@@ -664,38 +690,43 @@ defmodule ManifestsWeb.ManifestLive do
 
   defp versions(assigns) do
     ~H"""
-    <div class="overflow-x-auto">
-      <table class="table table-sm">
-        <thead>
+    <div class="overflow-x-auto rounded-panel border border-line bg-paper">
+      <table class="w-full min-w-[36rem] text-left text-small">
+        <thead class="border-b border-line text-caption text-ink-2">
           <tr>
-            <th>Version</th>
-            <th>Imported</th>
-            <th>Catalog</th>
-            <th>Commit</th>
-            <th>Digest</th>
+            <th class="px-4 py-2 font-medium">Version</th>
+            <th class="px-4 py-2 font-medium">Imported</th>
+            <th class="px-4 py-2 font-medium">Catalog</th>
+            <th class="px-4 py-2 font-medium">Commit</th>
+            <th class="px-4 py-2 font-medium">Digest</th>
             <th class="sr-only">Links</th>
           </tr>
         </thead>
-        <tbody>
-          <tr :for={v <- @versions} class={[v.digest == @version.digest && "bg-primary/5"]}>
-            <td class="font-mono">
+        <tbody class="divide-y divide-line">
+          <tr :for={v <- @versions} class={[v.digest == @version.digest && "bg-selected"]}>
+            <td class="px-4 py-2 font-mono text-ink">
               <.link
                 patch={here(assigns, %{"version" => "sha256:" <> v.digest})}
-                class="link link-hover"
+                class="text-accent-strong underline-offset-2 hover:underline"
               >{v.version}</.link>
-              <span :if={duplicate?(@versions, v)} class="ml-1 text-xs text-base-content/50">revised</span>
-              <span
+              <span :if={duplicate?(@versions, v)} class="ml-1 text-caption text-ink-2">revised</span>
+              <UI.chip
                 :if={@manifest.listed and v.digest == @manifest.latest_digest}
-                class="badge badge-xs badge-primary ml-1"
-              >latest</span>
+                tone="accent"
+                class="ml-1"
+              >
+                latest
+              </UI.chip>
             </td>
-            <td class="tabular-nums">{date(v.inserted_at)}</td>
-            <td class="text-xs">{v.catalog}</td>
-            <td class="font-mono text-xs">{String.slice(v.commit || "", 0, 12)}</td>
-            <td class="font-mono text-xs text-base-content/60" title={v.digest}>
+            <td class="px-4 py-2 text-ink-2 tabular-nums">{date(v.inserted_at)}</td>
+            <td class="px-4 py-2 text-ink-2">{v.catalog}</td>
+            <td class="px-4 py-2 font-mono text-caption text-ink-2">
+              {String.slice(v.commit || "", 0, 12)}
+            </td>
+            <td class="px-4 py-2 font-mono text-caption text-ink-2" title={v.digest}>
               {String.slice(v.digest, 0, 12)}
             </td>
-            <td class="text-right">
+            <td class="px-2 py-1 text-right">
               <.copy_button
                 id={"copy-#{v.digest}"}
                 value={absolute(link_to(@manifest.id, %{"version" => "sha256:" <> v.digest}))}

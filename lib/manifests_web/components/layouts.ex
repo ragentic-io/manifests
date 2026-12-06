@@ -26,45 +26,97 @@ defmodule ManifestsWeb.Layouts do
 
   """
   attr :flash, :map, required: true, doc: "the map of flash messages"
-  slot :search, doc: "a search form shown in the header"
+  attr :current, :string, default: nil, doc: "the section the page belongs to: browse or apps"
   slot :inner_block, required: true
 
   def app(assigns) do
     ~H"""
-    <a href="#main" class="sr-only focus:not-sr-only focus:absolute focus:p-2">Skip to content</a>
-    <header class="sticky top-0 z-30 border-b border-base-300 bg-base-200/90 backdrop-blur">
-      <div class="mx-auto flex h-14 max-w-7xl items-center gap-4 px-4 sm:px-6">
+    <a
+      href="#main"
+      class="sr-only focus:not-sr-only focus:absolute focus:z-50 focus:m-2 focus:rounded-control focus:bg-paper focus:px-3 focus:py-2"
+    >
+      Skip to content
+    </a>
+    <header class="sticky top-0 z-30 border-b border-line bg-page/90 backdrop-blur">
+      <div class="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 sm:gap-4 sm:px-6">
         <.link
           navigate={~p"/"}
-          class="flex shrink-0 items-center gap-2"
-          aria-label="Ragentic Manifests home"
+          class="flex shrink-0 items-center gap-2 rounded-control py-1 pr-2"
+          aria-label="Ragentic manifests, home"
         >
-          <img src={~p"/assets/ragentic/rageface.svg"} alt="" class="size-7" />
-          <span class="font-semibold tracking-tight">Manifests</span>
+          <img src={~p"/assets/ragentic/blobly.svg"} alt="" width="28" height="28" class="size-7" />
+          <span class="hidden text-body font-semibold tracking-tight text-ink sm:inline">
+            Manifests
+          </span>
         </.link>
-        <div class="min-w-0 flex-1">
-          <div :if={@search != []} class="mx-auto max-w-xl">{render_slot(@search)}</div>
-        </div>
-        <nav class="flex shrink-0 items-center gap-1">
-          <.link navigate={~p"/items"} class="btn btn-ghost btn-sm">Items</.link>
-          <a href="/api/v1/manifests" class="btn btn-ghost btn-sm hidden font-mono sm:inline-flex">API</a>
-          <.theme_toggle />
+        <nav class="flex min-w-0 flex-1 items-center gap-1 overflow-x-auto" aria-label="Sections">
+          <.nav_link to={~p"/"} current={@current == "browse"}>Ready to install</.nav_link>
+          <.nav_link to={~p"/apps"} current={@current == "apps"}>Apps</.nav_link>
         </nav>
+        <.theme_toggle />
       </div>
     </header>
 
-    <main id="main" class="mx-auto max-w-7xl px-4 py-6 sm:px-6 lg:py-8">
+    <main id="main" class="mx-auto max-w-6xl px-4 py-6 sm:px-6 sm:py-8">
       {render_slot(@inner_block)}
     </main>
 
-    <footer class="mx-auto max-w-7xl px-4 pb-10 text-xs text-base-content/60 sm:px-6">
-      Catalog indexes at the published Git revision
-      <a href="/v1/index.json" class="link font-mono">/v1/index.json</a>
-      · <a href="/v1/browse-index.json" class="link font-mono">/v1/browse-index.json</a>
-      · <a href="/v1/items-index.json" class="link font-mono">/v1/items-index.json</a>
+    <footer class="mx-auto max-w-6xl px-4 pt-4 pb-10 text-caption text-ink-2 sm:px-6">
+      <div class="flex flex-col gap-3 border-t border-line pt-6 sm:flex-row sm:items-center sm:justify-between">
+        <p>
+          The catalog is plain JSON in Git. Ragentic checks every entry against its SHA-256 before it installs anything.
+        </p>
+        <nav class="flex flex-wrap gap-x-4 gap-y-1" aria-label="Machine-readable catalog">
+          <a
+            href="/api/v1/items"
+            class="font-medium text-ink-2 underline-offset-2 hover:text-ink hover:underline"
+          >
+            Items API
+          </a>
+          <a
+            href="/api/v1/manifests"
+            class="font-medium text-ink-2 underline-offset-2 hover:text-ink hover:underline"
+          >
+            Apps API
+          </a>
+          <a
+            href="/v1/items-index.json"
+            class="font-medium text-ink-2 underline-offset-2 hover:text-ink hover:underline"
+          >
+            Index files
+          </a>
+          <a
+            href="https://github.com/ragentic-io/manifests"
+            class="font-medium text-ink-2 underline-offset-2 hover:text-ink hover:underline"
+          >
+            Source
+          </a>
+        </nav>
+      </div>
     </footer>
 
     <.flash_group flash={@flash} />
+    """
+  end
+
+  attr :to, :string, required: true
+  attr :current, :boolean, default: false
+  slot :inner_block, required: true
+
+  # A ghost button: no surface until hovered; the current section keeps one.
+  defp nav_link(assigns) do
+    ~H"""
+    <.link
+      navigate={@to}
+      aria-current={@current && "page"}
+      class={[
+        "rg-press rg-touch inline-flex items-center rounded-control px-3 py-1.5 text-small whitespace-nowrap transition-colors",
+        @current && "bg-selected font-semibold text-ink",
+        !@current && "font-medium text-ink-2 hover:bg-hover hover:text-ink"
+      ]}
+    >
+      {render_slot(@inner_block)}
+    </.link>
     """
   end
 
@@ -124,31 +176,35 @@ defmodule ManifestsWeb.Layouts do
   """
   def theme_toggle(assigns) do
     ~H"""
-    <div class="card relative flex flex-row items-center border-2 border-base-300 bg-base-300 rounded-full">
-      <div class="absolute w-1/3 h-full rounded-full border-1 border-base-200 bg-base-100 brightness-200 left-0 [[data-theme=light]_&]:left-1/3 [[data-theme=dark]_&]:left-2/3 [[data-theme-source=system]_&]:!left-0 transition-[left]" />
-
+    <div
+      role="group"
+      aria-label="Color scheme"
+      class="inline-flex shrink-0 gap-0.5 rounded-control bg-track p-[3px]"
+    >
       <button
-        class="flex p-2 cursor-pointer w-1/3"
+        :for={
+          {theme, icon, label} <- [
+            {"system", "hero-computer-desktop-micro", "Match the device"},
+            {"light", "hero-sun-micro", "Light"},
+            {"dark", "hero-moon-micro", "Dark"}
+          ]
+        }
+        type="button"
         phx-click={JS.dispatch("phx:set-theme")}
-        data-phx-theme="system"
+        data-phx-theme={theme}
+        aria-label={label}
+        title={label}
+        class={[
+          "rg-press grid size-7 cursor-pointer place-items-center rounded-[0.4375rem] text-ink-2 transition-colors hover:text-ink",
+          theme == "system" &&
+            "[[data-theme-source=system]_&]:bg-paper [[data-theme-source=system]_&]:text-ink [[data-theme-source=system]_&]:shadow-resting",
+          theme == "light" &&
+            "[[data-theme-source=user][data-theme=light]_&]:bg-paper [[data-theme-source=user][data-theme=light]_&]:text-ink [[data-theme-source=user][data-theme=light]_&]:shadow-resting",
+          theme == "dark" &&
+            "[[data-theme-source=user][data-theme=dark]_&]:bg-paper [[data-theme-source=user][data-theme=dark]_&]:text-ink [[data-theme-source=user][data-theme=dark]_&]:shadow-resting"
+        ]}
       >
-        <.icon name="hero-computer-desktop-micro" class="size-4 opacity-75 hover:opacity-100" />
-      </button>
-
-      <button
-        class="flex p-2 cursor-pointer w-1/3"
-        phx-click={JS.dispatch("phx:set-theme")}
-        data-phx-theme="light"
-      >
-        <.icon name="hero-sun-micro" class="size-4 opacity-75 hover:opacity-100" />
-      </button>
-
-      <button
-        class="flex p-2 cursor-pointer w-1/3"
-        phx-click={JS.dispatch("phx:set-theme")}
-        data-phx-theme="dark"
-      >
-        <.icon name="hero-moon-micro" class="size-4 opacity-75 hover:opacity-100" />
+        <.icon name={icon} class="size-4" />
       </button>
     </div>
     """

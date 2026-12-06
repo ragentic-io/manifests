@@ -136,20 +136,52 @@ defmodule ManifestsWeb.ItemsApiTest do
              json_response(get(build_conn(), "/api/v1/items"), 200)
   end
 
-  test "the items page lists items by kind and filters by kind", %{conn: conn} do
-    {:ok, view, _} = live(conn, ~p"/items")
+  test "the home page lists items by kind and filters by origin and kind", %{conn: conn} do
+    {:ok, view, _} = live(conn, ~p"/")
     assert has_element?(view, "#items-Agent #item-diagram-designer")
     assert has_element?(view, "#items-Team #item-agency-team-design")
 
-    view |> element(~s(#items-labels [aria-label="origin=agency-agents"])) |> render_click()
+    view |> element(~s(#items-filters [aria-label="From: The Agency"])) |> render_click()
+    assert_patch(view, "/?label[]=origin%3Dagency-agents")
     refute has_element?(view, "#item-diagram-designer")
     assert has_element?(view, "#item-agency-team-design")
 
-    view |> element("#items-labels a", "Clear labels") |> render_click()
+    assert has_element?(
+             view,
+             ~s(#items-filters [aria-label="From: The Agency"][aria-pressed=true])
+           )
+
+    view |> element("#items-clear") |> render_click()
     assert has_element?(view, "#item-diagram-designer")
 
-    view |> element("#kind-Team") |> render_click()
+    view |> element("#items-kinds a", "Teams") |> render_click()
+    assert_patch(view, "/?kind=Team")
     refute has_element?(view, "#item-diagram-designer")
     assert has_element?(view, "#item-agency-team-design")
+    assert has_element?(view, ~s(#items-kinds a[aria-current=true]), "Teams")
+  end
+
+  test "a search with no match says so, and a bad selector says why", %{conn: conn} do
+    {:ok, view, _} = live(conn, ~p"/items?q=zeppelin")
+    assert has_element?(view, "#items-empty")
+    refute has_element?(view, "#item-diagram-designer")
+
+    {:ok, view, _} = live(conn, ~p"/?selector=origin+in+(")
+    assert has_element?(view, "#items-problem")
+    assert has_element?(view, "#side-selector [role=alert]")
+  end
+
+  test "an item's page says what it installs, what it needs and how to install it", %{conn: conn} do
+    {:ok, view, html} = live(conn, ~p"/items/agency-team-design")
+
+    assert has_element?(view, "#item-header h1", "Design team")
+    assert has_element?(view, "#item-installs li", "design-lead")
+    assert has_element?(view, "#item-needs", "large model")
+    assert has_element?(view, "#item-publisher", "MIT")
+    assert has_element?(view, ~s(#copy-install[data-copy="ragentic install agency-team-design"]))
+    assert html =~ "Review the plan"
+
+    {:ok, view, _} = live(conn, ~p"/items/nope")
+    assert has_element?(view, "#item-missing")
   end
 end
