@@ -1,0 +1,225 @@
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: retro-note-add
+  namespace: office
+spec:
+  description: Keep one retrospective note from the form
+  edges:
+    - from: start
+      to: note
+    - from: note
+      to: keep
+  nodes:
+    - id: start
+      name: Note from the form
+      type: trigger
+    - config:
+        code: |
+          local i = (input.trigger or {}).input or {}
+          local column = tostring(i.column or ""):lower()
+          local text = tostring(i.note or ""):gsub("^%s+", ""):gsub("%s+$", "")
+          if column ~= "keep" and column ~= "stop" and column ~= "start" then
+            error("pick keep, stop or start")
+          end
+          if text == "" then error("write the note") end
+          local at = ragentic.now()
+          return {{
+            id = ragentic.run_id ~= "" and ragentic.run_id or at,
+            column = column,
+            note = text,
+            retro = tostring(i.retro or ""),
+            at = at
+          }}
+      id: note
+      name: Check the note
+      type: lua
+    - config:
+        from: note
+        key: id
+        label: RetroNote
+      id: keep
+      name: Keep the note
+      type: ingest
+  triggers:
+    - type: manual
+---
+apiVersion: ragentic.io/v1
+kind: Site
+metadata:
+  name: retro
+  namespace: office
+spec:
+  nav:
+    - label: Add a note
+      to: /
+  title: Retrospective
+---
+apiVersion: ragentic.io/v1
+kind: Page
+metadata:
+  name: retro-add
+  namespace: office
+spec:
+  actions:
+    add:
+      busy: Adding…
+      done: Added to {{input.column}}
+      input:
+        properties:
+          column:
+            enum:
+              - keep
+              - stop
+              - start
+            type: string
+          note:
+            maxLength: 400
+            minLength: 1
+            type: string
+          retro:
+            maxLength: 80
+            type: string
+        required:
+          - column
+          - note
+        type: object
+      workflow: '{{install.workspace}}/retro-note-add'
+  body:
+    - heading:
+        level: 1
+        text: Add a retrospective note
+    - text:
+        text: Notes show on the Retrospective board in the Gallery.
+        tone: quiet
+    - form:
+        action: add
+        children:
+          - field:
+              label: Column
+              name: column
+              options:
+                - keep
+                - stop
+                - start
+              type: select
+          - field:
+              label: Note
+              name: note
+              placeholder: What should the team keep, stop or start doing?
+              type: textarea
+          - field:
+              label: Retrospective
+              name: retro
+              placeholder: Sprint 12
+        submit: Add the note
+    - section:
+        children:
+          - table:
+              columns:
+                - key: column
+                  label: Column
+                - key: note
+                  label: Note
+                - key: retro
+                  label: Retrospective
+              empty: No notes yet.
+              rows: '{{latest}}'
+        title: Added lately
+  data:
+    latest:
+      graph: MATCH (n:RetroNote) RETURN n.column AS column, n.note AS note, n.retro AS retro, n.at AS at ORDER BY n.at DESC LIMIT 10
+      live:
+        labels:
+          - RetroNote
+  route: /
+  site: retro
+  title: Add a retrospective note
+---
+apiVersion: ragentic.io/v1
+kind: Artifact
+metadata:
+  name: retro-board
+  namespace: office
+spec:
+  body:
+    view:
+      body:
+        - heading:
+            level: 1
+            text: Retrospective board
+        - text:
+            text: Add notes on the Retrospective site's form. The newest are on top.
+            tone: quiet
+        - grid:
+            children:
+              - card:
+                  children:
+                    - $each: keep
+                      as: 'n'
+                      do:
+                        - text:
+                            text: '{{n.note}}'
+                        - text:
+                            text: '{{n.retro}}'
+                            tone: quiet
+                    - $if: '{{not keep}}'
+                      then:
+                        - empty:
+                            text: Nothing to keep yet.
+                  title: Keep ({{keep | length}})
+                  tone: ok
+              - card:
+                  children:
+                    - $each: stop
+                      as: 'n'
+                      do:
+                        - text:
+                            text: '{{n.note}}'
+                        - text:
+                            text: '{{n.retro}}'
+                            tone: quiet
+                    - $if: '{{not stop}}'
+                      then:
+                        - empty:
+                            text: Nothing to stop yet.
+                  title: Stop ({{stop | length}})
+                  tone: bad
+              - card:
+                  children:
+                    - $each: start
+                      as: 'n'
+                      do:
+                        - text:
+                            text: '{{n.note}}'
+                        - text:
+                            text: '{{n.retro}}'
+                            tone: quiet
+                    - $if: '{{not start}}'
+                      then:
+                        - empty:
+                            text: Nothing to start yet.
+                  title: Start ({{start | length}})
+                  tone: info
+            cols: 3
+      data:
+        keep:
+          graph: "MATCH (n:RetroNote) WHERE n.column = 'keep' RETURN n.note AS note, n.retro AS retro, n.at AS at ORDER BY n.at DESC LIMIT 30"
+          live:
+            labels:
+              - RetroNote
+        start:
+          graph: "MATCH (n:RetroNote) WHERE n.column = 'start' RETURN n.note AS note, n.retro AS retro, n.at AS at ORDER BY n.at DESC LIMIT 30"
+          live:
+            labels:
+              - RetroNote
+        stop:
+          graph: "MATCH (n:RetroNote) WHERE n.column = 'stop' RETURN n.note AS note, n.retro AS retro, n.at AS at ORDER BY n.at DESC LIMIT 30"
+          live:
+            labels:
+              - RetroNote
+      title: Retrospective board
+  description: Keep, stop and start notes from the retro form
+  title: Retrospective board
+  visibility: private

@@ -1,0 +1,52 @@
+---
+apiVersion: ragentic.io/v1
+kind: Artifact
+metadata:
+  name: warranty-list
+  namespace: home
+spec:
+  body:
+    view:
+      body:
+        - heading:
+            level: 1
+            text: Warranties at a glance
+        - $if: '{{not totals.things}}'
+          else:
+            - stat:
+                detail: 'bought for {{totals.value | number: 2}} in all'
+                label: Things recorded
+                value: '{{totals.things}}'
+            - table:
+                columns:
+                  - key: name
+                    label: What
+                  - key: room
+                    label: Room
+                  - key: ends
+                    label: Warranty ends
+                  - key: state
+                    label: Warranty
+                  - key: price
+                    label: Price
+                empty: No warranties recorded.
+                rows: '{{things}}'
+          then:
+            - empty:
+                text: No things recorded yet. Install Home inventory and warranties and add what you own; this page fills in by itself.
+      data:
+        things:
+          graph: "MATCH (p:Possession) WHERE p.warranty_until <> '' RETURN p.name AS name, p.room AS room, p.warranty_until AS ends, p.state AS state, p.price AS price ORDER BY p.warranty_until LIMIT 200"
+          live:
+            labels:
+              - Possession
+        totals:
+          graph: MATCH (p:Possession) RETURN count(p) AS things, sum(p.price) AS value
+          live:
+            labels:
+              - Possession
+          one: true
+      title: Warranties at a glance
+  description: Things with a warranty, soonest end first, read from the graph
+  title: Warranties at a glance
+  visibility: private

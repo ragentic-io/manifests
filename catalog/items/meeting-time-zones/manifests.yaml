@@ -1,0 +1,150 @@
+---
+apiVersion: ragentic.io/v1
+kind: Artifact
+metadata:
+  name: meeting-time-zones
+  namespace: office
+spec:
+  body:
+    html:
+      content: |
+        <!doctype html>
+        <html lang="en">
+        <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Meeting time across time zones</title>
+        <style>
+        :root{color-scheme:light dark;--bg:#f6f6f4;--surface:#ffffff;--fg:#1c1d20;--muted:#55585f;--line:#d5d6da;--accent:#2450c4;--on-accent:#ffffff;--ok:#17703f;--bad:#b3261e;--warn:#8a5a00;--soft:#eef2fc}
+        @media (prefers-color-scheme:dark){:root{--bg:#131417;--surface:#1c1e22;--fg:#ececf0;--muted:#a6aab3;--line:#363940;--accent:#93b2ff;--on-accent:#0c1430;--ok:#63cf91;--bad:#ff9189;--warn:#f0c35a;--soft:#232a3d}}
+        *{box-sizing:border-box}
+        body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+        main{max-width:760px;margin:0 auto;padding:20px 16px 32px}
+        h1{font-size:1.5rem;line-height:1.25;margin:0 0 4px;letter-spacing:-.01em}
+        h2{font-size:1.05rem;margin:0 0 8px}
+        p.lead{margin:0 0 20px;color:var(--muted)}
+        .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 16px}
+        label{display:block;font-size:.875rem;font-weight:600;margin:0 0 4px}
+        input,select,textarea,button{font:inherit;color:inherit}
+        input,select,textarea{width:100%;min-height:44px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+        textarea{min-height:200px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.875rem}
+        button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer}
+        button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+        button:hover{border-color:var(--accent)}
+        button[aria-pressed="true"]{background:var(--soft);border-color:var(--accent);font-weight:600}
+        :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+        .row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+        .row>*{flex:1 1 160px}
+        .big{font-size:2rem;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+        .muted{color:var(--muted)}
+        .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+        table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+        th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+        th{font-size:.8rem;color:var(--muted);font-weight:600}
+        @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+        .zones{list-style:none;margin:0;padding:0}
+        .zones li{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"name rm" "when when" "bars bars";gap:4px 8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}
+        .zones .name{grid-area:name}.zones .when{grid-area:when}.zones .remove{grid-area:rm}.zones .hours{grid-area:bars}
+        @media (min-width:640px){.zones li{grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"name when rm" "bars bars bars"}}
+        .zones li:last-child{border-bottom:0}
+        .zones .name{font-weight:600;overflow-wrap:anywhere}
+        .zones .when{font-variant-numeric:tabular-nums}
+        @media (min-width:640px){.zones .when{text-align:right}}
+        .zones .remove{min-height:36px;padding:4px 10px}
+        .tag{display:inline-block;font-size:.75rem;padding:2px 8px;border-radius:99px;margin-left:6px;font-weight:600}
+        .tag.work{background:color-mix(in srgb,var(--ok) 18%,transparent);color:var(--ok)}
+        .tag.edge{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+        .tag.night{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+        .hours{display:grid;grid-template-columns:repeat(24,minmax(0,1fr));gap:2px;margin-top:6px}
+        .hours span{height:14px;border-radius:3px;background:var(--line)}
+        .hours span.w{background:var(--ok)}
+        .hours span.e{background:var(--warn)}
+        .hours span.on{outline:2px solid var(--fg);outline-offset:1px}
+        .best{margin:0;padding-left:20px}
+        </style>
+        </head>
+        <body>
+        <main>
+        <h1>Meeting time across time zones</h1>
+        <p class="lead">Pick a day and an hour in your own time zone and see what time it is for everyone else, with the hours that fall in their working day.</p>
+        <div class="card">
+          <div class="row">
+            <div><label for="day">Day</label><input id="day" type="date"></div>
+            <div><label for="hour">Hour in your time zone</label><input id="hour" type="range" min="0" max="23" step="1" value="10" aria-describedby="hourText"><div id="hourText" class="muted"></div></div>
+          </div>
+          <div class="row" style="margin-top:12px">
+            <div><label for="add">Add a time zone</label><input id="add" list="tzlist" placeholder="Europe/Berlin" autocomplete="off"><datalist id="tzlist"></datalist></div>
+            <button type="button" id="addBtn" style="flex:0 0 auto">Add</button>
+          </div>
+          <p id="addErr" class="muted" role="status" style="margin:8px 0 0"></p>
+        </div>
+        <div class="card">
+          <h2>At that moment</h2>
+          <ul class="zones" id="zones" aria-live="polite"></ul>
+          <p class="muted" style="margin:12px 0 0;font-size:.85rem">Bars: the 24 hours of your chosen day in your zone. Green when it is 9 to 5 for that place, amber an hour either side.</p>
+        </div>
+        <div class="card">
+          <h2>Hours that suit everyone</h2>
+          <ul class="best" id="best"></ul>
+        </div>
+        </main>
+        <script>
+        (function () {
+          var $ = function (id) { return document.getElementById(id); };
+          var here = Intl.DateTimeFormat().resolvedOptions().timeZone || "UTC";
+          var zones = [here, "America/New_York", "Europe/London", "Asia/Tokyo"].filter(function (z, i, a) { return a.indexOf(z) === i; });
+          var all = [];
+          try { all = Intl.supportedValuesOf("timeZone"); } catch (e) { all = ["UTC", "Europe/London", "Europe/Berlin", "Europe/Paris", "America/New_York", "America/Chicago", "America/Denver", "America/Los_Angeles", "America/Sao_Paulo", "Asia/Kolkata", "Asia/Singapore", "Asia/Tokyo", "Australia/Sydney", "Pacific/Auckland", "Africa/Johannesburg"]; }
+          all.forEach(function (z) { var o = document.createElement("option"); o.value = z; $("tzlist").appendChild(o); });
+          function valid(z) { try { new Intl.DateTimeFormat("en", {timeZone: z}); return true; } catch (e) { return false; } }
+          function hourIn(z, d) { return parseInt(new Intl.DateTimeFormat("en-GB", {timeZone: z, hour: "2-digit", hourCycle: "h23"}).format(d), 10); }
+          function label(z, d) { return new Intl.DateTimeFormat(undefined, {timeZone: z, weekday: "short", hour: "2-digit", minute: "2-digit"}).format(d); }
+          function kind(h) { return h >= 9 && h < 17 ? "w" : (h === 8 || h === 17 ? "e" : ""); }
+          // the moment: the chosen day and hour as wall time in the viewer's own zone
+          function moment(h) { var p = $("day").value.split("-").map(Number); return new Date(p[0], p[1] - 1, p[2], h, 0, 0); }
+          function render() {
+            var h = parseInt($("hour").value, 10), d = moment(h);
+            $("hourText").textContent = new Intl.DateTimeFormat(undefined, {hour: "2-digit", minute: "2-digit"}).format(d) + " in " + here;
+            var list = $("zones"); list.innerHTML = "";
+            zones.forEach(function (z, i) {
+              var li = document.createElement("li"), name = document.createElement("div"), when = document.createElement("div"), zh = hourIn(z, d), k = kind(zh);
+              name.className = "name"; name.textContent = z.replace(/_/g, " ") + (z === here ? " (you)" : "");
+              when.className = "when"; when.textContent = label(z, d);
+              var tag = document.createElement("span"); tag.className = "tag " + (k === "w" ? "work" : (k === "e" ? "edge" : "night")); tag.textContent = k === "w" ? "working hours" : (k === "e" ? "edge of the day" : "outside hours"); when.appendChild(tag);
+              var rm = document.createElement("button"); rm.type = "button"; rm.className = "remove"; rm.textContent = "Remove"; rm.setAttribute("aria-label", "Remove " + z);
+              rm.disabled = zones.length <= 1; rm.addEventListener("click", function () { zones.splice(i, 1); render(); });
+              var bars = document.createElement("div"); bars.className = "hours"; bars.setAttribute("aria-hidden", "true");
+              for (var x = 0; x < 24; x++) { var s = document.createElement("span"), kk = kind(hourIn(z, moment(x))); s.className = (kk || "") + (x === h ? " on" : ""); bars.appendChild(s); }
+              li.appendChild(name); li.appendChild(when); li.appendChild(rm); li.appendChild(bars); list.appendChild(li);
+            });
+            var best = $("best"); best.innerHTML = "";
+            var good = [];
+            for (var x = 0; x < 24; x++) { var m = moment(x); if (zones.every(function (z) { return kind(hourIn(z, m)) === "w"; })) good.push(x); }
+            if (!good.length) { for (x = 0; x < 24; x++) { m = moment(x); if (zones.every(function (z) { return kind(hourIn(z, m)) !== ""; })) good.push(x); } }
+            if (!good.length) { var li = document.createElement("li"); li.textContent = "No hour of this day is inside everyone's working day. Try fewer places or another day."; best.appendChild(li); }
+            good.forEach(function (x) {
+              var li = document.createElement("li"), b = document.createElement("button"); b.type = "button"; b.textContent = new Intl.DateTimeFormat(undefined, {hour: "2-digit", minute: "2-digit"}).format(moment(x)) + " your time";
+              b.addEventListener("click", function () { $("hour").value = x; render(); }); li.appendChild(b); best.appendChild(li);
+            });
+          }
+          function add() {
+            var z = $("add").value.trim().replace(/ /g, "_");
+            if (!z) return;
+            if (!valid(z)) { $("addErr").textContent = z + " is not a time zone this browser knows. Use a name like Europe/Berlin."; return; }
+            if (zones.indexOf(z) === -1) zones.push(z);
+            $("add").value = ""; $("addErr").textContent = "Added " + z + "."; render();
+          }
+          $("addBtn").addEventListener("click", add);
+          $("add").addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); add(); } });
+          $("hour").addEventListener("input", render);
+          $("day").addEventListener("change", render);
+          var now = new Date(); $("day").value = now.getFullYear() + "-" + ("0" + (now.getMonth() + 1)).slice(-2) + "-" + ("0" + now.getDate()).slice(-2);
+          render();
+        })();
+        </script>
+        </body>
+        </html>
+      height: 1100
+  description: An hour of yours in other time zones, and the hours that suit everyone
+  title: Meeting time across time zones
+  visibility: private

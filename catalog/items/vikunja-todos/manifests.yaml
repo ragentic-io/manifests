@@ -1,0 +1,27 @@
+---
+apiVersion: ragentic.io/v1
+kind: Connector
+metadata:
+  name: vikunja
+  namespace: home
+spec:
+  credential: '{{install.token}}'
+  description: Vikunja to-do lists
+  endpoint: '{{install.url}}/api/v1'
+  include:
+    - get_projects
+    - get_projects_id
+    - put_projects
+    - get_tasks
+    - get_tasks_id
+    - put_projects_id_tasks
+    - post_tasks_id
+    - get_tasks_taskID_comments
+    - put_tasks_taskID_comments
+    - get_labels
+    - get_user
+    - get_info
+  specification:
+    type: openapi
+    url: https://raw.githubusercontent.com/go-vikunja/vikunja/f863905af3e31bcea5e1555f976c1831075b2133/pkg/swagger/swagger.json
+  type: app

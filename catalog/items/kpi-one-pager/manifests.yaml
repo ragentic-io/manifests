@@ -1,0 +1,155 @@
+---
+apiVersion: ragentic.io/v1
+kind: Artifact
+metadata:
+  name: kpi-one-pager
+  namespace: office
+spec:
+  body:
+    view:
+      body:
+        - heading:
+            level: 1
+            text: KPI one-pager
+        - text:
+            text: Example figures. Open this artifact in Studio to put in your own.
+            tone: quiet
+        - grid:
+            children:
+              - $each: kpis
+                as: k
+                do:
+                  - card:
+                      children:
+                        - stat:
+                            detail: '{{k.change}}'
+                            label: '{{k.unit}}'
+                            spark: '{{k.trend}}'
+                            value: '{{k.value}}'
+                      title: '{{k.name}}'
+                      tone: '{{k.tone}}'
+            cols: 4
+        - $if: "{{vars.measure == 'orders'}}"
+          else:
+            - chart:
+                kind: line
+                label: Revenue against target
+                rows: '{{months}}'
+                x: month
+                'y':
+                  - revenue
+                  - revenue_target
+          then:
+            - chart:
+                kind: line
+                label: Orders against target
+                rows: '{{months}}'
+                x: month
+                'y':
+                  - orders
+                  - orders_target
+        - section:
+            children:
+              - list:
+                  items: '{{notes}}'
+            title: Notes
+      dashboard:
+        vars:
+          measure:
+            default: revenue
+            label: Chart
+            options:
+              - revenue
+              - orders
+      data:
+        kpis:
+          value:
+            - change: +6% on last month
+              name: Revenue
+              tone: ok
+              trend:
+                - 39100
+                - 41800
+                - 40200
+                - 43900
+                - 45400
+                - 48200
+              unit: this month
+              value: 48,200
+            - change: +3% on last month
+              name: Orders
+              tone: ok
+              trend:
+                - 1180
+                - 1222
+                - 1199
+                - 1250
+                - 1274
+                - 1312
+              unit: this month
+              value: 1,312
+            - change: up from 1.9%
+              name: Refund rate
+              tone: warn
+              trend:
+                - 1.8
+                - 2.0
+                - 1.7
+                - 1.9
+                - 1.9
+                - 2.4
+              unit: of orders
+              value: 2.4%
+            - change: level
+              name: Repeat customers
+              tone: info
+              trend:
+                - 35
+                - 36
+                - 36
+                - 37
+                - 37
+                - 37
+              unit: of buyers
+              value: 37%
+        months:
+          value:
+            - month: Jul
+              orders: 1180
+              orders_target: 1200
+              revenue: 39100
+              revenue_target: 40000
+            - month: Aug
+              orders: 1222
+              orders_target: 1220
+              revenue: 41800
+              revenue_target: 41000
+            - month: Sep
+              orders: 1199
+              orders_target: 1240
+              revenue: 40200
+              revenue_target: 42000
+            - month: Oct
+              orders: 1250
+              orders_target: 1260
+              revenue: 43900
+              revenue_target: 43000
+            - month: Nov
+              orders: 1274
+              orders_target: 1280
+              revenue: 45400
+              revenue_target: 44000
+            - month: Dec
+              orders: 1312
+              orders_target: 1300
+              revenue: 48200
+              revenue_target: 45000
+        notes:
+          value:
+            - Revenue is ahead of target for the third month running.
+            - The refund rate rose after the November sale; most refunds were for one size chart.
+            - Repeat customers are steady; the loyalty email goes out in January.
+      title: KPI one-pager
+  description: Four numbers, their trend and a monthly chart; example figures
+  title: KPI one-pager
+  visibility: private

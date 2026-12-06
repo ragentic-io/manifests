@@ -1,0 +1,76 @@
+---
+apiVersion: ragentic.io/v1
+kind: Tool
+metadata:
+  name: cron-describe
+  namespace: engineering
+spec:
+  description: Describe a five-field cron expression (minute hour day-of-month month day-of-week) in plain English.
+  inputSchema:
+    properties:
+      expression:
+        description: Five fields, such as */15 9-17 * * 1-5
+        type: string
+    required:
+      - expression
+    type: object
+  lua: |
+    local expr = tostring(args.expression or ""):gsub("^%s+", ""):gsub("%s+$", "")
+    local f = {}
+    for part in expr:gmatch("%S+") do f[#f + 1] = part end
+    if #f ~= 5 then error("a cron expression has five fields (minute hour day month weekday); got " .. #f) end
+    local months = {"January","February","March","April","May","June","July","August","September","October","November","December"}
+    local mnames = {jan=1,feb=2,mar=3,apr=4,may=5,jun=6,jul=7,aug=8,sep=9,oct=10,nov=11,dec=12}
+    local days = {[0]="Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday","Sunday"}
+    local dnames = {sun=0,mon=1,tue=2,wed=3,thu=4,fri=5,sat=6}
+    local problems = {}
+    local function num(s, names, lo, hi, what)
+      local n = tonumber(s) or (names and names[s:lower()])
+      if n == nil or n < lo or n > hi then problems[#problems + 1] = what .. " " .. s .. " is outside " .. lo .. "-" .. hi; return lo end
+      return n
+    end
+    local function list(field, lo, hi, what, names, show)
+      if field == "*" then return nil end
+      local out = {}
+      for item in field:gmatch("[^,]+") do
+        local range, step = item:match("^(.-)/(%d+)$")
+        range = range or item
+        local text
+        if range == "*" then
+          text = "every " .. step .. " " .. what .. "s"
+        else
+          local a, b = range:match("^([%w]+)%-([%w]+)$")
+          if a then
+            text = show(num(a, names, lo, hi, what)) .. " to " .. show(num(b, names, lo, hi, what))
+          else
+            text = show(num(range, names, lo, hi, what))
+          end
+          if step then text = "every " .. step .. " " .. what .. "s from " .. text end
+        end
+        out[#out + 1] = text
+      end
+      return table.concat(out, ", ")
+    end
+    local id = function(n) return tostring(n) end
+    local two = function(n) return string.format("%02d", n) end
+    local minute = list(f[1], 0, 59, "minute", nil, id)
+    local hour = list(f[2], 0, 23, "hour", nil, two)
+    local dom = list(f[3], 1, 31, "day", nil, id)
+    local month = list(f[4], 1, 12, "month", mnames, function(n) return months[n] end)
+    local dow = list(f[5], 0, 7, "weekday", dnames, function(n) return days[n] end)
+    if #problems > 0 then error(table.concat(problems, "; ")) end
+    local when
+    if f[1]:match("^%d+$") and f[2]:match("^%d+$") then
+      when = "at " .. two(tonumber(f[2]) or 0) .. ":" .. two(tonumber(f[1]) or 0)
+    else
+      if minute == nil then when = "every minute"
+      elseif minute:match("^every") then when = minute
+      else when = "at minute " .. minute end
+      when = when .. (hour and (", during hour " .. hour) or " of every hour")
+    end
+    local parts = {when}
+    if dom then parts[#parts + 1] = dom:match("^every") and dom or ("on day " .. dom .. " of the month") end
+    if month then parts[#parts + 1] = (month:match("^every") and "" or "in ") .. month end
+    if dow then parts[#parts + 1] = (dom and "or on " or "on ") .. dow end
+    if not dom and not dow then parts[#parts + 1] = "every day" end
+    return {expression = expr, description = table.concat(parts, ", "), problems = problems}

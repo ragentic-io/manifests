@@ -1,0 +1,115 @@
+---
+apiVersion: ragentic.io/v1
+kind: Artifact
+metadata:
+  name: engineering-at-a-glance
+  namespace: engineering
+spec:
+  body:
+    view:
+      body:
+        - heading:
+            level: 1
+            text: Engineering at a glance
+        - grid:
+            children:
+              - stat:
+                  label: Open incidents
+                  value: '{{incidents | length}}'
+              - stat:
+                  label: Failed uptime checks in 24 hours
+                  value: '{{counts.n | default: 0}}'
+              - stat:
+                  label: Dependency advisories
+                  value: '{{advisorycount.n | default: 0}}'
+              - stat:
+                  label: Recent changelog entries
+                  value: '{{changes | length}}'
+            cols: 4
+        - section:
+            children:
+              - table:
+                  columns:
+                    - key: id
+                      label: Incident
+                    - key: title
+                      label: Title
+                    - key: severity
+                      label: Severity
+                    - key: status
+                      label: Status
+                  empty: None open, or the Incident log item is not installed.
+                  rows: '{{incidents}}'
+            title: Open incidents
+        - section:
+            children:
+              - table:
+                  columns:
+                    - key: at
+                      label: When
+                    - key: state
+                      label: Answer
+                  empty: No failures, or the Uptime check item is not installed.
+                  rows: '{{failures}}'
+            title: Failed uptime checks
+        - section:
+            children:
+              - table:
+                  columns:
+                    - key: id
+                      label: Advisory
+                    - key: package
+                      label: Package
+                  empty: No advisories, or the Dependency advisories item is not installed.
+                  rows: '{{advisories}}'
+            title: Dependency advisories
+        - section:
+            children:
+              - table:
+                  columns:
+                    - key: version
+                      label: Version
+                    - key: kind
+                      label: Kind
+                    - key: text
+                      label: Change
+                  empty: No entries, or the Changelog page item is not installed.
+                  rows: '{{changes}}'
+            title: Latest changes
+      data:
+        advisories:
+          graph: MATCH (a:OsvAdvisory) RETURN a.id AS id, a.package AS package ORDER BY a.modified DESC LIMIT 10
+          live:
+            labels:
+              - OsvAdvisory
+        advisorycount:
+          graph: MATCH (a:OsvAdvisory) RETURN count(a) AS n
+          live:
+            labels:
+              - OsvAdvisory
+          one: true
+        changes:
+          graph: MATCH (e:ChangelogEntry) RETURN e.version AS version, e.kind AS kind, e.text AS text ORDER BY e.at DESC LIMIT 5
+          live:
+            labels:
+              - ChangelogEntry
+        counts:
+          graph: MATCH (c:UptimeCheck) WHERE c.up = false RETURN count(c) AS n
+          live:
+            labels:
+              - UptimeCheck
+          one: true
+        failures:
+          graph: MATCH (c:UptimeCheck) WHERE c.up = false RETURN c.at AS at, c.state AS state ORDER BY c.at DESC LIMIT 5
+          live:
+            labels:
+              - UptimeCheck
+        incidents:
+          graph: "MATCH (i:Incident) WHERE i.status <> 'resolved' RETURN i.id AS id, i.title AS title, i.severity AS severity, i.status AS status ORDER BY i.opened DESC LIMIT 10"
+          live:
+            labels:
+              - Incident
+      title: Engineering at a glance
+  description: Open incidents, failed checks, advisories and recent changes
+  title: Engineering at a glance
+  visibility: private

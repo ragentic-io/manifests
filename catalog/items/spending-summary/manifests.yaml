@@ -1,0 +1,58 @@
+---
+apiVersion: ragentic.io/v1
+kind: Artifact
+metadata:
+  name: spending-summary
+  namespace: home
+spec:
+  body:
+    view:
+      body:
+        - heading:
+            level: 1
+            text: Spending summary
+        - $if: '{{not months}}'
+          else:
+            - chart:
+                kind: bar
+                label: Spent by month
+                rows: '{{months}}'
+                x: month
+                'y': total
+            - table:
+                columns:
+                  - key: month
+                    label: Month
+                  - key: total
+                    label: Spent
+                  - key: entries
+                    label: Entries
+                empty: Nothing yet.
+                rows: '{{months}}'
+            - heading:
+                level: 2
+                text: By category, all months
+            - chart:
+                kind: bar
+                label: By category
+                rows: '{{categories}}'
+                x: category
+                'y': total
+          then:
+            - empty:
+                text: Nothing recorded yet. Install Household spending log and record what you spend; this page fills in by itself.
+      data:
+        categories:
+          graph: MATCH (s:Spend) RETURN s.category AS category, sum(s.amount) AS total ORDER BY total DESC
+          live:
+            labels:
+              - Spend
+        months:
+          graph: MATCH (s:Spend) RETURN s.month AS month, sum(s.amount) AS total, count(s) AS entries ORDER BY month DESC LIMIT 12
+          live:
+            labels:
+              - Spend
+      title: Spending summary
+  description: Household spending by month and by category, read from the graph
+  title: Spending summary
+  visibility: private

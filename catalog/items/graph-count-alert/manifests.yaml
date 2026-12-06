@@ -1,0 +1,51 @@
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: graph-count-alert
+  namespace: automation
+spec:
+  description: Email {{install.recipients}} when the count reaches {{install.threshold}}
+  edges:
+    - from: start
+      to: count
+    - from: count
+      to: over
+    - from: over
+      from_handle: pass
+      to: mail
+  nodes:
+    - id: start
+      type: trigger
+    - config:
+        cypher: '{{install.query}}'
+        limit: 1
+      id: count
+      name: Count
+      type: graph_query
+    - config:
+        check:
+          lua: |
+            local row = input.count and input.count[1] or {}
+            local n = tonumber(row.n) or 0
+            return { pass = n >= {{install.threshold}}, note = "count " .. n .. ", limit {{install.threshold}}" }
+      id: over
+      name: At the limit?
+      type: gate
+    - config:
+        dryRun: '{{install.dry_run}}'
+        subject: '{{install.subject}}'
+        text: |
+          The count reached its limit: {{over.note}}.
+
+          Query: {{install.query}}
+        to: '{{install.recipients}}'
+        via: email
+      id: mail
+      name: Email the recipients
+      type: notify
+  triggers:
+    - type: manual
+    - overlap: skip
+      schedule: '*/15 * * * *'
+      type: cron

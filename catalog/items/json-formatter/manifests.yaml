@@ -1,0 +1,130 @@
+---
+apiVersion: ragentic.io/v1
+kind: Artifact
+metadata:
+  name: json-formatter
+  namespace: engineering
+spec:
+  body:
+    html:
+      content: |
+        <!doctype html>
+        <html lang="en">
+        <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>JSON formatter</title>
+        <style>
+        :root{color-scheme:light dark;--bg:#f6f6f4;--surface:#ffffff;--fg:#1c1d20;--muted:#55585f;--line:#d5d6da;--accent:#2450c4;--on-accent:#ffffff;--ok:#17703f;--bad:#b3261e;--warn:#8a5a00;--soft:#eef2fc}
+        @media (prefers-color-scheme:dark){:root{--bg:#131417;--surface:#1c1e22;--fg:#ececf0;--muted:#a6aab3;--line:#363940;--accent:#93b2ff;--on-accent:#0c1430;--ok:#63cf91;--bad:#ff9189;--warn:#f0c35a;--soft:#232a3d}}
+        *{box-sizing:border-box}
+        body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+        main{max-width:760px;margin:0 auto;padding:20px 16px 32px}
+        h1{font-size:1.5rem;line-height:1.25;margin:0 0 4px;letter-spacing:-.01em}
+        h2{font-size:1.05rem;margin:0 0 8px}
+        p.lead{margin:0 0 20px;color:var(--muted)}
+        .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 16px}
+        label{display:block;font-size:.875rem;font-weight:600;margin:0 0 4px}
+        input,select,textarea,button{font:inherit;color:inherit}
+        input,select,textarea{width:100%;min-height:44px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+        textarea{min-height:200px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.875rem}
+        button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer}
+        button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+        button:hover{border-color:var(--accent)}
+        button[aria-pressed="true"]{background:var(--soft);border-color:var(--accent);font-weight:600}
+        :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+        .row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+        .row>*{flex:1 1 160px}
+        .big{font-size:2rem;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+        .muted{color:var(--muted)}
+        .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+        table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+        th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+        th{font-size:.8rem;color:var(--muted);font-weight:600}
+        @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+        .bar{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+        .bar select{width:auto}
+        pre{margin:0;white-space:pre-wrap;word-break:break-word;font:.875rem/1.5 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:12px;max-height:480px;overflow:auto}
+        .k{color:var(--accent)}.s{color:var(--ok)}.n{color:var(--warn)}.b{color:var(--bad)}
+        #msg.ok{color:var(--ok)}#msg.bad{color:var(--bad)}
+        </style>
+        </head>
+        <body>
+        <main>
+        <h1>JSON formatter</h1>
+        <p class="lead">Paste JSON to check it, indent it, sort its keys or squeeze it onto one line. Nothing leaves this page.</p>
+        <div class="card">
+          <label for="src">JSON</label>
+          <textarea id="src" spellcheck="false">{"order":{"id":"A-1042","paid":true,"total":86.4,"items":[{"sku":"MUG-01","qty":2},{"sku":"TEA-12","qty":1}],"note":null}}</textarea>
+          <div class="bar">
+            <button type="button" class="primary" id="fmt">Format</button>
+            <button type="button" id="min">One line</button>
+            <label for="indent" class="sr">Indent</label>
+            <select id="indent"><option value="2">2 spaces</option><option value="4">4 spaces</option><option value="tab">Tabs</option></select>
+            <label style="display:flex;gap:6px;align-items:center;font-weight:400;margin:0" for="sort"><input type="checkbox" id="sort" style="width:20px;min-height:20px"> Sort keys</label>
+            <button type="button" id="copy">Copy the result</button>
+          </div>
+          <p id="msg" role="status" aria-live="polite" style="margin:0"></p>
+        </div>
+        <div class="card">
+          <h2 id="outTitle">Result</h2>
+          <pre id="out" tabindex="0" aria-labelledby="outTitle"></pre>
+          <p class="muted" id="stats" style="margin:8px 0 0"></p>
+        </div>
+        </main>
+        <script>
+        (function () {
+          var $ = function (id) { return document.getElementById(id); };
+          var result = "";
+          function sortKeys(v) {
+            if (Array.isArray(v)) return v.map(sortKeys);
+            if (v && typeof v === "object") { var o = {}; Object.keys(v).sort().forEach(function (k) { o[k] = sortKeys(v[k]); }); return o; }
+            return v;
+          }
+          function where(text, err) {
+            var m = String(err.message).match(/position (\d+)/i);
+            if (!m) return "";
+            var pos = parseInt(m[1], 10), before = text.slice(0, pos), line = before.split("\n").length, col = pos - before.lastIndexOf("\n");
+            return " (line " + line + ", column " + col + ")";
+          }
+          function esc(s) { return s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+          function paint(text) {
+            return esc(text).replace(/("(?:\\.|[^"\\])*")(\s*:)?|\b(true|false|null)\b|(-?\d+(?:\.\d+)?(?:[eE][+-]?\d+)?)/g, function (m, str, colon, lit, num) {
+              if (str) return colon ? '<span class="k">' + str + "</span>" + colon : '<span class="s">' + str + "</span>";
+              if (lit) return '<span class="b">' + lit + "</span>";
+              return '<span class="n">' + num + "</span>";
+            });
+          }
+          function run(oneLine) {
+            var text = $("src").value, msg = $("msg");
+            if (!text.trim()) { msg.className = "bad"; msg.textContent = "Paste some JSON first."; return; }
+            var v;
+            try { v = JSON.parse(text); } catch (e) { msg.className = "bad"; msg.textContent = "Not valid JSON: " + e.message + where(text, e); $("out").innerHTML = ""; result = ""; $("stats").textContent = ""; return; }
+            if ($("sort").checked) v = sortKeys(v);
+            var ind = $("indent").value === "tab" ? "\t" : parseInt($("indent").value, 10);
+            result = oneLine ? JSON.stringify(v) : JSON.stringify(v, null, ind);
+            $("out").innerHTML = paint(result);
+            msg.className = "ok"; msg.textContent = "Valid JSON.";
+            $("stats").textContent = result.length.toLocaleString() + " characters, " + result.split("\n").length.toLocaleString() + " lines.";
+          }
+          $("fmt").addEventListener("click", function () { run(false); });
+          $("min").addEventListener("click", function () { run(true); });
+          $("copy").addEventListener("click", function () {
+            if (!result) { $("msg").textContent = "Format something first."; return; }
+            var done = function () { $("msg").className = "ok"; $("msg").textContent = "Copied."; };
+            var fallback = function () {
+              var range = document.createRange(); range.selectNodeContents($("out"));
+              var sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(range);
+              $("msg").className = ""; $("msg").textContent = "Selected: press Ctrl+C or Cmd+C to copy.";
+            };
+            try { navigator.clipboard.writeText(result).then(done, fallback); } catch (e) { fallback(); }
+          });
+          run(false);
+        })();
+        </script>
+        </body>
+        </html>
+      height: 1000
+  description: Checks, indents and minifies JSON in the browser
+  title: JSON formatter
+  visibility: private

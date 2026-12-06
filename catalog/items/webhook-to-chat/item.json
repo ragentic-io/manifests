@@ -1,0 +1,84 @@
+{
+  "id": "webhook-to-chat",
+  "item": {
+    "categories": [
+      "communication",
+      "operations"
+    ],
+    "description": "Gives you a webhook address and posts each JSON payload it receives to one channel, as a line of text you write with the payload's fields in it. The chat connection and channel are settings, so the same workflow posts to Slack, Discord or Microsoft Teams; the test ran it with an in-memory bus standing in for the chat connection. It waits for something to post to it.",
+    "keywords": [
+      "webhook",
+      "slack",
+      "discord",
+      "teams",
+      "alert"
+    ],
+    "kind": "Workflow",
+    "labels": {
+      "audience": "operations",
+      "category": "communication",
+      "domain": "communication",
+      "kind": "workflow",
+      "needs.connection": "true",
+      "origin": "ragentic",
+      "tested": "validated"
+    },
+    "params": {
+      "channel": {
+        "example": "C0123ABCD",
+        "help": "The channel id to post in, such as C0123ABCD in Slack.",
+        "label": "Channel",
+        "order": 2,
+        "required": true
+      },
+      "connector": {
+        "example": "team-chat",
+        "help": "The name of the Slack, Discord or Teams connection in Ragentic.",
+        "label": "Chat connection",
+        "order": 1,
+        "required": true
+      },
+      "text": {
+        "default": "{{start.title}}: {{start.text}}",
+        "help": "The text to post; {{start.field}} puts in a field of the payload.",
+        "label": "Message",
+        "order": 3
+      },
+      "workspace": {
+        "default": "automation",
+        "description": "the workspace its manifests live in"
+      }
+    },
+    "provides": [],
+    "publisher": "ragentic",
+    "requires": {
+      "connectors": [
+        {
+          "kind": "chat",
+          "link": {
+            "label": "Connect a chat",
+            "url": "https://api.slack.com/apps"
+          },
+          "title": "A chat connection",
+          "why": "The message is posted through it. Slack, Discord and Microsoft Teams connections work."
+        }
+      ],
+      "items": [],
+      "ragentic": ">= 2026.12.0"
+    },
+    "title": "Webhook to a chat channel"
+  },
+  "models": {},
+  "provenance": {
+    "path": "catalog/sources/ragentic/portable/webhook-to-chat.yaml",
+    "repository": "ragentic-io/manifests",
+    "sha256": "64db9b3413e567b3b07323ec3c3b31f2519c0e8bd580f106f55e8d1bff206bd4"
+  },
+  "rights": {
+    "attribution": "Ragentic",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "licenseUrl": "https://polyformproject.org/licenses/noncommercial/1.0.0",
+    "notice": "Required Notice: Copyright 2026 Ragentic.\nRequired Notice: For a commercial license, contact licenses@openbot.run."
+  },
+  "version": "1.0.0"
+}

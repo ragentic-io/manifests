@@ -1,0 +1,35 @@
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: sql-rows-to-graph
+  namespace: automation
+spec:
+  description: Keep the rows of a query on {{install.connector}} as {{install.label}} nodes
+  edges:
+    - from: start
+      to: rows
+    - from: rows
+      to: keep
+  nodes:
+    - id: start
+      type: trigger
+    - config:
+        connector: '{{install.connector}}'
+        query: '{{install.query}}'
+      id: rows
+      name: Run the query
+      type: sql
+    - config:
+        from: rows
+        key: '{{install.key}}'
+        label: '{{install.label}}'
+      id: keep
+      name: Keep the rows
+      type: ingest
+  summary: Kept {{keep.nodes}} rows
+  triggers:
+    - type: manual
+    - overlap: skip
+      schedule: '{{install.schedule}}'
+      type: cron

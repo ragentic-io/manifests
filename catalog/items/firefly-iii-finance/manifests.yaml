@@ -1,0 +1,28 @@
+---
+apiVersion: ragentic.io/v1
+kind: Connector
+metadata:
+  name: firefly-iii
+  namespace: home
+spec:
+  credential: '{{install.token}}'
+  description: Firefly III personal finance
+  endpoint: '{{install.url}}/api'
+  include:
+    - listAccount
+    - getAccount
+    - listTransactionByAccount
+    - listTransaction
+    - searchTransactions
+    - getTransaction
+    - storeTransaction
+    - listBudget
+    - listCategory
+    - listBill
+    - listPiggyBank
+    - getBasicSummary
+    - getAbout
+  specification:
+    type: openapi
+    url: https://raw.githubusercontent.com/firefly-iii/api-docs/599501f4eb55b4078f4670d27bd9eebd370b8f31/dist/firefly-iii-v6.7.8-v1.yaml
+  type: app

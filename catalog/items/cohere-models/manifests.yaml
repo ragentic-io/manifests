@@ -1,0 +1,23 @@
+---
+apiVersion: ragentic.io/v1
+kind: Connector
+metadata:
+  name: cohere
+  namespace: integrations
+spec:
+  credential: '{{install.api_key}}'
+  description: Cohere chat, embeddings and rerank
+  endpoint: https://api.cohere.com
+  include:
+    - chatv2
+    - embedv2
+    - rerankv2
+    - classify
+    - tokenize
+    - detokenize
+    - list-models
+    - get-model
+  specification:
+    type: openapi
+    url: https://raw.githubusercontent.com/cohere-ai/cohere-developer-experience/cf469fb19ed914dfc96bad39948ba698ffc9f233/cohere-openapi.yaml
+  type: app

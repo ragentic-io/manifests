@@ -1,0 +1,179 @@
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: uptime-check
+  namespace: engineering
+spec:
+  description: Request {{install.url}} and keep the answer for 24 hours
+  edges:
+    - from: start
+      to: pending
+    - from: pending
+      to: keep-pending
+    - from: keep-pending
+      to: probe
+    - from: probe
+      to: result
+    - from: pending
+      to: result
+    - from: result
+      to: keep
+  nodes:
+    - id: start
+      type: trigger
+    - config:
+        code: |
+          -- one node per five-minute slot of the day: the graph keeps the last 24 hours
+          local at = ragentic.now()
+          local h, m = string.match(at, "T(%d%d):(%d%d)")
+          local slot = h .. ":" .. string.format("%02d", math.floor(tonumber(m) / 5) * 5)
+          -- written before the request, so a check that never gets an answer stays "no answer"
+          return {{slot = slot, at = at, state = "no answer", up = false, status = 0}}
+      id: pending
+      name: Note the check
+      type: lua
+    - config:
+        from: pending
+        key: slot
+        label: UptimeCheck
+      id: keep-pending
+      type: ingest
+    - config:
+        timeout_ms: 10000
+        url: '{{install.url}}'
+      id: probe
+      name: Request {{install.name}}
+      type: http
+    - config:
+        code: |
+          local row = input.pending[1]
+          local status = input.probe.status or 0
+          row.status = status
+          row.up = status >= 200 and status < 400
+          if row.up then row.state = "up" else row.state = "down (HTTP " .. status .. ")" end
+          return {row}
+      id: result
+      name: Read the answer
+      type: lua
+    - config:
+        from: result
+        key: slot
+        label: UptimeCheck
+      id: keep
+      type: ingest
+  summary: '{{result.state}}'
+  triggers:
+    - type: manual
+    - overlap: skip
+      schedule: '*/5 * * * *'
+      type: cron
+---
+apiVersion: ragentic.io/v1
+kind: Site
+metadata:
+  name: uptime
+  namespace: engineering
+spec:
+  nav:
+    - label: Status
+      to: /
+  title: Uptime
+---
+apiVersion: ragentic.io/v1
+kind: Page
+metadata:
+  name: uptime-status
+  namespace: engineering
+spec:
+  body:
+    - heading:
+        level: 1
+        text: '{{install.name}}'
+    - text:
+        text: '{{install.url}}, requested every five minutes.'
+        tone: quiet
+    - $if: '{{not latest}}'
+      else:
+        - grid:
+            children:
+              - card:
+                  children:
+                    - stat:
+                        detail: "{{latest.at | date: 'd MMM HH:mm'}} UTC"
+                        label: Latest answer
+                        value: '{{latest.state}}'
+                  title: Now
+                  tone: "{{latest.up and 'ok' or 'bad'}}"
+              - card:
+                  children:
+                    - stat:
+                        label: Checks that passed
+                        value: '{{passed.n | default: 0}} of {{total.n | default: 0}}'
+                  title: Last 24 hours
+              - card:
+                  children:
+                    - stat:
+                        label: Checks that failed
+                        value: '{{failures | length}}'
+                  title: Failures kept
+            cols: 3
+        - section:
+            children:
+              - table:
+                  columns:
+                    - key: at
+                      label: When
+                    - key: state
+                      label: Answer
+                  empty: No failed checks in the last 24 hours.
+                  rows: '{{failures}}'
+            title: Recent failures
+        - section:
+            children:
+              - table:
+                  columns:
+                    - key: at
+                      label: When
+                    - key: state
+                      label: Answer
+                    - key: status
+                      label: HTTP status
+                  empty: Nothing yet.
+                  rows: '{{recent}}'
+            title: Latest checks
+      then:
+        - empty:
+            text: No checks yet. Run the workflow uptime-check once, or wait five minutes.
+  data:
+    failures:
+      graph: "MATCH (c:UptimeCheck {ws: '{{install.workspace}}'}) WHERE c.up = false RETURN c.at AS at, c.state AS state ORDER BY c.at DESC LIMIT 20"
+      live:
+        labels:
+          - UptimeCheck
+    latest:
+      graph: "MATCH (c:UptimeCheck {ws: '{{install.workspace}}'}) RETURN c.at AS at, c.state AS state, c.up AS up, c.status AS status ORDER BY c.at DESC LIMIT 1"
+      live:
+        labels:
+          - UptimeCheck
+      one: true
+    passed:
+      graph: "MATCH (c:UptimeCheck {ws: '{{install.workspace}}'}) WHERE c.up = true RETURN count(c) AS n"
+      live:
+        labels:
+          - UptimeCheck
+      one: true
+    recent:
+      graph: "MATCH (c:UptimeCheck {ws: '{{install.workspace}}'}) RETURN c.at AS at, c.state AS state, c.status AS status ORDER BY c.at DESC LIMIT 24"
+      live:
+        labels:
+          - UptimeCheck
+    total:
+      graph: "MATCH (c:UptimeCheck {ws: '{{install.workspace}}'}) RETURN count(c) AS n"
+      live:
+        labels:
+          - UptimeCheck
+      one: true
+  route: /
+  site: uptime
+  title: '{{install.name}} status'

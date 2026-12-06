@@ -1,0 +1,48 @@
+---
+apiVersion: ragentic.io/v1
+kind: Connector
+metadata:
+  name: twilio
+  namespace: integrations
+spec:
+  credential: '{{install.auth}}'
+  description: Twilio text messages
+  endpoint: https://api.twilio.com
+  include:
+    - CreateMessage
+    - FetchMessage
+    - UpdateMessage
+    - DeleteMessage
+    - ListIncomingPhoneNumber
+    - FetchIncomingPhoneNumber
+    - FetchAccount
+    - FetchBalance
+  operations:
+    CreateMessage:
+      defaults:
+        AccountSid: '{{install.account_sid}}'
+    DeleteMessage:
+      defaults:
+        AccountSid: '{{install.account_sid}}'
+    FetchAccount:
+      defaults:
+        Sid: '{{install.account_sid}}'
+    FetchBalance:
+      defaults:
+        AccountSid: '{{install.account_sid}}'
+    FetchIncomingPhoneNumber:
+      defaults:
+        AccountSid: '{{install.account_sid}}'
+    FetchMessage:
+      defaults:
+        AccountSid: '{{install.account_sid}}'
+    ListIncomingPhoneNumber:
+      defaults:
+        AccountSid: '{{install.account_sid}}'
+    UpdateMessage:
+      defaults:
+        AccountSid: '{{install.account_sid}}'
+  specification:
+    type: openapi
+    url: https://raw.githubusercontent.com/twilio/twilio-oai/67eef840d6932e4cb5f6f43db59cda2bbfcd82bf/spec/json/twilio_api_v2010.json
+  type: app

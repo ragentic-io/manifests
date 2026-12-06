@@ -1,0 +1,135 @@
+{
+  "id": "research-desk",
+  "item": {
+    "categories": [
+      "research",
+      "ai"
+    ],
+    "description": "A team of four agents that answers a research question from your organization's own documents and graph: one finds sources, one writes the brief, one checks every claim against its source, and the lead hands you a brief with citations.",
+    "keywords": [
+      "research",
+      "brief",
+      "sources",
+      "fact check",
+      "team"
+    ],
+    "kind": "Team",
+    "labels": {
+      "audience": "general",
+      "category": "research",
+      "domain": "research",
+      "kind": "team",
+      "needs.model": "true",
+      "origin": "ragentic",
+      "tested": "validated"
+    },
+    "params": {
+      "workspace": {
+        "default": "agents",
+        "description": "the workspace its manifests live in"
+      }
+    },
+    "provides": [],
+    "publisher": "ragentic",
+    "requires": {
+      "connectors": [],
+      "items": [],
+      "ragentic": ">= 2026.12.0"
+    },
+    "title": "Research desk"
+  },
+  "models": {
+    "research-brief-writer": {
+      "examples": {
+        "anthropic": [
+          "claude-sonnet-5-5"
+        ],
+        "google": [
+          "gemini-2.5-flash"
+        ],
+        "ollama": [
+          "qwen3:32b",
+          "gpt-oss:20b"
+        ],
+        "openai": [
+          "gpt-5-mini"
+        ]
+      },
+      "tier": "medium",
+      "tools": false,
+      "why": "Writes a short brief from the passages it is given"
+    },
+    "research-desk-lead": {
+      "examples": {
+        "anthropic": [
+          "claude-sonnet-5-5"
+        ],
+        "google": [
+          "gemini-2.5-flash"
+        ],
+        "ollama": [
+          "qwen3:32b",
+          "gpt-oss:20b"
+        ],
+        "openai": [
+          "gpt-5-mini"
+        ]
+      },
+      "tier": "medium",
+      "tools": true,
+      "why": "Splits a question, delegates, and assembles the checked brief"
+    },
+    "research-fact-checker": {
+      "examples": {
+        "anthropic": [
+          "claude-haiku-5-5"
+        ],
+        "google": [
+          "gemini-2.5-flash-lite"
+        ],
+        "ollama": [
+          "qwen3:4b",
+          "llama3.2:3b"
+        ],
+        "openai": [
+          "gpt-5-nano"
+        ]
+      },
+      "tier": "small",
+      "tools": true,
+      "why": "Checks single claims against the cited passages"
+    },
+    "research-source-finder": {
+      "examples": {
+        "anthropic": [
+          "claude-sonnet-5-5"
+        ],
+        "google": [
+          "gemini-2.5-flash"
+        ],
+        "ollama": [
+          "qwen3:32b",
+          "gpt-oss:20b"
+        ],
+        "openai": [
+          "gpt-5-mini"
+        ]
+      },
+      "tier": "medium",
+      "tools": true,
+      "why": "Searches documents, shared context and the graph for sources"
+    }
+  },
+  "provenance": {
+    "path": "catalog/sources/ragentic/agents/research-desk.yaml",
+    "repository": "ragentic-io/manifests",
+    "sha256": "00413435b0ce342979d0ac611ecec7ee8a51abce8251d725c6d4650d6fb89f75"
+  },
+  "rights": {
+    "attribution": "Ragentic",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "licenseUrl": "https://polyformproject.org/licenses/noncommercial/1.0.0",
+    "notice": "Required Notice: Copyright 2026 Ragentic.\nRequired Notice: For a commercial license, contact licenses@openbot.run."
+  },
+  "version": "1.0.0"
+}

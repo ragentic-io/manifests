@@ -1,0 +1,72 @@
+{
+  "id": "osv-advisories",
+  "item": {
+    "categories": [
+      "security",
+      "software-development"
+    ],
+    "description": "Asks the OSV database every morning which published security advisories affect the package versions you list, and keeps each package and each advisory in the workspace graph. A page lists them with links to the full advisory. Run the workflow osv-advisories-check once after installing.",
+    "keywords": [
+      "vulnerabilities",
+      "advisories",
+      "osv",
+      "dependencies",
+      "cve"
+    ],
+    "kind": "Bundle",
+    "labels": {
+      "audience": "developer",
+      "category": "security",
+      "domain": "security",
+      "kind": "bundle",
+      "needs.service": "true",
+      "origin": "ragentic",
+      "tested": "validated",
+      "vendor": "osv"
+    },
+    "params": {
+      "packages": {
+        "default": "npm:lodash@4.17.20, PyPI:jinja2@2.4.1, Hex:plug@1.15.0",
+        "help": "Comma-separated ecosystem:name@version entries, such as npm:lodash@4.17.20 or PyPI:jinja2@2.4.1.",
+        "label": "Packages",
+        "link": {
+          "label": "Ecosystem names OSV uses",
+          "url": "https://ossf.github.io/osv-schema/#defined-ecosystems"
+        },
+        "order": 1
+      },
+      "workspace": {
+        "default": "engineering",
+        "description": "the workspace its manifests live in"
+      }
+    },
+    "provides": [],
+    "publisher": "ragentic",
+    "requires": {
+      "connectors": [],
+      "items": [],
+      "ragentic": ">= 2026.12.0",
+      "services": [
+        {
+          "title": "OSV API",
+          "url": "https://google.github.io/osv.dev/post-v1-querybatch/",
+          "why": "The workflow calls its batch query endpoint. It is free and needs no key."
+        }
+      ]
+    },
+    "title": "Dependency advisories"
+  },
+  "models": {},
+  "provenance": {
+    "path": "catalog/sources/ragentic/developer/osv-advisories.yaml",
+    "repository": "ragentic-io/manifests",
+    "sha256": "94e95ae0603ae682d4c8dd5f2315d3ef7a2e397f6396b2636674d640cc6ac94d"
+  },
+  "rights": {
+    "attribution": "Ragentic",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "licenseUrl": "https://polyformproject.org/licenses/noncommercial/1.0.0",
+    "notice": "Required Notice: Copyright 2026 Ragentic.\nRequired Notice: For a commercial license, contact licenses@openbot.run."
+  },
+  "version": "1.0.0"
+}

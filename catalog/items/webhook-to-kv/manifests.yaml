@@ -1,0 +1,41 @@
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: webhook-to-kv
+  namespace: automation
+spec:
+  description: Store each posted payload on {{install.connector}} under {{install.prefix}} and its {{install.key_field}}
+  edges:
+    - from: start
+      to: payload
+    - from: payload
+      to: store
+  nodes:
+    - id: start
+      type: trigger
+    - config:
+        code: |
+          local p = input.start
+          if type(p) ~= "table" or p["{{install.key_field}}"] == nil then
+            error("the payload has no field {{install.key_field}}")
+          end
+          local out = {}
+          for k, v in pairs(p) do out[k] = v end
+          out.stored_at = ragentic.now()
+          return out
+      id: payload
+      name: Check the payload
+      type: lua
+    - config:
+        connector: '{{install.connector}}'
+        key: '{{install.prefix}}{{payload.{{install.key_field}}}}'
+        op: set
+        value_from: payload
+      id: store
+      name: Store it
+      type: kv
+  summary: Stored {{store.key}}
+  triggers:
+    - type: webhook
+    - type: manual

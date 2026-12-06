@@ -1,0 +1,29 @@
+---
+apiVersion: ragentic.io/v1
+kind: Stream
+metadata:
+  name: bus-to-graph
+  namespace: automation
+spec:
+  description: Keep messages of {{install.subject}} on {{install.connector}} as {{install.label}} nodes
+  input:
+    bus:
+      connector: '{{install.connector}}'
+      subject: '{{install.subject}}'
+  output:
+    graph:
+      key: '{{install.key}}'
+      label: '{{install.label}}'
+  pipeline:
+    processors:
+      - lua:
+          code: |
+            local m = input.message
+            if type(m) ~= "table" or m["{{install.key}}"] == nil then
+              return nil
+            end
+            local out = {}
+            for k, v in pairs(m) do out[k] = v end
+            out.subject = input.subject
+            out.received_at = ragentic.now()
+            return out

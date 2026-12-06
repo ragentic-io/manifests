@@ -1,0 +1,27 @@
+---
+apiVersion: ragentic.io/v1
+kind: Connector
+metadata:
+  name: mollie
+  namespace: integrations
+spec:
+  credential: '{{install.api_key}}'
+  description: Mollie payments
+  endpoint: https://api.mollie.com
+  include:
+    - create-payment
+    - list-payments
+    - get-payment
+    - update-payment
+    - cancel-payment
+    - create-refund
+    - list-refunds
+    - list-all-refunds
+    - list-methods
+    - create-payment-link
+    - list-payment-links
+    - get-primary-balance
+  specification:
+    type: openapi
+    url: https://raw.githubusercontent.com/mollie/openapi/a59e1ab58bcfd3f5386b34b480d632bdd1ac0f18/specs.yaml
+  type: app

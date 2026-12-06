@@ -1,0 +1,60 @@
+---
+apiVersion: ragentic.io/v1
+kind: Agent
+metadata:
+  name: bus-message-reader
+  namespace: automation
+spec:
+  context: false
+  description: Reads one message from a data feed and answers an instruction about it
+  memory: false
+  profile:
+    color: teal
+    displayName: Message reader
+    emoji: 📨
+  system: |
+    You read one message from a data feed at a time. Each request gives an instruction and the message as JSON.
+
+    Answer the instruction in at most two plain sentences, about this message only.
+
+    Rules:
+    - Use the field names, values and units exactly as the message has them.
+    - Do not guess what a field means when its name does not say; write "unclear field" and its name.
+    - If the message is empty or not readable, answer "No readable message."
+    - No preamble, no lists, no advice beyond what the instruction asks.
+---
+apiVersion: ragentic.io/v1
+kind: Stream
+metadata:
+  name: bus-agent-notes
+  namespace: automation
+spec:
+  description: Ask bus-message-reader about each message of {{install.subject}}
+  input:
+    bus:
+      connector: '{{install.connector}}'
+      subject: '{{install.subject}}'
+  output:
+    graph:
+      key: '{{install.key}}'
+      label: '{{install.label}}'
+  pipeline:
+    processors:
+      - lua:
+          code: |
+            local m = input.message
+            if type(m) ~= "table" or m["{{install.key}}"] == nil then return nil end
+            local out = {}
+            for k, v in pairs(m) do out[k] = v end
+            out.ask = [==[{{install.instruction}}]==] .. "\n\nMessage:\n" .. ragentic.json.encode(m)
+            return out
+      - agent:
+          agent: bus-message-reader
+          into: note
+          prompt: '{{ask}}'
+      - lua:
+          code: |
+            local m = input.message
+            m.ask = nil
+            m.noted_at = ragentic.now()
+            return m

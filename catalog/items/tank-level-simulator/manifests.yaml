@@ -1,0 +1,140 @@
+---
+apiVersion: ragentic.io/v1
+kind: Stream
+metadata:
+  name: tank-level-sim
+  namespace: plant
+spec:
+  description: A simulated level reading for {{install.tank}} every five seconds
+  input:
+    generate:
+      count: 1
+      intervalMs: 5000
+      template:
+        tank: '{{install.tank}}'
+  output:
+    graph:
+      key: id
+      label: TankLevel
+  pipeline:
+    processors:
+      - lua:
+          code: |
+            -- a fill and draw-down cycle of about twenty minutes, with a little noise
+            local t = os.time()
+            local phase = (t % 1200) / 1200
+            local level
+            if phase < 0.5 then level = 8 + 180 * phase else level = 98 - 180 * (phase - 0.5) end
+            level = level + 1.5 * math.sin(t / 7)
+            if level < 0 then level = 0 end
+            if level > 100 then level = 100 end
+            level = math.floor(level * 10 + 0.5) / 10
+            local high, low = {{install.high}}, {{install.low}}
+            return {
+              id = input.message.tank or "{{install.tank}}",
+              tank = input.message.tank or "{{install.tank}}",
+              level = level,
+              litres = math.floor(level / 100 * {{install.capacity}} + 0.5),
+              filling = phase < 0.5,
+              high = level >= high,
+              low = level <= low,
+              at = ragentic.now()
+            }
+---
+apiVersion: ragentic.io/v1
+kind: Site
+metadata:
+  name: tank-level
+  namespace: plant
+spec:
+  nav:
+    - label: '{{install.tank}}'
+      to: /
+  title: Tank level
+---
+apiVersion: ragentic.io/v1
+kind: Page
+metadata:
+  name: tank-level-gauge
+  namespace: plant
+spec:
+  body:
+    - heading:
+        level: 1
+        text: '{{install.tank}} level'
+    - $if: '{{not tank}}'
+      else:
+        - grid:
+            children:
+              - card:
+                  children:
+                    - gauge:
+                        label: Level
+                        limit:
+                          cite: Low {{install.low}} %, high {{install.high}} %
+                          max: '{{install.high}}'
+                          min: '{{install.low}}'
+                        max: 100
+                        min: 0
+                        size: lg
+                        unit: '%'
+                        value: '{{tank.level}}'
+                  span: 5
+              - card:
+                  children:
+                    - grid:
+                        children:
+                          - stat:
+                              detail: of {{install.capacity}} L
+                              label: Volume
+                              value: '{{tank.litres | number}} L'
+                          - stat:
+                              label: Now
+                              value: "{{tank.filling and 'Filling' or 'Drawing down'}}"
+                        cols: 2
+                    - stack:
+                        children:
+                          - led:
+                              color: bad
+                              label: High, {{install.high}} %
+                              state: "{{tank.high and 'blink' or 'off'}}"
+                          - led:
+                              color: warn
+                              label: Low, {{install.low}} %
+                              state: "{{tank.low and 'blink' or 'off'}}"
+                        direction: row
+                        gap: lg
+                    - text:
+                        text: "Last reading {{tank.at | date: 'HH:mm:ss'}}"
+                        tone: quiet
+                  span: 7
+            cols: 12
+        - chart:
+            band:
+              label: Normal range
+              max: '{{install.high}}'
+              min: '{{install.low}}'
+            kind: area
+            label: Level, last 20 minutes
+            rows: '{{recent}}'
+            unit: '%'
+            x: at
+            'y': level
+      then:
+        - empty:
+            text: No reading yet. The simulator writes one every five seconds once the stream tank-level-sim runs.
+  dashboard:
+    refresh: 5s
+  data:
+    recent:
+      last: 240
+      stream_window: tank-level-sim
+    tank:
+      graph: MATCH (t:TankLevel) RETURN t.tank AS tank, t.level AS level, t.litres AS litres, t.filling AS filling, t.high AS high, t.low AS low, t.at AS at LIMIT 1
+      live:
+        labels:
+          - TankLevel
+      one: true
+  route: /
+  site: tank-level
+  title: '{{install.tank}} level'

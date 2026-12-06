@@ -1,0 +1,75 @@
+---
+apiVersion: ragentic.io/v1
+kind: Artifact
+metadata:
+  name: streams-overview
+  namespace: default
+spec:
+  body:
+    view:
+      body:
+        - heading:
+            level: 1
+            text: Streams at a glance
+        - grid:
+            children:
+              - stat:
+                  label: Streams
+                  span: 4
+                  value: '{{streams | length}}'
+              - chart:
+                  kind: bar
+                  label: By state
+                  rows: '{{states}}'
+                  span: 4
+                  x: state
+                  'y': streams
+              - chart:
+                  kind: bar
+                  label: By input
+                  rows: '{{inputs}}'
+                  span: 4
+                  x: input
+                  'y': streams
+            cols: 12
+        - $each: streams
+          as: s
+          do:
+            - card:
+                children:
+                  - stack:
+                      align: center
+                      children:
+                        - tag:
+                            text: '{{s.state}}'
+                            tone: "{{s.state == 'paused' and 'wait' or 'run'}}"
+                        - text:
+                            text: '{{s.workspace}} · reads {{s.input}} · writes {{s.output}} · {{s.processors}} processors'
+                            tone: quiet
+                      direction: row
+                title: '{{s.name}}'
+                tone: "{{s.state == 'paused' and 'warn' or 'ok'}}"
+        - $if: '{{not streams}}'
+          then:
+            - empty:
+                text: No streams yet. A Stream manifest reads messages and passes them through its processors.
+      data:
+        inputs:
+          graph: MATCH (s:Stream) RETURN s.input AS input, count(s) AS streams ORDER BY streams DESC
+          live:
+            labels:
+              - Stream
+        states:
+          graph: MATCH (s:Stream) RETURN s.state AS state, count(s) AS streams ORDER BY streams DESC
+          live:
+            labels:
+              - Stream
+        streams:
+          graph: MATCH (s:Stream) RETURN s.name AS name, s.ws AS workspace, s.input AS input, s.output AS output, s.processors AS processors, s.state AS state ORDER BY state, workspace, name
+          live:
+            labels:
+              - Stream
+      title: Streams at a glance
+  description: Every stream, its input, output and state, from the graph
+  title: Streams at a glance
+  visibility: private

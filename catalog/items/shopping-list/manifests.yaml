@@ -1,0 +1,250 @@
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: shopping-add
+  namespace: home
+spec:
+  description: Add an item to the shopping list, or update it when it is already there
+  edges:
+    - from: start
+      to: add
+  nodes:
+    - config:
+        example:
+          input:
+            aisle: Dairy
+            item: Milk
+            qty: 2 litres
+      id: start
+      type: trigger
+    - config:
+        code: |
+          local function trim(s) return (tostring(s or ""):gsub("^%s+", ""):gsub("%s+$", "")) end
+          local f = (input.trigger and input.trigger.input) or {}
+          local name = trim(f.item)
+          if name == "" then error("Write what to buy.") end
+          local key, err = ragentic.graph.put_node("ShoppingItem", {
+            id = string.lower(name),
+            name = name,
+            qty = trim(f.qty),
+            aisle = trim(f.aisle),
+            done = false,
+            added = ragentic.now()
+          })
+          if not key then error(err) end
+          return {added = name}
+      id: add
+      name: Add the item
+      type: lua
+  triggers:
+    - type: manual
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: shopping-tick
+  namespace: home
+spec:
+  description: Tick an item off the shopping list, or put it back
+  edges:
+    - from: start
+      to: tick
+  nodes:
+    - config:
+        example:
+          input:
+            done: 'true'
+            id: milk
+      id: start
+      type: trigger
+    - config:
+        code: |
+          local f = (input.trigger and input.trigger.input) or {}
+          local id = tostring(f.id or "")
+          if id == "" then error("No item named.") end
+          local done = tostring(f.done or "true") ~= "false"
+          local key, err = ragentic.graph.put_node("ShoppingItem", {id = id, done = done})
+          if not key then error(err) end
+          return {id = id, done = done}
+      id: tick
+      name: Tick the item
+      type: lua
+  triggers:
+    - type: manual
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: shopping-clear
+  namespace: home
+spec:
+  description: Remove the ticked items from the shopping list
+  edges:
+    - from: start
+      to: clear
+  nodes:
+    - id: start
+      type: trigger
+    - config:
+        code: |
+          local rows = ragentic.graph.query("MATCH (i:ShoppingItem) WHERE i.done = true AND i.ws = '{{install.workspace}}' RETURN i.id AS id") or {}
+          local n = 0
+          for _, r in ipairs(rows) do
+            ragentic.graph.delete_node("ShoppingItem", r.id)
+            n = n + 1
+          end
+          return {cleared = n}
+      id: clear
+      name: Clear ticked items
+      type: lua
+  triggers:
+    - type: manual
+---
+apiVersion: ragentic.io/v1
+kind: Site
+metadata:
+  name: shopping
+  namespace: home
+spec:
+  nav:
+    - label: List
+      to: /
+  title: Shopping
+---
+apiVersion: ragentic.io/v1
+kind: Page
+metadata:
+  name: shopping-list
+  namespace: home
+spec:
+  actions:
+    add:
+      busy: Adding…
+      done: Added {{input.item}}
+      input:
+        properties:
+          aisle:
+            maxLength: 40
+            type: string
+          item:
+            maxLength: 120
+            type: string
+          qty:
+            maxLength: 40
+            type: string
+        type: object
+      requires_any:
+        fields:
+          - item
+        message: Write what to buy.
+      workflow: '{{install.workspace}}/shopping-add'
+    clear:
+      busy: Clearing…
+      confirm: Remove the ticked items from the list?
+      workflow: '{{install.workspace}}/shopping-clear'
+    tick:
+      input:
+        properties:
+          done:
+            enum:
+              - 'true'
+              - 'false'
+            type: string
+          id:
+            maxLength: 120
+            type: string
+        required:
+          - id
+        type: object
+      workflow: '{{install.workspace}}/shopping-tick'
+  body:
+    - heading:
+        level: 1
+        text: Shopping list
+    - form:
+        action: add
+        children:
+          - grid:
+              children:
+                - field:
+                    label: What
+                    name: item
+                    placeholder: Milk
+                - field:
+                    label: How much
+                    name: qty
+                    placeholder: 2 litres
+                - field:
+                    label: Aisle or shop
+                    name: aisle
+                    placeholder: Dairy
+              cols: 3
+        submit: Add to list
+    - section:
+        children:
+          - $if: '{{not items}}'
+            then:
+              - empty:
+                  text: Nothing to buy. Add the first item with the form above.
+          - $each: items
+            as: i
+            do:
+              - stack:
+                  align: center
+                  children:
+                    - stack:
+                        children:
+                          - text:
+                              text: '{{i.name}}'
+                          - text:
+                              text: '{{i.qty}} {{i.aisle}}'
+                              tone: quiet
+                    - button:
+                        action: tick
+                        args:
+                          done: 'true'
+                          id: '{{i.id}}'
+                        text: Got it
+                  direction: row
+                  justify: between
+        title: To buy
+    - $if: '{{ticked}}'
+      then:
+        - section:
+            children:
+              - $each: ticked
+                as: t
+                do:
+                  - stack:
+                      align: center
+                      children:
+                        - text:
+                            text: '{{t.name}}'
+                            tone: quiet
+                        - button:
+                            action: tick
+                            args:
+                              done: 'false'
+                              id: '{{t.id}}'
+                            text: Put back
+                      direction: row
+                      justify: between
+              - button:
+                  action: clear
+                  text: Clear ticked items
+            title: In the trolley
+  data:
+    items:
+      graph: MATCH (i:ShoppingItem) WHERE i.done = false RETURN i.id AS id, i.name AS name, i.qty AS qty, i.aisle AS aisle ORDER BY i.aisle, i.name
+      live:
+        labels:
+          - ShoppingItem
+    ticked:
+      graph: MATCH (i:ShoppingItem) WHERE i.done = true RETURN i.id AS id, i.name AS name ORDER BY i.name
+      live:
+        labels:
+          - ShoppingItem
+  route: /
+  site: shopping
+  title: Shopping list

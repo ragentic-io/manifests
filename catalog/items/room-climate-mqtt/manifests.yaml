@@ -1,0 +1,101 @@
+---
+apiVersion: ragentic.io/v1
+kind: Stream
+metadata:
+  name: room-climate
+  namespace: home
+spec:
+  description: The latest temperature and humidity of each room sensor
+  input:
+    bus:
+      connector: '{{install.connector}}'
+      subject: '{{install.topic}}'
+  output:
+    graph:
+      key: id
+      label: RoomClimate
+  pipeline:
+    processors:
+      - lua:
+          code: |
+            local m = input.message
+            if type(m) ~= "table" then return nil end
+            local t = tonumber(m.temperature)
+            local h = tonumber(m.humidity)
+            if t == nil and h == nil then return nil end
+            local subject = input.subject or ""
+            local room = m.room or m.device or string.match(subject, "([^/]+)$") or "sensor"
+            return {
+              id = room,
+              room = room,
+              temperature = t,
+              humidity = h,
+              battery = tonumber(m.battery),
+              at = os.date("!%Y-%m-%dT%H:%M:%SZ", os.time())
+            }
+---
+apiVersion: ragentic.io/v1
+kind: Site
+metadata:
+  name: rooms
+  namespace: home
+spec:
+  nav:
+    - label: Rooms
+      to: /
+  title: Rooms
+---
+apiVersion: ragentic.io/v1
+kind: Page
+metadata:
+  name: rooms-climate
+  namespace: home
+spec:
+  body:
+    - heading:
+        level: 1
+        text: Rooms
+    - $if: '{{not rooms}}'
+      else:
+        - grid:
+            children:
+              - $each: rooms
+                as: r
+                do:
+                  - card:
+                      children:
+                        - stat:
+                            detail: °C
+                            label: Temperature
+                            value: '{{r.temperature | round: 1}}'
+                        - stat:
+                            detail: '%'
+                            label: Humidity
+                            value: '{{r.humidity | round: 0}}'
+                        - text:
+                            text: "Battery {{r.battery | default: 'unknown'}} %. Updated {{r.at | date: 'EEE HH:mm'}} UTC."
+                            tone: quiet
+                      title: '{{r.room}}'
+            cols: 3
+        - chart:
+            kind: line
+            label: Temperature, last readings
+            rows: '{{recent}}'
+            unit: °C
+            x: at
+            'y': temperature
+      then:
+        - empty:
+            text: No readings yet. Check that the MQTT connection {{install.connector}} is Ready and that your sensors publish to {{install.topic}}.
+  data:
+    recent:
+      last: 500
+      stream_window: '{{install.workspace}}/room-climate'
+    rooms:
+      graph: MATCH (r:RoomClimate) RETURN r.room AS room, r.temperature AS temperature, r.humidity AS humidity, r.battery AS battery, r.at AS at ORDER BY r.room
+      live:
+        labels:
+          - RoomClimate
+  route: /
+  site: rooms
+  title: Rooms

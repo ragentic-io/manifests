@@ -1,0 +1,61 @@
+---
+apiVersion: ragentic.io/v1
+kind: Site
+metadata:
+  name: label-board
+  namespace: automation
+spec:
+  nav:
+    - label: Overview
+      to: /
+  title: '{{install.label}}'
+---
+apiVersion: ragentic.io/v1
+kind: Page
+metadata:
+  name: label-board-overview
+  namespace: automation
+spec:
+  body:
+    - heading:
+        level: 1
+        text: '{{install.label}}'
+    - $if: '{{not newest}}'
+      then:
+        - empty:
+            text: No {{install.label}} nodes yet. Run the item that writes them, or wait for its next run.
+    - stat:
+        label: Nodes
+        value: '{{total.n | number}}'
+    - chart:
+        kind: bar
+        label: Written per day
+        rows: '{{days}}'
+        x: day
+        'y': nodes
+    - heading:
+        level: 2
+        text: Newest twenty
+    - table:
+        empty: Nothing yet.
+        rows: '{{newest}}'
+  data:
+    days:
+      graph: MATCH (n:{{install.label}}) WHERE n.{{install.time_field}} IS NOT NULL RETURN substring(n.{{install.time_field}}, 0, 10) AS day, count(n) AS nodes ORDER BY day DESC LIMIT 30
+      live:
+        labels:
+          - '{{install.label}}'
+    newest:
+      graph: MATCH (n:{{install.label}}) RETURN n ORDER BY n.{{install.time_field}} DESC LIMIT 20
+      live:
+        labels:
+          - '{{install.label}}'
+    total:
+      graph: MATCH (n:{{install.label}}) RETURN count(n) AS n
+      live:
+        labels:
+          - '{{install.label}}'
+      one: true
+  route: /
+  site: label-board
+  title: '{{install.label}} nodes'

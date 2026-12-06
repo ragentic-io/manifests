@@ -1,0 +1,56 @@
+---
+apiVersion: ragentic.io/v1
+kind: Connector
+metadata:
+  name: pinecone
+  namespace: integrations
+spec:
+  credential: '{{install.api_key}}'
+  description: Pinecone vector index
+  endpoint: '{{install.index_host}}'
+  include:
+    - upsertVectors
+    - queryVectors
+    - fetchVectors
+    - listVectors
+    - updateVector
+    - deleteVectors
+    - upsertRecordsNamespace
+    - searchRecordsNamespace
+    - listNamespacesOperation
+    - describeIndexStats
+  operations:
+    deleteVectors:
+      defaults:
+        X-Pinecone-Api-Version: 2026-07
+    describeIndexStats:
+      defaults:
+        X-Pinecone-Api-Version: 2026-07
+    fetchVectors:
+      defaults:
+        X-Pinecone-Api-Version: 2026-07
+    listNamespacesOperation:
+      defaults:
+        X-Pinecone-Api-Version: 2026-07
+    listVectors:
+      defaults:
+        X-Pinecone-Api-Version: 2026-07
+    queryVectors:
+      defaults:
+        X-Pinecone-Api-Version: 2026-07
+    searchRecordsNamespace:
+      defaults:
+        X-Pinecone-Api-Version: 2026-07
+    updateVector:
+      defaults:
+        X-Pinecone-Api-Version: 2026-07
+    upsertRecordsNamespace:
+      defaults:
+        X-Pinecone-Api-Version: 2026-07
+    upsertVectors:
+      defaults:
+        X-Pinecone-Api-Version: 2026-07
+  specification:
+    type: openapi
+    url: https://raw.githubusercontent.com/pinecone-io/pinecone-api/7855e85a905eacf2f1069a0f1b5e578c69d85d26/2026-07/db_data_2026-07.oas.yaml
+  type: app

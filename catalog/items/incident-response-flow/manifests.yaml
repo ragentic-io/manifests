@@ -1,0 +1,138 @@
+---
+apiVersion: ragentic.io/v1
+kind: Diagram
+metadata:
+  name: incident-response-flow
+  namespace: engineering
+spec:
+  connectors:
+    - from: alert
+      to: customer_facing
+    - from: customer_facing
+      label: 'yes'
+      to: open_incident
+    - from: customer_facing
+      label: 'no'
+      to: ticket
+    - from: open_incident
+      to: first_update
+    - from: first_update
+      to: mitigate
+    - from: mitigate
+      to: fixed
+    - from: fixed
+      label: 'no'
+      to: mitigate
+    - from: fixed
+      label: 'yes'
+      to: monitor
+    - from: monitor
+      to: resolve
+  description: From the first alert to the postmortem, for a team with one on-call engineer.
+  shapes:
+    - color: red
+      h: 80
+      id: alert
+      shape: ellipse
+      step:
+        trigger:
+          type: webhook
+        type: trigger
+      text: An alert fires or a customer reports a problem
+      w: 170
+      x: 40
+      'y': 160
+    - color: amber
+      h: 110
+      id: customer_facing
+      shape: diamond
+      text: Are customers affected?
+      w: 170
+      x: 270
+      'y': 145
+    - color: slate
+      h: 72
+      id: ticket
+      shape: rect
+      text: File a ticket for the owning team
+      w: 170
+      x: 270
+      'y': 340
+    - color: red
+      h: 72
+      id: open_incident
+      set its severity and page on-call:
+      shape: rect
+      text: Open an incident
+      w: 190
+      x: 500
+      'y': 164
+    - color: blue
+      h: 72
+      id: first_update
+      shape: rect
+      text: Post the first status update within 15 minutes
+      w: 190
+      x: 750
+      'y': 164
+    - color: violet
+      h: 72
+      id: mitigate
+      shape: rect
+      text: 'Mitigate: roll back, fail over or scale out'
+      w: 190
+      x: 1000
+      'y': 164
+    - color: amber
+      h: 110
+      id: fixed
+      shape: diamond
+      text: Is the impact gone?
+      w: 170
+      x: 1250
+      'y': 145
+    - color: blue
+      h: 72
+      id: monitor
+      shape: rect
+      text: Monitor for 30 minutes and update every 30
+      w: 190
+      x: 1480
+      'y': 164
+    - color: green
+      h: 72
+      id: resolve
+      shape: rect
+      text: Resolve the incident and schedule a blameless postmortem within 5 days
+      w: 200
+      x: 1730
+      'y': 164
+    - color: amber
+      h: 130
+      id: severity_note
+      shape: note
+      text: 'SEV1: most customers affected. SEV2: a main feature down. SEV3: degraded, or a few customers. SEV1 and SEV2 page at once.'
+      w: 230
+      x: 480
+      'y': 300
+    - color: amber
+      h: 130
+      id: roles_note
+      shape: note
+      text: One person leads, one person writes the timeline. The lead decides; the scribe keeps the log and the status updates.
+      w: 220
+      x: 990
+      'y': 300
+  title: Incident response
+---
+apiVersion: ragentic.io/v1
+kind: Artifact
+metadata:
+  name: incident-response-flow
+  namespace: engineering
+spec:
+  body:
+    diagram: incident-response-flow
+  description: The incident response flow as a diagram
+  title: Incident response
+  visibility: org

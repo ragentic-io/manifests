@@ -1,0 +1,83 @@
+---
+apiVersion: ragentic.io/v1
+kind: Artifact
+metadata:
+  name: agents-and-models
+  namespace: default
+spec:
+  body:
+    view:
+      body:
+        - heading:
+            level: 1
+            text: Agents and their models
+        - text:
+            text: Each agent of the organization, the model it answers with and the tools it may call.
+            tone: quiet
+        - grid:
+            children:
+              - stat:
+                  label: Agents
+                  span: 4
+                  value: '{{agents | length}}'
+              - stat:
+                  label: Models in use
+                  span: 4
+                  value: '{{models | length}}'
+              - chart:
+                  kind: bar
+                  label: Agents per model
+                  rows: '{{models}}'
+                  span: 12
+                  x: model
+                  'y': agents
+            cols: 12
+        - table:
+            columns:
+              - key: name
+                label: Agent
+              - key: workspace
+                label: Workspace
+              - key: model
+                label: Model
+            empty: No agents yet. Install one from the registry or write an Agent manifest.
+            rows: '{{agents}}'
+        - heading:
+            level: 2
+            text: Tools each agent holds
+        - chart:
+            kind: bar
+            label: Tools per agent
+            rows: '{{tools}}'
+            x: agent
+            'y': tools
+        - table:
+            columns:
+              - key: agent
+                label: Agent
+              - key: workspace
+                label: Workspace
+              - key: tools
+                label: Tools
+            empty: No agent holds a tool yet.
+            rows: '{{tools}}'
+      data:
+        agents:
+          graph: "MATCH (a:Agent) RETURN a.name AS name, a.ws AS workspace, coalesce(a.model, 'not set') AS model ORDER BY workspace, name"
+          live:
+            labels:
+              - Agent
+        models:
+          graph: "MATCH (a:Agent) RETURN coalesce(a.model, 'not set') AS model, count(a) AS agents ORDER BY agents DESC"
+          live:
+            labels:
+              - Agent
+        tools:
+          graph: MATCH (a:Agent)-[:BINDS]->(t:Tool) RETURN a.name AS agent, a.ws AS workspace, count(t) AS tools ORDER BY tools DESC LIMIT 40
+          live:
+            labels:
+              - Agent
+      title: Agents and their models
+  description: Every agent, its model and its tools, from the graph
+  title: Agents and their models
+  visibility: private

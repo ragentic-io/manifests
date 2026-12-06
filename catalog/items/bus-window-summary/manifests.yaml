@@ -1,0 +1,45 @@
+---
+apiVersion: ragentic.io/v1
+kind: Stream
+metadata:
+  name: bus-window-summary
+  namespace: automation
+spec:
+  description: Summarise {{install.field}} of {{install.subject}} every {{install.window_ms}} ms
+  input:
+    bus:
+      connector: '{{install.connector}}'
+      subject: '{{install.subject}}'
+  output:
+    graph:
+      key: id
+      label: '{{install.label}}'
+  pipeline:
+    processors:
+      - batch:
+          count: 100000
+          maxBytes: 16777216
+          maxMs: '{{install.window_ms}}'
+      - lua:
+          code: |
+            local env = input.message
+            local n, sum, lo, hi = 0, 0, nil, nil
+            for _, m in ipairs(env.messages or {}) do
+              local v = type(m) == "table" and tonumber(m["{{install.field}}"]) or nil
+              if v ~= nil then
+                n = n + 1
+                sum = sum + v
+                if lo == nil or v < lo then lo = v end
+                if hi == nil or v > hi then hi = v end
+              end
+            end
+            return {
+              id = "{{install.subject}}@" .. tostring(env.closed_at),
+              subject = "{{install.subject}}",
+              messages = env.count,
+              counted = n,
+              min = lo, max = hi,
+              avg = n > 0 and sum / n or nil,
+              opened_at = env.opened_at,
+              closed_at = env.closed_at
+            }

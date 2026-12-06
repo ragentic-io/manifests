@@ -1,0 +1,80 @@
+{
+  "id": "webhook-to-kv",
+  "item": {
+    "categories": [
+      "cloud",
+      "iot"
+    ],
+    "description": "Takes JSON posted to a webhook and stores it under a key built from one of its fields, so the newest payload for each device, order or customer is one read away. The key-value connection is a setting: Redis, SQLite, S3 or the in-memory store; the test ran it against an in-memory SQLite database and the in-memory store. It waits for something to post to its webhook address.",
+    "keywords": [
+      "webhook",
+      "key-value",
+      "redis",
+      "sqlite",
+      "latest"
+    ],
+    "kind": "Workflow",
+    "labels": {
+      "audience": "data",
+      "category": "cloud",
+      "domain": "data",
+      "kind": "workflow",
+      "needs.connection": "true",
+      "origin": "ragentic",
+      "tested": "validated"
+    },
+    "params": {
+      "connector": {
+        "example": "store",
+        "help": "The name of the Redis, SQLite, S3 or memory connection to write to.",
+        "label": "Key-value connection",
+        "order": 1,
+        "required": true
+      },
+      "key_field": {
+        "default": "id",
+        "help": "The payload field whose value names the entry, such as device.",
+        "label": "Key field",
+        "order": 2,
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+      },
+      "prefix": {
+        "default": "latest:",
+        "help": "Text put before the field's value, so several feeds can share one store.",
+        "label": "Key prefix",
+        "order": 3
+      },
+      "workspace": {
+        "default": "automation",
+        "description": "the workspace its manifests live in"
+      }
+    },
+    "provides": [],
+    "publisher": "ragentic",
+    "requires": {
+      "connectors": [
+        {
+          "kind": "kv",
+          "title": "A key-value connection",
+          "why": "The payloads are stored through it. Redis, SQLite, S3 and the in-memory store all keep keys."
+        }
+      ],
+      "items": [],
+      "ragentic": ">= 2026.12.0"
+    },
+    "title": "Latest value per key in a key-value store"
+  },
+  "models": {},
+  "provenance": {
+    "path": "catalog/sources/ragentic/portable/webhook-to-kv.yaml",
+    "repository": "ragentic-io/manifests",
+    "sha256": "5274c37db10e467470dc8b2693b0ad7beda48ee3a25144af6d80dfdbff695fd7"
+  },
+  "rights": {
+    "attribution": "Ragentic",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "licenseUrl": "https://polyformproject.org/licenses/noncommercial/1.0.0",
+    "notice": "Required Notice: Copyright 2026 Ragentic.\nRequired Notice: For a commercial license, contact licenses@openbot.run."
+  },
+  "version": "1.0.0"
+}

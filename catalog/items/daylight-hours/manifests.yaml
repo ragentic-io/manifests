@@ -1,0 +1,141 @@
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: daylight-fetch
+  namespace: home
+spec:
+  description: Read sunrise, sunset and daylight for {{install.place}} and keep them in the graph
+  edges:
+    - from: start
+      to: sun
+    - from: sun
+      to: days
+    - from: days
+      to: keep
+  nodes:
+    - id: start
+      type: trigger
+    - config:
+        url: https://api.open-meteo.com/v1/forecast?latitude={{install.latitude}}&longitude={{install.longitude}}&daily=sunrise,sunset,daylight_duration,uv_index_max&timezone=auto&forecast_days=7
+      id: sun
+      name: Read Open-Meteo
+      type: http
+    - config:
+        code: |
+          local body = input.sun.body
+          if type(body) ~= "table" or not body.daily then error("Open-Meteo answered without daily times") end
+          local d = body.daily
+          local out = {}
+          for i, day in ipairs(d.time or {}) do
+            local secs = d.daylight_duration[i] or 0
+            local hours = math.floor(secs / 3600)
+            local mins = math.floor((secs % 3600) / 60 + 0.5)
+            if mins == 60 then hours = hours + 1; mins = 0 end
+            out[i] = {
+              id = "day-" .. i,
+              day = day,
+              sunrise = string.sub(d.sunrise[i] or "", 12, 16),
+              sunset = string.sub(d.sunset[i] or "", 12, 16),
+              daylight = string.format("%d h %02d min", hours, mins),
+              daylight_hours = math.floor(secs / 36 + 0.5) / 100,
+              uv = d.uv_index_max[i]
+            }
+          end
+          return out
+      id: days
+      name: Shape the days
+      type: lua
+    - config:
+        from: days
+        key: id
+        label: DaylightDay
+      id: keep
+      name: Keep the days
+      type: ingest
+  triggers:
+    - type: manual
+    - overlap: skip
+      schedule: 20 */6 * * *
+      type: cron
+---
+apiVersion: ragentic.io/v1
+kind: Site
+metadata:
+  name: daylight
+  namespace: home
+spec:
+  nav:
+    - label: This week
+      to: /
+  title: Daylight
+---
+apiVersion: ragentic.io/v1
+kind: Page
+metadata:
+  name: daylight-week
+  namespace: home
+spec:
+  body:
+    - heading:
+        level: 1
+        text: Daylight in {{install.place}}
+    - $if: '{{not days}}'
+      else:
+        - grid:
+            children:
+              - stat:
+                  detail: "{{days.0.day | date: 'EEE d MMM'}}"
+                  label: Sunrise
+                  span: 3
+                  value: '{{days.0.sunrise}}'
+              - stat:
+                  label: Sunset
+                  span: 3
+                  value: '{{days.0.sunset}}'
+              - stat:
+                  label: Daylight
+                  span: 3
+                  value: '{{days.0.daylight}}'
+              - stat:
+                  detail: '3 and over: wear sun protection'
+                  label: Strongest UV
+                  span: 3
+                  value: '{{days.0.uv | round: 1}}'
+            cols: 12
+        - table:
+            columns:
+              - key: day
+                label: Day
+              - key: sunrise
+                label: Sunrise
+              - key: sunset
+                label: Sunset
+              - key: daylight
+                label: Daylight
+              - key: uv
+                label: UV
+            empty: No days yet.
+            rows: '{{days}}'
+        - chart:
+            kind: bar
+            label: Hours of daylight
+            rows: '{{days}}'
+            unit: h
+            x: day
+            'y': hours
+        - text:
+            text: Times are local to {{install.place}}. Data from Open-Meteo.
+            tone: quiet
+      then:
+        - empty:
+            text: No days yet. Run the workflow daylight-fetch once, or wait a few hours.
+  data:
+    days:
+      graph: MATCH (d:DaylightDay) RETURN d.day AS day, d.sunrise AS sunrise, d.sunset AS sunset, d.daylight AS daylight, d.daylight_hours AS hours, d.uv AS uv ORDER BY d.day LIMIT 7
+      live:
+        labels:
+          - DaylightDay
+  route: /
+  site: daylight
+  title: Daylight in {{install.place}}

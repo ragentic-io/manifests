@@ -1,0 +1,85 @@
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: url-change-watcher
+  namespace: automation
+spec:
+  description: Look for changes at {{install.url}}
+  edges:
+    - from: start
+      to: page
+    - from: page
+      to: compare
+    - from: compare
+      to: pick-page
+    - from: pick-page
+      to: keep-page
+    - from: compare
+      to: pick-change
+    - from: pick-change
+      to: record
+  nodes:
+    - id: start
+      type: trigger
+    - config:
+        url: '{{install.url}}'
+      id: page
+      name: Fetch the page
+      type: http
+    - config:
+        code: |
+          local url = [==[{{install.url}}]==]
+          local body = input.page.body
+          if type(body) ~= "string" then body = ragentic.json.encode(body) end
+          local h = 7
+          for i = 1, #body do h = (h * 31 + string.byte(body, i)) % 2147483647 end
+          local hash = string.format("%08x", h)
+          local now = ragentic.now()
+          local safe = string.gsub(url, "'", "\\'")
+          local rows = ragentic.graph.query("MATCH (p:WatchedPage {id: '" .. safe .. "'}) RETURN p.hash AS hash, p.changed_at AS changed_at")
+          local before = rows[1]
+          local changed = before ~= nil and before.hash ~= hash
+          local page = {
+            url = url, hash = hash, status = input.page.status, bytes = #body,
+            checked_at = now,
+            changed_at = (changed or before == nil) and now or before.changed_at
+          }
+          local changes = {}
+          if changed then
+            changes[1] = { id = url .. "@" .. now, url = url, before = before.hash, after = hash, at = now }
+          end
+          local note = before == nil and "First look" or (changed and "Changed" or "No change")
+          return { pages = { page }, changes = changes, changed = changed, note = note }
+        max_instructions: 30000000
+      id: compare
+      name: Compare with the last fingerprint
+      type: lua
+    - config:
+        code: return input.compare.pages
+      id: pick-page
+      type: lua
+    - config:
+        from: pick-page
+        key: url
+        label: WatchedPage
+      id: keep-page
+      name: Keep the fingerprint
+      type: ingest
+    - config:
+        code: return input.compare.changes
+      id: pick-change
+      type: lua
+    - config:
+        from: pick-change
+        key: id
+        label: PageChange
+      id: record
+      name: Record the change
+      type: ingest
+  summary: '{{compare.note}}'
+  triggers:
+    - type: manual
+    - overlap: skip
+      schedule: '{{install.schedule}}'
+      type: cron

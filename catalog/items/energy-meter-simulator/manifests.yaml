@@ -1,0 +1,136 @@
+---
+apiVersion: ragentic.io/v1
+kind: Stream
+metadata:
+  name: energy-meter-sim
+  namespace: plant
+spec:
+  description: A simulated reading of {{install.meter}} every thirty seconds
+  input:
+    generate:
+      count: 1
+      intervalMs: 30000
+      template:
+        meter: '{{install.meter}}'
+  output:
+    graph:
+      key: id
+      label: EnergyMeter
+  pipeline:
+    processors:
+      - lua:
+          code: |
+            local now = os.time()
+            -- UTC hour and weekday from the epoch (1970-01-01 was a Thursday)
+            local hour = (now % 86400) / 3600
+            local weekday = (math.floor(now / 86400) + 4) % 7
+            local base, peak = {{install.base_kw}}, {{install.peak_kw}}
+            local working = weekday >= 1 and weekday <= 5 and hour >= 6 and hour < 22
+            local kw = base
+            if working then kw = base + (peak - base) * (0.75 + 0.25 * math.sin(now / 1300)) end
+            kw = math.floor((kw + 3 * math.sin(now / 37)) * 10 + 0.5) / 10
+            -- 30 seconds at this load
+            local kwh = kw * 30 / 3600
+            local day = os.date("!%Y-%m-%d", now)
+            local rows = ragentic.graph.query("MATCH (e:EnergyDay) WHERE e.day = '" .. day .. "' RETURN e.kwh AS kwh, e.peak_kw AS peak_kw") or {}
+            local before = rows[1] and tonumber(rows[1].kwh) or 0
+            local peak_seen = rows[1] and tonumber(rows[1].peak_kw) or 0
+            local total = math.floor((before + kwh) * 1000 + 0.5) / 1000
+            local tariff = tonumber("{{install.tariff}}") or 0
+            ragentic.graph.put_node("EnergyDay", {
+              id = day, day = day, kwh = total,
+              cost = math.floor(total * tariff * 100 + 0.5) / 100,
+              peak_kw = math.max(peak_seen, kw)
+            })
+            return {id = "{{install.meter}}", meter = "{{install.meter}}", kw = kw, kwh_today = total, day = day, at = ragentic.now()}
+---
+apiVersion: ragentic.io/v1
+kind: Site
+metadata:
+  name: energy
+  namespace: plant
+spec:
+  nav:
+    - label: '{{install.meter}}'
+      to: /
+  title: Energy
+---
+apiVersion: ragentic.io/v1
+kind: Page
+metadata:
+  name: energy-use
+  namespace: plant
+spec:
+  body:
+    - heading:
+        level: 1
+        text: Energy, {{install.meter}}
+    - $if: '{{not now}}'
+      else:
+        - grid:
+            children:
+              - stat:
+                  label: Load now
+                  spark: '{{hour}}'
+                  sparkY: kw
+                  value: '{{now.kw}} kW'
+              - stat:
+                  label: Today
+                  value: '{{now.kwh_today | round: 1}} kWh'
+              - stat:
+                  detail: at {{install.tariff}} a kWh
+                  label: Cost today
+                  value: '{{days.0.cost | number: 2}}'
+              - stat:
+                  label: Peak today
+                  value: '{{days.0.peak_kw}} kW'
+            cols: 4
+        - chart:
+            kind: area
+            label: Load, last hour
+            rows: '{{hour}}'
+            unit: kW
+            x: at
+            'y': kw
+        - chart:
+            kind: bar
+            label: Energy per day
+            rows: '{{days}}'
+            unit: kWh
+            x: day
+            'y': kwh
+        - table:
+            columns:
+              - key: day
+                label: Day
+              - key: kwh
+                label: kWh
+              - key: cost
+                label: Cost
+              - key: peak_kw
+                label: Peak kW
+            empty: No days yet.
+            rows: '{{days}}'
+      then:
+        - empty:
+            text: No reading yet. The stream energy-meter-sim reads the simulated meter every thirty seconds once it runs.
+  dashboard:
+    refresh: 30s
+  data:
+    days:
+      graph: MATCH (e:EnergyDay) RETURN e.day AS day, e.kwh AS kwh, e.cost AS cost, e.peak_kw AS peak_kw ORDER BY e.day DESC LIMIT 31
+      live:
+        labels:
+          - EnergyDay
+    hour:
+      last: 120
+      stream_window: energy-meter-sim
+    now:
+      graph: MATCH (m:EnergyMeter) RETURN m.meter AS meter, m.kw AS kw, m.kwh_today AS kwh_today, m.day AS day, m.at AS at LIMIT 1
+      live:
+        labels:
+          - EnergyMeter
+      one: true
+  route: /
+  site: energy
+  title: Energy, {{install.meter}}

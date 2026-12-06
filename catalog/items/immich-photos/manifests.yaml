@@ -1,0 +1,29 @@
+---
+apiVersion: ragentic.io/v1
+kind: Connector
+metadata:
+  name: immich
+  namespace: home
+spec:
+  credential: '{{install.api_key}}'
+  description: Immich photo library
+  endpoint: '{{install.url}}/api'
+  include:
+    - getAllAlbums
+    - getAlbumInfo
+    - createAlbum
+    - addAssetsToAlbum
+    - searchAssets
+    - searchSmart
+    - getAssetInfo
+    - getAllPeople
+    - searchPerson
+    - getAllTags
+    - getMapMarkers
+    - getAssetStatistics
+    - getMyUser
+    - getServerVersion
+  specification:
+    type: openapi
+    url: https://raw.githubusercontent.com/immich-app/immich/a703878dd77033f004c065951ab13622e35190bf/open-api/immich-openapi-specs.json
+  type: app

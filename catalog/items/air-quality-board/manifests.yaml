@@ -1,0 +1,160 @@
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: air-quality-fetch
+  namespace: home
+spec:
+  description: Read the air quality for {{install.place}} and keep it in the graph
+  edges:
+    - from: start
+      to: air
+    - from: air
+      to: rows
+    - from: rows
+      to: keep-now
+    - from: rows
+      to: keep-hours
+  nodes:
+    - id: start
+      type: trigger
+    - config:
+        url: https://air-quality-api.open-meteo.com/v1/air-quality?latitude={{install.latitude}}&longitude={{install.longitude}}&current={{install.scale}}_aqi,pm2_5,pm10,ozone,nitrogen_dioxide&hourly={{install.scale}}_aqi,pm2_5&timezone=auto&forecast_days=2
+      id: air
+      name: Read Open-Meteo
+      type: http
+    - config:
+        code: |
+          local scale = "{{install.scale}}"
+          local function level(v)
+            if v == nil then return "unknown" end
+            if scale == "us" then
+              if v <= 50 then return "good" elseif v <= 100 then return "moderate"
+              elseif v <= 150 then return "unhealthy for sensitive groups" elseif v <= 200 then return "unhealthy"
+              elseif v <= 300 then return "very unhealthy" else return "hazardous" end
+            end
+            if v <= 20 then return "good" elseif v <= 40 then return "fair" elseif v <= 60 then return "moderate"
+            elseif v <= 80 then return "poor" elseif v <= 100 then return "very poor" else return "extremely poor" end
+          end
+          local body = input.air.body or {}
+          if type(body) ~= "table" or body.error then error("Open-Meteo answered: " .. tostring(body.reason or body)) end
+          local c = body.current or {}
+          local idx = c[scale .. "_aqi"]
+          local now = {
+            id = "now", at = c.time, index = idx, level = level(idx),
+            pm2_5 = c.pm2_5, pm10 = c.pm10, ozone = c.ozone, no2 = c.nitrogen_dioxide
+          }
+          local h = body.hourly or {}
+          local hours = {}
+          for i, t in ipairs(h.time or {}) do
+            local v = (h[scale .. "_aqi"] or {})[i]
+            hours[#hours + 1] = {id = string.format("slot-%02d", i), time = t, index = v, level = level(v), pm2_5 = (h.pm2_5 or {})[i]}
+          end
+          return {now = now, hours = hours}
+      id: rows
+      name: Name the levels
+      type: lua
+    - config:
+        code: |
+          local r = input.rows.now
+          local key, err = ragentic.graph.put_node("AirQualityNow", r)
+          if not key then error(err) end
+          return {kept = key}
+      id: keep-now
+      name: Keep the reading now
+      type: lua
+    - config:
+        from: rows
+        key: id
+        label: AirQualityHour
+      id: keep-hours
+      name: Keep the hourly forecast
+      type: ingest
+  summary: Air quality index {{rows.now.index}} ({{rows.now.level}})
+  triggers:
+    - type: manual
+    - overlap: skip
+      schedule: 10 * * * *
+      type: cron
+---
+apiVersion: ragentic.io/v1
+kind: Site
+metadata:
+  name: air-quality
+  namespace: home
+spec:
+  nav:
+    - label: Now
+      to: /
+  title: Air quality
+---
+apiVersion: ragentic.io/v1
+kind: Page
+metadata:
+  name: air-quality-now
+  namespace: home
+spec:
+  body:
+    - heading:
+        level: 1
+        text: Air in {{install.place}}
+    - $if: '{{not now}}'
+      else:
+        - text:
+            text: Reading for {{now.at}}, {{install.scale}} index.
+            tone: quiet
+        - grid:
+            children:
+              - stat:
+                  detail: '{{now.level}}'
+                  label: Index
+                  span: 4
+                  value: '{{now.index}}'
+              - stat:
+                  detail: µg/m³
+                  label: Fine particles PM2.5
+                  span: 4
+                  value: '{{now.pm2_5 | round: 1}}'
+              - stat:
+                  detail: µg/m³
+                  label: Particles PM10
+                  span: 4
+                  value: '{{now.pm10 | round: 1}}'
+              - stat:
+                  detail: µg/m³
+                  label: Ozone
+                  span: 6
+                  value: '{{now.ozone | round: 0}}'
+              - stat:
+                  detail: µg/m³
+                  label: Nitrogen dioxide
+                  span: 6
+                  value: '{{now.no2 | round: 1}}'
+            cols: 12
+        - chart:
+            kind: area
+            label: Index, next two days
+            rows: '{{hours}}'
+            x: time
+            'y': index
+        - text:
+            text: Forecast data from Open-Meteo and the Copernicus Atmosphere Monitoring Service.
+            tone: quiet
+      then:
+        - empty:
+            text: No readings yet. Run the workflow air-quality-fetch once, or wait for the next hour.
+  data:
+    hours:
+      graph: MATCH (h:AirQualityHour) RETURN h.time AS time, h.index AS index, h.pm2_5 AS pm2_5 ORDER BY h.time LIMIT 48
+      live:
+        labels:
+          - AirQualityHour
+    now:
+      graph: MATCH (a:AirQualityNow) RETURN a.at AS at, a.index AS index, a.level AS level, a.pm2_5 AS pm2_5, a.pm10 AS pm10, a.ozone AS ozone, a.no2 AS no2
+      live:
+        labels:
+          - AirQualityNow
+      one: true
+  route: /
+  site: air-quality
+  title: Air in {{install.place}}

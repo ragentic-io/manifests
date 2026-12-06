@@ -1,0 +1,26 @@
+---
+apiVersion: ragentic.io/v1
+kind: Connector
+metadata:
+  name: typesense
+  namespace: integrations
+spec:
+  credential: '{{install.api_key}}'
+  description: Typesense search
+  endpoint: '{{install.url}}'
+  include:
+    - getCollections
+    - getCollection
+    - createCollection
+    - indexDocument
+    - importDocuments
+    - getDocument
+    - updateDocument
+    - deleteDocument
+    - searchCollection
+    - multiSearch
+    - health
+  specification:
+    type: openapi
+    url: https://raw.githubusercontent.com/typesense/typesense-api-spec/a2ded8d69c7ba8ed7d68e5ab83dd62535d84f12b/openapi.yml
+  type: app

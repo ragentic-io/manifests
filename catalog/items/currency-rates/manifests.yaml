@@ -1,0 +1,135 @@
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: currency-rates-fetch
+  namespace: home
+spec:
+  description: Keep the last sixty days of {{install.base}} against {{install.quotes}} in the graph
+  edges:
+    - from: start
+      to: window
+    - from: window
+      to: rates
+    - from: rates
+      to: keep
+  nodes:
+    - id: start
+      type: trigger
+    - config:
+        code: |
+          local function dstr(z)
+            z = z + 719468
+            local era = math.floor(z / 146097)
+            local doe = z - era * 146097
+            local yoe = math.floor((doe - math.floor(doe / 1460) + math.floor(doe / 36524) - math.floor(doe / 146096)) / 365)
+            local y = yoe + era * 400
+            local doy = doe - (365 * yoe + math.floor(yoe / 4) - math.floor(yoe / 100))
+            local mp = math.floor((5 * doy + 2) / 153)
+            local d = doy - math.floor((153 * mp + 2) / 5) + 1
+            local m = mp < 10 and mp + 3 or mp - 9
+            if m <= 2 then y = y + 1 end
+            return string.format("%04d-%02d-%02d", y, m, d)
+          end
+          return {from = dstr(math.floor(os.time() / 86400) - 60)}
+      id: window
+      name: Pick the window
+      type: lua
+    - config:
+        url: https://api.frankfurter.dev/v2/rates?base={{install.base}}&quotes={{install.quotes}}&from={{window.from}}
+      id: rates
+      name: Read Frankfurter
+      type: http
+    - config:
+        code: |
+          local body = input.rates.body
+          if input.rates.status ~= 200 or type(body) ~= "table" then
+            error("Frankfurter answered " .. tostring(input.rates.status) .. ": check the currency codes")
+          end
+          local by = {}
+          for _, r in ipairs(body) do
+            if r.quote and r.rate then
+              by[r.quote] = by[r.quote] or {}
+              table.insert(by[r.quote], r)
+            end
+          end
+          local n = 0
+          for quote, list in pairs(by) do
+            table.sort(list, function(a, b) return a.date < b.date end)
+            local spark = {}
+            local first = math.max(1, #list - 59)
+            for i = first, #list do spark[#spark + 1] = list[i].rate end
+            local last = list[#list]
+            local oldest = list[first]
+            local change = 0
+            if oldest.rate and oldest.rate ~= 0 then change = math.floor((last.rate / oldest.rate - 1) * 1000 + 0.5) / 10 end
+            local key, err = ragentic.graph.put_node("CurrencyRate", {
+              id = quote, base = last.base, quote = quote, rate = last.rate,
+              inverse = math.floor(10000 / last.rate + 0.5) / 10000,
+              date = last.date, since = oldest.date, change_pct = change, spark = spark
+            })
+            if not key then error(err) end
+            n = n + 1
+          end
+          return {currencies = n}
+      id: keep
+      name: Keep each currency
+      type: lua
+  triggers:
+    - type: manual
+    - overlap: skip
+      schedule: 30 16 * * *
+      type: cron
+---
+apiVersion: ragentic.io/v1
+kind: Site
+metadata:
+  name: currency
+  namespace: home
+spec:
+  nav:
+    - label: Rates
+      to: /
+  title: Exchange rates
+---
+apiVersion: ragentic.io/v1
+kind: Page
+metadata:
+  name: currency-rates
+  namespace: home
+spec:
+  body:
+    - heading:
+        level: 1
+        text: One {{install.base}} buys
+    - $if: '{{not rates}}'
+      else:
+        - text:
+            text: Reference rates of {{rates.0.date}}. The line shows each one since {{rates.0.since}}.
+            tone: quiet
+        - grid:
+            children:
+              - $each: rates
+                as: r
+                do:
+                  - stat:
+                      detail: '{{r.change}} % in sixty days. One {{r.quote}} is {{r.inverse}} {{r.base}}.'
+                      label: '{{r.quote}}'
+                      spark: '{{r.spark}}'
+                      value: '{{r.rate | number: 4}}'
+            cols: 4
+        - text:
+            text: From Frankfurter's central bank reference rates. Your bank or card will charge more.
+            tone: quiet
+      then:
+        - empty:
+            text: No rates yet. Run the workflow currency-rates-fetch once, or wait for this afternoon's rates.
+  data:
+    rates:
+      graph: MATCH (r:CurrencyRate) RETURN r.quote AS quote, r.base AS base, r.rate AS rate, r.inverse AS inverse, r.date AS date, r.since AS since, r.change_pct AS change, r.spark AS spark ORDER BY r.quote
+      live:
+        labels:
+          - CurrencyRate
+  route: /
+  site: currency
+  title: One {{install.base}} buys

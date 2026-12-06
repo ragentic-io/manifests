@@ -1,0 +1,62 @@
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: webhook-to-graph
+  namespace: automation
+spec:
+  description: Keep posted JSON as {{install.label}} nodes keyed by {{install.key}}
+  edges:
+    - from: start
+      to: items
+    - from: items
+      to: keep
+  nodes:
+    - id: start
+      type: trigger
+    - config:
+        code: |
+          local node = input.start
+          local path = [==[{{install.path}}]==]
+          for part in string.gmatch(path, "[^%.%$]+") do
+            if type(node) ~= "table" then break end
+            local n = tonumber(part)
+            if n then node = node[n + 1] else node = node[part] end
+          end
+          if type(node) ~= "table" then error("no object or list at '" .. path .. "'") end
+          local list = node
+          if node[1] == nil then list = { node } end
+          local now = ragentic.now()
+          local out = {}
+          for _, item in ipairs(list) do
+            if type(item) == "table" and item["{{install.key}}"] ~= nil then
+              local row = {}
+              for k, v in pairs(item) do
+                if type(v) == "table" then
+                  for k2, v2 in pairs(v) do
+                    if type(v2) ~= "table" then row[k .. "_" .. tostring(k2)] = v2 end
+                  end
+                else
+                  row[k] = v
+                end
+              end
+              row.received_at = now
+              out[#out + 1] = row
+            end
+          end
+          if #out == 0 then error("no object with the field {{install.key}}") end
+          return out
+      id: items
+      name: Pick the objects
+      type: lua
+    - config:
+        from: items
+        key: '{{install.key}}'
+        label: '{{install.label}}'
+      id: keep
+      name: Keep them
+      type: ingest
+  summary: Kept {{keep.nodes}} items
+  triggers:
+    - type: webhook
+    - type: manual

@@ -1,0 +1,54 @@
+---
+apiVersion: ragentic.io/v1
+kind: Artifact
+metadata:
+  name: workspace-kind-map
+  namespace: default
+spec:
+  body:
+    view:
+      body:
+        - heading:
+            level: 1
+            text: Workspaces by kind
+        - text:
+            text: Darker cells hold more manifests of that kind. Only manifests the graph knows about are counted.
+            tone: quiet
+        - chart:
+            height: 420
+            kind: heatmap
+            label: Manifests by workspace and kind
+            rows: '{{cells}}'
+            value: manifests
+            x: kind
+            'y': workspace
+        - chart:
+            kind: bar
+            label: Manifests per workspace
+            rows: '{{totals}}'
+            x: workspace
+            'y': manifests
+        - table:
+            columns:
+              - key: workspace
+                label: Workspace
+              - key: manifests
+                label: Manifests
+            empty: Nothing yet.
+            rows: '{{totals}}'
+      data:
+        cells:
+          graph: "MATCH (m:Manifest) WHERE m.ws <> '' RETURN m.ws AS workspace, m.kind AS kind, count(m) AS manifests"
+          limit: 1000
+          live:
+            labels:
+              - Manifest
+        totals:
+          graph: "MATCH (m:Manifest) WHERE m.ws <> '' RETURN m.ws AS workspace, count(m) AS manifests ORDER BY manifests DESC"
+          live:
+            labels:
+              - Manifest
+      title: Workspaces by kind
+  description: A heat map of manifests by workspace and kind
+  title: Workspaces by kind
+  visibility: private

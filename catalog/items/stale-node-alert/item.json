@@ -1,0 +1,76 @@
+{
+  "id": "stale-node-alert",
+  "item": {
+    "categories": [
+      "operations",
+      "iot"
+    ],
+    "description": "Every five minutes it looks at the nodes of one label and records a StaleAlert node for each one whose time field is older than the minutes you allow, and marks the alert fresh again when the node updates. The label, time field and minutes are settings, so it watches what any stream or workflow keeps, such as the received_at of the bus items in this group. The test ran it over an empty graph.",
+    "keywords": [
+      "heartbeat",
+      "stale",
+      "watchdog",
+      "monitor",
+      "alert"
+    ],
+    "kind": "Workflow",
+    "labels": {
+      "audience": "operations",
+      "category": "operations",
+      "domain": "system-health",
+      "kind": "workflow",
+      "needs.nothing": "true",
+      "origin": "ragentic",
+      "tested": "validated"
+    },
+    "params": {
+      "label": {
+        "example": "BusMessage",
+        "help": "The label of the nodes to watch, such as Station.",
+        "label": "Graph label",
+        "order": 1,
+        "pattern": "^[A-Z][A-Za-z0-9]*$",
+        "required": true
+      },
+      "minutes": {
+        "default": 15,
+        "help": "How many minutes a node may go without an update before it counts as stale.",
+        "kind": "integer",
+        "label": "Allowed minutes",
+        "order": 3
+      },
+      "time_field": {
+        "default": "received_at",
+        "help": "The node property that holds when it last updated, as UTC ISO 8601 text.",
+        "label": "Time field",
+        "order": 2,
+        "pattern": "^[A-Za-z_][A-Za-z0-9_]*$"
+      },
+      "workspace": {
+        "default": "automation",
+        "description": "the workspace its manifests live in"
+      }
+    },
+    "provides": [],
+    "publisher": "ragentic",
+    "requires": {
+      "connectors": [],
+      "items": [],
+      "ragentic": ">= 2026.12.0"
+    },
+    "title": "Alert when nodes stop updating"
+  },
+  "models": {},
+  "provenance": {
+    "path": "catalog/sources/ragentic/portable/stale-node-alert.yaml",
+    "repository": "ragentic-io/manifests",
+    "sha256": "ffd81f9528a9734144e476e10614e47460fc0068f57d1652a31e6452f3252620"
+  },
+  "rights": {
+    "attribution": "Ragentic",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "licenseUrl": "https://polyformproject.org/licenses/noncommercial/1.0.0",
+    "notice": "Required Notice: Copyright 2026 Ragentic.\nRequired Notice: For a commercial license, contact licenses@openbot.run."
+  },
+  "version": "1.0.0"
+}

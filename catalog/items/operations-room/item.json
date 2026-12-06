@@ -1,0 +1,135 @@
+{
+  "id": "operations-room",
+  "item": {
+    "categories": [
+      "operations",
+      "ai"
+    ],
+    "description": "A team of four read-only agents that gives you the state of your organization on request: failing workflows and streams, manifests that are not Ready, and model spend against last week, gathered by three watchers and put into one short report by the lead. It changes nothing.",
+    "keywords": [
+      "operations",
+      "health",
+      "status report",
+      "failures",
+      "spend"
+    ],
+    "kind": "Team",
+    "labels": {
+      "audience": "operations",
+      "category": "operations",
+      "domain": "system-health",
+      "kind": "team",
+      "needs.model": "true",
+      "origin": "ragentic",
+      "tested": "validated"
+    },
+    "params": {
+      "workspace": {
+        "default": "agents",
+        "description": "the workspace its manifests live in"
+      }
+    },
+    "provides": [],
+    "publisher": "ragentic",
+    "requires": {
+      "connectors": [],
+      "items": [],
+      "ragentic": ">= 2026.12.0"
+    },
+    "title": "Operations room"
+  },
+  "models": {
+    "ops-readiness-watcher": {
+      "examples": {
+        "anthropic": [
+          "claude-haiku-5-5"
+        ],
+        "google": [
+          "gemini-2.5-flash-lite"
+        ],
+        "ollama": [
+          "qwen3:4b",
+          "llama3.2:3b"
+        ],
+        "openai": [
+          "gpt-5-nano"
+        ]
+      },
+      "tier": "small",
+      "tools": true,
+      "why": "Lists manifests that are not Ready and their conditions"
+    },
+    "ops-room-lead": {
+      "examples": {
+        "anthropic": [
+          "claude-sonnet-5-5"
+        ],
+        "google": [
+          "gemini-2.5-flash"
+        ],
+        "ollama": [
+          "qwen3:32b",
+          "gpt-oss:20b"
+        ],
+        "openai": [
+          "gpt-5-mini"
+        ]
+      },
+      "tier": "medium",
+      "tools": true,
+      "why": "Combines three reports into one prioritised status"
+    },
+    "ops-run-watcher": {
+      "examples": {
+        "anthropic": [
+          "claude-haiku-5-5"
+        ],
+        "google": [
+          "gemini-2.5-flash-lite"
+        ],
+        "ollama": [
+          "qwen3:4b",
+          "llama3.2:3b"
+        ],
+        "openai": [
+          "gpt-5-nano"
+        ]
+      },
+      "tier": "small",
+      "tools": true,
+      "why": "Counts failed runs and stream errors from platform reads"
+    },
+    "ops-spend-watcher": {
+      "examples": {
+        "anthropic": [
+          "claude-haiku-5-5"
+        ],
+        "google": [
+          "gemini-2.5-flash-lite"
+        ],
+        "ollama": [
+          "qwen3:4b",
+          "llama3.2:3b"
+        ],
+        "openai": [
+          "gpt-5-nano"
+        ]
+      },
+      "tier": "small",
+      "tools": true,
+      "why": "Calls the usage report and compares two periods"
+    }
+  },
+  "provenance": {
+    "path": "catalog/sources/ragentic/agents/operations-room.yaml",
+    "repository": "ragentic-io/manifests",
+    "sha256": "deb6a598bed30cb25939fdcc7d026e1ff88e903e0b788be7d8c546ecd367226e"
+  },
+  "rights": {
+    "attribution": "Ragentic",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "licenseUrl": "https://polyformproject.org/licenses/noncommercial/1.0.0",
+    "notice": "Required Notice: Copyright 2026 Ragentic.\nRequired Notice: For a commercial license, contact licenses@openbot.run."
+  },
+  "version": "1.0.0"
+}

@@ -1,0 +1,30 @@
+---
+apiVersion: ragentic.io/v1
+kind: Stream
+metadata:
+  name: test-message-source
+  namespace: automation
+spec:
+  description: A made-up reading on {{install.subject}} every {{install.interval_ms}} ms
+  input:
+    generate:
+      count: 1
+      intervalMs: '{{install.interval_ms}}'
+      template:
+        source: test-message-source
+  output:
+    bus:
+      connector: '{{install.connector}}'
+      subject: '{{install.subject}}'
+  pipeline:
+    processors:
+      - lua:
+          code: |
+            local n = math.random(1, {{install.sensors}})
+            return {
+              id = "sensor-" .. n,
+              value = math.floor((20 + n * 5 + math.random() * 4) * 100) / 100,
+              unit = "C",
+              source = input.message.source,
+              at = ragentic.now()
+            }

@@ -1,0 +1,55 @@
+---
+apiVersion: ragentic.io/v1
+kind: Connector
+metadata:
+  name: turso
+  namespace: engineering
+spec:
+  credential: '{{install.token}}'
+  description: Turso databases
+  endpoint: https://api.turso.tech
+  include:
+    - listOrganizations
+    - listLocations
+    - listGroups
+    - createGroup
+    - listDatabases
+    - getDatabase
+    - createDatabase
+    - deleteDatabase
+    - getDatabaseUsage
+    - getDatabaseStats
+    - createDatabaseToken
+    - validateAPIToken
+  operations:
+    createDatabase:
+      defaults:
+        organizationSlug: '{{install.organization}}'
+    createDatabaseToken:
+      defaults:
+        organizationSlug: '{{install.organization}}'
+    createGroup:
+      defaults:
+        organizationSlug: '{{install.organization}}'
+    deleteDatabase:
+      defaults:
+        organizationSlug: '{{install.organization}}'
+    getDatabase:
+      defaults:
+        organizationSlug: '{{install.organization}}'
+    getDatabaseStats:
+      defaults:
+        organizationSlug: '{{install.organization}}'
+    getDatabaseUsage:
+      defaults:
+        organizationSlug: '{{install.organization}}'
+    listDatabases:
+      defaults:
+        organizationSlug: '{{install.organization}}'
+    listGroups:
+      defaults:
+        organizationSlug: '{{install.organization}}'
+  specification:
+    type: openapi
+    url: https://raw.githubusercontent.com/tursodatabase/turso-docs/fa4dfe27d86fc52fb11914bc4fb9eb180d3701a3/api-reference/openapi.json
+  type: app

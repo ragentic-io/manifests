@@ -1,0 +1,121 @@
+---
+apiVersion: ragentic.io/v1
+kind: Artifact
+metadata:
+  name: bill-splitter
+  namespace: home
+spec:
+  body:
+    html:
+      content: |
+        <!doctype html>
+        <html lang="en">
+        <head>
+        <meta charset="utf-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1">
+        <title>Bill splitter</title>
+        <style>
+        :root{color-scheme:light dark;--bg:#f6f6f4;--surface:#ffffff;--fg:#1c1d20;--muted:#55585f;--line:#d5d6da;--accent:#2450c4;--on-accent:#ffffff;--ok:#17703f;--bad:#b3261e;--warn:#8a5a00;--soft:#eef2fc}
+        @media (prefers-color-scheme:dark){:root{--bg:#131417;--surface:#1c1e22;--fg:#ececf0;--muted:#a6aab3;--line:#363940;--accent:#93b2ff;--on-accent:#0c1430;--ok:#63cf91;--bad:#ff9189;--warn:#f0c35a;--soft:#232a3d}}
+        *{box-sizing:border-box}
+        body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+        main{max-width:760px;margin:0 auto;padding:20px 16px 32px}
+        h1{font-size:1.5rem;line-height:1.25;margin:0 0 4px;letter-spacing:-.01em}
+        h2{font-size:1.05rem;margin:0 0 8px}
+        p.lead{margin:0 0 20px;color:var(--muted)}
+        .card{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px;margin:0 0 16px}
+        label{display:block;font-size:.875rem;font-weight:600;margin:0 0 4px}
+        input,select,textarea,button{font:inherit;color:inherit}
+        input,select,textarea{width:100%;min-height:44px;padding:8px 10px;background:var(--surface);border:1px solid var(--line);border-radius:8px}
+        textarea{min-height:200px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.875rem}
+        button{min-height:44px;padding:8px 16px;border-radius:8px;border:1px solid var(--line);background:var(--surface);cursor:pointer}
+        button.primary{background:var(--accent);border-color:var(--accent);color:var(--on-accent);font-weight:600}
+        button:hover{border-color:var(--accent)}
+        button[aria-pressed="true"]{background:var(--soft);border-color:var(--accent);font-weight:600}
+        :focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+        .row{display:flex;flex-wrap:wrap;gap:12px;align-items:flex-end}
+        .row>*{flex:1 1 160px}
+        .big{font-size:2rem;font-weight:700;line-height:1.2;font-variant-numeric:tabular-nums}
+        .muted{color:var(--muted)}
+        .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+        table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}
+        th,td{text-align:left;padding:8px;border-bottom:1px solid var(--line)}
+        th{font-size:.8rem;color:var(--muted);font-weight:600}
+        @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+        .tips{display:flex;flex-wrap:wrap;gap:8px}
+        .tips button{flex:1 1 64px}
+        .totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px}
+        .totals div{background:var(--soft);border-radius:10px;padding:12px}
+        .totals span{display:block;font-size:.85rem;color:var(--muted)}
+        .check{display:flex;align-items:center;gap:8px;font-weight:400}
+        .check input{width:20px;min-height:20px}
+        </style>
+        </head>
+        <body>
+        <main>
+        <h1>Bill and tip splitter</h1>
+        <p class="lead">Add the tip, split the bill between people, and round each share up if you like.</p>
+        <div class="card">
+          <div class="row">
+            <div><label for="bill">Bill</label><input id="bill" type="number" inputmode="decimal" min="0" step="0.01" value="86.40"></div>
+            <div><label for="people">People</label><input id="people" type="number" inputmode="numeric" min="1" step="1" value="4"></div>
+          </div>
+          <fieldset style="border:0;padding:0;margin:16px 0 0">
+            <legend style="font-size:.875rem;font-weight:600;margin-bottom:4px">Tip</legend>
+            <div class="tips" id="tips">
+              <button type="button" data-tip="0" aria-pressed="false">None</button>
+              <button type="button" data-tip="10" aria-pressed="true">10%</button>
+              <button type="button" data-tip="15" aria-pressed="false">15%</button>
+              <button type="button" data-tip="18" aria-pressed="false">18%</button>
+              <button type="button" data-tip="20" aria-pressed="false">20%</button>
+            </div>
+            <div class="row" style="margin-top:12px">
+              <div><label for="custom">Or another percentage</label><input id="custom" type="number" inputmode="decimal" min="0" max="100" step="0.5" placeholder="12.5"></div>
+              <div><label class="check" for="round"><input id="round" type="checkbox"> Round each share up to a whole amount</label></div>
+            </div>
+          </fieldset>
+        </div>
+        <div class="card" aria-live="polite">
+          <div class="totals">
+            <div><span>Each person pays</span><strong class="big" id="each">-</strong></div>
+            <div><span>Tip</span><strong class="big" id="tip" style="font-size:1.4rem">-</strong></div>
+            <div><span>Total with tip</span><strong class="big" id="total" style="font-size:1.4rem">-</strong></div>
+          </div>
+          <p class="muted" id="note" style="margin:12px 0 0"></p>
+        </div>
+        </main>
+        <script>
+        (function () {
+          var $ = function (id) { return document.getElementById(id); };
+          var tip = 10;
+          function money(n) { return isFinite(n) ? n.toLocaleString(undefined, {minimumFractionDigits: 2, maximumFractionDigits: 2}) : "-"; }
+          function update() {
+            var bill = parseFloat($("bill").value), people = Math.max(1, Math.floor(parseFloat($("people").value) || 1));
+            var custom = parseFloat($("custom").value), pct = isNaN(custom) ? tip : custom;
+            if (isNaN(bill) || bill < 0) { $("each").textContent = "-"; $("tip").textContent = "-"; $("total").textContent = "-"; $("note").textContent = "Type the amount of the bill."; return; }
+            var t = bill * pct / 100, total = bill + t, each = total / people, note = pct + "% tip, split " + people + " ways.";
+            if ($("round").checked) {
+              var up = Math.ceil(each - 1e-9);
+              note += " Rounded up, the group pays " + money(up * people) + ", " + money(up * people - total) + " more than the total.";
+              each = up;
+            }
+            $("each").textContent = money(each); $("tip").textContent = money(t); $("total").textContent = money(total); $("note").textContent = note;
+          }
+          Array.prototype.forEach.call(document.querySelectorAll("#tips button"), function (b) {
+            b.addEventListener("click", function () {
+              tip = parseFloat(b.getAttribute("data-tip")); $("custom").value = "";
+              Array.prototype.forEach.call(document.querySelectorAll("#tips button"), function (o) { o.setAttribute("aria-pressed", o === b ? "true" : "false"); });
+              update();
+            });
+          });
+          ["bill", "people", "custom"].forEach(function (id) { $(id).addEventListener("input", update); });
+          $("round").addEventListener("change", update);
+          update();
+        })();
+        </script>
+        </body>
+        </html>
+      height: 720
+  description: Adds a tip and splits a bill between people
+  title: Bill and tip splitter
+  visibility: private

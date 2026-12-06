@@ -1,0 +1,27 @@
+---
+apiVersion: ragentic.io/v1
+kind: Connector
+metadata:
+  name: asana
+  namespace: integrations
+spec:
+  credential: '{{install.token}}'
+  description: Asana tasks and projects
+  endpoint: https://app.asana.com/api/1.0
+  include:
+    - getWorkspaces
+    - getProjects
+    - getProject
+    - getSectionsForProject
+    - getTasks
+    - getTasksForProject
+    - searchTasksForWorkspace
+    - getTask
+    - createTask
+    - updateTask
+    - getStoriesForTask
+    - createStoryForTask
+  specification:
+    type: openapi
+    url: https://raw.githubusercontent.com/Asana/openapi/907c15560bb8252505769ff711862ae93e7abe17/defs/asana_oas.yaml
+  type: app

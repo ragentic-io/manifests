@@ -1,0 +1,77 @@
+{
+  "id": "room-climate-mqtt",
+  "item": {
+    "categories": [
+      "iot",
+      "home"
+    ],
+    "description": "Keeps the latest temperature, humidity and battery of each room sensor that publishes to your MQTT broker, such as Zigbee sensors through Zigbee2MQTT, and shows them on a page with the last readings drawn as a chart. It waits for an MQTT connection in Ragentic and for your sensors to publish.",
+    "keywords": [
+      "mqtt",
+      "zigbee2mqtt",
+      "temperature",
+      "humidity",
+      "sensors"
+    ],
+    "kind": "Bundle",
+    "labels": {
+      "audience": "household",
+      "category": "iot",
+      "domain": "home-automation",
+      "kind": "bundle",
+      "needs.connection": "true",
+      "origin": "ragentic",
+      "tested": "validated"
+    },
+    "params": {
+      "connector": {
+        "default": "home-mqtt",
+        "help": "The name of the MQTT connector in this workspace that reaches your broker.",
+        "label": "MQTT connection",
+        "order": 1,
+        "pattern": "^[a-z0-9][a-z0-9-]*$"
+      },
+      "topic": {
+        "default": "zigbee2mqtt/+",
+        "help": "The topic your sensors publish to; a + matches one level, so zigbee2mqtt/+ reads every device.",
+        "label": "Topic",
+        "order": 2
+      },
+      "workspace": {
+        "default": "home",
+        "description": "the workspace its manifests live in"
+      }
+    },
+    "provides": [],
+    "publisher": "ragentic",
+    "requires": {
+      "connectors": [
+        {
+          "kind": "mqtt",
+          "link": {
+            "label": "Zigbee2MQTT topics and messages",
+            "url": "https://www.zigbee2mqtt.io/guide/usage/mqtt_topics_and_messages.html"
+          },
+          "title": "An MQTT connection to your home broker",
+          "why": "The stream subscribes to your sensors' topic through it."
+        }
+      ],
+      "items": [],
+      "ragentic": ">= 2026.12.0"
+    },
+    "title": "Room temperature and humidity from MQTT sensors"
+  },
+  "models": {},
+  "provenance": {
+    "path": "catalog/sources/ragentic/household/room-climate-mqtt.yaml",
+    "repository": "ragentic-io/manifests",
+    "sha256": "43a3dd165adbb547c57241b1bded347e8b56e46935d359d53021feffc316adcc"
+  },
+  "rights": {
+    "attribution": "Ragentic",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "licenseUrl": "https://polyformproject.org/licenses/noncommercial/1.0.0",
+    "notice": "Required Notice: Copyright 2026 Ragentic.\nRequired Notice: For a commercial license, contact licenses@openbot.run."
+  },
+  "version": "1.0.0"
+}

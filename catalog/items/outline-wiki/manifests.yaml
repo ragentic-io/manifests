@@ -1,0 +1,26 @@
+---
+apiVersion: ragentic.io/v1
+kind: Connector
+metadata:
+  name: outline
+  namespace: office
+spec:
+  credential: '{{install.api_key}}'
+  description: Outline team wiki
+  endpoint: '{{install.url}}/api'
+  include:
+    - documentsSearch
+    - documentsSearchTitles
+    - documentsList
+    - documentsInfo
+    - documentsCreate
+    - documentsUpdate
+    - collectionsList
+    - collectionsInfo
+    - collectionsDocuments
+    - commentsCreate
+    - commentsList
+  specification:
+    type: openapi
+    url: https://raw.githubusercontent.com/outline/openapi/1039f987f27c9b9a70746e6adf040bfa4cf7c992/spec3.yml
+  type: app

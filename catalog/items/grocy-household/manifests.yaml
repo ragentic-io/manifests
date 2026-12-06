@@ -1,0 +1,35 @@
+---
+apiVersion: ragentic.io/v1
+kind: Connector
+metadata:
+  name: grocy
+  namespace: home
+spec:
+  credential: '{{install.api_key}}'
+  description: Grocy pantry and chores
+  endpoint: '{{install.url}}/api'
+  include:
+    - get_system_info
+    - get_stock
+    - get_stock_volatile
+    - get_stock_products_productId
+    - post_stock_products_productId_add
+    - post_stock_products_productId_consume
+    - post_stock_products_productId_open
+    - get_stock_products_by-barcode_barcode
+    - post_stock_shoppinglist_add-product
+    - get_chores_choreId
+    - post_chores_choreId_execute
+    - post_tasks_taskId_complete
+  specification:
+    include:
+      - /system/info
+      - /stock
+      - /stock/volatile
+      - /stock/products/**
+      - /stock/shoppinglist/add-product
+      - /chores/**
+      - /tasks/**
+    type: openapi
+    url: https://raw.githubusercontent.com/grocy/grocy/9159ffc5c6c9890fbd4bb90c6c7cf454f4b75c86/grocy.openapi.json
+  type: app

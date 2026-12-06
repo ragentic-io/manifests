@@ -1,0 +1,107 @@
+---
+apiVersion: ragentic.io/v1
+kind: Artifact
+metadata:
+  name: budget-vs-actual
+  namespace: office
+spec:
+  body:
+    view:
+      body:
+        - heading:
+            level: 1
+            text: Budget against actual, {{period.name}}
+        - text:
+            text: Example figures. A negative difference is spending over budget.
+            tone: quiet
+        - grid:
+            children:
+              - stat:
+                  label: Budget
+                  value: '{{period.budget}}'
+              - stat:
+                  label: Spent
+                  value: '{{period.actual}}'
+              - stat:
+                  label: Left
+                  value: '{{period.left}}'
+            cols: 3
+        - chart:
+            kind: bar
+            label: Budget and spending by line
+            rows: '{{lines}}'
+            x: line
+            'y':
+              - budget
+              - actual
+        - section:
+            children:
+              - $each: lines
+                as: l
+                do:
+                  - stack:
+                      align: center
+                      children:
+                        - text:
+                            text: '{{l.line}}'
+                        - text:
+                            text: '{{l.actual | number}} of {{l.budget | number}}'
+                            tone: quiet
+                        - tag:
+                            text: "{{l.difference < 0 and 'over' or 'within'}}"
+                            tone: "{{l.difference < 0 and 'bad' or 'ok'}}"
+                      direction: row
+                      justify: between
+            title: Lines
+        - table:
+            columns:
+              - key: line
+                label: Line
+              - key: budget
+                label: Budget
+              - key: actual
+                label: Spent
+              - key: difference
+                label: Difference
+            rows: '{{lines}}'
+      data:
+        lines:
+          value:
+            - actual: 9000
+              budget: 9000
+              difference: 0
+              line: Rent
+            - actual: 13650
+              budget: 14000
+              difference: 350
+              line: Salaries
+            - actual: 3420
+              budget: 3000
+              difference: -420
+              line: Marketing
+            - actual: 1610
+              budget: 1500
+              difference: -110
+              line: Software
+            - actual: 640
+              budget: 1200
+              difference: 560
+              line: Travel
+            - actual: 2240
+              budget: 2000
+              difference: -240
+              line: Equipment
+            - actual: 380
+              budget: 800
+              difference: 420
+              line: Training
+        period:
+          value:
+            actual: 30,940
+            budget: 31,500
+            left: '560'
+            name: Quarter 4
+      title: Budget against actual
+  description: Budget lines against spending, with the lines over budget marked
+  title: Budget against actual
+  visibility: private

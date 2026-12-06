@@ -1,0 +1,108 @@
+---
+apiVersion: ragentic.io/v1
+kind: Artifact
+metadata:
+  name: workflow-runs-board
+  namespace: default
+spec:
+  body:
+    view:
+      body:
+        - heading:
+            level: 1
+            text: Workflow runs
+        - text:
+            text: The graph keeps the latest 25 runs of each workflow; the Runs page has the whole history.
+            tone: quiet
+        - grid:
+            children:
+              - stat:
+                  label: Workflows
+                  span: 4
+                  value: '{{workflows | length}}'
+              - stat:
+                  label: Runs shown
+                  span: 4
+                  value: '{{runs | length}}'
+              - stat:
+                  label: Recent failures
+                  span: 4
+                  value: '{{failures | length}}'
+              - chart:
+                  kind: bar
+                  label: Runs by state
+                  rows: '{{states}}'
+                  span: 12
+                  x: state
+                  'y': runs
+            cols: 12
+        - tabs:
+            children:
+              - table:
+                  columns:
+                    - key: workflow
+                      label: Workflow
+                    - key: state
+                      label: State
+                    - key: trigger
+                      label: Started by
+                    - key: ms
+                      label: Took (ms)
+                    - key: finished
+                      label: Finished
+                  empty: No runs yet. Start a workflow from the Workflows page.
+                  rows: '{{runs}}'
+              - table:
+                  columns:
+                    - key: workflow
+                      label: Workflow
+                    - key: finished
+                      label: Finished
+                    - key: error
+                      label: Error
+                  empty: No failed runs among those kept.
+                  rows: '{{failures}}'
+              - table:
+                  columns:
+                    - key: name
+                      label: Workflow
+                    - key: workspace
+                      label: Workspace
+                    - key: triggers
+                      label: Triggers
+                    - key: paused
+                      label: Paused
+                  empty: No workflows yet.
+                  rows: '{{workflows}}'
+            titles:
+              - Latest runs
+              - Failures
+              - Workflows
+      dashboard:
+        refresh: 1m
+      data:
+        failures:
+          graph: "MATCH (r:Run) WHERE r.state = 'failed' RETURN r.workflow AS workflow, r.finished_at AS finished, r.error AS error ORDER BY r.finished_at DESC LIMIT 10"
+          live:
+            labels:
+              - Run
+        runs:
+          graph: MATCH (r:Run) RETURN r.workflow AS workflow, r.state AS state, r.trigger AS trigger, r.ms AS ms, r.finished_at AS finished ORDER BY r.finished_at DESC LIMIT 30
+          live:
+            labels:
+              - Run
+        states:
+          graph: MATCH (r:Run) RETURN r.state AS state, count(r) AS runs ORDER BY runs DESC
+          live:
+            labels:
+              - Run
+        workflows:
+          graph: MATCH (w:Workflow) RETURN w.ws AS workspace, w.name AS name, w.triggers AS triggers, w.paused AS paused ORDER BY workspace, name
+          live:
+            labels:
+              - Workflow
+              - Run
+      title: Workflow runs
+  description: The latest runs of every workflow, from the graph
+  title: Workflow runs
+  visibility: private

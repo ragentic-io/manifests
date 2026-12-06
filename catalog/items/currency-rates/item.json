@@ -1,0 +1,79 @@
+{
+  "id": "currency-rates",
+  "item": {
+    "categories": [
+      "finance",
+      "home"
+    ],
+    "description": "What one unit of your home currency buys in the currencies you choose, with each one's last sixty days drawn as a sparkline. A workflow reads the free Frankfurter API every day and keeps the rates in the workspace graph. Run the workflow once after installing to fill the page.",
+    "keywords": [
+      "currency",
+      "exchange rates",
+      "travel money",
+      "frankfurter"
+    ],
+    "kind": "Bundle",
+    "labels": {
+      "audience": "household",
+      "category": "finance",
+      "domain": "finance",
+      "kind": "bundle",
+      "needs.service": "true",
+      "origin": "ragentic",
+      "tested": "validated",
+      "vendor": "frankfurter"
+    },
+    "params": {
+      "base": {
+        "default": "NZD",
+        "help": "The three-letter code of your own currency, such as NZD, GBP or EUR.",
+        "label": "Home currency",
+        "link": {
+          "label": "Currency codes",
+          "url": "https://api.frankfurter.dev/v2/currencies"
+        },
+        "order": 1,
+        "pattern": "^[A-Z]{3}$"
+      },
+      "quotes": {
+        "default": "USD,EUR,GBP,AUD",
+        "help": "Three-letter codes separated by commas, without spaces.",
+        "label": "Currencies to follow",
+        "order": 2,
+        "pattern": "^[A-Z]{3}(,[A-Z]{3}){0,7}$"
+      },
+      "workspace": {
+        "default": "home",
+        "description": "the workspace its manifests live in"
+      }
+    },
+    "provides": [],
+    "publisher": "ragentic",
+    "requires": {
+      "connectors": [],
+      "items": [],
+      "ragentic": ">= 2026.12.0",
+      "services": [
+        {
+          "title": "Frankfurter",
+          "url": "https://frankfurter.dev/",
+          "why": "The rates come from its free, open-source API, which publishes central bank reference rates and needs no key. Rates are for reference, not the price a bank or card will charge."
+        }
+      ]
+    },
+    "title": "Exchange rates against your currency"
+  },
+  "models": {},
+  "provenance": {
+    "path": "catalog/sources/ragentic/household/currency-rates.yaml",
+    "repository": "ragentic-io/manifests",
+    "sha256": "93b0310e54870aa4b9f9d83e5b2ffb0e4e6d21f2ee8064d1c2d322f6217881a1"
+  },
+  "rights": {
+    "attribution": "Ragentic",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "licenseUrl": "https://polyformproject.org/licenses/noncommercial/1.0.0",
+    "notice": "Required Notice: Copyright 2026 Ragentic.\nRequired Notice: For a commercial license, contact licenses@openbot.run."
+  },
+  "version": "1.0.0"
+}

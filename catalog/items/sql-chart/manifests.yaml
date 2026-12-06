@@ -1,0 +1,42 @@
+---
+apiVersion: ragentic.io/v1
+kind: Artifact
+metadata:
+  name: sql-chart
+  namespace: default
+spec:
+  body:
+    view:
+      body:
+        - heading:
+            level: 1
+            text: '{{install.title}}'
+        - text:
+            text: From the connection {{install.connector}}, read again every five minutes.
+            tone: quiet
+        - chart:
+            kind: '{{install.chart}}'
+            label: '{{install.title}}'
+            rows: '{{rows}}'
+            x: label
+            'y': value
+        - table:
+            columns:
+              - key: label
+                label: Label
+              - key: value
+                label: Value
+            empty: The query returned no rows.
+            rows: '{{rows}}'
+      dashboard:
+        refresh: 5m
+      data:
+        rows:
+          cache: 5m
+          connector: '{{install.connector}}'
+          limit: 500
+          sql: '{{install.query}}'
+      title: '{{install.title}}'
+  description: A chart of one SQL query
+  title: '{{install.title}}'
+  visibility: private

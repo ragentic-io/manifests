@@ -1,0 +1,20 @@
+---
+apiVersion: ragentic.io/v1
+kind: Stream
+metadata:
+  name: sql-poll-to-bus
+  namespace: automation
+spec:
+  description: Publish new rows of a query on {{install.sql_connector}} to {{install.subject}}
+  input:
+    postgres:
+      connector: '{{install.sql_connector}}'
+      cursor: '{{install.cursor}}'
+      intervalMs: '{{install.interval_ms}}'
+      params:
+        - '{{install.start_from}}'
+      query: '{{install.query}}'
+  output:
+    bus:
+      connector: '{{install.bus_connector}}'
+      subject: '{{install.subject}}'

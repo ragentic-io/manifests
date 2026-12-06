@@ -1,0 +1,97 @@
+{
+  "id": "air-quality-board",
+  "item": {
+    "categories": [
+      "home",
+      "location"
+    ],
+    "description": "The air quality index, fine particles, ozone and nitrogen dioxide for your town now, with the next two days hour by hour, on a page of its own. A workflow reads Open-Meteo every hour and keeps the readings in the workspace graph. Run the workflow once after installing to fill the page.",
+    "keywords": [
+      "air quality",
+      "pollution",
+      "pm2.5",
+      "aqi",
+      "open-meteo"
+    ],
+    "kind": "Bundle",
+    "labels": {
+      "audience": "household",
+      "category": "home",
+      "domain": "weather",
+      "kind": "bundle",
+      "needs.service": "true",
+      "origin": "ragentic",
+      "tested": "validated",
+      "vendor": "open-meteo"
+    },
+    "params": {
+      "latitude": {
+        "default": "-41.29",
+        "help": "Decimal degrees, north positive. Find yours on the Open-Meteo page linked below.",
+        "label": "Latitude",
+        "link": {
+          "label": "Find your coordinates",
+          "url": "https://open-meteo.com/en/docs/air-quality-api"
+        },
+        "order": 2,
+        "pattern": "^-?\\d{1,2}(\\.\\d+)?$"
+      },
+      "longitude": {
+        "default": "174.78",
+        "help": "Decimal degrees, east positive.",
+        "label": "Longitude",
+        "order": 3,
+        "pattern": "^-?\\d{1,3}(\\.\\d+)?$"
+      },
+      "place": {
+        "default": "Wellington",
+        "help": "The name shown at the top of the page.",
+        "label": "Place",
+        "order": 1
+      },
+      "scale": {
+        "default": "european",
+        "help": "The European index runs 0 to 100 and over, the United States index 0 to 500.",
+        "kind": "enum",
+        "label": "Index",
+        "options": [
+          "european",
+          "us"
+        ],
+        "order": 4
+      },
+      "workspace": {
+        "default": "home",
+        "description": "the workspace its manifests live in"
+      }
+    },
+    "provides": [],
+    "publisher": "ragentic",
+    "requires": {
+      "connectors": [],
+      "items": [],
+      "ragentic": ">= 2026.12.0",
+      "services": [
+        {
+          "title": "Open-Meteo air quality API",
+          "url": "https://open-meteo.com/en/docs/air-quality-api",
+          "why": "The readings come from its free API, from the CAMS air quality forecast. It needs no key for non-commercial use."
+        }
+      ]
+    },
+    "title": "Air quality for your town"
+  },
+  "models": {},
+  "provenance": {
+    "path": "catalog/sources/ragentic/household/air-quality-board.yaml",
+    "repository": "ragentic-io/manifests",
+    "sha256": "d38f5107aab134ebd96fa02409848c04c9982c1d3b1f27c6496cd9c7b23615dd"
+  },
+  "rights": {
+    "attribution": "Ragentic",
+    "license": "PolyForm-Noncommercial-1.0.0",
+    "licenseUrl": "https://polyformproject.org/licenses/noncommercial/1.0.0",
+    "notice": "Required Notice: Copyright 2026 Ragentic.\nRequired Notice: For a commercial license, contact licenses@openbot.run."
+  },
+  "version": "1.0.0"
+}

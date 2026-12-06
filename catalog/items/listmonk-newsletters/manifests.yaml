@@ -1,0 +1,28 @@
+---
+apiVersion: ragentic.io/v1
+kind: Connector
+metadata:
+  name: listmonk
+  namespace: office
+spec:
+  credential: '{{install.auth}}'
+  description: Listmonk newsletters
+  endpoint: '{{install.url}}/api'
+  include:
+    - getSubscribers
+    - getSubscriberById
+    - createSubscriber
+    - getLists
+    - getListById
+    - createList
+    - getCampaigns
+    - getCampaignById
+    - createCampaign
+    - updateCampaignStatusById
+    - testCampaignById
+    - transactWithSubscriber
+    - getHealthCheck
+  specification:
+    type: openapi
+    url: https://raw.githubusercontent.com/knadh/listmonk/185b0a6fd2a939bb8590900f16f2e3aa7b2e0e48/docs/swagger/collections.yaml
+  type: app

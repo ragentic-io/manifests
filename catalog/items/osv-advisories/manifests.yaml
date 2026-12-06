@@ -1,0 +1,193 @@
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: osv-advisories-check
+  namespace: engineering
+spec:
+  description: Ask OSV which advisories affect the listed package versions
+  edges:
+    - from: start
+      to: queries
+    - from: queries
+      to: ask
+    - from: ask
+      to: rows
+    - from: queries
+      to: rows
+    - from: rows
+      to: packages
+    - from: rows
+      to: advisories
+    - from: packages
+      to: keep-packages
+    - from: advisories
+      to: keep-advisories
+  nodes:
+    - id: start
+      type: trigger
+    - config:
+        code: |
+          local list = [[{{install.packages}}]]
+          local queries = {}
+          for entry in string.gmatch(list, "[^,]+") do
+            entry = entry:gsub("^%s+", ""):gsub("%s+$", "")
+            local eco, rest = string.match(entry, "^([^:]+):(.+)$")
+            if eco then
+              -- the last @ splits name and version, so @scope/name@1.0 works
+              local name, version = string.match(rest, "^(.+)@([^@]+)$")
+              if name then
+                queries[#queries + 1] = {package = {ecosystem = eco, name = name}, version = version}
+              end
+            end
+          end
+          if #queries == 0 then error("no package in the list: write ecosystem:name@version") end
+          return {queries = queries}
+      id: queries
+      name: Read the package list
+      type: lua
+    - config:
+        body_from: queries
+        method: POST
+        timeout_ms: 30000
+        url: https://api.osv.dev/v1/querybatch
+      id: ask
+      name: Ask OSV
+      type: http
+    - config:
+        code: |
+          if input.ask.status ~= 200 then error("OSV answered HTTP " .. tostring(input.ask.status)) end
+          local qs = input.queries.queries
+          local results = (input.ask.body or {}).results or {}
+          local packages, advisories, keep = {}, {}, {}
+          local now = ragentic.now()
+          for i, q in ipairs(qs) do
+            local pkg = q.package.ecosystem .. ":" .. q.package.name .. "@" .. q.version
+            local vulns = (results[i] or {}).vulns or {}
+            packages[#packages + 1] = {
+              key = pkg, ecosystem = q.package.ecosystem, name = q.package.name,
+              version = q.version, advisories = #vulns, checked = now
+            }
+            for _, v in ipairs(vulns) do
+              local key = pkg .. " " .. v.id
+              keep[key] = true
+              advisories[#advisories + 1] = {
+                key = key, id = v.id, package = pkg, modified = v.modified,
+                url = "https://osv.dev/vulnerability/" .. v.id
+              }
+            end
+          end
+          -- advisories of versions no longer listed, or no longer reported, are removed
+          local old = ragentic.graph.query("MATCH (a:OsvAdvisory {ws: '{{install.workspace}}'}) RETURN a.key AS key") or {}
+          for _, r in ipairs(old) do
+            if r.key and not keep[r.key] then ragentic.graph.delete_node("OsvAdvisory", r.key) end
+          end
+          return {packages = packages, advisories = advisories, count = #advisories, checked = #packages}
+      id: rows
+      name: Pair answers with packages
+      type: lua
+    - config:
+        from: packages
+        key: key
+        label: OsvPackage
+      id: keep-packages
+      type: ingest
+    - config:
+        code: return input.rows.packages
+      id: packages
+      type: lua
+    - config:
+        code: return input.rows.advisories
+      id: advisories
+      type: lua
+    - config:
+        from: advisories
+        key: key
+        label: OsvAdvisory
+      id: keep-advisories
+      type: ingest
+  summary: '{{rows.count}} advisories across {{rows.checked}} packages'
+  triggers:
+    - type: manual
+    - schedule: 15 6 * * *
+      type: cron
+---
+apiVersion: ragentic.io/v1
+kind: Site
+metadata:
+  name: advisories
+  namespace: engineering
+spec:
+  nav:
+    - label: Advisories
+      to: /
+  title: Advisories
+---
+apiVersion: ragentic.io/v1
+kind: Page
+metadata:
+  name: advisories-list
+  namespace: engineering
+spec:
+  body:
+    - heading:
+        level: 1
+        text: Dependency advisories
+    - text:
+        text: 'Published advisories from OSV for the package versions you listed. Each links to the full advisory: what is affected and which version fixes it.'
+        tone: quiet
+    - $if: '{{not packages}}'
+      else:
+        - section:
+            children:
+              - table:
+                  columns:
+                    - key: package
+                      label: Package
+                    - key: advisories
+                      label: Advisories
+                    - key: checked
+                      label: Checked
+                  empty: No packages.
+                  rows: '{{packages}}'
+            title: Packages
+        - section:
+            children:
+              - $if: '{{not advisories}}'
+                then:
+                  - empty:
+                      text: No published advisory affects these versions.
+              - $each: advisories
+                as: a
+                do:
+                  - stack:
+                      children:
+                        - link:
+                            text: '{{a.id}}'
+                            to: '{{a.url}}'
+                        - tag:
+                            text: '{{a.package}}'
+                            tone: info
+                        - text:
+                            text: "updated {{a.modified | date: 'd MMM yyyy'}}"
+                            tone: quiet
+                      direction: row
+                      gap: sm
+            title: Advisories
+      then:
+        - empty:
+            text: Nothing checked yet. Run the workflow osv-advisories-check once, or wait for the morning check.
+  data:
+    advisories:
+      graph: "MATCH (a:OsvAdvisory {ws: '{{install.workspace}}'}) RETURN a.id AS id, a.package AS package, a.modified AS modified, a.url AS url ORDER BY a.modified DESC LIMIT 200"
+      live:
+        labels:
+          - OsvAdvisory
+    packages:
+      graph: "MATCH (p:OsvPackage {ws: '{{install.workspace}}'}) RETURN p.key AS package, p.advisories AS advisories, p.checked AS checked ORDER BY p.advisories DESC, p.key"
+      live:
+        labels:
+          - OsvPackage
+  route: /
+  site: advisories
+  title: Dependency advisories

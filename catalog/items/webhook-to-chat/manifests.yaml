@@ -1,0 +1,25 @@
+---
+apiVersion: ragentic.io/v1
+kind: Workflow
+metadata:
+  name: webhook-to-chat
+  namespace: automation
+spec:
+  description: Post each payload to {{install.channel}} through {{install.connector}}
+  edges:
+    - from: start
+      to: post
+  nodes:
+    - id: start
+      type: trigger
+    - config:
+        channel: '{{install.channel}}'
+        connector: '{{install.connector}}'
+        text: '{{install.text}}'
+      id: post
+      name: Post to the channel
+      type: chat
+  summary: Posted
+  triggers:
+    - type: webhook
+    - type: manual

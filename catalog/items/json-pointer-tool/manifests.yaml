@@ -1,0 +1,45 @@
+---
+apiVersion: ragentic.io/v1
+kind: Tool
+metadata:
+  name: json-pointer
+  namespace: engineering
+spec:
+  description: Read the value at a JSON Pointer (RFC 6901, e.g. /items/0/id; array indexes start at 0) from document, given as JSON text or as an object. Answers found and value.
+  inputSchema:
+    properties:
+      document:
+        description: 'The JSON document: text, or an object or array'
+      pointer:
+        description: A JSON Pointer such as /items/0/id; an empty string is the whole document
+        type: string
+    required:
+      - document
+      - pointer
+    type: object
+  lua: |
+    local doc = args.document
+    if type(doc) == "string" then
+      local decoded, err = ragentic.json.decode(doc)
+      if decoded == nil and err then error("document is not JSON: " .. tostring(err)) end
+      doc = decoded
+    end
+    local pointer = tostring(args.pointer or "")
+    if pointer ~= "" and pointer:sub(1, 1) ~= "/" then error("a JSON Pointer starts with /, as in /items/0/id") end
+    local value, path = doc, ""
+    for raw in pointer:gmatch("/([^/]*)") do
+      local token = raw:gsub("~1", "/"):gsub("~0", "~")
+      path = path .. "/" .. raw
+      if type(value) ~= "table" then
+        return {found = false, pointer = pointer, missing = path}
+      end
+      local nxt
+      if token:match("^%d+$") and value[1] ~= nil then
+        nxt = value[tonumber(token) + 1]   -- arrays: JSON counts from 0, Lua from 1
+      else
+        nxt = value[token]
+      end
+      if nxt == nil then return {found = false, pointer = pointer, missing = path} end
+      value = nxt
+    end
+    return {found = true, pointer = pointer, value = value}
