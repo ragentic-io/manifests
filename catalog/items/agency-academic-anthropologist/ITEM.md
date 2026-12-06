@@ -2,13 +2,13 @@
 title: "Anthropologist"
 kind: "Agent"
 categories: ["research","education"]
-labels: {"audience":"general","category":"research","domain":"academic-research","kind":"agent","needs.model":"true","origin":"agency-agents","role":"anthropologist","tested":"validated"}
+labels: {"audience":"general","category":"research","domain":"academic-research","kind":"agent","needs.model":"true","origin":"agency-agents","role":"anthropologist","tested":"exercised"}
 ---
 # Anthropologist
 
-Expert in cultural systems, rituals, kinship, belief systems, and ethnographic method — builds culturally coherent societies that feel lived-in rather than invented
+Expert in cultural systems, rituals, kinship, belief systems, and ethnographic method, builds culturally coherent societies that feel lived-in rather than invented
 
-Install: `ragentic install agency-academic-anthropologist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-academic-anthropologist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

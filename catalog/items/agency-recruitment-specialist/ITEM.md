@@ -2,13 +2,13 @@
 title: "Recruitment Specialist"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"recruitment-specialist","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"recruitment-specialist","tested":"exercised"}
 ---
 # Recruitment Specialist
 
-Expert recruitment operations and talent acquisition specialist — skilled in China's major hiring platforms, talent assessment frameworks, and labor law compliance. Helps companies efficiently attract, screen, and retain top talent while building a competitive employer brand.
+Expert recruitment operations and talent acquisition specialist, skilled in China's major hiring platforms, talent assessment frameworks, and labor law compliance. Helps companies efficiently attract, screen, and retain top talent while building a competitive employer brand.
 
-Install: `ragentic install agency-recruitment-specialist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-recruitment-specialist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

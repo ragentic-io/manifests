@@ -2,13 +2,13 @@
 title: "Tool Evaluator"
 kind: "Agent"
 categories: ["testing"]
-labels: {"audience":"developer","category":"testing","domain":"quality-assurance","kind":"agent","needs.model":"true","origin":"agency-agents","role":"tool-evaluator","tested":"validated"}
+labels: {"audience":"developer","category":"testing","domain":"quality-assurance","kind":"agent","needs.model":"true","origin":"agency-agents","role":"tool-evaluator","tested":"exercised"}
 ---
 # Tool Evaluator
 
 Expert technology assessment specialist focused on evaluating, testing, and recommending tools, software, and platforms for business use and productivity optimization
 
-Install: `ragentic install agency-testing-tool-evaluator` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-testing-tool-evaluator` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

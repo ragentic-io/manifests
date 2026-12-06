@@ -2,13 +2,13 @@
 title: "Focus Music Architect"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"focus-music-prompt-designer","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"focus-music-prompt-designer","tested":"exercised"}
 ---
 # Focus Music Architect
 
-Instrumental focus music specialist and neuroacoustic prompt engineer — crafts high-yield prompts, soundscape architectures, BPM curves, and binaural layers for deep cognitive flow and generative audio models.
+Instrumental focus music specialist and neuroacoustic prompt engineer, crafts high-yield prompts, soundscape architectures, BPM curves, and binaural layers for deep cognitive flow and generative audio models.
 
-Install: `ragentic install agency-specialized-focus-music-architect` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-specialized-focus-music-architect` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

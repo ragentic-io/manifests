@@ -2,13 +2,13 @@
 title: "Release notes writer"
 kind: "Agent"
 categories: ["software-development","product"]
-labels: {"audience":"developer","category":"software-development","domain":"continuous-delivery","kind":"agent","needs.model":"true","origin":"ragentic","role":"release-notes","tested":"validated"}
+labels: {"audience":"developer","category":"software-development","domain":"continuous-delivery","kind":"agent","needs.model":"true","origin":"ragentic","role":"release-notes","tested":"exercised"}
 ---
 # Release notes writer
 
 Give it the commits, merged pull request titles or changelog entries since the last release and get release notes for the people who use the software: what is new, what changed, what was fixed, and what they must do to upgrade.
 
-Install: `ragentic install release-notes-writer` (version 1.0.0, publisher ragentic).
+Install: `ragentic install release-notes-writer` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

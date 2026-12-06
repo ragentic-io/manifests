@@ -2,13 +2,13 @@
 title: "System health lead"
 kind: "Agent"
 categories: ["operations","ai"]
-labels: {"audience":"operations","category":"operations","domain":"system-health","kind":"agent","origin":"ragentic","role":"health-lead"}
+labels: {"audience":"operations","category":"operations","domain":"system-health","kind":"agent","needs.model":"true","origin":"ragentic","role":"health-lead","tested":"exercised"}
 ---
 # System health lead
 
 Summarize signals from goals, providers and workflows with timestamps, evidence gaps and actionable next checks.
 
-Install: `ragentic install ragentic-health-lead` (version 1.0.0, publisher ragentic).
+Install: `ragentic install ragentic-health-lead` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

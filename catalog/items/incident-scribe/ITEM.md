@@ -2,13 +2,13 @@
 title: "Incident scribe"
 kind: "Agent"
 categories: ["operations","communication"]
-labels: {"audience":"developer","category":"operations","domain":"incident-management","kind":"agent","needs.model":"true","origin":"ragentic","role":"incident-scribe","tested":"validated"}
+labels: {"audience":"developer","category":"operations","domain":"incident-management","kind":"agent","needs.model":"true","origin":"ragentic","role":"incident-scribe","tested":"exercised"}
 ---
 # Incident scribe
 
 While an incident runs, paste the latest chat messages or notes and get a timeline entry for the log and a short status update for stakeholders, written from what the messages say and nothing more.
 
-Install: `ragentic install incident-scribe` (version 1.0.0, publisher ragentic).
+Install: `ragentic install incident-scribe` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

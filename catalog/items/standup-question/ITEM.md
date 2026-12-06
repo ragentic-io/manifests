@@ -2,13 +2,13 @@
 title: "Daily stand-up question"
 kind: "Bundle"
 categories: ["productivity","engineering"]
-labels: {"audience":"developer","category":"productivity","domain":"collaboration","kind":"bundle","needs.model":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"developer","category":"productivity","domain":"collaboration","kind":"bundle","needs.model":"true","origin":"ragentic","tested":"exercised"}
 ---
 # Daily stand-up question
 
 Every weekday at 07:30 UTC a stream asks a small agent for one question that gets a team talking at stand-up, such as what slowed you down yesterday, and keeps it in the workspace graph. A page shows today's question and the ones before; its Ask now button gets one at once.
 
-Install: `ragentic install standup-question` (version 1.0.0, publisher ragentic).
+Install: `ragentic install standup-question` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

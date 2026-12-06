@@ -2,13 +2,13 @@
 title: "GIS Analyst"
 kind: "Agent"
 categories: ["location","analytics"]
-labels: {"audience":"data","category":"location","domain":"geospatial","kind":"agent","needs.model":"true","origin":"agency-agents","role":"gis-analyst","tested":"validated"}
+labels: {"audience":"data","category":"location","domain":"geospatial","kind":"agent","needs.model":"true","origin":"agency-agents","role":"gis-analyst","tested":"exercised"}
 ---
 # GIS Analyst
 
 Day-to-day GIS operator who creates maps, manages layers, performs spatial queries, and maintains geospatial data integrity across desktop and web environments.
 
-Install: `ragentic install agency-gis-analyst` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-gis-analyst` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

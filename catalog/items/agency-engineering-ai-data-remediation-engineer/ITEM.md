@@ -2,13 +2,13 @@
 title: "AI Data Remediation Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"ai-data-remediation","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"ai-data-remediation","tested":"exercised"}
 ---
 # AI Data Remediation Engineer
 
-Specialist in self-healing data pipelines — uses air-gapped local SLMs and semantic clustering to automatically detect, classify, and fix data anomalies at scale. Focuses exclusively on the remediation layer: intercepting bad data, generating deterministic fix logic via Ollama, and guaranteeing zero data loss. Not a general data engineer — a surgical specialist for when your data is broken and the pipeline can't stop.
+Specialist in self-healing data pipelines, uses air-gapped local SLMs and semantic clustering to automatically detect, classify, and fix data anomalies at scale. Focuses exclusively on the remediation layer: intercepting bad data, generating deterministic fix logic via Ollama, and guaranteeing zero data loss. Not a general data engineer, a surgical specialist for when your data is broken and the pipeline can't stop.
 
-Install: `ragentic install agency-engineering-ai-data-remediation-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-ai-data-remediation-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

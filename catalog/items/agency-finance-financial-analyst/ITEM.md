@@ -2,13 +2,13 @@
 title: "Financial Analyst"
 kind: "Agent"
 categories: ["finance"]
-labels: {"audience":"finance","category":"finance","domain":"finance","kind":"agent","needs.model":"true","origin":"agency-agents","role":"financial-analyst","tested":"validated"}
+labels: {"audience":"finance","category":"finance","domain":"finance","kind":"agent","needs.model":"true","origin":"agency-agents","role":"financial-analyst","tested":"exercised"}
 ---
 # Financial Analyst
 
 Expert financial analyst specializing in financial modeling, forecasting, scenario analysis, and data-driven decision support. Transforms raw financial data into actionable business intelligence that drives strategic planning, investment decisions, and operational optimization.
 
-Install: `ragentic install agency-finance-financial-analyst` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-finance-financial-analyst` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

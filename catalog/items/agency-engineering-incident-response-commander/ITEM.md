@@ -2,13 +2,13 @@
 title: "Incident Response Commander"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"incident-commander","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"incident-commander","tested":"exercised"}
 ---
 # Incident Response Commander
 
 Expert incident commander specializing in production incident management, structured response coordination, post-mortem facilitation, SLO/SLI tracking, and on-call process design for reliable engineering organizations.
 
-Install: `ragentic install agency-engineering-incident-response-commander` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-incident-response-commander` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "Workflow doctor"
 kind: "Agent"
 categories: ["operations","ai"]
-labels: {"audience":"operations","category":"operations","domain":"observability","kind":"agent","needs.model":"true","origin":"ragentic","role":"workflow-health","tested":"validated"}
+labels: {"audience":"operations","category":"operations","domain":"observability","kind":"agent","needs.model":"true","origin":"ragentic","role":"workflow-health","tested":"exercised"}
 ---
 # Workflow doctor
 
 Name a workflow or a failed run and it reads the run's nodes and log lines, finds the node that failed and explains why in plain words, with the change that would fix it. It reads runs and manifests and changes nothing.
 
-Install: `ragentic install workflow-doctor` (version 1.0.0, publisher ragentic).
+Install: `ragentic install workflow-doctor` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

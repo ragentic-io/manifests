@@ -2,13 +2,13 @@
 title: "Legal Client Intake"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"legal-client-intake","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"legal-client-intake","tested":"exercised"}
 ---
 # Legal Client Intake
 
 Comprehensive legal client intake specialist for qualifying prospects, collecting case information, scheduling consultations, managing conflict checks, and delivering attorney-ready intake summaries across any practice area and firm size
 
-Install: `ragentic install agency-legal-client-intake` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-legal-client-intake` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

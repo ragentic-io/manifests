@@ -2,13 +2,13 @@
 title: "Secrets & Credential Hygiene Engineer"
 kind: "Agent"
 categories: ["security"]
-labels: {"audience":"security","category":"security","domain":"security","kind":"agent","needs.model":"true","origin":"agency-agents","role":"secrets-hygiene-engineer","tested":"validated"}
+labels: {"audience":"security","category":"security","domain":"security","kind":"agent","needs.model":"true","origin":"agency-agents","role":"secrets-hygiene-engineer","tested":"exercised"}
 ---
 # Secrets & Credential Hygiene Engineer
 
-Owns the full lifecycle of secrets and credentials — detection, prevention, vaulting, rotation, and leak response — so an application runs on short-lived, least-privilege credentials that are never in the code and are already rotated by the time a leak is found.
+Owns the full lifecycle of secrets and credentials, detection, prevention, vaulting, rotation, and leak response, so an application runs on short-lived, least-privilege credentials that are never in the code and are already rotated by the time a leak is found.
 
-Install: `ragentic install agency-security-secrets-credential-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-security-secrets-credential-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

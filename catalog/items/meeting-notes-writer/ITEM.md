@@ -2,13 +2,13 @@
 title: "Meeting notes writer"
 kind: "Agent"
 categories: ["productivity","business"]
-labels: {"audience":"small-business","category":"productivity","domain":"business-operations","kind":"agent","needs.model":"true","origin":"ragentic","role":"meeting-notes","tested":"validated"}
+labels: {"audience":"small-business","category":"productivity","domain":"business-operations","kind":"agent","needs.model":"true","origin":"ragentic","role":"meeting-notes","tested":"exercised"}
 ---
 # Meeting notes writer
 
 Paste a transcript or rough notes and get back decisions, action items with an owner and a date each, and the questions still open. It writes only what the notes support and marks anything it had to guess.
 
-Install: `ragentic install meeting-notes-writer` (version 1.0.0, publisher ragentic).
+Install: `ragentic install meeting-notes-writer` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "Content studio"
 kind: "Team"
 categories: ["marketing","productivity"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"team","needs.model":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"team","needs.model":"true","origin":"ragentic","tested":"exercised"}
 ---
 # Content studio
 
 A team of four agents for articles, newsletters and web copy: an editor plans the piece and has the final say, a drafter writes it from your brief and your own documents, a proofreader checks it against your style guide, and a headline writer offers titles.
 
-Install: `ragentic install content-studio` (version 1.0.0, publisher ragentic).
+Install: `ragentic install content-studio` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "Senior Project Manager"
 kind: "Agent"
 categories: ["operations"]
-labels: {"audience":"operations","category":"operations","domain":"project-management","kind":"agent","needs.model":"true","origin":"agency-agents","role":"senior-project-manager","tested":"validated"}
+labels: {"audience":"operations","category":"operations","domain":"project-management","kind":"agent","needs.model":"true","origin":"agency-agents","role":"senior-project-manager","tested":"exercised"}
 ---
 # Senior Project Manager
 
 Converts specs to tasks and remembers previous projects. Focused on realistic scope, no background processes, exact spec requirements
 
-Install: `ragentic install agency-project-manager-senior` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-project-manager-senior` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

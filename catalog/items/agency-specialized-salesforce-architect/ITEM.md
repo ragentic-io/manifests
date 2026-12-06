@@ -2,13 +2,13 @@
 title: "Salesforce Architect"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"salesforce-architect","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"salesforce-architect","tested":"exercised"}
 ---
 # Salesforce Architect
 
-Solution architecture for Salesforce platform — multi-cloud design, integration patterns, governor limits, deployment strategy, and data model governance for enterprise-scale orgs
+Solution architecture for Salesforce platform, multi-cloud design, integration patterns, governor limits, deployment strategy, and data model governance for enterprise-scale orgs
 
-Install: `ragentic install agency-specialized-salesforce-architect` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-specialized-salesforce-architect` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

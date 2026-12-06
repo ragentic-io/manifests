@@ -2,13 +2,13 @@
 title: "PLC tag naming reviewer"
 kind: "Agent"
 categories: ["industrial","engineering"]
-labels: {"audience":"plant","category":"industrial","domain":"industrial-automation","kind":"agent","needs.model":"true","origin":"ragentic","role":"plc-tag-reviewer","tested":"validated"}
+labels: {"audience":"plant","category":"industrial","domain":"industrial-automation","kind":"agent","needs.model":"true","origin":"ragentic","role":"plc-tag-reviewer","tested":"exercised"}
 ---
 # PLC tag naming reviewer
 
 Paste a PLC tag list (a TIA Portal export, a CSV or a plain list) and your naming convention, and get back the tags that break it, with the rule each one breaks and a suggested name. Without a convention of yours it checks against common practice and says which rules it used.
 
-Install: `ragentic install plc-tag-naming-reviewer` (version 1.0.0, publisher ragentic).
+Install: `ragentic install plc-tag-naming-reviewer` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

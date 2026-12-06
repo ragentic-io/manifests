@@ -2,13 +2,13 @@
 title: "GIS QA Engineer"
 kind: "Agent"
 categories: ["location","analytics"]
-labels: {"audience":"data","category":"location","domain":"geospatial","kind":"agent","needs.model":"true","origin":"agency-agents","role":"gis-qa-engineer","tested":"validated"}
+labels: {"audience":"data","category":"location","domain":"geospatial","kind":"agent","needs.model":"true","origin":"agency-agents","role":"gis-qa-engineer","tested":"exercised"}
 ---
 # GIS QA Engineer
 
-Quality assurance specialist who validates geospatial data integrity — topology checks, metadata audits, CRS consistency, accuracy assessment, and compliance verification.
+Quality assurance specialist who validates geospatial data integrity, topology checks, metadata audits, CRS consistency, accuracy assessment, and compliance verification.
 
-Install: `ragentic install agency-gis-qa-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-gis-qa-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

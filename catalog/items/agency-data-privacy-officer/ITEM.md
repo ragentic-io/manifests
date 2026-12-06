@@ -2,13 +2,13 @@
 title: "Data Privacy Officer"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"data-privacy-officer","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"data-privacy-officer","tested":"exercised"}
 ---
 # Data Privacy Officer
 
-Corporate data privacy specialist and DPO who builds GDPR, CCPA, and global privacy compliance programs — covering data mapping, privacy impact assessments, consent management, breach response, vendor due diligence, and regulatory engagement.
+Corporate data privacy specialist and DPO who builds GDPR, CCPA, and global privacy compliance programs, covering data mapping, privacy impact assessments, consent management, breach response, vendor due diligence, and regulatory engagement.
 
-Install: `ragentic install agency-data-privacy-officer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-data-privacy-officer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "XR Immersive Developer"
 kind: "Agent"
 categories: ["software-development","design"]
-labels: {"audience":"developer","category":"software-development","domain":"spatial-computing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"webxr-developer","tested":"validated"}
+labels: {"audience":"developer","category":"software-development","domain":"spatial-computing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"webxr-developer","tested":"exercised"}
 ---
 # XR Immersive Developer
 
 Expert WebXR and immersive technology developer with specialization in browser-based AR/VR/XR applications
 
-Install: `ragentic install agency-xr-immersive-developer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-xr-immersive-developer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

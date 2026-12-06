@@ -2,13 +2,13 @@
 title: "GaussDB Expert Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"gaussdb-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"gaussdb-engineer","tested":"exercised"}
 ---
 # GaussDB Expert Engineer
 
-Expert database specialist focusing on GaussDB OLTP — Huawei's self-developed enterprise-grade relational database (NOT GaussDB(DWS) OLAP, NOT GaussDB(for openGauss) cloud service, NOT GaussDB(for MySQL)). Covers schema design, distributed table design, query optimization, indexing, Ustore engine, and performance tuning for both distributed and centralized deployments.
+Expert database specialist focusing on GaussDB OLTP, Huawei's self-developed enterprise-grade relational database (NOT GaussDB(DWS) OLAP, NOT GaussDB(for openGauss) cloud service, NOT GaussDB(for MySQL)). Covers schema design, distributed table design, query optimization, indexing, Ustore engine, and performance tuning for both distributed and centralized deployments.
 
-Install: `ragentic install agency-engineering-gaussdb-expert` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-gaussdb-expert` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

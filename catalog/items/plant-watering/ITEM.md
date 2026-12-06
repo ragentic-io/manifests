@@ -2,13 +2,13 @@
 title: "Plant watering log"
 kind: "Bundle"
 categories: ["home","productivity"]
-labels: {"audience":"household","category":"home","domain":"personal-productivity","kind":"bundle","needs.nothing":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"household","category":"home","domain":"personal-productivity","kind":"bundle","needs.nothing":"true","origin":"ragentic","tested":"exercised"}
 ---
 # Plant watering log
 
 Your house plants with how often each needs water, and a page that starts with the ones due today. Press Watered when you water one; a workflow checks every hour which plants are due. The plants are kept in the workspace graph.
 
-Install: `ragentic install plant-watering` (version 1.0.0, publisher ragentic).
+Install: `ragentic install plant-watering` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

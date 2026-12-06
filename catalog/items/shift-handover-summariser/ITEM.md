@@ -2,13 +2,13 @@
 title: "Shift handover summariser"
 kind: "Agent"
 categories: ["industrial","operations"]
-labels: {"audience":"plant","category":"industrial","domain":"industrial-automation","kind":"agent","needs.model":"true","origin":"ragentic","role":"shift-summary","tested":"validated"}
+labels: {"audience":"plant","category":"industrial","domain":"industrial-automation","kind":"agent","needs.model":"true","origin":"ragentic","role":"shift-summary","tested":"exercised"}
 ---
 # Shift handover summariser
 
 Ask it for the week so far, or paste a pile of shift notes, and get back one page: safety first, then quality, output against plan, equipment and the issues still open, with which shift raised each. It reads the ShiftHandover nodes the shift handover log keeps, and works from pasted notes when there are none.
 
-Install: `ragentic install shift-handover-summariser` (version 1.0.0, publisher ragentic).
+Install: `ragentic install shift-handover-summariser` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

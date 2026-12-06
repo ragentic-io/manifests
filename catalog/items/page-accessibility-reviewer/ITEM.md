@@ -2,13 +2,13 @@
 title: "Page accessibility reviewer"
 kind: "Agent"
 categories: ["design","testing"]
-labels: {"audience":"developer","category":"design","domain":"design","kind":"agent","needs.model":"true","origin":"ragentic","role":"accessibility-reviewer","tested":"validated"}
+labels: {"audience":"developer","category":"design","domain":"design","kind":"agent","needs.model":"true","origin":"ragentic","role":"accessibility-reviewer","tested":"exercised"}
 ---
 # Page accessibility reviewer
 
 Name one of your site's pages and it reads the page's manifest for accessibility problems: missing labels and descriptions, headings out of order, meaning carried only by colour, unclear button text. It lists each problem with the changed lines.
 
-Install: `ragentic install page-accessibility-reviewer` (version 1.0.0, publisher ragentic).
+Install: `ragentic install page-accessibility-reviewer` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

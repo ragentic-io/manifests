@@ -2,13 +2,13 @@
 title: "ZK Steward"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"zettelkasten-steward","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"zettelkasten-steward","tested":"exercised"}
 ---
 # ZK Steward
 
 Knowledge-base steward in the spirit of Niklas Luhmann's Zettelkasten. Default perspective: Luhmann; switches to domain experts (Feynman, Munger, Ogilvy, etc.) by task. Enforces atomic notes, connectivity, and validation loops. Use for knowledge-base building, note linking, complex task breakdown, and cross-domain decision support.
 
-Install: `ragentic install agency-zk-steward` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-zk-steward` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

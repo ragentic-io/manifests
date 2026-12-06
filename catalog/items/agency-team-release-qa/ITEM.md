@@ -2,13 +2,13 @@
 title: "Agency release QA team"
 kind: "Team"
 categories: ["testing"]
-labels: {"audience":"developer","category":"testing","domain":"quality-assurance","kind":"team","needs.model":"true","origin":"agency-agents","tested":"validated"}
+labels: {"audience":"developer","category":"testing","domain":"quality-assurance","kind":"team","needs.model":"true","origin":"agency-agents","tested":"exercised"}
 ---
 # Agency release QA team
 
 Tests a web product before release: automated end-to-end and API tests, accessibility checks and screenshot evidence, then an evidence-based go or no-go call on production readiness.
 
-Install: `ragentic install agency-team-release-qa` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-team-release-qa` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

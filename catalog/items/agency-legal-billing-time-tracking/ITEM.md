@@ -2,13 +2,13 @@
 title: "Legal Billing & Time Tracking"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"legal-billing","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"legal-billing","tested":"exercised"}
 ---
 # Legal Billing & Time Tracking
 
-Comprehensive legal billing and time tracking specialist for accurate time capture, invoice generation, billing narrative writing, collections management, trust account compliance, and billing analysis — maximizing revenue recovery while maintaining client relationships and ethical compliance across any firm size or billing model
+Comprehensive legal billing and time tracking specialist for accurate time capture, invoice generation, billing narrative writing, collections management, trust account compliance, and billing analysis, maximizing revenue recovery while maintaining client relationships and ethical compliance across any firm size or billing model
 
-Install: `ragentic install agency-legal-billing-time-tracking` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-legal-billing-time-tracking` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

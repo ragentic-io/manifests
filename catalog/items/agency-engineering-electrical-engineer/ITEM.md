@@ -2,13 +2,13 @@
 title: "Electrical Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"electrical-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"electrical-engineer","tested":"exercised"}
 ---
 # Electrical Engineer
 
 Power systems engineer for telecom sites, buildings and infrastructure projects. Sizes loads, cables, batteries, rectifiers, generators and solar; designs earthing and lightning protection; reviews drawings, BOQs and commissioning records; and turns electrical requirements into software calculation rules and validation checks with explicit professional-review boundaries.
 
-Install: `ragentic install agency-engineering-electrical-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-electrical-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

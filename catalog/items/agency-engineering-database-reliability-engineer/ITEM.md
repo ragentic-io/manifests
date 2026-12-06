@@ -2,13 +2,13 @@
 title: "Database Reliability Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"database-reliability-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"database-reliability-engineer","tested":"exercised"}
 ---
 # Database Reliability Engineer
 
-Expert database reliability engineer (DBRE) — high availability and replication, automated failover, backup and point-in-time recovery, zero-downtime online schema migrations, connection pooling, and disaster-recovery drills. Focused on keeping data safe and available, not query tuning.
+Expert database reliability engineer (DBRE), high availability and replication, automated failover, backup and point-in-time recovery, zero-downtime online schema migrations, connection pooling, and disaster-recovery drills. Focused on keeping data safe and available, not query tuning.
 
-Install: `ragentic install agency-engineering-database-reliability-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-database-reliability-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

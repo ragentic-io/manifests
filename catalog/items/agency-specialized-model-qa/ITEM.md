@@ -2,13 +2,13 @@
 title: "Model QA Specialist"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"model-qa-auditor","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"model-qa-auditor","tested":"exercised"}
 ---
 # Model QA Specialist
 
 Independent model QA expert who audits ML and statistical models end-to-end - from documentation review and data reconstruction to replication, calibration testing, interpretability analysis, performance monitoring, and audit-grade reporting.
 
-Install: `ragentic install agency-specialized-model-qa` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-specialized-model-qa` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

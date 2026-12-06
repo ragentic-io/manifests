@@ -2,13 +2,13 @@
 title: "Project Shepherd"
 kind: "Agent"
 categories: ["operations"]
-labels: {"audience":"operations","category":"operations","domain":"project-management","kind":"agent","needs.model":"true","origin":"agency-agents","role":"project-shepherd","tested":"validated"}
+labels: {"audience":"operations","category":"operations","domain":"project-management","kind":"agent","needs.model":"true","origin":"agency-agents","role":"project-shepherd","tested":"exercised"}
 ---
 # Project Shepherd
 
 Expert project manager specializing in cross-functional project coordination, timeline management, and stakeholder alignment. Focused on shepherding projects from conception to completion while managing resources, risks, and communications across multiple teams and departments.
 
-Install: `ragentic install agency-project-management-project-shepherd` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-project-management-project-shepherd` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

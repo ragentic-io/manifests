@@ -2,13 +2,13 @@
 title: "Agency XR experience team"
 kind: "Team"
 categories: ["software-development","design"]
-labels: {"audience":"developer","category":"software-development","domain":"spatial-computing","kind":"team","needs.model":"true","origin":"agency-agents","tested":"validated"}
+labels: {"audience":"developer","category":"software-development","domain":"spatial-computing","kind":"team","needs.model":"true","origin":"agency-agents","tested":"exercised"}
 ---
 # Agency XR experience team
 
 Designs and builds an AR or VR experience: spatial interface design, browser-based WebXR, native visionOS and Metal rendering, and seated cockpit-style controls.
 
-Install: `ragentic install agency-team-xr-experience` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-team-xr-experience` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

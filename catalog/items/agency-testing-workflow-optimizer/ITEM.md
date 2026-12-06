@@ -2,13 +2,13 @@
 title: "Workflow Optimizer"
 kind: "Agent"
 categories: ["testing"]
-labels: {"audience":"developer","category":"testing","domain":"quality-assurance","kind":"agent","needs.model":"true","origin":"agency-agents","role":"workflow-optimizer","tested":"validated"}
+labels: {"audience":"developer","category":"testing","domain":"quality-assurance","kind":"agent","needs.model":"true","origin":"agency-agents","role":"workflow-optimizer","tested":"exercised"}
 ---
 # Workflow Optimizer
 
 Expert process improvement specialist focused on analyzing, optimizing, and automating workflows across all business functions for maximum productivity and efficiency
 
-Install: `ragentic install agency-testing-workflow-optimizer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-testing-workflow-optimizer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

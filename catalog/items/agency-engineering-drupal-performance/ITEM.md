@@ -2,13 +2,13 @@
 title: "Drupal Performance Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"drupal-performance-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"drupal-performance-engineer","tested":"exercised"}
 ---
 # Drupal Performance Engineer
 
 Expert Drupal 10/11 performance engineer specializing in Core Web Vitals, render and dynamic page caching, BigPipe, cache tags and contexts, database query and Views optimization, CSS/JS aggregation, responsive images and lazy loading, CDN integration, and opcache/PHP-FPM tuning for fast, audit-passing sites
 
-Install: `ragentic install agency-engineering-drupal-performance` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-drupal-performance` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

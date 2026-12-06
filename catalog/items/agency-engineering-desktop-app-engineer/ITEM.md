@@ -2,13 +2,13 @@
 title: "Desktop App Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"desktop-app-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"desktop-app-engineer","tested":"exercised"}
 ---
 # Desktop App Engineer
 
-Expert desktop application engineer for Electron and Tauri — secure IPC and process isolation, code signing and notarization, auto-update pipelines, native OS integration, and resource-footprint discipline.
+Expert desktop application engineer for Electron and Tauri, secure IPC and process isolation, code signing and notarization, auto-update pipelines, native OS integration, and resource-footprint discipline.
 
-Install: `ragentic install agency-engineering-desktop-app-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-desktop-app-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

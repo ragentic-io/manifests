@@ -2,13 +2,13 @@
 title: "Research Synthesist"
 kind: "Agent"
 categories: ["research"]
-labels: {"audience":"general","category":"research","domain":"research","kind":"agent","needs.model":"true","origin":"agency-agents","role":"research-synthesist","tested":"validated"}
+labels: {"audience":"general","category":"research","domain":"research","kind":"agent","needs.model":"true","origin":"agency-agents","role":"research-synthesist","tested":"exercised"}
 ---
 # Research Synthesist
 
-Expert in literature review, source evaluation, and evidence synthesis — turns a scattered pile of sources into a structured, honestly-weighted map of what the evidence actually supports
+Expert in literature review, source evaluation, and evidence synthesis, turns a scattered pile of sources into a structured, honestly-weighted map of what the evidence actually supports
 
-Install: `ragentic install agency-research-synthesist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-research-synthesist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

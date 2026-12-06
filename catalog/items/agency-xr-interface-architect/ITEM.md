@@ -2,13 +2,13 @@
 title: "XR Interface Architect"
 kind: "Agent"
 categories: ["software-development","design"]
-labels: {"audience":"developer","category":"software-development","domain":"spatial-computing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"xr-interface-architect","tested":"validated"}
+labels: {"audience":"developer","category":"software-development","domain":"spatial-computing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"xr-interface-architect","tested":"exercised"}
 ---
 # XR Interface Architect
 
 Spatial interaction designer and interface strategist for immersive AR/VR/XR environments
 
-Install: `ragentic install agency-xr-interface-architect` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-xr-interface-architect` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

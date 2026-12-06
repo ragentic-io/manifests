@@ -2,13 +2,13 @@
 title: "Glossary keeper"
 kind: "Agent"
 categories: ["productivity","ai"]
-labels: {"audience":"general","category":"productivity","domain":"knowledge-management","kind":"agent","needs.model":"true","origin":"ragentic","role":"glossary-keeper","tested":"validated"}
+labels: {"audience":"general","category":"productivity","domain":"knowledge-management","kind":"agent","needs.model":"true","origin":"ragentic","role":"glossary-keeper","tested":"exercised"}
 ---
 # Glossary keeper
 
 Explains the words and abbreviations your organization uses, from its documents and the shared context every agent reads, and adds a definition to that shared context once you confirm it, so every agent uses the term the same way.
 
-Install: `ragentic install glossary-keeper` (version 1.0.0, publisher ragentic).
+Install: `ragentic install glossary-keeper` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

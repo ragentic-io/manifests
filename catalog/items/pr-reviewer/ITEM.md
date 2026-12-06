@@ -2,13 +2,13 @@
 title: "Pull request reviewer"
 kind: "Agent"
 categories: ["software-development","engineering"]
-labels: {"audience":"developer","category":"software-development","domain":"code-quality","kind":"agent","needs.model":"true","origin":"ragentic","role":"code-reviewer","tested":"validated"}
+labels: {"audience":"developer","category":"software-development","domain":"code-quality","kind":"agent","needs.model":"true","origin":"ragentic","role":"code-reviewer","tested":"exercised"}
 ---
 # Pull request reviewer
 
 Paste a diff, with a line on what the change is for, and get a review: the problems that would break something first, then risks and smaller points, each tied to a file and line. It says when the diff alone is not enough to judge.
 
-Install: `ragentic install pr-reviewer` (version 1.0.0, publisher ragentic).
+Install: `ragentic install pr-reviewer` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

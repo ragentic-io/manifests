@@ -2,13 +2,13 @@
 title: "Front desk team"
 kind: "Team"
 categories: ["support","business"]
-labels: {"audience":"small-business","category":"support","domain":"customer-support","kind":"team","needs.model":"true","origin":"ragentic","role":"front-desk","tested":"validated"}
+labels: {"audience":"small-business","category":"support","domain":"customer-support","kind":"team","needs.model":"true","origin":"ragentic","role":"front-desk","tested":"exercised"}
 ---
 # Front desk team
 
 Four agents that look after customers together: a lead who reads what came in and hands it on, a reply drafter, a scheduler who proposes appointment times from the availability you give, and a follow-up writer for after a visit or a quote. Talk to the team and the lead routes the work.
 
-Install: `ragentic install front-desk-team` (version 1.0.0, publisher ragentic).
+Install: `ragentic install front-desk-team` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

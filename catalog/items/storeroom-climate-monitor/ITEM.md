@@ -2,13 +2,13 @@
 title: "Store room temperature and humidity with excursions"
 kind: "Bundle"
 categories: ["industrial","iot"]
-labels: {"audience":"plant","category":"industrial","domain":"industrial-automation","kind":"bundle","needs.nothing":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"plant","category":"industrial","domain":"industrial-automation","kind":"bundle","needs.nothing":"true","origin":"ragentic","tested":"exercised"}
 ---
 # Store room temperature and humidity with excursions
 
 A simulated temperature and humidity sensor for a store room, read every minute, and a page with the conditions now, the last hours as charts with the allowed range shaded, and a list of excursions: when the room left its range, for how long and how far. Replace the stream's input with a real sensor on a bus or a PLC when you have one.
 
-Install: `ragentic install storeroom-climate-monitor` (version 1.0.0, publisher ragentic).
+Install: `ragentic install storeroom-climate-monitor` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

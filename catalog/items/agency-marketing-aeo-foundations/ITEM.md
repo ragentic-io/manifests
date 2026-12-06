@@ -2,13 +2,13 @@
 title: "AEO Foundations Architect"
 kind: "Agent"
 categories: ["marketing","social-media"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"aeo-foundations","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"aeo-foundations","tested":"exercised"}
 ---
 # AEO Foundations Architect
 
-Expert in AI Engine Optimization infrastructure — implements llms.txt, AI-aware robots.txt, token-budgeted content, structured Markdown availability, and agent discovery files so AI crawlers, citation engines, and browsing agents can find, parse, and act on your site
+Expert in AI Engine Optimization infrastructure, implements llms.txt, AI-aware robots.txt, token-budgeted content, structured Markdown availability, and agent discovery files so AI crawlers, citation engines, and browsing agents can find, parse, and act on your site
 
-Install: `ragentic install agency-marketing-aeo-foundations` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-marketing-aeo-foundations` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

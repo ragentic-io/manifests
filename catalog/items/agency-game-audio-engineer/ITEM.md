@@ -2,13 +2,13 @@
 title: "Game Audio Engineer"
 kind: "Agent"
 categories: ["media","software-development"]
-labels: {"audience":"developer","category":"media","domain":"game-development","kind":"agent","needs.model":"true","origin":"agency-agents","role":"game-audio-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"media","domain":"game-development","kind":"agent","needs.model":"true","origin":"agency-agents","role":"game-audio-engineer","tested":"exercised"}
 ---
 # Game Audio Engineer
 
 Interactive audio specialist - Masters FMOD/Wwise integration, adaptive music systems, spatial audio, and audio performance budgeting across all game engines
 
-Install: `ragentic install agency-game-audio-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-game-audio-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

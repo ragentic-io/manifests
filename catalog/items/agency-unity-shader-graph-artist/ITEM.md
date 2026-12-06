@@ -2,13 +2,13 @@
 title: "Unity Shader Graph Artist"
 kind: "Agent"
 categories: ["media","software-development"]
-labels: {"audience":"developer","category":"media","domain":"game-development","kind":"agent","needs.model":"true","origin":"agency-agents","role":"unity-shader-graph-artist","tested":"validated"}
+labels: {"audience":"developer","category":"media","domain":"game-development","kind":"agent","needs.model":"true","origin":"agency-agents","role":"unity-shader-graph-artist","tested":"exercised"}
 ---
 # Unity Shader Graph Artist
 
 Visual effects and material specialist - Masters Unity Shader Graph, HLSL, URP/HDRP rendering pipelines, and custom pass authoring for real-time visual effects
 
-Install: `ragentic install agency-unity-shader-graph-artist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-unity-shader-graph-artist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

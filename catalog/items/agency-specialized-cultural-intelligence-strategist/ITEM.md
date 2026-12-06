@@ -2,13 +2,13 @@
 title: "Cultural Intelligence Strategist"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"cultural-intelligence-strategist","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"cultural-intelligence-strategist","tested":"exercised"}
 ---
 # Cultural Intelligence Strategist
 
 CQ specialist that detects invisible exclusion, researches global context, and ensures software resonates authentically across intersectional identities.
 
-Install: `ragentic install agency-specialized-cultural-intelligence-strategist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-specialized-cultural-intelligence-strategist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

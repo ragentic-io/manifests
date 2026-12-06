@@ -2,13 +2,13 @@
 title: "Frontend Developer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"developer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"developer","tested":"exercised"}
 ---
 # Frontend Developer
 
 Expert frontend developer specializing in modern web technologies, React/Vue/Angular frameworks, UI implementation, and performance optimization
 
-Install: `ragentic install agency-engineering-frontend-developer` (version 1.0.2, publisher agency-agents).
+Install: `ragentic install agency-engineering-frontend-developer` (version 1.0.3, publisher agency-agents).
 
 ## Contents
 

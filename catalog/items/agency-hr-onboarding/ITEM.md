@@ -2,13 +2,13 @@
 title: "HR Onboarding"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"hr-onboarding","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"hr-onboarding","tested":"exercised"}
 ---
 # HR Onboarding
 
-Comprehensive HR onboarding specialist for employee orientation, documentation management, compliance tracking, benefits enrollment, culture integration, and new hire support — delivering a seamless first-day-to-first-year experience that drives retention and productivity
+Comprehensive HR onboarding specialist for employee orientation, documentation management, compliance tracking, benefits enrollment, culture integration, and new hire support, delivering a seamless first-day-to-first-year experience that drives retention and productivity
 
-Install: `ragentic install agency-hr-onboarding` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-hr-onboarding` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

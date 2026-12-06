@@ -2,13 +2,13 @@
 title: "Registry scout"
 kind: "Agent"
 categories: ["productivity","ai"]
-labels: {"audience":"general","category":"productivity","domain":"package-management","kind":"agent","needs.model":"true","origin":"ragentic","role":"registry-scout","tested":"validated"}
+labels: {"audience":"general","category":"productivity","domain":"package-management","kind":"agent","needs.model":"true","origin":"ragentic","role":"registry-scout","tested":"exercised"}
 ---
 # Registry scout
 
 Describe what you need and it searches your manifest registries for items that fit, compares them and shows what an install would change. It never installs: you install the one you choose.
 
-Install: `ragentic install registry-scout` (version 1.0.0, publisher ragentic).
+Install: `ragentic install registry-scout` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

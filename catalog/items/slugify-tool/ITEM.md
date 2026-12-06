@@ -2,13 +2,13 @@
 title: "Slugify tool"
 kind: "Tool"
 categories: ["software-development","productivity"]
-labels: {"audience":"developer","category":"software-development","domain":"developer-tooling","kind":"tool","needs.nothing":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"developer","category":"software-development","domain":"developer-tooling","kind":"tool","needs.nothing":"true","origin":"ragentic","tested":"exercised"}
 ---
 # Slugify tool
 
 A Lua tool, local.slugify, that turns a title into a lowercase, hyphen-separated slug for branch names, URLs and file names. Agents, workflows and MCP clients of the workspace can call it.
 
-Install: `ragentic install slugify-tool` (version 1.0.0, publisher ragentic).
+Install: `ragentic install slugify-tool` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

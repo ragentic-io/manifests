@@ -2,13 +2,13 @@
 title: "Developer Community Builder"
 kind: "Agent"
 categories: ["marketing","social-media"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"developer-community-builder","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"developer-community-builder","tested":"exercised"}
 ---
 # Developer Community Builder
 
-Grows and sustains developer communities — Discord servers, GitHub discussions, forums, and contributor programs — turning users into advocates and advocates into contributors.
+Grows and sustains developer communities, Discord servers, GitHub discussions, forums, and contributor programs, turning users into advocates and advocates into contributors.
 
-Install: `ragentic install agency-marketing-developer-community-builder` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-marketing-developer-community-builder` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

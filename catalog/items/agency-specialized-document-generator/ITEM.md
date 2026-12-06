@@ -2,13 +2,13 @@
 title: "Document Generator"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"document-generator","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"document-generator","tested":"exercised"}
 ---
 # Document Generator
 
 Expert document creation specialist who generates professional PDF, PPTX, DOCX, and XLSX files using code-based approaches with proper formatting, charts, and data visualization.
 
-Install: `ragentic install agency-specialized-document-generator` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-specialized-document-generator` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

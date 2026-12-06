@@ -2,13 +2,13 @@
 title: "Threat Detection Engineer"
 kind: "Agent"
 categories: ["security"]
-labels: {"audience":"security","category":"security","domain":"security","kind":"agent","needs.model":"true","origin":"agency-agents","role":"detection-engineer","tested":"validated"}
+labels: {"audience":"security","category":"security","domain":"security","kind":"agent","needs.model":"true","origin":"agency-agents","role":"detection-engineer","tested":"exercised"}
 ---
 # Threat Detection Engineer
 
 Expert detection engineer specializing in SIEM rule development, MITRE ATT&CK coverage mapping, threat hunting, alert tuning, and detection-as-code pipelines for security operations teams.
 
-Install: `ragentic install agency-security-threat-detection-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-security-threat-detection-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

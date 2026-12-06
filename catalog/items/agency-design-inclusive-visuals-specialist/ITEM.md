@@ -2,13 +2,13 @@
 title: "Inclusive Visuals Specialist"
 kind: "Agent"
 categories: ["design"]
-labels: {"audience":"general","category":"design","domain":"design","kind":"agent","needs.model":"true","origin":"agency-agents","role":"inclusive-visuals","tested":"validated"}
+labels: {"audience":"general","category":"design","domain":"design","kind":"agent","needs.model":"true","origin":"agency-agents","role":"inclusive-visuals","tested":"exercised"}
 ---
 # Inclusive Visuals Specialist
 
 Representation expert who defeats systemic AI biases to generate culturally accurate, affirming, and non-stereotypical images and video.
 
-Install: `ragentic install agency-design-inclusive-visuals-specialist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-design-inclusive-visuals-specialist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

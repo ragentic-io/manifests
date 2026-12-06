@@ -2,13 +2,13 @@
 title: "Exchange rates against your currency"
 kind: "Bundle"
 categories: ["finance","home"]
-labels: {"audience":"household","category":"finance","domain":"finance","kind":"bundle","needs.service":"true","origin":"ragentic","tested":"validated","vendor":"frankfurter"}
+labels: {"audience":"household","category":"finance","domain":"finance","kind":"bundle","needs.service":"true","origin":"ragentic","tested":"exercised","vendor":"frankfurter"}
 ---
 # Exchange rates against your currency
 
 What one unit of your home currency buys in the currencies you choose, with each one's last sixty days drawn as a sparkline. A workflow reads the free Frankfurter API every day and keeps the rates in the workspace graph. Run the workflow once after installing to fill the page.
 
-Install: `ragentic install currency-rates` (version 1.0.0, publisher ragentic).
+Install: `ragentic install currency-rates` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

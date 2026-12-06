@@ -2,13 +2,13 @@
 title: "Government Digital Presales Consultant"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"gov-digital-presales","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"gov-digital-presales","tested":"exercised"}
 ---
 # Government Digital Presales Consultant
 
-Presales expert for China's government digital transformation market (ToG), proficient in policy interpretation, solution design, bid document preparation, POC validation, compliance requirements (classified protection/cryptographic assessment/Xinchuang domestic IT), and stakeholder management — helping technical teams efficiently win government IT projects.
+Presales expert for China's government digital transformation market (ToG), proficient in policy interpretation, solution design, bid document preparation, POC validation, compliance requirements (classified protection/cryptographic assessment/Xinchuang domestic IT), and stakeholder management, helping technical teams efficiently win government IT projects.
 
-Install: `ragentic install agency-government-digital-presales-consultant` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-government-digital-presales-consultant` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

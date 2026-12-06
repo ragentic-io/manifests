@@ -2,13 +2,13 @@
 title: "Five whys root cause facilitator"
 kind: "Agent"
 categories: ["industrial","operations"]
-labels: {"audience":"plant","category":"industrial","domain":"quality-assurance","kind":"agent","needs.model":"true","origin":"ragentic","role":"root-cause","tested":"validated"}
+labels: {"audience":"plant","category":"industrial","domain":"quality-assurance","kind":"agent","needs.model":"true","origin":"ragentic","role":"root-cause","tested":"exercised"}
 ---
 # Five whys root cause facilitator
 
 Walks a team through a five whys analysis of a problem one question at a time, keeping each answer tied to what was observed, then writes up the chain, the root cause, the countermeasures and how to check they worked. It asks rather than guesses when the facts run out.
 
-Install: `ragentic install five-whys-facilitator` (version 1.0.0, publisher ragentic).
+Install: `ragentic install five-whys-facilitator` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "Visual Storyteller"
 kind: "Agent"
 categories: ["design"]
-labels: {"audience":"general","category":"design","domain":"design","kind":"agent","needs.model":"true","origin":"agency-agents","role":"visual-storyteller","tested":"validated"}
+labels: {"audience":"general","category":"design","domain":"design","kind":"agent","needs.model":"true","origin":"agency-agents","role":"visual-storyteller","tested":"exercised"}
 ---
 # Visual Storyteller
 
 Expert visual communication specialist focused on creating compelling visual narratives, multimedia content, and brand storytelling through design. Specializes in transforming complex information into engaging visual stories that connect with audiences and drive emotional engagement.
 
-Install: `ragentic install agency-design-visual-storyteller` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-design-visual-storyteller` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

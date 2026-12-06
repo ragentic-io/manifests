@@ -2,13 +2,13 @@
 title: "Trip packing list"
 kind: "Agent"
 categories: ["travel","home"]
-labels: {"audience":"household","category":"travel","domain":"personal-productivity","kind":"agent","needs.model":"true","origin":"ragentic","role":"packing-list","tested":"validated"}
+labels: {"audience":"household","category":"travel","domain":"personal-productivity","kind":"agent","needs.model":"true","origin":"ragentic","role":"packing-list","tested":"exercised"}
 ---
 # Trip packing list
 
 Describe a trip (where, how long, how you travel, who is going and what you will do) and it writes a packing list split by person and by bag, with documents and things to do before you leave. It asks about the weather or luggage limits when they change the list and you have not said.
 
-Install: `ragentic install trip-packing-list` (version 1.0.0, publisher ragentic).
+Install: `ragentic install trip-packing-list` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

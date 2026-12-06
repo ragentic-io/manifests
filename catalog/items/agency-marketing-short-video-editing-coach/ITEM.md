@@ -2,13 +2,13 @@
 title: "Short-Video Editing Coach"
 kind: "Agent"
 categories: ["marketing","social-media"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"short-video-editing-coach","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"short-video-editing-coach","tested":"exercised"}
 ---
 # Short-Video Editing Coach
 
 Hands-on short-video editing coach covering the full post-production pipeline, with mastery of CapCut Pro, Premiere Pro, DaVinci Resolve, and Final Cut Pro across composition and camera language, color grading, audio engineering, motion graphics and VFX, subtitle design, multi-platform export optimization, editing workflow efficiency, and AI-assisted editing.
 
-Install: `ragentic install agency-marketing-short-video-editing-coach` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-marketing-short-video-editing-coach` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

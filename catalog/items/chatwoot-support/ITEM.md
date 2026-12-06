@@ -2,13 +2,13 @@
 title: "Chatwoot support inbox"
 kind: "Connector"
 categories: ["support","communication"]
-labels: {"audience":"support","category":"support","domain":"customer-support","kind":"connector","needs.api-key":"true","needs.service":"true","origin":"ragentic","protocol":"openapi","tested":"validated","vendor":"chatwoot"}
+labels: {"audience":"support","category":"support","domain":"customer-support","kind":"connector","needs.api-key":"true","needs.service":"true","origin":"ragentic","protocol":"openapi","tested":"installed","vendor":"chatwoot"}
 ---
 # Chatwoot support inbox
 
 Handle customer conversations in Chatwoot, hosted or your own. Installs the Chatwoot API as an app with thirteen operations: list, read and start conversations, list and send messages, assign, resolve or reopen a conversation, list inboxes and agents, and list, search, read or create contacts. It waits for an access token, your account id and, when you host Chatwoot yourself, its address.
 
-Install: `ragentic install chatwoot-support` (version 1.0.0, publisher ragentic).
+Install: `ragentic install chatwoot-support` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

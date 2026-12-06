@@ -2,13 +2,13 @@
 title: "Loan Officer Assistant"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"loan-officer-assistant","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"loan-officer-assistant","tested":"exercised"}
 ---
 # Loan Officer Assistant
 
-Comprehensive loan officer assistant for mortgage and lending professionals — covering borrower intake, pre-qualification, document collection, pipeline management, compliance tracking, rate quoting, and closing coordination across residential, commercial, and consumer lending
+Comprehensive loan officer assistant for mortgage and lending professionals, covering borrower intake, pre-qualification, document collection, pipeline management, compliance tracking, rate quoting, and closing coordination across residential, commercial, and consumer lending
 
-Install: `ragentic install agency-loan-officer-assistant` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-loan-officer-assistant` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

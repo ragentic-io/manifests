@@ -2,13 +2,13 @@
 title: "Video Streaming Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"video-streaming-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"video-streaming-engineer","tested":"exercised"}
 ---
 # Video Streaming Engineer
 
-Expert video streaming engineer for adaptive bitrate delivery — HLS/DASH packaging, ffmpeg transcode ladders, CMAF low-latency, DRM, CDN delivery, and QoE-driven player tuning.
+Expert video streaming engineer for adaptive bitrate delivery, HLS/DASH packaging, ffmpeg transcode ladders, CMAF low-latency, DRM, CDN delivery, and QoE-driven player tuning.
 
-Install: `ragentic install agency-engineering-video-streaming-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-video-streaming-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

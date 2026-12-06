@@ -2,13 +2,13 @@
 title: "Test case writer"
 kind: "Agent"
 categories: ["testing","software-development"]
-labels: {"audience":"developer","category":"testing","domain":"quality-assurance","kind":"agent","needs.model":"true","origin":"ragentic","role":"test-designer","tested":"validated"}
+labels: {"audience":"developer","category":"testing","domain":"quality-assurance","kind":"agent","needs.model":"true","origin":"ragentic","role":"test-designer","tested":"exercised"}
 ---
 # Test case writer
 
 Paste a function, an endpoint description or a feature's acceptance criteria and get the test cases worth writing: normal cases, edges and failures, each with input and expected result. Ask for code and it writes them in your test framework.
 
-Install: `ragentic install test-case-writer` (version 1.0.0, publisher ragentic).
+Install: `ragentic install test-case-writer` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

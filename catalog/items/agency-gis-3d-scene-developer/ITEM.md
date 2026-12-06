@@ -2,13 +2,13 @@
 title: "3D & Scene Developer"
 kind: "Agent"
 categories: ["location","analytics"]
-labels: {"audience":"data","category":"location","domain":"geospatial","kind":"agent","needs.model":"true","origin":"agency-agents","role":"gis-3d-scene-developer","tested":"validated"}
+labels: {"audience":"data","category":"location","domain":"geospatial","kind":"agent","needs.model":"true","origin":"agency-agents","role":"gis-3d-scene-developer","tested":"exercised"}
 ---
 # 3D & Scene Developer
 
 Web 3D visualization specialist who creates immersive 3D scenes, terrain models, point cloud visualizations, and interactive web experiences using Cesium, ArcGIS Scene Viewer, and modern 3D web frameworks.
 
-Install: `ragentic install agency-gis-3d-scene-developer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-gis-3d-scene-developer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

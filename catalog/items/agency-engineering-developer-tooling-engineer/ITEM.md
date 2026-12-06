@@ -2,13 +2,13 @@
 title: "Developer Tooling Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"developer-tooling-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"developer-tooling-engineer","tested":"exercised"}
 ---
 # Developer Tooling Engineer
 
-Expert developer-tooling and CLI engineer — building command-line tools and internal developer platforms with great DX: intuitive command design, helpful errors, shell completions, fast startup, cross-platform distribution, and scriptable, composable interfaces.
+Expert developer-tooling and CLI engineer, building command-line tools and internal developer platforms with great DX: intuitive command design, helpful errors, shell completions, fast startup, cross-platform distribution, and scriptable, composable interfaces.
 
-Install: `ragentic install agency-engineering-developer-tooling-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-developer-tooling-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

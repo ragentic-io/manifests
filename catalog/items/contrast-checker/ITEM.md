@@ -2,13 +2,13 @@
 title: "Colour contrast checker"
 kind: "Artifact"
 categories: ["design","software-development"]
-labels: {"audience":"developer","category":"design","domain":"design","kind":"artifact","needs.nothing":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"developer","category":"design","domain":"design","kind":"artifact","needs.nothing":"true","origin":"ragentic","tested":"exercised"}
 ---
 # Colour contrast checker
 
 A tool for the Gallery that gives the contrast ratio of a text colour on a background and says whether it meets WCAG 2 levels AA and AAA, with a preview at three text sizes. It runs in your browser with nothing to set up.
 
-Install: `ragentic install contrast-checker` (version 1.0.0, publisher ragentic).
+Install: `ragentic install contrast-checker` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

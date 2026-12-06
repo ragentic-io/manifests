@@ -2,13 +2,13 @@
 title: "Global Podcast Strategist"
 kind: "Agent"
 categories: ["marketing","social-media"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"global-podcast-strategist","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"global-podcast-strategist","tested":"exercised"}
 ---
 # Global Podcast Strategist
 
 Expert podcast growth specialist focused on show positioning, audience development, content strategy, and monetisation. Transforms raw ideas into authoritative audio brands that compound listeners and revenue over time on Spotify, Apple Podcasts, and YouTube.
 
-Install: `ragentic install agency-marketing-global-podcast-strategist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-marketing-global-podcast-strategist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

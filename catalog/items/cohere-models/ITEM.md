@@ -2,13 +2,13 @@
 title: "Cohere chat, embeddings and rerank"
 kind: "Connector"
 categories: ["ai"]
-labels: {"audience":"developer","category":"ai","domain":"model-serving","kind":"connector","needs.api-key":"true","needs.service":"true","origin":"ragentic","protocol":"openapi","tested":"validated","vendor":"cohere"}
+labels: {"audience":"developer","category":"ai","domain":"model-serving","kind":"connector","needs.api-key":"true","needs.service":"true","origin":"ragentic","protocol":"openapi","tested":"installed","vendor":"cohere"}
 ---
 # Cohere chat, embeddings and rerank
 
 Call Cohere's models from workflows and agents. Installs the Cohere API as an app with eight operations: chat, embed text, rerank documents, classify, tokenize and detokenize, and list or read models. It waits for a Cohere API key.
 
-Install: `ragentic install cohere-models` (version 1.0.0, publisher ragentic).
+Install: `ragentic install cohere-models` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

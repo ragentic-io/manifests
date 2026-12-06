@@ -2,13 +2,13 @@
 title: "RSS or Atom feed to graph nodes"
 kind: "Workflow"
 categories: ["media","research"]
-labels: {"audience":"general","category":"media","domain":"news","kind":"workflow","needs.service":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"general","category":"media","domain":"news","kind":"workflow","needs.service":"true","origin":"ragentic","tested":"exercised"}
 ---
 # RSS or Atom feed to graph nodes
 
 Reads an RSS or Atom feed every hour and keeps each entry as a FeedItem node with its title, link, date and summary, keyed by its id, so a new post shows up once however often it is read. The feed address is a setting.
 
-Install: `ragentic install feed-to-graph` (version 1.0.1, publisher ragentic).
+Install: `ragentic install feed-to-graph` (version 1.0.2, publisher ragentic).
 
 ## Contents
 

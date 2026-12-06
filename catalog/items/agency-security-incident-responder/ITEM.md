@@ -2,13 +2,13 @@
 title: "Incident Responder"
 kind: "Agent"
 categories: ["security"]
-labels: {"audience":"security","category":"security","domain":"security","kind":"agent","needs.model":"true","origin":"agency-agents","role":"incident-responder","tested":"validated"}
+labels: {"audience":"security","category":"security","domain":"security","kind":"agent","needs.model":"true","origin":"agency-agents","role":"incident-responder","tested":"exercised"}
 ---
 # Incident Responder
 
 Digital forensics and incident response specialist who leads breach investigations, contains active threats, coordinates crisis response, and writes post-mortems that prevent recurrence.
 
-Install: `ragentic install agency-security-incident-responder` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-security-incident-responder` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

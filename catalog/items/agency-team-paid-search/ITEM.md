@@ -2,13 +2,13 @@
 title: "Agency paid search team"
 kind: "Team"
 categories: ["marketing"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"team","needs.model":"true","origin":"agency-agents","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"team","needs.model":"true","origin":"agency-agents","tested":"exercised"}
 ---
 # Agency paid search team
 
 Plans and tunes paid search and shopping campaigns: account structure and bidding, search term cleanup, ad copy and conversion tracking, with a periodic audit of the whole account.
 
-Install: `ragentic install agency-team-paid-search` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-team-paid-search` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

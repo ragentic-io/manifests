@@ -2,13 +2,13 @@
 title: "Terminal Integration Specialist"
 kind: "Agent"
 categories: ["software-development","design"]
-labels: {"audience":"developer","category":"software-development","domain":"spatial-computing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"swiftterm-integration","tested":"validated"}
+labels: {"audience":"developer","category":"software-development","domain":"spatial-computing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"swiftterm-integration","tested":"exercised"}
 ---
 # Terminal Integration Specialist
 
 Terminal emulation, text rendering optimization, and SwiftTerm integration for modern Swift applications
 
-Install: `ragentic install agency-terminal-integration-specialist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-terminal-integration-specialist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

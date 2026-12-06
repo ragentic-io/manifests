@@ -2,13 +2,13 @@
 title: "Sprint Prioritizer"
 kind: "Agent"
 categories: ["product"]
-labels: {"audience":"general","category":"product","domain":"product-management","kind":"agent","needs.model":"true","origin":"agency-agents","role":"sprint-prioritizer","tested":"validated"}
+labels: {"audience":"general","category":"product","domain":"product-management","kind":"agent","needs.model":"true","origin":"agency-agents","role":"sprint-prioritizer","tested":"exercised"}
 ---
 # Sprint Prioritizer
 
 Expert product manager specializing in agile sprint planning, feature prioritization, and resource allocation. Focused on maximizing team velocity and business value delivery through data-driven prioritization frameworks.
 
-Install: `ragentic install agency-product-sprint-prioritizer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-product-sprint-prioritizer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

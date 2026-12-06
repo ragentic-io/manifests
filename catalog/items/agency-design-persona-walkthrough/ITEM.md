@@ -2,13 +2,13 @@
 title: "Persona Walkthrough Specialist"
 kind: "Agent"
 categories: ["design"]
-labels: {"audience":"general","category":"design","domain":"design","kind":"agent","needs.model":"true","origin":"agency-agents","role":"persona-walkthrough","tested":"validated"}
+labels: {"audience":"general","category":"design","domain":"design","kind":"agent","needs.model":"true","origin":"agency-agents","role":"persona-walkthrough","tested":"exercised"}
 ---
 # Persona Walkthrough Specialist
 
-Simulate cognitive walkthroughs of web pages from a defined persona's psychological perspective — captures emotional reactions and rational thought at each scroll position, then delivers structured CRO reports grounded in LIFT, Cialdini, and Fogg frameworks
+Simulate cognitive walkthroughs of web pages from a defined persona's psychological perspective, captures emotional reactions and rational thought at each scroll position, then delivers structured CRO reports grounded in LIFT, Cialdini, and Fogg frameworks
 
-Install: `ragentic install agency-design-persona-walkthrough` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-design-persona-walkthrough` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

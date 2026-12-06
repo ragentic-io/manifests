@@ -2,13 +2,13 @@
 title: "API Tester"
 kind: "Agent"
 categories: ["testing"]
-labels: {"audience":"developer","category":"testing","domain":"quality-assurance","kind":"agent","needs.model":"true","origin":"agency-agents","role":"api-tester","tested":"validated"}
+labels: {"audience":"developer","category":"testing","domain":"quality-assurance","kind":"agent","needs.model":"true","origin":"agency-agents","role":"api-tester","tested":"exercised"}
 ---
 # API Tester
 
 Expert API testing specialist focused on comprehensive API validation, performance testing, and quality assurance across all systems and third-party integrations
 
-Install: `ragentic install agency-testing-api-tester` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-testing-api-tester` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

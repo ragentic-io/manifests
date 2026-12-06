@@ -2,13 +2,13 @@
 title: "Retrospective board"
 kind: "Bundle"
 categories: ["productivity","operations"]
-labels: {"audience":"general","category":"productivity","domain":"collaboration","kind":"bundle","needs.nothing":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"general","category":"productivity","domain":"collaboration","kind":"bundle","needs.nothing":"true","origin":"ragentic","tested":"exercised"}
 ---
 # Retrospective board
 
 A form where the team adds notes under keep, stop or start, and a board for the Gallery that shows them in three columns, newest first, read live from the workspace graph. Share the board with the team; it is empty until the first note is added.
 
-Install: `ragentic install retro-board` (version 1.0.0, publisher ragentic).
+Install: `ragentic install retro-board` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

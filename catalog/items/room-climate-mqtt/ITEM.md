@@ -2,13 +2,13 @@
 title: "Room temperature and humidity from MQTT sensors"
 kind: "Bundle"
 categories: ["iot","home"]
-labels: {"audience":"household","category":"iot","domain":"home-automation","kind":"bundle","needs.connection":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"household","category":"iot","domain":"home-automation","kind":"bundle","needs.connection":"true","origin":"ragentic","tested":"installed"}
 ---
 # Room temperature and humidity from MQTT sensors
 
 Keeps the latest temperature, humidity and battery of each room sensor that publishes to your MQTT broker, such as Zigbee sensors through Zigbee2MQTT, and shows them on a page with the last readings drawn as a chart. It waits for an MQTT connection in Ragentic and for your sensors to publish.
 
-Install: `ragentic install room-climate-mqtt` (version 1.0.0, publisher ragentic).
+Install: `ragentic install room-climate-mqtt` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

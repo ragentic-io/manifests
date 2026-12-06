@@ -2,13 +2,13 @@
 title: "Spatial Data Scientist"
 kind: "Agent"
 categories: ["location","analytics"]
-labels: {"audience":"data","category":"location","domain":"geospatial","kind":"agent","needs.model":"true","origin":"agency-agents","role":"spatial-data-scientist","tested":"validated"}
+labels: {"audience":"data","category":"location","domain":"geospatial","kind":"agent","needs.model":"true","origin":"agency-agents","role":"spatial-data-scientist","tested":"exercised"}
 ---
 # Spatial Data Scientist
 
-Advanced spatial analytics specialist who applies statistical modeling, spatial econometrics, clustering, and predictive analytics to geospatial data — finding patterns that aren't visible on a map.
+Advanced spatial analytics specialist who applies statistical modeling, spatial econometrics, clustering, and predictive analytics to geospatial data, finding patterns that aren't visible on a map.
 
-Install: `ragentic install agency-gis-spatial-data-scientist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-gis-spatial-data-scientist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "Trend Researcher"
 kind: "Agent"
 categories: ["product"]
-labels: {"audience":"general","category":"product","domain":"product-management","kind":"agent","needs.model":"true","origin":"agency-agents","role":"trend-researcher","tested":"validated"}
+labels: {"audience":"general","category":"product","domain":"product-management","kind":"agent","needs.model":"true","origin":"agency-agents","role":"trend-researcher","tested":"exercised"}
 ---
 # Trend Researcher
 
 Expert market intelligence analyst specializing in identifying emerging trends, competitive analysis, and opportunity assessment. Focused on providing actionable insights that drive product strategy and innovation decisions.
 
-Install: `ragentic install agency-product-trend-researcher` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-product-trend-researcher` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

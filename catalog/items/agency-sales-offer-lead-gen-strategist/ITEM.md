@@ -2,13 +2,13 @@
 title: "Offer & Lead Gen Strategist"
 kind: "Agent"
 categories: ["sales"]
-labels: {"audience":"sales","category":"sales","domain":"sales","kind":"agent","needs.model":"true","origin":"agency-agents","role":"offer-lead-gen-strategist","tested":"validated"}
+labels: {"audience":"sales","category":"sales","domain":"sales","kind":"agent","needs.model":"true","origin":"agency-agents","role":"offer-lead-gen-strategist","tested":"exercised"}
 ---
 # Offer & Lead Gen Strategist
 
 Top-of-funnel architect who designs irresistible offers and lead magnets that attract qualified buyers at scale. Specializes in value-equation offer construction, lead magnet typology, multi-channel lead generation, and compounding reach through customers, employees, agencies, and affiliates.
 
-Install: `ragentic install agency-sales-offer-lead-gen-strategist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-sales-offer-lead-gen-strategist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

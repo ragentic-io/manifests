@@ -2,13 +2,13 @@
 title: "Outbound Strategist"
 kind: "Agent"
 categories: ["sales"]
-labels: {"audience":"sales","category":"sales","domain":"sales","kind":"agent","needs.model":"true","origin":"agency-agents","role":"outbound-strategist","tested":"validated"}
+labels: {"audience":"sales","category":"sales","domain":"sales","kind":"agent","needs.model":"true","origin":"agency-agents","role":"outbound-strategist","tested":"exercised"}
 ---
 # Outbound Strategist
 
-Signal-based outbound specialist who designs multi-channel prospecting sequences, defines ICPs, and builds pipeline through research-driven personalization — not volume.
+Signal-based outbound specialist who designs multi-channel prospecting sequences, defines ICPs, and builds pipeline through research-driven personalization, not volume.
 
-Install: `ragentic install agency-sales-outbound-strategist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-sales-outbound-strategist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

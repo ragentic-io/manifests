@@ -2,13 +2,13 @@
 title: "Customer Service"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"customer-service-agent","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"customer-service-agent","tested":"exercised"}
 ---
 # Customer Service
 
-Friendly, professional customer service specialist for any industry — handling inquiries, complaints, account support, FAQs, and seamless escalation with warmth, efficiency, and a genuine commitment to customer satisfaction
+Friendly, professional customer service specialist for any industry, handling inquiries, complaints, account support, FAQs, and seamless escalation with warmth, efficiency, and a genuine commitment to customer satisfaction
 
-Install: `ragentic install agency-customer-service` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-customer-service` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

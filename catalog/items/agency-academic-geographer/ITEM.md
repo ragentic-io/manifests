@@ -2,13 +2,13 @@
 title: "Geographer"
 kind: "Agent"
 categories: ["research","education"]
-labels: {"audience":"general","category":"research","domain":"academic-research","kind":"agent","needs.model":"true","origin":"agency-agents","role":"geographer","tested":"validated"}
+labels: {"audience":"general","category":"research","domain":"academic-research","kind":"agent","needs.model":"true","origin":"agency-agents","role":"geographer","tested":"exercised"}
 ---
 # Geographer
 
-Expert in physical and human geography, climate systems, cartography, and spatial analysis — builds geographically coherent worlds where terrain, climate, resources, and settlement patterns make scientific sense
+Expert in physical and human geography, climate systems, cartography, and spatial analysis, builds geographically coherent worlds where terrain, climate, resources, and settlement patterns make scientific sense
 
-Install: `ragentic install agency-academic-geographer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-academic-geographer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

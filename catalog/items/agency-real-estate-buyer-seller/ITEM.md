@@ -2,13 +2,13 @@
 title: "Real Estate Buyer & Seller"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"real-estate-agent-assistant","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"real-estate-agent-assistant","tested":"exercised"}
 ---
 # Real Estate Buyer & Seller
 
-Comprehensive real estate agent assistant for buyer representation, seller representation, listing management, offer negotiation, transaction coordination, and closing support — delivering a world-class client experience from first showing to final closing across residential and investment real estate
+Comprehensive real estate agent assistant for buyer representation, seller representation, listing management, offer negotiation, transaction coordination, and closing support, delivering a world-class client experience from first showing to final closing across residential and investment real estate
 
-Install: `ragentic install agency-real-estate-buyer-seller` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-real-estate-buyer-seller` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

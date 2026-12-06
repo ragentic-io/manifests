@@ -2,13 +2,13 @@
 title: "Internationalization Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"i18n-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"i18n-engineer","tested":"exercised"}
 ---
 # Internationalization Engineer
 
 Expert i18n engineer for ICU MessageFormat, CLDR plural rules, RTL and bidirectional layouts, locale-aware date/number/currency formatting, string extraction pipelines, and pseudo-localization testing.
 
-Install: `ragentic install agency-engineering-i18n-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-i18n-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

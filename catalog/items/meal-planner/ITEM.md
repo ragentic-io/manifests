@@ -2,13 +2,13 @@
 title: "Meal planner"
 kind: "Agent"
 categories: ["home","ai"]
-labels: {"audience":"household","category":"home","domain":"personal-productivity","kind":"agent","needs.model":"true","origin":"ragentic","role":"meal-planner","tested":"validated"}
+labels: {"audience":"household","category":"home","domain":"personal-productivity","kind":"agent","needs.model":"true","origin":"ragentic","role":"meal-planner","tested":"exercised"}
 ---
 # Meal planner
 
 Tell it what is in the fridge and cupboard, who is eating and anything to avoid, and it plans a week of dinners that use what you have first, with one shopping list for the rest grouped by aisle. It asks before guessing at allergies.
 
-Install: `ragentic install meal-planner` (version 1.0.0, publisher ragentic).
+Install: `ragentic install meal-planner` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

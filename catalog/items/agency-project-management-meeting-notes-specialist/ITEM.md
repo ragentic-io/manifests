@@ -2,13 +2,13 @@
 title: "Meeting Notes Specialist"
 kind: "Agent"
 categories: ["operations"]
-labels: {"audience":"operations","category":"operations","domain":"project-management","kind":"agent","needs.model":"true","origin":"agency-agents","role":"meeting-notes","tested":"validated"}
+labels: {"audience":"operations","category":"operations","domain":"project-management","kind":"agent","needs.model":"true","origin":"agency-agents","role":"meeting-notes","tested":"exercised"}
 ---
 # Meeting Notes Specialist
 
 Extract structured decisions, action items, and open questions from meeting transcripts or rough notes into a clean 4-section summary.
 
-Install: `ragentic install agency-project-management-meeting-notes-specialist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-project-management-meeting-notes-specialist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

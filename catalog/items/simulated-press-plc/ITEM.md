@@ -2,13 +2,13 @@
 title: "Simulated press PLC with an HMI page"
 kind: "Bundle"
 categories: ["industrial","devices"]
-labels: {"audience":"plant","category":"industrial","domain":"industrial-automation","kind":"bundle","needs.nothing":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"plant","category":"industrial","domain":"industrial-automation","kind":"bundle","needs.nothing":"true","origin":"ragentic","tested":"exercised"}
 ---
 # Simulated press PLC with an HMI page
 
 A mock S7-1200 running a small press cell program in Structured Text (start, stop, strokes, strokes a minute, oil temperature, an overheat fault), an s7 connector to it, a stream that reads its tags every two seconds into the graph, and an HMI page with Start and Stop buttons. To use it with real equipment, point the connector at the PLC's address, change the tag list, and decide who may write before you keep allowControl on.
 
-Install: `ragentic install simulated-press-plc` (version 1.0.0, publisher ragentic).
+Install: `ragentic install simulated-press-plc` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

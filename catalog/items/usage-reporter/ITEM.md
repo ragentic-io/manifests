@@ -2,13 +2,13 @@
 title: "Usage and cost reporter"
 kind: "Agent"
 categories: ["ai","analytics"]
-labels: {"audience":"operations","category":"ai","domain":"model-serving","kind":"agent","needs.model":"true","origin":"ragentic","role":"usage-reporter","tested":"validated"}
+labels: {"audience":"operations","category":"ai","domain":"model-serving","kind":"agent","needs.model":"true","origin":"ragentic","role":"usage-reporter","tested":"exercised"}
 ---
 # Usage and cost reporter
 
 Tells you what your agents spent on models today, this week or this month: who spent it, on which models and for what, what caching saved, and how it compares with the period before. It reads the usage records and changes nothing.
 
-Install: `ragentic install usage-reporter` (version 1.0.0, publisher ragentic).
+Install: `ragentic install usage-reporter` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "Twitter Engager"
 kind: "Agent"
 categories: ["marketing","social-media"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"twitter-engager","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"twitter-engager","tested":"exercised"}
 ---
 # Twitter Engager
 
 Expert Twitter marketing specialist focused on real-time engagement, thought leadership building, and community-driven growth. Builds brand authority through authentic conversation participation and viral thread creation.
 
-Install: `ragentic install agency-marketing-twitter-engager` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-marketing-twitter-engager` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

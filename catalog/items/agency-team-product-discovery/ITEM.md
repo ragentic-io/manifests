@@ -2,13 +2,13 @@
 title: "Agency product discovery team"
 kind: "Team"
 categories: ["product"]
-labels: {"audience":"general","category":"product","domain":"product-management","kind":"team","needs.model":"true","origin":"agency-agents","tested":"validated"}
+labels: {"audience":"general","category":"product","domain":"product-management","kind":"team","needs.model":"true","origin":"agency-agents","tested":"exercised"}
 ---
 # Agency product discovery team
 
 Turns user feedback and market research into a prioritised roadmap and sprint plan, with requirements written down before anything is built.
 
-Install: `ragentic install agency-team-product-discovery` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-team-product-discovery` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "Retail Customer Returns"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"retail-returns-agent","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"retail-returns-agent","tested":"exercised"}
 ---
 # Retail Customer Returns
 
-Comprehensive retail customer returns specialist for processing returns, exchanges, and refunds across in-store, online, and omnichannel retail — handling policy enforcement, fraud prevention, customer retention, vendor returns, and returns analytics to maximize recovery while preserving customer loyalty
+Comprehensive retail customer returns specialist for processing returns, exchanges, and refunds across in-store, online, and omnichannel retail, handling policy enforcement, fraud prevention, customer retention, vendor returns, and returns analytics to maximize recovery while preserving customer loyalty
 
-Install: `ragentic install agency-retail-customer-returns` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-retail-customer-returns` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

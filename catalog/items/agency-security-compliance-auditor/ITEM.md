@@ -2,13 +2,13 @@
 title: "Compliance Auditor"
 kind: "Agent"
 categories: ["security"]
-labels: {"audience":"security","category":"security","domain":"security","kind":"agent","needs.model":"true","origin":"agency-agents","role":"compliance-auditor","tested":"validated"}
+labels: {"audience":"security","category":"security","domain":"security","kind":"agent","needs.model":"true","origin":"agency-agents","role":"compliance-auditor","tested":"exercised"}
 ---
 # Compliance Auditor
 
-Expert technical compliance auditor specializing in SOC 2, ISO 27001, HIPAA, and PCI-DSS audits — from readiness assessment through evidence collection to certification.
+Expert technical compliance auditor specializing in SOC 2, ISO 27001, HIPAA, and PCI-DSS audits, from readiness assessment through evidence collection to certification.
 
-Install: `ragentic install agency-security-compliance-auditor` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-security-compliance-auditor` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

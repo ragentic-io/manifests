@@ -2,13 +2,13 @@
 title: "Mollie payments"
 kind: "Connector"
 categories: ["finance","ecommerce"]
-labels: {"audience":"small-business","category":"finance","domain":"payments","kind":"connector","needs.api-key":"true","needs.service":"true","origin":"ragentic","protocol":"openapi","tested":"validated","vendor":"mollie"}
+labels: {"audience":"small-business","category":"finance","domain":"payments","kind":"connector","needs.api-key":"true","needs.service":"true","origin":"ragentic","protocol":"openapi","tested":"installed","vendor":"mollie"}
 ---
 # Mollie payments
 
 Take and follow payments through Mollie. Installs the Mollie API as an app with twelve operations: create, list, read, update and cancel payments, create, list and read refunds, list payment methods, create and list payment links, and read the primary balance. A test_ key lets you try it without moving money.
 
-Install: `ragentic install mollie-payments` (version 1.0.0, publisher ragentic).
+Install: `ragentic install mollie-payments` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

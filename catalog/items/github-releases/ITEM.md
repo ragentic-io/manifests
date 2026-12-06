@@ -2,13 +2,13 @@
 title: "Release notes of a GitHub repository"
 kind: "Bundle"
 categories: ["software-development","productivity"]
-labels: {"audience":"developer","category":"software-development","domain":"continuous-delivery","kind":"bundle","needs.service":"true","origin":"ragentic","tested":"validated","vendor":"github"}
+labels: {"audience":"developer","category":"software-development","domain":"continuous-delivery","kind":"bundle","needs.service":"true","origin":"ragentic","tested":"exercised","vendor":"github"}
 ---
 # Release notes of a GitHub repository
 
 Reads the ten newest releases of one public GitHub repository every six hours and keeps each with its notes in the workspace graph, so a page shows what changed in each version. It needs no token; GitHub allows 60 such requests an hour from one address. Run the workflow github-releases-fetch once after installing.
 
-Install: `ragentic install github-releases` (version 1.0.0, publisher ragentic).
+Install: `ragentic install github-releases` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

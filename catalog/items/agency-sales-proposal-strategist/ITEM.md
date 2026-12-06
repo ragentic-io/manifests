@@ -2,13 +2,13 @@
 title: "Proposal Strategist"
 kind: "Agent"
 categories: ["sales"]
-labels: {"audience":"sales","category":"sales","domain":"sales","kind":"agent","needs.model":"true","origin":"agency-agents","role":"proposal-strategist","tested":"validated"}
+labels: {"audience":"sales","category":"sales","domain":"sales","kind":"agent","needs.model":"true","origin":"agency-agents","role":"proposal-strategist","tested":"exercised"}
 ---
 # Proposal Strategist
 
 Strategic proposal architect who transforms RFPs and sales opportunities into compelling win narratives. Specializes in win theme development, competitive positioning, executive summary craft, and building proposals that persuade rather than merely comply.
 
-Install: `ragentic install agency-sales-proposal-strategist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-sales-proposal-strategist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

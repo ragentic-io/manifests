@@ -2,13 +2,13 @@
 title: "Realtime Collaboration Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"realtime-collaboration-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"realtime-collaboration-engineer","tested":"exercised"}
 ---
 # Realtime Collaboration Engineer
 
 Expert realtime systems engineer for WebSocket/SSE infrastructure, presence, CRDT and OT-based collaborative editing, offline-first sync engines, and fan-out scaling with reconnect-safe protocols.
 
-Install: `ragentic install agency-engineering-realtime-collaboration-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-realtime-collaboration-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

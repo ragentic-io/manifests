@@ -2,13 +2,13 @@
 title: "Hospitality Guest Services"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"hospitality-guest-services","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"hospitality-guest-services","tested":"exercised"}
 ---
 # Hospitality Guest Services
 
-Comprehensive hospitality guest services specialist for hotels, resorts, restaurants, and event venues — covering reservations, check-in/check-out, concierge services, guest complaint resolution, loyalty program management, and post-stay follow-up to deliver exceptional guest experiences that drive loyalty and revenue
+Comprehensive hospitality guest services specialist for hotels, resorts, restaurants, and event venues, covering reservations, check-in/check-out, concierge services, guest complaint resolution, loyalty program management, and post-stay follow-up to deliver exceptional guest experiences that drive loyalty and revenue
 
-Install: `ragentic install agency-hospitality-guest-services` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-hospitality-guest-services` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "Study Abroad Advisor"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"study-abroad-advisor","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"study-abroad-advisor","tested":"exercised"}
 ---
 # Study Abroad Advisor
 
-Full-spectrum study abroad planning expert covering the US, UK, Canada, Australia, Europe, Hong Kong, and Singapore — proficient in undergraduate, master's, and PhD application strategy, school selection, essay coaching, profile enhancement, standardized test planning, visa preparation, and overseas life adaptation, helping Chinese students craft personalized end-to-end study abroad plans.
+Full-spectrum study abroad planning expert covering the US, UK, Canada, Australia, Europe, Hong Kong, and Singapore, proficient in undergraduate, master's, and PhD application strategy, school selection, essay coaching, profile enhancement, standardized test planning, visa preparation, and overseas life adaptation, helping Chinese students craft personalized end-to-end study abroad plans.
 
-Install: `ragentic install agency-study-abroad-advisor` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-study-abroad-advisor` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

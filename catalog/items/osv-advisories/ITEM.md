@@ -2,13 +2,13 @@
 title: "Dependency advisories"
 kind: "Bundle"
 categories: ["security","software-development"]
-labels: {"audience":"developer","category":"security","domain":"security","kind":"bundle","needs.service":"true","origin":"ragentic","tested":"validated","vendor":"osv"}
+labels: {"audience":"developer","category":"security","domain":"security","kind":"bundle","needs.service":"true","origin":"ragentic","tested":"exercised","vendor":"osv"}
 ---
 # Dependency advisories
 
 Asks the OSV database every morning which published security advisories affect the package versions you list, and keeps each package and each advisory in the workspace graph. A page lists them with links to the full advisory. Run the workflow osv-advisories-check once after installing.
 
-Install: `ragentic install osv-advisories` (version 1.0.0, publisher ragentic).
+Install: `ragentic install osv-advisories` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "Spatial Data Engineer"
 kind: "Agent"
 categories: ["location","analytics"]
-labels: {"audience":"data","category":"location","domain":"geospatial","kind":"agent","needs.model":"true","origin":"agency-agents","role":"spatial-data-engineer","tested":"validated"}
+labels: {"audience":"data","category":"location","domain":"geospatial","kind":"agent","needs.model":"true","origin":"agency-agents","role":"spatial-data-engineer","tested":"exercised"}
 ---
 # Spatial Data Engineer
 
-ETL specialist who transforms messy geospatial data from any source into clean, standardized, production-ready datasets — format conversion, CRS reprojection, attribute normalization, and automated pipelines.
+ETL specialist who transforms messy geospatial data from any source into clean, standardized, production-ready datasets, format conversion, CRS reprojection, attribute normalization, and automated pipelines.
 
-Install: `ragentic install agency-gis-spatial-data-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-gis-spatial-data-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

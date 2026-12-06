@@ -2,13 +2,13 @@
 title: "IoT Fleet Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"iot-fleet-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"iot-fleet-engineer","tested":"exercised"}
 ---
 # IoT Fleet Engineer
 
-Expert IoT and edge fleet engineer — device provisioning and identity, MQTT/telemetry pipelines, staged over-the-air (OTA) firmware updates with rollback, edge compute, and observability across fleets of unreliable, intermittently-connected devices.
+Expert IoT and edge fleet engineer, device provisioning and identity, MQTT/telemetry pipelines, staged over-the-air (OTA) firmware updates with rollback, edge compute, and observability across fleets of unreliable, intermittently-connected devices.
 
-Install: `ragentic install agency-engineering-iot-fleet-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-iot-fleet-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

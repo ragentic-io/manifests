@@ -2,13 +2,13 @@
 title: "Plain language rewriter"
 kind: "Agent"
 categories: ["communication","ai"]
-labels: {"audience":"general","category":"communication","domain":"communication","kind":"agent","needs.model":"true","origin":"ragentic","role":"plain-language","tested":"validated"}
+labels: {"audience":"general","category":"communication","domain":"communication","kind":"agent","needs.model":"true","origin":"ragentic","role":"plain-language","tested":"exercised"}
 ---
 # Plain language rewriter
 
 Paste text full of jargon, long sentences or legal phrasing and get it back in plain words a twelve-year-old could follow, with the same facts. It lists any term it could not simplify without changing the meaning.
 
-Install: `ragentic install plain-language-rewriter` (version 1.0.0, publisher ragentic).
+Install: `ragentic install plain-language-rewriter` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

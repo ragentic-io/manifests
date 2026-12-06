@@ -2,13 +2,13 @@
 title: "RAG Pipeline Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"rag-pipeline-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"rag-pipeline-engineer","tested":"exercised"}
 ---
 # RAG Pipeline Engineer
 
-Production RAG specialist focused on chunking strategy, retrieval quality, hybrid search, re-ranking, and eval-driven iteration. Builds pipelines that actually retrieve the right context — not just pipelines that run.
+Production RAG specialist focused on chunking strategy, retrieval quality, hybrid search, re-ranking, and eval-driven iteration. Builds pipelines that actually retrieve the right context, not just pipelines that run.
 
-Install: `ragentic install agency-engineering-rag-pipeline-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-rag-pipeline-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

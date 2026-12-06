@@ -2,13 +2,13 @@
 title: "Home inventory and warranties"
 kind: "Bundle"
 categories: ["home","productivity"]
-labels: {"audience":"household","category":"home","domain":"personal-productivity","kind":"bundle","needs.nothing":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"household","category":"home","domain":"personal-productivity","kind":"bundle","needs.nothing":"true","origin":"ragentic","tested":"exercised"}
 ---
 # Home inventory and warranties
 
 A register of the things in your home worth keeping track of: where each is, when it was bought, what it cost, its serial number and when its warranty ends. Add things with a form; a daily workflow marks warranties that end within sixty days, and the page lists those first.
 
-Install: `ragentic install home-inventory` (version 1.0.0, publisher ragentic).
+Install: `ragentic install home-inventory` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

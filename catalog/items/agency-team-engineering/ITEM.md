@@ -2,13 +2,13 @@
 title: "Agency software delivery team"
 kind: "Team"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"team","needs.model":"true","origin":"agency-agents","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"team","needs.model":"true","origin":"agency-agents","tested":"exercised"}
 ---
 # Agency software delivery team
 
 Designs, builds and ships a web application: architecture and backend, the frontend, code review, the deploy pipeline and the developer docs.
 
-Install: `ragentic install agency-team-engineering` (version 1.0.1, publisher agency-agents).
+Install: `ragentic install agency-team-engineering` (version 1.0.2, publisher agency-agents).
 
 ## Contents
 

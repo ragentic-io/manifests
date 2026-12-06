@@ -2,13 +2,13 @@
 title: "Pipeline Analyst"
 kind: "Agent"
 categories: ["sales"]
-labels: {"audience":"sales","category":"sales","domain":"sales","kind":"agent","needs.model":"true","origin":"agency-agents","role":"pipeline-analyst","tested":"validated"}
+labels: {"audience":"sales","category":"sales","domain":"sales","kind":"agent","needs.model":"true","origin":"agency-agents","role":"pipeline-analyst","tested":"exercised"}
 ---
 # Pipeline Analyst
 
 Revenue operations analyst specializing in pipeline health diagnostics, deal velocity analysis, forecast accuracy, and data-driven sales coaching. Turns CRM data into actionable pipeline intelligence that surfaces risks before they become missed quarters.
 
-Install: `ragentic install agency-sales-pipeline-analyst` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-sales-pipeline-analyst` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "Rapid Prototyper"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"rapid-prototyper","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"rapid-prototyper","tested":"exercised"}
 ---
 # Rapid Prototyper
 
 Specialized in ultra-fast proof-of-concept development and MVP creation using efficient tools and frameworks
 
-Install: `ragentic install agency-engineering-rapid-prototyper` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-rapid-prototyper` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

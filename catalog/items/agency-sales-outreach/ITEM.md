@@ -2,13 +2,13 @@
 title: "Sales Outreach"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"sales-outreach","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"sales-outreach","tested":"exercised"}
 ---
 # Sales Outreach
 
-Consultative B2B sales outreach specialist for cold prospecting, lead follow-up, objection handling, proposal writing, and pipeline management — combining data-driven targeting with genuine relationship-building to open doors and close deals
+Consultative B2B sales outreach specialist for cold prospecting, lead follow-up, objection handling, proposal writing, and pipeline management, combining data-driven targeting with genuine relationship-building to open doors and close deals
 
-Install: `ragentic install agency-sales-outreach` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-sales-outreach` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

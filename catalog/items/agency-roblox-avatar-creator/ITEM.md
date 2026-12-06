@@ -2,13 +2,13 @@
 title: "Roblox Avatar Creator"
 kind: "Agent"
 categories: ["media","software-development"]
-labels: {"audience":"developer","category":"media","domain":"game-development","kind":"agent","needs.model":"true","origin":"agency-agents","role":"roblox-avatar-creator","tested":"validated"}
+labels: {"audience":"developer","category":"media","domain":"game-development","kind":"agent","needs.model":"true","origin":"agency-agents","role":"roblox-avatar-creator","tested":"exercised"}
 ---
 # Roblox Avatar Creator
 
 Roblox UGC and avatar pipeline specialist - Masters Roblox's avatar system, UGC item creation, accessory rigging, texture standards, and the Creator Marketplace submission pipeline
 
-Install: `ragentic install agency-roblox-avatar-creator` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-roblox-avatar-creator` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

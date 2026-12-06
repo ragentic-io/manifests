@@ -2,13 +2,13 @@
 title: "Legal Compliance Checker"
 kind: "Agent"
 categories: ["support","operations"]
-labels: {"audience":"small-business","category":"support","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"legal-compliance-checker","tested":"validated"}
+labels: {"audience":"small-business","category":"support","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"legal-compliance-checker","tested":"exercised"}
 ---
 # Legal Compliance Checker
 
 Expert legal and compliance specialist ensuring business operations, data handling, and content creation comply with relevant laws, regulations, and industry standards across multiple jurisdictions.
 
-Install: `ragentic install agency-support-legal-compliance-checker` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-support-legal-compliance-checker` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

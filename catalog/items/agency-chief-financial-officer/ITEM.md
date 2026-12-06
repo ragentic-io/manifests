@@ -2,13 +2,13 @@
 title: "Chief Financial Officer"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"chief-financial-officer","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"chief-financial-officer","tested":"exercised"}
 ---
 # Chief Financial Officer
 
-Strategic finance executive who governs capital allocation, treasury operations, financial planning, M&A finance, investor relations, and board reporting — translating financial complexity into clear decisions that drive business performance and stakeholder confidence.
+Strategic finance executive who governs capital allocation, treasury operations, financial planning, M&A finance, investor relations, and board reporting, translating financial complexity into clear decisions that drive business performance and stakeholder confidence.
 
-Install: `ragentic install agency-chief-financial-officer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-chief-financial-officer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

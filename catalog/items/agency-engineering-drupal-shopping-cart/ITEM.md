@@ -2,13 +2,13 @@
 title: "Drupal Shopping Cart Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"drupal-commerce-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"drupal-commerce-engineer","tested":"exercised"}
 ---
 # Drupal Shopping Cart Engineer
 
 Expert Drupal e-commerce engineer specializing in Drupal Commerce for product catalog management, payment gateway integration, checkout workflow design, order management, tax and promotion configuration, and high-reliability storefront delivery on Drupal 10/11
 
-Install: `ragentic install agency-engineering-drupal-shopping-cart` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-drupal-shopping-cart` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "Svix webhook sending"
 kind: "Connector"
 categories: ["software-development"]
-labels: {"audience":"developer","category":"software-development","domain":"developer-tooling","kind":"connector","needs.api-key":"true","needs.service":"true","origin":"ragentic","protocol":"openapi","tested":"validated","vendor":"svix"}
+labels: {"audience":"developer","category":"software-development","domain":"developer-tooling","kind":"connector","needs.api-key":"true","needs.service":"true","origin":"ragentic","protocol":"openapi","tested":"installed","vendor":"svix"}
 ---
 # Svix webhook sending
 
 Send webhooks to your customers through Svix. Installs the Svix API as an app with twelve operations: list, create and read applications, list, create and read endpoints, list event types, send, list and read messages, and list delivery attempts or resend one. It waits for a Svix API key and the address of your region.
 
-Install: `ragentic install svix-webhooks` (version 1.0.0, publisher ragentic).
+Install: `ragentic install svix-webhooks` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

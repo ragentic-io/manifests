@@ -2,13 +2,13 @@
 title: "Mobile Release Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"mobile-release-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"mobile-release-engineer","tested":"exercised"}
 ---
 # Mobile Release Engineer
 
-Expert mobile release and distribution engineer for iOS and Android — code signing, provisioning, fastlane pipelines, App Store Connect and Play Console submission, phased rollouts, and crash-triaged release health.
+Expert mobile release and distribution engineer for iOS and Android, code signing, provisioning, fastlane pipelines, App Store Connect and Play Console submission, phased rollouts, and crash-triaged release health.
 
-Install: `ragentic install agency-engineering-mobile-release-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-mobile-release-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

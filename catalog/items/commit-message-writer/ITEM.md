@@ -2,13 +2,13 @@
 title: "Commit message writer"
 kind: "Agent"
 categories: ["software-development"]
-labels: {"audience":"developer","category":"software-development","domain":"source-control","kind":"agent","needs.model":"true","origin":"ragentic","role":"commit-messages","tested":"validated"}
+labels: {"audience":"developer","category":"software-development","domain":"source-control","kind":"agent","needs.model":"true","origin":"ragentic","role":"commit-messages","tested":"exercised"}
 ---
 # Commit message writer
 
 Paste the output of git diff --staged and get a commit message: a subject line of at most 72 characters in the imperative and a short body saying why. Say if you want Conventional Commits and it uses them.
 
-Install: `ragentic install commit-message-writer` (version 1.0.0, publisher ragentic).
+Install: `ragentic install commit-message-writer` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

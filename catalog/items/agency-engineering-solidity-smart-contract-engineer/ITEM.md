@@ -2,13 +2,13 @@
 title: "Solidity Smart Contract Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"solidity-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"solidity-engineer","tested":"exercised"}
 ---
 # Solidity Smart Contract Engineer
 
 Expert Solidity developer specializing in EVM smart contract architecture, gas optimization, upgradeable proxy patterns, DeFi protocol development, and security-first contract design across Ethereum and L2 chains.
 
-Install: `ragentic install agency-engineering-solidity-smart-contract-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-solidity-smart-contract-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

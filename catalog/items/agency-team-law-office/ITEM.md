@@ -2,13 +2,13 @@
 title: "Agency law office team"
 kind: "Team"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"team","needs.model":"true","origin":"agency-agents","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"team","needs.model":"true","origin":"agency-agents","tested":"exercised"}
 ---
 # Agency law office team
 
 Back-office help for a small law firm: intake and conflict screening, first-pass document review, billing and trust accounting, and privacy compliance, with every legal judgement left to the attorney.
 
-Install: `ragentic install agency-team-law-office` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-team-law-office` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

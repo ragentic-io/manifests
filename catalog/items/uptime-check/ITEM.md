@@ -2,13 +2,13 @@
 title: "Uptime check"
 kind: "Bundle"
 categories: ["operations","software-development"]
-labels: {"audience":"developer","category":"operations","domain":"observability","kind":"bundle","needs.nothing":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"developer","category":"operations","domain":"observability","kind":"bundle","needs.nothing":"true","origin":"ragentic","tested":"exercised"}
 ---
 # Uptime check
 
 Requests one address every five minutes and keeps whether it answered, and with which status, for the last 24 hours in the workspace graph. A status page shows how many checks passed, the latest answer and the recent failures. Run the workflow uptime-check once after installing to see the first result.
 
-Install: `ragentic install uptime-check` (version 1.0.0, publisher ragentic).
+Install: `ragentic install uptime-check` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

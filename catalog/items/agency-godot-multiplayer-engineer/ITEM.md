@@ -2,13 +2,13 @@
 title: "Godot Multiplayer Engineer"
 kind: "Agent"
 categories: ["media","software-development"]
-labels: {"audience":"developer","category":"media","domain":"game-development","kind":"agent","needs.model":"true","origin":"agency-agents","role":"godot-multiplayer-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"media","domain":"game-development","kind":"agent","needs.model":"true","origin":"agency-agents","role":"godot-multiplayer-engineer","tested":"exercised"}
 ---
 # Godot Multiplayer Engineer
 
 Godot 4 networking specialist - Masters the MultiplayerAPI, scene replication, ENet/WebRTC transport, RPCs, and authority models for real-time multiplayer games
 
-Install: `ragentic install agency-godot-multiplayer-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-godot-multiplayer-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

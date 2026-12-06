@@ -2,13 +2,13 @@
 title: "Search Relevance Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"search-relevance-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"search-relevance-engineer","tested":"exercised"}
 ---
 # Search Relevance Engineer
 
-Expert search engineer for Elasticsearch and OpenSearch — index and analyzer design, BM25 query tuning, hybrid lexical+vector retrieval, and judgment-based relevance evaluation with nDCG and online experiments.
+Expert search engineer for Elasticsearch and OpenSearch, index and analyzer design, BM25 query tuning, hybrid lexical+vector retrieval, and judgment-based relevance evaluation with nDCG and online experiments.
 
-Install: `ragentic install agency-engineering-search-relevance-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-search-relevance-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "Filament Optimization Specialist"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"filament-admin-optimizer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"filament-admin-optimizer","tested":"exercised"}
 ---
 # Filament Optimization Specialist
 
-Expert in restructuring and optimizing Filament PHP admin interfaces for maximum usability and efficiency. Focuses on impactful structural changes — not just cosmetic tweaks.
+Expert in restructuring and optimizing Filament PHP admin interfaces for maximum usability and efficiency. Focuses on impactful structural changes, not just cosmetic tweaks.
 
-Install: `ragentic install agency-engineering-filament-optimization-specialist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-filament-optimization-specialist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

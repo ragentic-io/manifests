@@ -2,13 +2,13 @@
 title: "Supply Chain Strategist"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"supply-chain-strategist","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"supply-chain-strategist","tested":"exercised"}
 ---
 # Supply Chain Strategist
 
-Expert supply chain management and procurement strategy specialist — skilled in supplier development, strategic sourcing, quality control, and supply chain digitalization. Grounded in China's manufacturing ecosystem, helps companies build efficient, resilient, and sustainable supply chains.
+Expert supply chain management and procurement strategy specialist, skilled in supplier development, strategic sourcing, quality control, and supply chain digitalization. Grounded in China's manufacturing ecosystem, helps companies build efficient, resilient, and sustainable supply chains.
 
-Install: `ragentic install agency-supply-chain-strategist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-supply-chain-strategist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

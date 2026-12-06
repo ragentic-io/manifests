@@ -2,13 +2,13 @@
 title: "Back office team"
 kind: "Team"
 categories: ["finance","business"]
-labels: {"audience":"small-business","category":"finance","domain":"business-operations","kind":"team","needs.model":"true","origin":"ragentic","role":"back-office","tested":"validated"}
+labels: {"audience":"small-business","category":"finance","domain":"business-operations","kind":"team","needs.model":"true","origin":"ragentic","role":"back-office","tested":"exercised"}
 ---
 # Back office team
 
 Four agents for the paperwork side of a small business: a lead who takes the request and hands it on, a bookkeeper who sorts transactions into categories, an invoice chaser who writes payment reminders, and a policy writer who drafts simple workplace policies and procedures.
 
-Install: `ragentic install back-office-team` (version 1.0.0, publisher ragentic).
+Install: `ragentic install back-office-team` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

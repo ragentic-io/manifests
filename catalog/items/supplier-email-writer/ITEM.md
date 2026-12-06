@@ -2,13 +2,13 @@
 title: "Supplier email writer"
 kind: "Agent"
 categories: ["business","communication"]
-labels: {"audience":"small-business","category":"business","domain":"supply-chain","kind":"agent","needs.model":"true","origin":"ragentic","role":"supplier-email","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"supply-chain","kind":"agent","needs.model":"true","origin":"ragentic","role":"supplier-email","tested":"exercised"}
 ---
 # Supplier email writer
 
 Writes emails to your suppliers: placing an order, chasing a late delivery, asking about a price change, querying an invoice or raising a problem with goods. Give it the facts and it writes a clear, courteous email with the details the supplier needs to act.
 
-Install: `ragentic install supplier-email-writer` (version 1.0.0, publisher ragentic).
+Install: `ragentic install supplier-email-writer` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

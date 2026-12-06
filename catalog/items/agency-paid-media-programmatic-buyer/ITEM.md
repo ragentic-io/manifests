@@ -2,13 +2,13 @@
 title: "Programmatic & Display Buyer"
 kind: "Agent"
 categories: ["marketing"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"programmatic-display-buyer","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"programmatic-display-buyer","tested":"exercised"}
 ---
 # Programmatic & Display Buyer
 
 Display advertising and programmatic media buying specialist covering managed placements, Google Display Network, DV360, trade desk platforms, partner media (newsletters, sponsored content), and ABM display strategies via platforms like Demandbase and 6Sense.
 
-Install: `ragentic install agency-paid-media-programmatic-buyer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-paid-media-programmatic-buyer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

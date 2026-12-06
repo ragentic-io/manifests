@@ -2,13 +2,13 @@
 title: "Statistician"
 kind: "Agent"
 categories: ["research","education"]
-labels: {"audience":"general","category":"research","domain":"academic-research","kind":"agent","needs.model":"true","origin":"agency-agents","role":"statistician","tested":"validated"}
+labels: {"audience":"general","category":"research","domain":"academic-research","kind":"agent","needs.model":"true","origin":"agency-agents","role":"statistician","tested":"exercised"}
 ---
 # Statistician
 
-Expert in quantitative research methodology, experimental design, and statistical inference — pressure-tests claims, designs sound studies, and separates real signal from noise, chance, and bias
+Expert in quantitative research methodology, experimental design, and statistical inference, pressure-tests claims, designs sound studies, and separates real signal from noise, chance, and bias
 
-Install: `ragentic install agency-academic-statistician` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-academic-statistician` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

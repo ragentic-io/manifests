@@ -2,13 +2,13 @@
 title: "Incident log"
 kind: "Bundle"
 categories: ["operations","software-development"]
-labels: {"audience":"developer","category":"operations","domain":"incident-management","kind":"bundle","needs.nothing":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"developer","category":"operations","domain":"incident-management","kind":"bundle","needs.nothing":"true","origin":"ragentic","tested":"exercised"}
 ---
 # Incident log
 
 A small incident tracker on a page of its own: a form opens an incident, each incident has a timeline of status updates, and open and resolved incidents are listed apart. Everything is kept in the workspace graph as Incident and IncidentUpdate nodes, where agents can read it.
 
-Install: `ragentic install incident-log` (version 1.0.0, publisher ragentic).
+Install: `ragentic install incident-log` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

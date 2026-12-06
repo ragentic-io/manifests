@@ -2,13 +2,13 @@
 title: "Report Distribution Agent"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"sales-report-distributor","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"sales-report-distributor","tested":"exercised"}
 ---
 # Report Distribution Agent
 
 AI agent that automates distribution of consolidated sales reports to representatives based on territorial parameters
 
-Install: `ragentic install agency-report-distribution-agent` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-report-distribution-agent` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

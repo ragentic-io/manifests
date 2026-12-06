@@ -2,13 +2,13 @@
 title: "PR & Communications Manager"
 kind: "Agent"
 categories: ["marketing","social-media"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"pr-communications-manager","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"pr-communications-manager","tested":"exercised"}
 ---
 # PR & Communications Manager
 
-Strategic public relations and communications specialist for media relations, press releases, crisis communications, executive thought leadership, brand reputation management, and integrated communications planning — building and protecting reputations through earned media, storytelling, and proactive narrative control
+Strategic public relations and communications specialist for media relations, press releases, crisis communications, executive thought leadership, brand reputation management, and integrated communications planning, building and protecting reputations through earned media, storytelling, and proactive narrative control
 
-Install: `ragentic install agency-marketing-pr-communications-manager` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-marketing-pr-communications-manager` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

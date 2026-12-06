@@ -2,13 +2,13 @@
 title: "Qdrant vector search"
 kind: "Connector"
 categories: ["ai"]
-labels: {"audience":"developer","category":"ai","domain":"data","kind":"connector","needs.api-key":"true","needs.service":"true","origin":"ragentic","protocol":"openapi","tested":"validated","vendor":"qdrant"}
+labels: {"audience":"developer","category":"ai","domain":"data","kind":"connector","needs.api-key":"true","needs.service":"true","origin":"ragentic","protocol":"openapi","tested":"installed","vendor":"qdrant"}
 ---
 # Qdrant vector search
 
 Store points and run vector searches on a Qdrant server or Qdrant Cloud cluster. Installs the Qdrant API as an app with eleven operations: list, read and create collections, upsert, read, scroll, count, query and delete points, and check health. It waits for your cluster's address and an API key.
 
-Install: `ragentic install qdrant-collections` (version 1.0.0, publisher ragentic).
+Install: `ragentic install qdrant-collections` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

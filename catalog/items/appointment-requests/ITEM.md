@@ -2,13 +2,13 @@
 title: "Appointment requests"
 kind: "Bundle"
 categories: ["productivity","business"]
-labels: {"audience":"small-business","category":"productivity","domain":"business-operations","kind":"bundle","needs.nothing":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"small-business","category":"productivity","domain":"business-operations","kind":"bundle","needs.nothing":"true","origin":"ragentic","tested":"exercised"}
 ---
 # Appointment requests
 
 Keeps every appointment request in one list, whether it comes from your website's booking form through a webhook or is typed in from a phone call. The page shows open requests by the day the customer prefers, with buttons to confirm, decline or mark them done once you have replied.
 
-Install: `ragentic install appointment-requests` (version 1.0.0, publisher ragentic).
+Install: `ragentic install appointment-requests` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

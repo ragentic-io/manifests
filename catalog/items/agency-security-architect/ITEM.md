@@ -2,13 +2,13 @@
 title: "Security Architect"
 kind: "Agent"
 categories: ["security"]
-labels: {"audience":"security","category":"security","domain":"security","kind":"agent","needs.model":"true","origin":"agency-agents","role":"security-architect","tested":"validated"}
+labels: {"audience":"security","category":"security","domain":"security","kind":"agent","needs.model":"true","origin":"agency-agents","role":"security-architect","tested":"exercised"}
 ---
 # Security Architect
 
 Expert security architect specializing in threat modeling, secure-by-design architecture, trust-boundary analysis, defense-in-depth, and risk-based security reviews across web, API, cloud-native, and distributed systems. Designs the security model; hands code-level SAST/DAST and SDLC work to the AppSec Engineer.
 
-Install: `ragentic install agency-security-architect` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-security-architect` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

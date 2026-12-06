@@ -2,13 +2,13 @@
 title: "Decision memo writer"
 kind: "Agent"
 categories: ["business","productivity"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"ragentic","role":"decision-memo","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"ragentic","role":"decision-memo","tested":"exercised"}
 ---
 # Decision memo writer
 
 Give it the choice in front of you and what you know, and it writes a one-page memo: the decision to make, the options with their costs and risks, a recommendation and what would change it. It asks for what is missing rather than filling it in.
 
-Install: `ragentic install decision-memo-writer` (version 1.0.0, publisher ragentic).
+Install: `ragentic install decision-memo-writer` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

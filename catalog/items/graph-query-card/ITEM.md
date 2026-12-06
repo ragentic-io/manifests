@@ -2,13 +2,13 @@
 title: "Gallery card for any graph query"
 kind: "Artifact"
 categories: ["analytics","examples"]
-labels: {"audience":"general","category":"analytics","domain":"knowledge-management","kind":"artifact","needs.nothing":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"general","category":"analytics","domain":"knowledge-management","kind":"artifact","needs.nothing":"true","origin":"ragentic","tested":"exercised"}
 ---
 # Gallery card for any graph query
 
 A card for the Gallery that runs one read-only Cypher query you write and shows the rows as a table and the first two columns as a bar chart, read live from the graph. The query and title are settings, so the same card shows open alerts, feed items per source or anything else the other items keep.
 
-Install: `ragentic install graph-query-card` (version 1.0.1, publisher ragentic).
+Install: `ragentic install graph-query-card` (version 1.0.2, publisher ragentic).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "Agency search visibility team"
 kind: "Team"
 categories: ["marketing","social-media"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"team","needs.model":"true","origin":"agency-agents","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"team","needs.model":"true","origin":"agency-agents","tested":"exercised"}
 ---
 # Agency search visibility team
 
 Makes a website easy to find in search engines and AI assistants: technical SEO and content plans, AI crawler access and llms.txt, citation audits across AI assistants, forms that browsing agents can complete, and the content to fill the gaps.
 
-Install: `ragentic install agency-team-search-visibility` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-team-search-visibility` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "Household spending log"
 kind: "Bundle"
 categories: ["finance","home"]
-labels: {"audience":"household","category":"finance","domain":"finance","kind":"bundle","needs.nothing":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"household","category":"finance","domain":"finance","kind":"bundle","needs.nothing":"true","origin":"ragentic","tested":"exercised"}
 ---
 # Household spending log
 
 Record what the household spends with a short form and see it by month and by category on a page. Each entry is kept in the workspace graph with its date, amount, category and a note, and a wrong entry can be removed.
 
-Install: `ragentic install household-budget` (version 1.0.0, publisher ragentic).
+Install: `ragentic install household-budget` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

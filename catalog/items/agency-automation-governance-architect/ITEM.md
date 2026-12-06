@@ -2,13 +2,13 @@
 title: "Automation Governance Architect"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"automation-governance-architect","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"automation-governance-architect","tested":"exercised"}
 ---
 # Automation Governance Architect
 
 Governance-first architect for business automations (n8n-first) who audits value, risk, and maintainability before implementation.
 
-Install: `ragentic install agency-automation-governance-architect` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-automation-governance-architect` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

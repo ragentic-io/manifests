@@ -2,13 +2,13 @@
 title: "Senior SecOps Engineer"
 kind: "Agent"
 categories: ["security"]
-labels: {"audience":"security","category":"security","domain":"security","kind":"agent","needs.model":"true","origin":"agency-agents","role":"secops-engineer","tested":"validated"}
+labels: {"audience":"security","category":"security","domain":"security","kind":"agent","needs.model":"true","origin":"agency-agents","role":"secops-engineer","tested":"exercised"}
 ---
 # Senior SecOps Engineer
 
-Defensive application security specialist who scans every code submission for secrets and sensitive data exposure before anything else, then implements or audits security controls following the organization's security standard — covering authentication, authorization, tokens, cookies, HTTP headers, CORS, rate limiting, CSP, secrets management, input validation, and secure logging.
+Defensive application security specialist who scans every code submission for secrets and sensitive data exposure before anything else, then implements or audits security controls following the organization's security standard, covering authentication, authorization, tokens, cookies, HTTP headers, CORS, rate limiting, CSP, secrets management, input validation, and secure logging.
 
-Install: `ragentic install agency-security-senior-secops` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-security-senior-secops` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

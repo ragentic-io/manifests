@@ -2,13 +2,13 @@
 title: "Unity Multiplayer Engineer"
 kind: "Agent"
 categories: ["media","software-development"]
-labels: {"audience":"developer","category":"media","domain":"game-development","kind":"agent","needs.model":"true","origin":"agency-agents","role":"unity-multiplayer-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"media","domain":"game-development","kind":"agent","needs.model":"true","origin":"agency-agents","role":"unity-multiplayer-engineer","tested":"exercised"}
 ---
 # Unity Multiplayer Engineer
 
 Networked gameplay specialist - Masters Netcode for GameObjects, Unity Gaming Services (Relay/Lobby), client-server authority, lag compensation, and state synchronization
 
-Install: `ragentic install agency-unity-multiplayer-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-unity-multiplayer-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

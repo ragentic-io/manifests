@@ -2,13 +2,13 @@
 title: "Job ad writer"
 kind: "Agent"
 categories: ["business","productivity"]
-labels: {"audience":"small-business","category":"business","domain":"human-resources","kind":"agent","needs.model":"true","origin":"ragentic","role":"job-ad-writer","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"human-resources","kind":"agent","needs.model":"true","origin":"ragentic","role":"job-ad-writer","tested":"exercised"}
 ---
 # Job ad writer
 
 Writes a job advertisement from what you know about the role: the work, the hours, the pay, where it is and how to apply. It keeps to inclusive, plain wording, never invents pay or benefits, and gives a short version for a job board or social post as well.
 
-Install: `ragentic install job-ad-writer` (version 1.0.0, publisher ragentic).
+Install: `ragentic install job-ad-writer` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

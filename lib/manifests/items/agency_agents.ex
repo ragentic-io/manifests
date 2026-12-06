@@ -39,8 +39,18 @@ defmodule Manifests.Items.AgencyAgents do
     payloads = payloads(files, cfg, Importer.model_examples(c), commit)
 
     c
-    |> Importer.write_all(payloads, &String.starts_with?(&1, @prefix))
+    |> Importer.write_all(payloads, &owned?(c, &1))
     |> Map.put(:commit, commit)
+  end
+
+  # an item this importer wrote: its id has the prefix and its origin is the
+  # upstream library (Ragentic's own items may start with "agency-" too)
+  defp owned?(c, id) do
+    String.starts_with?(id, @prefix) and
+      case File.read(Path.join(Manifests.Items.item_dir(c, id), "item.json")) do
+        {:ok, body} -> get_in(JSON.decode!(body), ["item", "labels", "origin"]) == "agency-agents"
+        _ -> true
+      end
   end
 
   @doc """

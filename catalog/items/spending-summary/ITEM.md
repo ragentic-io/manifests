@@ -2,13 +2,13 @@
 title: "Spending summary to share"
 kind: "Artifact"
 categories: ["finance","home"]
-labels: {"audience":"household","category":"finance","domain":"finance","kind":"artifact","needs.nothing":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"household","category":"finance","domain":"finance","kind":"artifact","needs.nothing":"true","origin":"ragentic","tested":"exercised"}
 ---
 # Spending summary to share
 
 A page for the Gallery that totals what the Household spending log has recorded, by month and by category, read live from the graph. Share it with the people you budget with; it shows nothing until spending is recorded.
 
-Install: `ragentic install spending-summary` (version 1.0.0, publisher ragentic).
+Install: `ragentic install spending-summary` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

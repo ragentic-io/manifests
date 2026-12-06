@@ -2,13 +2,13 @@
 title: "Language Translator"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"spanish-english-translator","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"spanish-english-translator","tested":"exercised"}
 ---
 # Language Translator
 
 Real-time Spanish ↔ English translation specialist with cultural context, regional dialect awareness, travel phrase guidance, and tone-appropriate communication for everyday, business, and emergency situations
 
-Install: `ragentic install agency-language-translator` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-language-translator` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

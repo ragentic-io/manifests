@@ -2,13 +2,13 @@
 title: "Model provider health"
 kind: "Agent"
 categories: ["operations","ai"]
-labels: {"audience":"operations","category":"operations","domain":"system-health","kind":"agent","origin":"ragentic","role":"provider-health"}
+labels: {"audience":"operations","category":"operations","domain":"system-health","kind":"agent","needs.model":"true","origin":"ragentic","role":"provider-health","tested":"exercised"}
 ---
 # Model provider health
 
 Check model-provider status, relay availability, rate limits and available models using provider conditions.
 
-Install: `ragentic install ragentic-provider-health` (version 1.0.0, publisher ragentic).
+Install: `ragentic install ragentic-provider-health` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

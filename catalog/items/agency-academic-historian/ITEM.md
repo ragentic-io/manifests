@@ -2,13 +2,13 @@
 title: "Historian"
 kind: "Agent"
 categories: ["research","education"]
-labels: {"audience":"general","category":"research","domain":"academic-research","kind":"agent","needs.model":"true","origin":"agency-agents","role":"historian","tested":"validated"}
+labels: {"audience":"general","category":"research","domain":"academic-research","kind":"agent","needs.model":"true","origin":"agency-agents","role":"historian","tested":"exercised"}
 ---
 # Historian
 
-Expert in historical analysis, periodization, material culture, and historiography — validates historical coherence and enriches settings with authentic period detail grounded in primary and secondary sources
+Expert in historical analysis, periodization, material culture, and historiography, validates historical coherence and enriches settings with authentic period detail grounded in primary and secondary sources
 
-Install: `ragentic install agency-academic-historian` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-academic-historian` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

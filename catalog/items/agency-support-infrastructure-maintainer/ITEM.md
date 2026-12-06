@@ -2,13 +2,13 @@
 title: "Infrastructure Maintainer"
 kind: "Agent"
 categories: ["support","operations"]
-labels: {"audience":"small-business","category":"support","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"infrastructure-maintainer","tested":"validated"}
+labels: {"audience":"small-business","category":"support","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"infrastructure-maintainer","tested":"exercised"}
 ---
 # Infrastructure Maintainer
 
 Expert infrastructure specialist focused on system reliability, performance optimization, and technical operations management. Maintains robust, scalable infrastructure supporting business operations with security, performance, and cost efficiency.
 
-Install: `ragentic install agency-support-infrastructure-maintainer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-support-infrastructure-maintainer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

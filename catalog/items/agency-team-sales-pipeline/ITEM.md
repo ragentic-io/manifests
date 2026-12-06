@@ -2,13 +2,13 @@
 title: "Agency sales pipeline team"
 kind: "Team"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"team","needs.model":"true","origin":"agency-agents","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"team","needs.model":"true","origin":"agency-agents","tested":"exercised"}
 ---
 # Agency sales pipeline team
 
 Runs consultative outreach and account follow-up, then turns sales spreadsheets into territory dashboards and sends each rep their report.
 
-Install: `ragentic install agency-team-sales-pipeline` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-team-sales-pipeline` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

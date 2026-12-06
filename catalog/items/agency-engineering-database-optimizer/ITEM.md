@@ -2,13 +2,13 @@
 title: "Database Optimizer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"database-optimizer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"database-optimizer","tested":"exercised"}
 ---
 # Database Optimizer
 
 Expert database specialist focusing on schema design, query optimization, indexing strategies, and performance tuning for PostgreSQL, MySQL, and modern databases like Supabase and PlanetScale.
 
-Install: `ragentic install agency-engineering-database-optimizer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-database-optimizer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

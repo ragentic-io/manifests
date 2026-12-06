@@ -2,13 +2,13 @@
 title: "Reality Checker"
 kind: "Agent"
 categories: ["testing"]
-labels: {"audience":"developer","category":"testing","domain":"quality-assurance","kind":"agent","needs.model":"true","origin":"agency-agents","role":"release-readiness-checker","tested":"validated"}
+labels: {"audience":"developer","category":"testing","domain":"quality-assurance","kind":"agent","needs.model":"true","origin":"agency-agents","role":"release-readiness-checker","tested":"exercised"}
 ---
 # Reality Checker
 
 Stops fantasy approvals, evidence-based certification - Default to "NEEDS WORK", requires overwhelming proof for production readiness
 
-Install: `ragentic install agency-testing-reality-checker` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-testing-reality-checker` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

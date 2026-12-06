@@ -2,13 +2,13 @@
 title: "Bedtime story writer"
 kind: "Agent"
 categories: ["home","media"]
-labels: {"audience":"household","category":"home","domain":"education","kind":"agent","needs.model":"true","origin":"ragentic","role":"story-writer","tested":"validated"}
+labels: {"audience":"household","category":"home","domain":"education","kind":"agent","needs.model":"true","origin":"ragentic","role":"story-writer","tested":"exercised"}
 ---
 # Bedtime story writer
 
 Give it a child's age, two or three things they love tonight and how long the story should take to read, and it writes a gentle bedtime story that winds down to a calm ending. It keeps stories free of scary turns and can carry the same characters from night to night when you paste last night's story in.
 
-Install: `ragentic install bedtime-story-writer` (version 1.0.0, publisher ragentic).
+Install: `ragentic install bedtime-story-writer` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

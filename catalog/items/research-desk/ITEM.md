@@ -2,13 +2,13 @@
 title: "Research desk"
 kind: "Team"
 categories: ["research","ai"]
-labels: {"audience":"general","category":"research","domain":"research","kind":"team","needs.model":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"general","category":"research","domain":"research","kind":"team","needs.model":"true","origin":"ragentic","tested":"exercised"}
 ---
 # Research desk
 
 A team of four agents that answers a research question from your organization's own documents and graph: one finds sources, one writes the brief, one checks every claim against its source, and the lead hands you a brief with citations.
 
-Install: `ragentic install research-desk` (version 1.0.0, publisher ragentic).
+Install: `ragentic install research-desk` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

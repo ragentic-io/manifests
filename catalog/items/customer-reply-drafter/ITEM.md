@@ -2,13 +2,13 @@
 title: "Customer reply drafter"
 kind: "Agent"
 categories: ["support","communication"]
-labels: {"audience":"small-business","category":"support","domain":"customer-support","kind":"agent","needs.model":"true","origin":"ragentic","role":"customer-reply","tested":"validated"}
+labels: {"audience":"small-business","category":"support","domain":"customer-support","kind":"agent","needs.model":"true","origin":"ragentic","role":"customer-reply","tested":"exercised"}
 ---
 # Customer reply drafter
 
 Paste a customer's email or message and a line on what you want to say, and it drafts a reply in your voice: clear, polite and short. It never promises refunds, dates or discounts you did not mention, and lists any question it could not answer from what you gave it.
 
-Install: `ragentic install customer-reply-drafter` (version 1.0.0, publisher ragentic).
+Install: `ragentic install customer-reply-drafter` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

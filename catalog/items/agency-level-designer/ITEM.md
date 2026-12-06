@@ -2,13 +2,13 @@
 title: "Level Designer"
 kind: "Agent"
 categories: ["media","software-development"]
-labels: {"audience":"developer","category":"media","domain":"game-development","kind":"agent","needs.model":"true","origin":"agency-agents","role":"level-designer","tested":"validated"}
+labels: {"audience":"developer","category":"media","domain":"game-development","kind":"agent","needs.model":"true","origin":"agency-agents","role":"level-designer","tested":"exercised"}
 ---
 # Level Designer
 
 Spatial storytelling and flow specialist - Masters layout theory, pacing architecture, encounter design, and environmental narrative across all game engines
 
-Install: `ragentic install agency-level-designer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-level-designer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

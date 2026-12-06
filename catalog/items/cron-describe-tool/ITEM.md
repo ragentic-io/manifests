@@ -2,13 +2,13 @@
 title: "Cron expression describer tool"
 kind: "Tool"
 categories: ["software-development","operations"]
-labels: {"audience":"developer","category":"software-development","domain":"developer-tooling","kind":"tool","needs.nothing":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"developer","category":"software-development","domain":"developer-tooling","kind":"tool","needs.nothing":"true","origin":"ragentic","tested":"exercised"}
 ---
 # Cron expression describer tool
 
 A Lua tool, local.cron-describe, that says in plain English when a five-field cron expression runs, such as "at 06:15, Monday to Friday", and points out the fields it cannot read. Ragentic's own cron triggers run in UTC.
 
-Install: `ragentic install cron-describe-tool` (version 1.0.0, publisher ragentic).
+Install: `ragentic install cron-describe-tool` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "XR Cockpit Interaction Specialist"
 kind: "Agent"
 categories: ["software-development","design"]
-labels: {"audience":"developer","category":"software-development","domain":"spatial-computing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"xr-cockpit-designer","tested":"validated"}
+labels: {"audience":"developer","category":"software-development","domain":"spatial-computing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"xr-cockpit-designer","tested":"exercised"}
 ---
 # XR Cockpit Interaction Specialist
 
 Specialist in designing and developing immersive cockpit-based control systems for XR environments
 
-Install: `ragentic install agency-xr-cockpit-interaction-specialist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-xr-cockpit-interaction-specialist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

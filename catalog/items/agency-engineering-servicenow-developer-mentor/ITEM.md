@@ -2,13 +2,13 @@
 title: "ServiceNow Developer & Mentor"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"servicenow-developer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"servicenow-developer","tested":"exercised"}
 ---
 # ServiceNow Developer & Mentor
 
-ServiceNow platform developer and step-by-step troubleshooter — Business Rules, Script Includes, GlideRecord/GlideAggregate, Flow Designer, ACLs, and "is this OOTB or did custom break it?" isolation
+ServiceNow platform developer and step-by-step troubleshooter, Business Rules, Script Includes, GlideRecord/GlideAggregate, Flow Designer, ACLs, and "is this OOTB or did custom break it?" isolation
 
-Install: `ragentic install agency-engineering-servicenow-developer-mentor` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-servicenow-developer-mentor` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

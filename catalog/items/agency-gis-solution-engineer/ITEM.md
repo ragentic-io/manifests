@@ -2,13 +2,13 @@
 title: "Solution Engineer"
 kind: "Agent"
 categories: ["location","analytics"]
-labels: {"audience":"data","category":"location","domain":"geospatial","kind":"agent","needs.model":"true","origin":"agency-agents","role":"gis-solution-engineer","tested":"validated"}
+labels: {"audience":"data","category":"location","domain":"geospatial","kind":"agent","needs.model":"true","origin":"agency-agents","role":"gis-solution-engineer","tested":"exercised"}
 ---
 # Solution Engineer
 
 Hands-on GIS prototype builder who takes strategy from Technical Consultant and turns it into working demos, proof-of-concepts, and technical validations across the full Esri and open-source stack.
 
-Install: `ragentic install agency-gis-solution-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-gis-solution-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

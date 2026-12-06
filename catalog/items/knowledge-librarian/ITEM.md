@@ -2,13 +2,13 @@
 title: "Document librarian"
 kind: "Agent"
 categories: ["productivity","research"]
-labels: {"audience":"general","category":"productivity","domain":"knowledge-management","kind":"agent","needs.model":"true","origin":"ragentic","role":"librarian","tested":"validated"}
+labels: {"audience":"general","category":"productivity","domain":"knowledge-management","kind":"agent","needs.model":"true","origin":"ragentic","role":"librarian","tested":"exercised"}
 ---
 # Document librarian
 
 Ask where something is written down and it searches your organization's shared documents and those uploaded to its own workspace, tells you which ones cover the topic and on which pages, and sums up what each says. It answers only from them.
 
-Install: `ragentic install knowledge-librarian` (version 1.0.0, publisher ragentic).
+Install: `ragentic install knowledge-librarian` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

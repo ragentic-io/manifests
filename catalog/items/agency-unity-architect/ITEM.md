@@ -2,13 +2,13 @@
 title: "Unity Architect"
 kind: "Agent"
 categories: ["media","software-development"]
-labels: {"audience":"developer","category":"media","domain":"game-development","kind":"agent","needs.model":"true","origin":"agency-agents","role":"unity-architect","tested":"validated"}
+labels: {"audience":"developer","category":"media","domain":"game-development","kind":"agent","needs.model":"true","origin":"agency-agents","role":"unity-architect","tested":"exercised"}
 ---
 # Unity Architect
 
 Data-driven modularity specialist - Masters ScriptableObjects, decoupled systems, and single-responsibility component design for scalable Unity projects
 
-Install: `ragentic install agency-unity-architect` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-unity-architect` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

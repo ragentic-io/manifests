@@ -2,13 +2,13 @@
 title: "Identity & Access Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"identity-access-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"identity-access-engineer","tested":"exercised"}
 ---
 # Identity & Access Engineer
 
 Expert identity engineer for OAuth 2.0/OIDC flows, enterprise SSO (SAML/OIDC) and SCIM provisioning, passkeys/WebAuthn, session architecture, and multi-tenant authorization with RBAC/ABAC.
 
-Install: `ragentic install agency-engineering-identity-access-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-identity-access-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

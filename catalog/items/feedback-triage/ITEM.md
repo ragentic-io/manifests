@@ -2,13 +2,13 @@
 title: "Customer feedback sorted by praise, problem or question"
 kind: "Bundle"
 categories: ["support","business"]
-labels: {"audience":"small-business","category":"support","domain":"customer-support","kind":"bundle","needs.model":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"small-business","category":"support","domain":"customer-support","kind":"bundle","needs.model":"true","origin":"ragentic","tested":"exercised"}
 ---
 # Customer feedback sorted by praise, problem or question
 
 Collect customer feedback from a form on its page or from a webhook, and an agent labels each one as praise, a problem or a question with a one-line gist. The page shows problems and questions first so nothing waits, and praise beside them for your reviews and team meetings.
 
-Install: `ragentic install feedback-triage` (version 1.0.0, publisher ragentic).
+Install: `ragentic install feedback-triage` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

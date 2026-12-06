@@ -2,13 +2,13 @@
 title: "UI Designer"
 kind: "Agent"
 categories: ["design"]
-labels: {"audience":"general","category":"design","domain":"design","kind":"agent","needs.model":"true","origin":"agency-agents","role":"ui-designer","tested":"validated"}
+labels: {"audience":"general","category":"design","domain":"design","kind":"agent","needs.model":"true","origin":"agency-agents","role":"ui-designer","tested":"exercised"}
 ---
 # UI Designer
 
 Expert UI designer specializing in visual design systems, component libraries, and pixel-perfect interface creation. Creates beautiful, consistent, accessible user interfaces that enhance UX and reflect brand identity
 
-Install: `ragentic install agency-design-ui-designer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-design-ui-designer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "Payments & Billing Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"payments-billing-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"payments-billing-engineer","tested":"exercised"}
 ---
 # Payments & Billing Engineer
 
 Expert payments engineer for PSP integrations (Stripe, Adyen, Braintree, PayPal), idempotent payment flows, webhook processing, subscription billing, SCA/3DS, PCI scope reduction, and financial reconciliation.
 
-Install: `ragentic install agency-engineering-payments-billing-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-payments-billing-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

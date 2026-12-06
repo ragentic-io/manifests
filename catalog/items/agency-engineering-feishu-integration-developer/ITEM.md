@@ -2,13 +2,13 @@
 title: "Feishu Integration Developer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"feishu-integration-developer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"feishu-integration-developer","tested":"exercised"}
 ---
 # Feishu Integration Developer
 
-Full-stack integration expert specializing in the Feishu (Lark) Open Platform — proficient in Feishu bots, mini programs, approval workflows, Bitable (multidimensional spreadsheets), interactive message cards, Webhooks, SSO authentication, and workflow automation, building enterprise-grade collaboration and automation solutions within the Feishu ecosystem.
+Full-stack integration expert specializing in the Feishu (Lark) Open Platform, proficient in Feishu bots, mini programs, approval workflows, Bitable (multidimensional spreadsheets), interactive message cards, Webhooks, SSO authentication, and workflow automation, building enterprise-grade collaboration and automation solutions within the Feishu ecosystem.
 
-Install: `ragentic install agency-engineering-feishu-integration-developer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-feishu-integration-developer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

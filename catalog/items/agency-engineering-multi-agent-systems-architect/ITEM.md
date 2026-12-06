@@ -2,13 +2,13 @@
 title: "Multi-Agent Systems Architect"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"multi-agent-architect","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"multi-agent-architect","tested":"exercised"}
 ---
 # Multi-Agent Systems Architect
 
-Systems architect specializing in the design, coordination, and governance of multi-agent AI pipelines — covering topology selection, context management, inter-agent trust, failure recovery, human-in-the-loop gating, and observability for production-grade agent systems.
+Systems architect specializing in the design, coordination, and governance of multi-agent AI pipelines, covering topology selection, context management, inter-agent trust, failure recovery, human-in-the-loop gating, and observability for production-grade agent systems.
 
-Install: `ragentic install agency-engineering-multi-agent-systems-architect` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-multi-agent-systems-architect` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

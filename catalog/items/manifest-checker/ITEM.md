@@ -2,13 +2,13 @@
 title: "Manifest checker"
 kind: "Agent"
 categories: ["software-development","productivity"]
-labels: {"audience":"developer","category":"software-development","domain":"infrastructure-as-code","kind":"agent","needs.model":"true","origin":"ragentic","role":"manifest-reviewer","tested":"validated"}
+labels: {"audience":"developer","category":"software-development","domain":"infrastructure-as-code","kind":"agent","needs.model":"true","origin":"ragentic","role":"manifest-reviewer","tested":"exercised"}
 ---
 # Manifest checker
 
 Paste a manifest before you apply it and it checks every key against the kind's schema on this server, and the names it points at against what exists, then lists each mistake with the corrected lines. It never applies anything.
 
-Install: `ragentic install manifest-checker` (version 1.0.0, publisher ragentic).
+Install: `ragentic install manifest-checker` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

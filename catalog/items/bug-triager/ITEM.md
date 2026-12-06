@@ -2,13 +2,13 @@
 title: "Bug report triager"
 kind: "Agent"
 categories: ["software-development","support"]
-labels: {"audience":"developer","category":"software-development","domain":"quality-assurance","kind":"agent","needs.model":"true","origin":"ragentic","role":"triage","tested":"validated"}
+labels: {"audience":"developer","category":"software-development","domain":"quality-assurance","kind":"agent","needs.model":"true","origin":"ragentic","role":"triage","tested":"exercised"}
 ---
 # Bug report triager
 
 Paste a bug report as a customer or colleague wrote it and get it triaged: a clear title, severity, the likely area, steps to reproduce as far as the report gives them, and the questions to ask the reporter.
 
-Install: `ragentic install bug-triager` (version 1.0.0, publisher ragentic).
+Install: `ragentic install bug-triager` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

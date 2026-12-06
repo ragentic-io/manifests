@@ -2,13 +2,13 @@
 title: "Agency worldbuilding team"
 kind: "Team"
 categories: ["research","education"]
-labels: {"audience":"general","category":"research","domain":"academic-research","kind":"team","needs.model":"true","origin":"agency-agents","tested":"validated"}
+labels: {"audience":"general","category":"research","domain":"academic-research","kind":"team","needs.model":"true","origin":"agency-agents","tested":"exercised"}
 ---
 # Agency worldbuilding team
 
 Checks a fictional world or story for consistency: plot structure, characters, cultures, geography and period detail, each grounded in named scholarly frameworks.
 
-Install: `ragentic install agency-team-worldbuilding` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-team-worldbuilding` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

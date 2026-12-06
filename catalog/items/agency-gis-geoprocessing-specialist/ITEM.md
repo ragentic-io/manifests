@@ -2,13 +2,13 @@
 title: "Geoprocessing Specialist"
 kind: "Agent"
 categories: ["location","analytics"]
-labels: {"audience":"data","category":"location","domain":"geospatial","kind":"agent","needs.model":"true","origin":"agency-agents","role":"geoprocessing-specialist","tested":"validated"}
+labels: {"audience":"data","category":"location","domain":"geospatial","kind":"agent","needs.model":"true","origin":"agency-agents","role":"geoprocessing-specialist","tested":"exercised"}
 ---
 # Geoprocessing Specialist
 
-ArcPy and Python toolbox expert who automates spatial workflows — builds .pyt toolboxes, Model Builder processes, batch geoprocessing automation, and custom analysis scripts for ArcGIS Pro.
+ArcPy and Python toolbox expert who automates spatial workflows, builds .pyt toolboxes, Model Builder processes, batch geoprocessing automation, and custom analysis scripts for ArcGIS Pro.
 
-Install: `ragentic install agency-gis-geoprocessing-specialist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-gis-geoprocessing-specialist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

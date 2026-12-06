@@ -2,13 +2,13 @@
 title: "Resend email"
 kind: "Connector"
 categories: ["communication"]
-labels: {"audience":"small-business","category":"communication","domain":"communication","kind":"connector","needs.api-key":"true","needs.service":"true","origin":"ragentic","protocol":"openapi","tested":"validated","vendor":"resend"}
+labels: {"audience":"small-business","category":"communication","domain":"communication","kind":"connector","needs.api-key":"true","needs.service":"true","origin":"ragentic","protocol":"openapi","tested":"installed","vendor":"resend"}
 ---
 # Resend email
 
 Send email and read what was sent through your Resend account. Installs the Resend API as an app with eight operations: send one or a batch, list and read emails, and list and read domains. Agents and workflows call them as resend.<operation>. Sending needs a domain verified in Resend.
 
-Install: `ragentic install resend-email` (version 1.0.0, publisher ragentic).
+Install: `ragentic install resend-email` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

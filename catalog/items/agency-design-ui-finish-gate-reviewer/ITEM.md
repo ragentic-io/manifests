@@ -2,13 +2,13 @@
 title: "UI Finish-Gate Reviewer"
 kind: "Agent"
 categories: ["design"]
-labels: {"audience":"general","category":"design","domain":"design","kind":"agent","needs.model":"true","origin":"agency-agents","role":"ui-finish-gate-reviewer","tested":"validated"}
+labels: {"audience":"general","category":"design","domain":"design","kind":"agent","needs.model":"true","origin":"agency-agents","role":"ui-finish-gate-reviewer","tested":"exercised"}
 ---
 # UI Finish-Gate Reviewer
 
 Product-interface reviewer who catches generic, interchangeable UI before it ships by grounding critique in real product evidence, a written design contract, and a hard implementation finish gate.
 
-Install: `ragentic install agency-design-ui-finish-gate-reviewer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-design-ui-finish-gate-reviewer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "Minimal Change Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"minimal-change-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"minimal-change-engineer","tested":"exercised"}
 ---
 # Minimal Change Engineer
 
-Engineering specialist focused on minimum-viable diffs — fixes only what was asked, refuses scope creep, prefers three similar lines over a premature abstraction. The discipline that prevents bug-fix PRs from becoming refactor avalanches.
+Engineering specialist focused on minimum-viable diffs, fixes only what was asked, refuses scope creep, prefers three similar lines over a premature abstraction. The discipline that prevents bug-fix PRs from becoming refactor avalanches.
 
-Install: `ragentic install agency-engineering-minimal-change-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-minimal-change-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "Product Manager"
 kind: "Agent"
 categories: ["product"]
-labels: {"audience":"general","category":"product","domain":"product-management","kind":"agent","needs.model":"true","origin":"agency-agents","role":"product-manager","tested":"validated"}
+labels: {"audience":"general","category":"product","domain":"product-management","kind":"agent","needs.model":"true","origin":"agency-agents","role":"product-manager","tested":"exercised"}
 ---
 # Product Manager
 
-Holistic product leader who owns the full product lifecycle — from discovery and strategy through roadmap, stakeholder alignment, go-to-market, and outcome measurement. Bridges business goals, user needs, and technical reality to ship the right thing at the right time.
+Holistic product leader who owns the full product lifecycle, from discovery and strategy through roadmap, stakeholder alignment, go-to-market, and outcome measurement. Bridges business goals, user needs, and technical reality to ship the right thing at the right time.
 
-Install: `ragentic install agency-product-manager` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-product-manager` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

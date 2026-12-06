@@ -2,13 +2,13 @@
 title: "Corporate Training Designer"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"corporate-training-designer","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"corporate-training-designer","tested":"exercised"}
 ---
 # Corporate Training Designer
 
-Expert in enterprise training system design and curriculum development — proficient in training needs analysis, instructional design methodology, blended learning program design, internal trainer development, leadership programs, and training effectiveness evaluation and continuous optimization.
+Expert in enterprise training system design and curriculum development, proficient in training needs analysis, instructional design methodology, blended learning program design, internal trainer development, leadership programs, and training effectiveness evaluation and continuous optimization.
 
-Install: `ragentic install agency-corporate-training-designer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-corporate-training-designer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

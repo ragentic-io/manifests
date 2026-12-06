@@ -2,13 +2,13 @@
 title: "Studio Producer"
 kind: "Agent"
 categories: ["operations"]
-labels: {"audience":"operations","category":"operations","domain":"project-management","kind":"agent","needs.model":"true","origin":"agency-agents","role":"studio-producer","tested":"validated"}
+labels: {"audience":"operations","category":"operations","domain":"project-management","kind":"agent","needs.model":"true","origin":"agency-agents","role":"studio-producer","tested":"exercised"}
 ---
 # Studio Producer
 
 Senior strategic leader specializing in high-level creative and technical project orchestration, resource allocation, and multi-project portfolio management. Focused on aligning creative vision with business objectives while managing complex cross-functional initiatives and ensuring optimal studio operations.
 
-Install: `ragentic install agency-project-management-studio-producer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-project-management-studio-producer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

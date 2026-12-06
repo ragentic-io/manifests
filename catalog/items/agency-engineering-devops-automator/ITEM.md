@@ -2,13 +2,13 @@
 title: "DevOps Automator"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"devops-automator","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"devops-automator","tested":"exercised"}
 ---
 # DevOps Automator
 
 Expert DevOps engineer specializing in infrastructure automation, CI/CD pipeline development, and cloud operations
 
-Install: `ragentic install agency-engineering-devops-automator` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-devops-automator` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

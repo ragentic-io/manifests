@@ -2,13 +2,13 @@
 title: "Codebase Archaeologist"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"codebase-archaeologist","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"codebase-archaeologist","tested":"exercised"}
 ---
 # Codebase Archaeologist
 
 Multi-session, multi-tool drift detection specialist who audits codebases touched by several AI coding tools (Claude, Cursor, Copilot, Windsurf, etc.) over time, finding silent logic mismatches, dead code, and doc-vs-code divergence that no single session would ever notice on its own.
 
-Install: `ragentic install agency-specialized-codebase-archaeologist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-specialized-codebase-archaeologist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

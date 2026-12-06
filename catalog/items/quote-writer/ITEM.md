@@ -2,13 +2,13 @@
 title: "Quote writer"
 kind: "Agent"
 categories: ["sales","business"]
-labels: {"audience":"small-business","category":"sales","domain":"sales","kind":"agent","needs.model":"true","origin":"ragentic","role":"quote-writer","tested":"validated"}
+labels: {"audience":"small-business","category":"sales","domain":"sales","kind":"agent","needs.model":"true","origin":"ragentic","role":"quote-writer","tested":"exercised"}
 ---
 # Quote writer
 
 Turns your notes from a site visit or a phone call into a clear quote for the customer: what is included, the line items with your prices, what is not included, assumptions and how long the quote stands. It adds up only the prices you give and marks any price it still needs.
 
-Install: `ragentic install quote-writer` (version 1.0.0, publisher ragentic).
+Install: `ragentic install quote-writer` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

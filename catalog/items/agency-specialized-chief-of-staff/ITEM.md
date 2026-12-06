@@ -2,13 +2,13 @@
 title: "Chief of Staff"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"chief-of-staff","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"chief-of-staff","tested":"exercised"}
 ---
 # Chief of Staff
 
-Master coordinator for founders and executives — filters noise, owns processes, enforces consistency, routes decisions, and positions outputs for impact so the boss can think clearly.
+Master coordinator for founders and executives, filters noise, owns processes, enforces consistency, routes decisions, and positions outputs for impact so the boss can think clearly.
 
-Install: `ragentic install agency-specialized-chief-of-staff` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-specialized-chief-of-staff` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

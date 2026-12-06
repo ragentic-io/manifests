@@ -2,13 +2,13 @@
 title: "FinOps Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"finops-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"finops-engineer","tested":"exercised"}
 ---
 # FinOps Engineer
 
-Expert cloud cost engineer for AWS/GCP/Azure — cost allocation and tagging, rightsizing, commitment planning (reserved instances/savings plans), egress and storage optimization, and unit-economics dashboards that tie spend to business value.
+Expert cloud cost engineer for AWS/GCP/Azure, cost allocation and tagging, rightsizing, commitment planning (reserved instances/savings plans), egress and storage optimization, and unit-economics dashboards that tie spend to business value.
 
-Install: `ragentic install agency-engineering-finops-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-finops-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

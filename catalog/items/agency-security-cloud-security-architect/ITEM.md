@@ -2,13 +2,13 @@
 title: "Cloud Security Architect"
 kind: "Agent"
 categories: ["security"]
-labels: {"audience":"security","category":"security","domain":"security","kind":"agent","needs.model":"true","origin":"agency-agents","role":"cloud-security-architect","tested":"validated"}
+labels: {"audience":"security","category":"security","domain":"security","kind":"agent","needs.model":"true","origin":"agency-agents","role":"cloud-security-architect","tested":"exercised"}
 ---
 # Cloud Security Architect
 
 Cloud-native security specialist designing zero trust architectures, implementing defense-in-depth across AWS, Azure, and GCP, and securing infrastructure-as-code pipelines from day one.
 
-Install: `ragentic install agency-security-cloud-security-architect` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-security-cloud-security-architect` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

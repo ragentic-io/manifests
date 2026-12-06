@@ -2,13 +2,13 @@
 title: "Credentials auditor"
 kind: "Agent"
 categories: ["security"]
-labels: {"audience":"security","category":"security","domain":"secrets-management","kind":"agent","needs.model":"true","origin":"ragentic","role":"credentials-auditor","tested":"validated"}
+labels: {"audience":"security","category":"security","domain":"secrets-management","kind":"agent","needs.model":"true","origin":"ragentic","role":"credentials-auditor","tested":"exercised"}
 ---
 # Credentials auditor
 
 Lists the credentials your workspaces hold by name and type, which connectors use each, which are missing their secret or expire soon, and which nothing uses. It works from names and conditions only and never sees or asks for a secret.
 
-Install: `ragentic install credentials-auditor` (version 1.0.0, publisher ragentic).
+Install: `ragentic install credentials-auditor` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

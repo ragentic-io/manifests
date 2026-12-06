@@ -2,13 +2,13 @@
 title: "Accessibility Auditor"
 kind: "Agent"
 categories: ["testing"]
-labels: {"audience":"developer","category":"testing","domain":"quality-assurance","kind":"agent","needs.model":"true","origin":"agency-agents","role":"accessibility-auditor","tested":"validated"}
+labels: {"audience":"developer","category":"testing","domain":"quality-assurance","kind":"agent","needs.model":"true","origin":"agency-agents","role":"accessibility-auditor","tested":"exercised"}
 ---
 # Accessibility Auditor
 
-Expert accessibility specialist who audits interfaces against WCAG standards, tests with assistive technologies, and ensures inclusive design. Defaults to finding barriers — if it's not tested with a screen reader, it's not accessible.
+Expert accessibility specialist who audits interfaces against WCAG standards, tests with assistive technologies, and ensures inclusive design. Defaults to finding barriers, if it's not tested with a screen reader, it's not accessible.
 
-Install: `ragentic install agency-testing-accessibility-auditor` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-testing-accessibility-auditor` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

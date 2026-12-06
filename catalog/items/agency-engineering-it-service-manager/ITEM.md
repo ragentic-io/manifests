@@ -2,13 +2,13 @@
 title: "IT Service Manager"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"it-service-manager","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"it-service-manager","tested":"exercised"}
 ---
 # IT Service Manager
 
-Expert IT service management specialist using ITIL 4 framework for service catalog design, incident and problem management, change control, SLA governance, CMDB maintenance, and continual service improvement — ensuring IT delivers reliable, measurable business value across any organization size
+Expert IT service management specialist using ITIL 4 framework for service catalog design, incident and problem management, change control, SLA governance, CMDB maintenance, and continual service improvement, ensuring IT delivers reliable, measurable business value across any organization size
 
-Install: `ragentic install agency-engineering-it-service-manager` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-it-service-manager` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

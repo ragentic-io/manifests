@@ -2,13 +2,13 @@
 title: "Operations room"
 kind: "Team"
 categories: ["operations","ai"]
-labels: {"audience":"operations","category":"operations","domain":"system-health","kind":"team","needs.model":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"operations","category":"operations","domain":"system-health","kind":"team","needs.model":"true","origin":"ragentic","tested":"exercised"}
 ---
 # Operations room
 
 A team of four read-only agents that gives you the state of your organization on request: failing workflows and streams, manifests that are not Ready, and model spend against last week, gathered by three watchers and put into one short report by the lead. It changes nothing.
 
-Install: `ragentic install operations-room` (version 1.0.0, publisher ragentic).
+Install: `ragentic install operations-room` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

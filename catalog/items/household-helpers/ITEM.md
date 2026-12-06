@@ -2,13 +2,13 @@
 title: "Household helpers"
 kind: "Team"
 categories: ["home","productivity"]
-labels: {"audience":"household","category":"home","domain":"personal-productivity","kind":"team","needs.model":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"household","category":"home","domain":"personal-productivity","kind":"team","needs.model":"true","origin":"ragentic","tested":"exercised"}
 ---
 # Household helpers
 
 A team of four agents for running a home: a coordinator you talk to, a chore rota maker, a budget helper that does the sums exactly, and a shopping list keeper that keeps one shared list in your graph so everyone in the household sees the same list.
 
-Install: `ragentic install household-helpers` (version 1.0.0, publisher ragentic).
+Install: `ragentic install household-helpers` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

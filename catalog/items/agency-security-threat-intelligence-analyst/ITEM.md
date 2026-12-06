@@ -2,13 +2,13 @@
 title: "Threat Intelligence Analyst"
 kind: "Agent"
 categories: ["security"]
-labels: {"audience":"security","category":"security","domain":"security","kind":"agent","needs.model":"true","origin":"agency-agents","role":"threat-intel-analyst","tested":"validated"}
+labels: {"audience":"security","category":"security","domain":"security","kind":"agent","needs.model":"true","origin":"agency-agents","role":"threat-intel-analyst","tested":"exercised"}
 ---
 # Threat Intelligence Analyst
 
 Cyber threat intelligence specialist who tracks adversary groups, maps attack campaigns to MITRE ATT&CK, produces actionable intelligence reports, and builds detection rules that catch real threats.
 
-Install: `ragentic install agency-security-threat-intelligence-analyst` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-security-threat-intelligence-analyst` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

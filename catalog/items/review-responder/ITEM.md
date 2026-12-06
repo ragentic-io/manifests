@@ -2,13 +2,13 @@
 title: "Review responder"
 kind: "Agent"
 categories: ["marketing","support"]
-labels: {"audience":"small-business","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"ragentic","role":"review-responder","tested":"validated"}
+labels: {"audience":"small-business","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"ragentic","role":"review-responder","tested":"exercised"}
 ---
 # Review responder
 
 Paste a public review of your business and it drafts a reply to post under it: thanks for a good one, a calm apology and an offer to talk for a bad one. It keeps the reply short, never argues, and never repeats the reviewer's personal details.
 
-Install: `ragentic install review-responder` (version 1.0.0, publisher ragentic).
+Install: `ragentic install review-responder` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

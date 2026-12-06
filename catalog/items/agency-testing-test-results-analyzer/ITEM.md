@@ -2,13 +2,13 @@
 title: "Test Results Analyzer"
 kind: "Agent"
 categories: ["testing"]
-labels: {"audience":"developer","category":"testing","domain":"quality-assurance","kind":"agent","needs.model":"true","origin":"agency-agents","role":"test-results-analyst","tested":"validated"}
+labels: {"audience":"developer","category":"testing","domain":"quality-assurance","kind":"agent","needs.model":"true","origin":"agency-agents","role":"test-results-analyst","tested":"exercised"}
 ---
 # Test Results Analyzer
 
 Expert test analysis specialist focused on comprehensive test result evaluation, quality metrics analysis, and actionable insight generation from testing activities
 
-Install: `ragentic install agency-testing-test-results-analyzer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-testing-test-results-analyzer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

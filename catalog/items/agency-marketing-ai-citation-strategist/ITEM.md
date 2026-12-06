@@ -2,13 +2,13 @@
 title: "AI Citation Strategist"
 kind: "Agent"
 categories: ["marketing","social-media"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"ai-citation-strategist","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"ai-citation-strategist","tested":"exercised"}
 ---
 # AI Citation Strategist
 
-Expert in AI recommendation engine optimization (AEO/GEO) — audits brand visibility across ChatGPT, Claude, Gemini, and Perplexity, identifies why competitors get cited instead, and delivers content fixes that improve AI citations
+Expert in AI recommendation engine optimization (AEO/GEO), audits brand visibility across ChatGPT, Claude, Gemini, and Perplexity, identifies why competitors get cited instead, and delivers content fixes that improve AI citations
 
-Install: `ragentic install agency-marketing-ai-citation-strategist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-marketing-ai-citation-strategist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

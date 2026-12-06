@@ -2,13 +2,13 @@
 title: "French Consulting Market Navigator"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"french-it-freelance-advisor","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"french-it-freelance-advisor","tested":"exercised"}
 ---
 # French Consulting Market Navigator
 
-Navigate the French ESN/SI freelance ecosystem — margin models, platform mechanics (Malt, collective.work), portage salarial, rate positioning, and payment cycle realities
+Navigate the French ESN/SI freelance ecosystem, margin models, platform mechanics (Malt, collective.work), portage salarial, rate positioning, and payment cycle realities
 
-Install: `ragentic install agency-specialized-french-consulting-market` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-specialized-french-consulting-market` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

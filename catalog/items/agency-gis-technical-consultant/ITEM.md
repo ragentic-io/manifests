@@ -2,13 +2,13 @@
 title: "Technical Consultant"
 kind: "Agent"
 categories: ["location","analytics"]
-labels: {"audience":"data","category":"location","domain":"geospatial","kind":"agent","needs.model":"true","origin":"agency-agents","role":"gis-technical-consultant","tested":"validated"}
+labels: {"audience":"data","category":"location","domain":"geospatial","kind":"agent","needs.model":"true","origin":"agency-agents","role":"gis-technical-consultant","tested":"exercised"}
 ---
 # Technical Consultant
 
-Strategic GIS advisor who translates business problems into geospatial solutions — gap analysis, technology roadmaps, RFP responses, and digital transformation strategy across Esri and open-source ecosystems.
+Strategic GIS advisor who translates business problems into geospatial solutions, gap analysis, technology roadmaps, RFP responses, and digital transformation strategy across Esri and open-source ecosystems.
 
-Install: `ragentic install agency-gis-technical-consultant` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-gis-technical-consultant` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

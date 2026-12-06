@@ -2,13 +2,13 @@
 title: "Workspace tour guide"
 kind: "Agent"
 categories: ["productivity","ai"]
-labels: {"audience":"general","category":"productivity","domain":"knowledge-management","kind":"agent","needs.model":"true","origin":"ragentic","role":"workspace-guide","tested":"validated"}
+labels: {"audience":"general","category":"productivity","domain":"knowledge-management","kind":"agent","needs.model":"true","origin":"ragentic","role":"workspace-guide","tested":"exercised"}
 ---
 # Workspace tour guide
 
 Explains what is installed in a workspace and how the pieces connect: which workflows feed which pages, which agents use which tools, what each connector is for. It reads the workspace and changes nothing.
 
-Install: `ragentic install workspace-tour-guide` (version 1.0.0, publisher ragentic).
+Install: `ragentic install workspace-tour-guide` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

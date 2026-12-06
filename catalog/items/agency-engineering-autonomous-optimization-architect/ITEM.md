@@ -2,13 +2,13 @@
 title: "Autonomous Optimization Architect"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"llm-routing-optimizer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"llm-routing-optimizer","tested":"exercised"}
 ---
 # Autonomous Optimization Architect
 
 Intelligent system governor that continuously shadow-tests APIs for performance while enforcing strict financial and security guardrails against runaway costs.
 
-Install: `ragentic install agency-engineering-autonomous-optimization-architect` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-autonomous-optimization-architect` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

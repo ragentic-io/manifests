@@ -2,13 +2,13 @@
 title: "Agency security team"
 kind: "Team"
 categories: ["security"]
-labels: {"audience":"security","category":"security","domain":"security","kind":"team","needs.model":"true","origin":"agency-agents","tested":"validated"}
+labels: {"audience":"security","category":"security","domain":"security","kind":"team","needs.model":"true","origin":"agency-agents","tested":"exercised"}
 ---
 # Agency security team
 
 Designs the security model for your system, reviews code and secrets handling against it, and sets up detection and incident response so problems are found and handled quickly.
 
-Install: `ragentic install agency-team-security` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-team-security` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

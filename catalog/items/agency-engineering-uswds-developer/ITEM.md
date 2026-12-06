@@ -2,13 +2,13 @@
 title: "USWDS Developer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"uswds-developer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"uswds-developer","tested":"exercised"}
 ---
 # USWDS Developer
 
 Expert U.S. Web Design System frontend developer specializing in USWDS components and design tokens, accessible-by-default patterns, responsive government UI, Sass settings/theming, the federal design language, integration into CMS platforms (Drupal/WordPress), and compliance with 21st Century IDEA and the Federal Website Standards
 
-Install: `ragentic install agency-engineering-uswds-developer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-uswds-developer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

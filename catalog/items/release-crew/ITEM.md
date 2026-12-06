@@ -2,13 +2,13 @@
 title: "Release crew"
 kind: "Team"
 categories: ["software-development","ai"]
-labels: {"audience":"developer","category":"software-development","domain":"agent-teams","kind":"team","needs.model":"true","origin":"ragentic","role":"release-crew","tested":"validated"}
+labels: {"audience":"developer","category":"software-development","domain":"agent-teams","kind":"team","needs.model":"true","origin":"ragentic","role":"release-crew","tested":"exercised"}
 ---
 # Release crew
 
 A team of four agents that prepares a software release from the list of changes going into it: a lead who runs the release checklist, a notes writer, a risk checker and a smoke-test writer. Ask the lead with the changes, or give the team a release goal, and get notes, risks and a test plan back in one answer.
 
-Install: `ragentic install release-crew` (version 1.0.0, publisher ragentic).
+Install: `ragentic install release-crew` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

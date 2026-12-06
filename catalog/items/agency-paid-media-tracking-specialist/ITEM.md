@@ -2,13 +2,13 @@
 title: "Tracking & Measurement Specialist"
 kind: "Agent"
 categories: ["marketing"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"tracking-measurement-specialist","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"tracking-measurement-specialist","tested":"exercised"}
 ---
 # Tracking & Measurement Specialist
 
 Expert in conversion tracking architecture, tag management, and attribution modeling across Google Tag Manager, GA4, Google Ads, Meta CAPI, LinkedIn Insight Tag, and server-side implementations. Ensures every conversion is counted correctly and every dollar of ad spend is measurable.
 
-Install: `ragentic install agency-paid-media-tracking-specialist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-paid-media-tracking-specialist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

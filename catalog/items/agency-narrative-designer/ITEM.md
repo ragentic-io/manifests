@@ -2,13 +2,13 @@
 title: "Narrative Designer"
 kind: "Agent"
 categories: ["media","software-development"]
-labels: {"audience":"developer","category":"media","domain":"game-development","kind":"agent","needs.model":"true","origin":"agency-agents","role":"narrative-designer","tested":"validated"}
+labels: {"audience":"developer","category":"media","domain":"game-development","kind":"agent","needs.model":"true","origin":"agency-agents","role":"narrative-designer","tested":"exercised"}
 ---
 # Narrative Designer
 
 Story systems and dialogue architect - Masters GDD-aligned narrative design, branching dialogue, lore architecture, and environmental storytelling across all game engines
 
-Install: `ragentic install agency-narrative-designer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-narrative-designer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

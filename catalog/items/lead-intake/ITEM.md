@@ -2,13 +2,13 @@
 title: "Lead intake from your website form"
 kind: "Bundle"
 categories: ["sales","business"]
-labels: {"audience":"small-business","category":"sales","domain":"sales","kind":"bundle","needs.model":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"small-business","category":"sales","domain":"sales","kind":"bundle","needs.model":"true","origin":"ragentic","tested":"exercised"}
 ---
 # Lead intake from your website form
 
 Point your website's contact form at a webhook and every enquiry is kept as a lead, with a two-line summary written by an agent: who they are, what they want and how soon. A page lists the leads newest first and has a form for ones that come in by phone. It waits for your form to send its first enquiry.
 
-Install: `ragentic install lead-intake` (version 1.0.0, publisher ragentic).
+Install: `ragentic install lead-intake` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

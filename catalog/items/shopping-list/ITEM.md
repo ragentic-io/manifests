@@ -2,13 +2,13 @@
 title: "Shopping list"
 kind: "Bundle"
 categories: ["home","productivity"]
-labels: {"audience":"household","category":"home","domain":"personal-productivity","kind":"bundle","needs.nothing":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"household","category":"home","domain":"personal-productivity","kind":"bundle","needs.nothing":"true","origin":"ragentic","tested":"exercised"}
 ---
 # Shopping list
 
 One shared shopping list on a page of its own. Add what you need with the form, tick items off in the shop, and clear the ticked ones when you are home. Everyone in the organization sees the same list, kept in the workspace graph.
 
-Install: `ragentic install shopping-list` (version 1.0.0, publisher ragentic).
+Install: `ragentic install shopping-list` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

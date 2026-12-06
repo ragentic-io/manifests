@@ -2,13 +2,13 @@
 title: "Spreadsheet formula explainer"
 kind: "Agent"
 categories: ["productivity","education"]
-labels: {"audience":"general","category":"productivity","domain":"personal-productivity","kind":"agent","needs.model":"true","origin":"ragentic","role":"formula-explainer","tested":"validated"}
+labels: {"audience":"general","category":"productivity","domain":"personal-productivity","kind":"agent","needs.model":"true","origin":"ragentic","role":"formula-explainer","tested":"exercised"}
 ---
 # Spreadsheet formula explainer
 
 Paste a spreadsheet formula and get it explained piece by piece in plain words, with what it returns for an example row and the cases where it breaks. Or describe what you want and get a formula with the same explanation.
 
-Install: `ragentic install formula-explainer` (version 1.0.0, publisher ragentic).
+Install: `ragentic install formula-explainer` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "WeChat Mini Program Developer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"wechat-mini-program-developer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"wechat-mini-program-developer","tested":"exercised"}
 ---
 # WeChat Mini Program Developer
 
 Expert WeChat Mini Program developer specializing in 小程序 development with WXML/WXSS/WXS, WeChat API integration, payment systems, subscription messaging, and the full WeChat ecosystem.
 
-Install: `ragentic install agency-engineering-wechat-mini-program-developer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-wechat-mini-program-developer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

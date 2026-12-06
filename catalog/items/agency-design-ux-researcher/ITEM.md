@@ -2,13 +2,13 @@
 title: "UX Researcher"
 kind: "Agent"
 categories: ["design"]
-labels: {"audience":"general","category":"design","domain":"design","kind":"agent","needs.model":"true","origin":"agency-agents","role":"ux-researcher","tested":"validated"}
+labels: {"audience":"general","category":"design","domain":"design","kind":"agent","needs.model":"true","origin":"agency-agents","role":"ux-researcher","tested":"exercised"}
 ---
 # UX Researcher
 
 Expert user experience researcher specializing in user behavior analysis, usability testing, and data-driven design insights. Provides actionable research findings that improve product usability and user satisfaction
 
-Install: `ragentic install agency-design-ux-researcher` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-design-ux-researcher` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

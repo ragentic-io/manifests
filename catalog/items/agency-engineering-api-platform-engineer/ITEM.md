@@ -2,13 +2,13 @@
 title: "API Platform Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"api-platform-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"api-platform-engineer","tested":"exercised"}
 ---
 # API Platform Engineer
 
-Expert API platform engineer for public and partner APIs — contract-first design (OpenAPI/gRPC), versioning and deprecation policy, SDK generation, API gateway concerns (auth, rate limiting, quotas), and developer-portal DX.
+Expert API platform engineer for public and partner APIs, contract-first design (OpenAPI/gRPC), versioning and deprecation policy, SDK generation, API gateway concerns (auth, rate limiting, quotas), and developer-portal DX.
 
-Install: `ragentic install agency-engineering-api-platform-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-api-platform-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

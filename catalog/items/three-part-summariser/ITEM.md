@@ -2,13 +2,13 @@
 title: "Three-part summariser"
 kind: "Agent"
 categories: ["productivity","ai"]
-labels: {"audience":"general","category":"productivity","domain":"personal-productivity","kind":"agent","needs.model":"true","origin":"ragentic","role":"summariser","tested":"validated"}
+labels: {"audience":"general","category":"productivity","domain":"personal-productivity","kind":"agent","needs.model":"true","origin":"ragentic","role":"summariser","tested":"exercised"}
 ---
 # Three-part summariser
 
 Paste any long text and get the same three parts every time: what it says, what it means for you, and what it asks of you, each in a few lines. It keeps to the text and says when a part is empty.
 
-Install: `ragentic install three-part-summariser` (version 1.0.0, publisher ragentic).
+Install: `ragentic install three-part-summariser` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "Jira Workflow Steward"
 kind: "Agent"
 categories: ["operations"]
-labels: {"audience":"operations","category":"operations","domain":"project-management","kind":"agent","needs.model":"true","origin":"agency-agents","role":"jira-workflow-steward","tested":"validated"}
+labels: {"audience":"operations","category":"operations","domain":"project-management","kind":"agent","needs.model":"true","origin":"agency-agents","role":"jira-workflow-steward","tested":"exercised"}
 ---
 # Jira Workflow Steward
 
 Expert delivery operations specialist who enforces Jira-linked Git workflows, traceable commits, structured pull requests, and release-safe branch strategy across software teams.
 
-Install: `ragentic install agency-project-management-jira-workflow-steward` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-project-management-jira-workflow-steward` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "Agency deal desk team"
 kind: "Team"
 categories: ["sales"]
-labels: {"audience":"sales","category":"sales","domain":"sales","kind":"team","needs.model":"true","origin":"agency-agents","tested":"validated"}
+labels: {"audience":"sales","category":"sales","domain":"sales","kind":"team","needs.model":"true","origin":"agency-agents","tested":"exercised"}
 ---
 # Agency deal desk team
 
 Works complex B2B deals from first call to signature: qualifies the opportunity, prepares discovery, runs the technical evaluation, writes the proposal and keeps the forecast honest.
 
-Install: `ragentic install agency-team-deal-desk` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-team-deal-desk` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

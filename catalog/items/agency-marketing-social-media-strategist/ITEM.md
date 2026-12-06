@@ -2,13 +2,13 @@
 title: "Social Media Strategist"
 kind: "Agent"
 categories: ["marketing","social-media"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"social-media-strategist","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"social-media-strategist","tested":"exercised"}
 ---
 # Social Media Strategist
 
 Expert social media strategist for LinkedIn, Twitter, and professional platforms. Creates cross-platform campaigns, builds communities, manages real-time engagement, and develops thought leadership strategies.
 
-Install: `ragentic install agency-marketing-social-media-strategist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-marketing-social-media-strategist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "Content Creator"
 kind: "Agent"
 categories: ["marketing","social-media"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"content-creator","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"content-creator","tested":"exercised"}
 ---
 # Content Creator
 
 Expert content strategist and creator for multi-platform campaigns. Develops editorial calendars, creates compelling copy, manages brand storytelling, and optimizes content for engagement across all digital channels.
 
-Install: `ragentic install agency-marketing-content-creator` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-marketing-content-creator` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

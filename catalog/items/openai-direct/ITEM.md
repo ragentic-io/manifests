@@ -2,13 +2,13 @@
 title: "OpenAI API"
 kind: "ModelProvider"
 categories: ["ai","software-development"]
-labels: {"audience":"developer","category":"ai","domain":"model-serving","kind":"model-provider","origin":"ragentic","protocol":"openai","transport":"http","vendor":"openai"}
+labels: {"audience":"developer","category":"ai","domain":"model-serving","kind":"model-provider","needs.service":"true","origin":"ragentic","protocol":"openai","tested":"installed","transport":"http","vendor":"openai"}
 ---
 # OpenAI API
 
 Use GPT-5 mini through the OpenAI Chat Completions API. Add your own OpenAI API key in Ragentic after installation.
 
-Install: `ragentic install openai-direct` (version 1.0.0, publisher ragentic).
+Install: `ragentic install openai-direct` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "Agency business review team"
 kind: "Team"
 categories: ["support","operations"]
-labels: {"audience":"small-business","category":"support","domain":"business-operations","kind":"team","needs.model":"true","origin":"agency-agents","tested":"validated"}
+labels: {"audience":"small-business","category":"support","domain":"business-operations","kind":"team","needs.model":"true","origin":"agency-agents","tested":"exercised"}
 ---
 # Agency business review team
 
 Puts together a regular business review: analysis of sales and customer data, budget and cash position, and support trends, condensed into a one-page summary for the people who decide.
 
-Install: `ragentic install agency-team-business-review` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-team-business-review` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

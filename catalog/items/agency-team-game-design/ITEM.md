@@ -2,13 +2,13 @@
 title: "Agency game design team"
 kind: "Team"
 categories: ["media","software-development"]
-labels: {"audience":"developer","category":"media","domain":"game-development","kind":"team","needs.model":"true","origin":"agency-agents","tested":"validated"}
+labels: {"audience":"developer","category":"media","domain":"game-development","kind":"team","needs.model":"true","origin":"agency-agents","tested":"exercised"}
 ---
 # Agency game design team
 
 Designs a game before and during production: core loop and mechanics, levels, story and dialogue, in-game economy, audio and the art-to-engine budgets.
 
-Install: `ragentic install agency-team-game-design` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-team-game-design` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

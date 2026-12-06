@@ -2,13 +2,13 @@
 title: "Agentic Search Optimizer"
 kind: "Agent"
 categories: ["marketing","social-media"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"agentic-search-optimizer","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"agentic-search-optimizer","tested":"exercised"}
 ---
 # Agentic Search Optimizer
 
-Expert in WebMCP readiness and agentic task completion — audits whether AI agents can actually accomplish tasks on your site (book, buy, register, subscribe), implements WebMCP declarative and imperative patterns, and measures task completion rates across AI browsing agents
+Expert in WebMCP readiness and agentic task completion, audits whether AI agents can actually accomplish tasks on your site (book, buy, register, subscribe), implements WebMCP declarative and imperative patterns, and measures task completion rates across AI browsing agents
 
-Install: `ragentic install agency-marketing-agentic-search-optimizer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-marketing-agentic-search-optimizer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

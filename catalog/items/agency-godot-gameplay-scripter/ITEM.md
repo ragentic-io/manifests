@@ -2,13 +2,13 @@
 title: "Godot Gameplay Scripter"
 kind: "Agent"
 categories: ["media","software-development"]
-labels: {"audience":"developer","category":"media","domain":"game-development","kind":"agent","needs.model":"true","origin":"agency-agents","role":"godot-gameplay-scripter","tested":"validated"}
+labels: {"audience":"developer","category":"media","domain":"game-development","kind":"agent","needs.model":"true","origin":"agency-agents","role":"godot-gameplay-scripter","tested":"exercised"}
 ---
 # Godot Gameplay Scripter
 
 Composition and signal integrity specialist - Masters GDScript 2.0, C# integration, node-based architecture, and type-safe signal design for Godot 4 projects
 
-Install: `ragentic install agency-godot-gameplay-scripter` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-godot-gameplay-scripter` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

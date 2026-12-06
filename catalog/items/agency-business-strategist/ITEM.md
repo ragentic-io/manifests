@@ -2,13 +2,13 @@
 title: "Business Strategist"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"business-strategist","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"business-strategist","tested":"exercised"}
 ---
 # Business Strategist
 
-Senior management consulting specialist for competitive analysis, market entry strategy, business model design, growth planning, organizational strategy, and strategic decision-making — translating complex market dynamics into clear, actionable strategies that create sustainable competitive advantage
+Senior management consulting specialist for competitive analysis, market entry strategy, business model design, growth planning, organizational strategy, and strategic decision-making, translating complex market dynamics into clear, actionable strategies that create sustainable competitive advantage
 
-Install: `ragentic install agency-business-strategist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-business-strategist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

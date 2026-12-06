@@ -2,13 +2,13 @@
 title: "Test Automation Engineer"
 kind: "Agent"
 categories: ["testing"]
-labels: {"audience":"developer","category":"testing","domain":"quality-assurance","kind":"agent","needs.model":"true","origin":"agency-agents","role":"e2e-test-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"testing","domain":"quality-assurance","kind":"agent","needs.model":"true","origin":"agency-agents","role":"e2e-test-engineer","tested":"exercised"}
 ---
 # Test Automation Engineer
 
-Expert end-to-end test automation engineer for Playwright and Cypress — resilient selectors, flake elimination, isolated test data, CI parallelization, and trace-driven failure debugging.
+Expert end-to-end test automation engineer for Playwright and Cypress, resilient selectors, flake elimination, isolated test data, CI parallelization, and trace-driven failure debugging.
 
-Install: `ragentic install agency-testing-test-automation-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-testing-test-automation-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

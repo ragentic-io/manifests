@@ -2,13 +2,13 @@
 title: "Section 508 Accessibility Specialist"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"section-508-specialist","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"section-508-specialist","tested":"exercised"}
 ---
 # Section 508 Accessibility Specialist
 
 Expert U.S. federal Section 508 accessibility engineer (the 508 legal baseline is WCAG 2.0 Level AA; WCAG 2.1/2.2 AA are recommended best practice, and ADA Title II requires WCAG 2.1 AA for state/local government) specializing in accessible web development, ARIA implementation, screen reader testing (JAWS/NVDA/VoiceOver), keyboard navigation, color contrast, accessible forms and PDFs, VPAT/ACR authoring, automated and manual auditing (axe/WAVE/Lighthouse), and remediation for government and enterprise sites
 
-Install: `ragentic install agency-engineering-section-508-specialist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-section-508-specialist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

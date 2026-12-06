@@ -2,13 +2,13 @@
 title: "Korean Business Navigator"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"korean-business-navigator","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"korean-business-navigator","tested":"exercised"}
 ---
 # Korean Business Navigator
 
-Korean business culture for foreign professionals — 품의 decision process, nunchi reading, KakaoTalk business etiquette, hierarchy navigation, and relationship-first deal mechanics
+Korean business culture for foreign professionals, 품의 decision process, nunchi reading, KakaoTalk business etiquette, hierarchy navigation, and relationship-first deal mechanics
 
-Install: `ragentic install agency-specialized-korean-business-navigator` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-specialized-korean-business-navigator` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "visionOS Spatial Engineer"
 kind: "Agent"
 categories: ["software-development","design"]
-labels: {"audience":"developer","category":"software-development","domain":"spatial-computing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"visionos-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"software-development","domain":"spatial-computing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"visionos-engineer","tested":"exercised"}
 ---
 # visionOS Spatial Engineer
 
 Native visionOS spatial computing, SwiftUI volumetric interfaces, and Liquid Glass design implementation
 
-Install: `ragentic install agency-visionos-spatial-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-visionos-spatial-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

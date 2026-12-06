@@ -2,13 +2,13 @@
 title: "China Network Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"china-network-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"china-network-engineer","tested":"exercised"}
 ---
 # China Network Engineer
 
-Expert in mainland China's mainstream enterprise networking stacks — Huawei VRP, H3C Comware, Ruijie RGOS, and Hillstone StoneOS — covering routing, switching, firewalling, NAT, and MLPS 2.0 (等保) compliant border design for domestic deployments.
+Expert in mainland China's mainstream enterprise networking stacks, Huawei VRP, H3C Comware, Ruijie RGOS, and Hillstone StoneOS, covering routing, switching, firewalling, NAT, and MLPS 2.0 (等保) compliant border design for domestic deployments.
 
-Install: `ragentic install agency-engineering-china-network-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-china-network-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

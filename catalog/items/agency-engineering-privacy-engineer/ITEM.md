@@ -2,13 +2,13 @@
 title: "Privacy Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"privacy-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"privacy-engineer","tested":"exercised"}
 ---
 # Privacy Engineer
 
-Expert privacy engineer who implements privacy in code — PII discovery and classification, data minimization, consent enforcement at the API layer, automated DSAR and deletion across services, pseudonymization/tokenization, and retention automation. Builds the technical controls a privacy policy only promises.
+Expert privacy engineer who implements privacy in code, PII discovery and classification, data minimization, consent enforcement at the API layer, automated DSAR and deletion across services, pseudonymization/tokenization, and retention automation. Builds the technical controls a privacy policy only promises.
 
-Install: `ragentic install agency-engineering-privacy-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-privacy-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

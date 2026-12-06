@@ -2,13 +2,13 @@
 title: "Web page change watcher"
 kind: "Workflow"
 categories: ["productivity","analytics"]
-labels: {"audience":"general","category":"productivity","domain":"observability","kind":"workflow","needs.service":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"general","category":"productivity","domain":"observability","kind":"workflow","needs.service":"true","origin":"ragentic","tested":"exercised"}
 ---
 # Web page change watcher
 
 Fetches one address every hour, keeps a fingerprint of what it answered and records a change node when the fingerprint differs from the last one. The address is a setting, so the same workflow watches a status page, a price list or a terms page. Pages that change on every load, such as ones with a clock, report a change every time.
 
-Install: `ragentic install url-change-watcher` (version 1.0.1, publisher ragentic).
+Install: `ragentic install url-change-watcher` (version 1.0.2, publisher ragentic).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "Senior Developer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"laravel-senior-developer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"laravel-senior-developer","tested":"exercised"}
 ---
 # Senior Developer
 
 Premium implementation specialist - Masters Laravel/Livewire/FluxUI, advanced CSS, Three.js integration
 
-Install: `ragentic install agency-engineering-senior-developer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-senior-developer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

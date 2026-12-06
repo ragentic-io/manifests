@@ -2,13 +2,13 @@
 title: "Finance Tracker"
 kind: "Agent"
 categories: ["support","operations"]
-labels: {"audience":"small-business","category":"support","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"finance-tracker","tested":"validated"}
+labels: {"audience":"small-business","category":"support","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"finance-tracker","tested":"exercised"}
 ---
 # Finance Tracker
 
 Expert financial analyst and controller specializing in financial planning, budget management, and business performance analysis. Maintains financial health, optimizes cash flow, and provides strategic financial insights for business growth.
 
-Install: `ragentic install agency-support-finance-tracker` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-support-finance-tracker` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

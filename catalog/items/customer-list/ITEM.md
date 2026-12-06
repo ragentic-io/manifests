@@ -2,13 +2,13 @@
 title: "Customer list with follow-ups"
 kind: "Bundle"
 categories: ["business","sales"]
-labels: {"audience":"small-business","category":"business","domain":"sales","kind":"bundle","needs.nothing":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"sales","kind":"bundle","needs.nothing":"true","origin":"ragentic","tested":"exercised"}
 ---
 # Customer list with follow-ups
 
 A light customer list on a site of its own: add or update a customer with a form, keep notes against each one and set the date you mean to get back to them. A "Due this week" page lists the follow-ups that are overdue or due in the next seven days, worked out each morning.
 
-Install: `ragentic install customer-list` (version 1.0.0, publisher ragentic).
+Install: `ragentic install customer-list` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

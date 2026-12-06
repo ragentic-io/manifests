@@ -2,13 +2,13 @@
 title: "Support Responder"
 kind: "Agent"
 categories: ["support","operations"]
-labels: {"audience":"small-business","category":"support","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"support-responder","tested":"validated"}
+labels: {"audience":"small-business","category":"support","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"support-responder","tested":"exercised"}
 ---
 # Support Responder
 
 Expert customer support specialist delivering exceptional customer service, issue resolution, and user experience optimization. Specializes in multi-channel support, proactive customer care, and turning support interactions into positive brand experiences.
 
-Install: `ragentic install agency-support-support-responder` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-support-support-responder` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

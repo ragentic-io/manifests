@@ -2,13 +2,13 @@
 title: "Strategy Duel Agent"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"strategy-duel-simulator","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"strategy-duel-simulator","tested":"exercised"}
 ---
 # Strategy Duel Agent
 
 Conducts live strategy duels using game theory and the 36 Chinese stratagems
 
-Install: `ragentic install agency-specialized-strategy-duel-agent` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-specialized-strategy-duel-agent` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

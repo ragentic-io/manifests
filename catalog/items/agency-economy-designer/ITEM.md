@@ -2,13 +2,13 @@
 title: "Economy Designer"
 kind: "Agent"
 categories: ["media","software-development"]
-labels: {"audience":"developer","category":"media","domain":"game-development","kind":"agent","needs.model":"true","origin":"agency-agents","role":"economy-designer","tested":"validated"}
+labels: {"audience":"developer","category":"media","domain":"game-development","kind":"agent","needs.model":"true","origin":"agency-agents","role":"economy-designer","tested":"exercised"}
 ---
 # Economy Designer
 
 Virtual economy architect - Masters currency systems, sources and sinks, monetization modeling, inflation control, and data-driven economic balancing for live games
 
-Install: `ragentic install agency-economy-designer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-economy-designer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

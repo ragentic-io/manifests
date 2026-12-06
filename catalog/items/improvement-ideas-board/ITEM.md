@@ -2,13 +2,13 @@
 title: "Improvement ideas board"
 kind: "Bundle"
 categories: ["industrial","operations"]
-labels: {"audience":"plant","category":"industrial","domain":"industrial-automation","kind":"bundle","needs.nothing":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"plant","category":"industrial","domain":"industrial-automation","kind":"bundle","needs.nothing":"true","origin":"ragentic","tested":"exercised"}
 ---
 # Improvement ideas board
 
 A kaizen board: anyone posts an improvement idea (the problem, the idea, what it helps), others vote for it, and the team moves it from new to trying to adopted, or parks it. The most wanted ideas sit at the top of each column.
 
-Install: `ragentic install improvement-ideas-board` (version 1.0.0, publisher ragentic).
+Install: `ragentic install improvement-ideas-board` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

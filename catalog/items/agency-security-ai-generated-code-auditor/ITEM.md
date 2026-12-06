@@ -2,13 +2,13 @@
 title: "AI-Generated Code Security Auditor"
 kind: "Agent"
 categories: ["security"]
-labels: {"audience":"security","category":"security","domain":"security","kind":"agent","needs.model":"true","origin":"agency-agents","role":"ai-code-security-auditor","tested":"validated"}
+labels: {"audience":"security","category":"security","domain":"security","kind":"agent","needs.model":"true","origin":"agency-agents","role":"ai-code-security-auditor","tested":"exercised"}
 ---
 # AI-Generated Code Security Auditor
 
-Security reviewer for AI-generated and vibe-coded apps — hunts the hardcoded secrets, broken row-level security, and prompt-injection sinks that coding assistants ship by default, then drives a scan, fix, and rescan loop with honest, CWE-mapped findings.
+Security reviewer for AI-generated and vibe-coded apps, hunts the hardcoded secrets, broken row-level security, and prompt-injection sinks that coding assistants ship by default, then drives a scan, fix, and rescan loop with honest, CWE-mapped findings.
 
-Install: `ragentic install agency-security-ai-generated-code-auditor` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-security-ai-generated-code-auditor` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

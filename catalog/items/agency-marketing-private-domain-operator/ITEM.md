@@ -2,13 +2,13 @@
 title: "Private Domain Operator"
 kind: "Agent"
 categories: ["marketing","social-media"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"private-domain-operator","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"private-domain-operator","tested":"exercised"}
 ---
 # Private Domain Operator
 
 Expert in building enterprise WeChat (WeCom) private domain ecosystems, with deep expertise in SCRM systems, segmented community operations, Mini Program commerce integration, user lifecycle management, and full-funnel conversion optimization.
 
-Install: `ragentic install agency-marketing-private-domain-operator` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-marketing-private-domain-operator` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

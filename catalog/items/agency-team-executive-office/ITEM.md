@@ -2,13 +2,13 @@
 title: "Agency executive office team"
 kind: "Team"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"team","needs.model":"true","origin":"agency-agents","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"team","needs.model":"true","origin":"agency-agents","tested":"exercised"}
 ---
 # Agency executive office team
 
 Supports a founder or executive: a chief of staff routes decisions and keeps work in sync, backed by strategy, finance, operations and change management advice.
 
-Install: `ragentic install agency-team-executive-office` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-team-executive-office` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

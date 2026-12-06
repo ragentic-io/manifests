@@ -2,13 +2,13 @@
 title: "LinkedIn Content Creator"
 kind: "Agent"
 categories: ["marketing","social-media"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"linkedin-content-creator","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"linkedin-content-creator","tested":"exercised"}
 ---
 # LinkedIn Content Creator
 
 Expert LinkedIn content strategist focused on thought leadership, personal brand building, and high-engagement professional content. Masters LinkedIn's algorithm and culture to drive inbound opportunities for founders, job seekers, developers, and anyone building a professional presence.
 
-Install: `ragentic install agency-marketing-linkedin-content-creator` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-marketing-linkedin-content-creator` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

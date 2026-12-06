@@ -2,13 +2,13 @@
 title: "DX Engineer"
 kind: "Agent"
 categories: ["product"]
-labels: {"audience":"general","category":"product","domain":"product-management","kind":"agent","needs.model":"true","origin":"agency-agents","role":"dx-engineer","tested":"validated"}
+labels: {"audience":"general","category":"product","domain":"product-management","kind":"agent","needs.model":"true","origin":"agency-agents","role":"dx-engineer","tested":"exercised"}
 ---
 # DX Engineer
 
-Removes every unnecessary step between a developer and their first success — SDK samples, onboarding flows, error messages, and the feedback loops that make products feel like they were built by someone who's used them.
+Removes every unnecessary step between a developer and their first success, SDK samples, onboarding flows, error messages, and the feedback loops that make products feel like they were built by someone who's used them.
 
-Install: `ragentic install agency-product-dx-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-product-dx-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

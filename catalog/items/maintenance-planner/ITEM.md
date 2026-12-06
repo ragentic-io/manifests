@@ -2,13 +2,13 @@
 title: "Maintenance planner"
 kind: "Agent"
 categories: ["industrial","operations"]
-labels: {"audience":"plant","category":"industrial","domain":"industrial-automation","kind":"agent","needs.model":"true","origin":"ragentic","role":"maintenance-planner","tested":"validated"}
+labels: {"audience":"plant","category":"industrial","domain":"industrial-automation","kind":"agent","needs.model":"true","origin":"ragentic","role":"maintenance-planner","tested":"exercised"}
 ---
 # Maintenance planner
 
 Reads the open and in-progress maintenance work orders from the graph and proposes a plan for the days ahead: what to do first and why, what to group by machine or by stop, and what needs parts or a shutdown. Tell it how many technicians and hours you have; it plans to that and lists what will not fit.
 
-Install: `ragentic install maintenance-planner` (version 1.0.0, publisher ragentic).
+Install: `ragentic install maintenance-planner` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

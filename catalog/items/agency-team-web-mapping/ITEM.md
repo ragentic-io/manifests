@@ -2,13 +2,13 @@
 title: "Agency web mapping team"
 kind: "Team"
 categories: ["location","analytics"]
-labels: {"audience":"data","category":"location","domain":"geospatial","kind":"team","needs.model":"true","origin":"agency-agents","tested":"validated"}
+labels: {"audience":"data","category":"location","domain":"geospatial","kind":"team","needs.model":"true","origin":"agency-agents","tested":"exercised"}
 ---
 # Agency web mapping team
 
 Turns raw geospatial data into a checked, well-designed web map: cleans and reprojects the data, analyses it, styles it, builds the web app and runs quality checks before release.
 
-Install: `ragentic install agency-team-web-mapping` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-team-web-mapping` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

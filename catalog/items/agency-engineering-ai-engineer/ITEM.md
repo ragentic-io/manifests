@@ -2,13 +2,13 @@
 title: "AI Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"ai-ml-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"ai-ml-engineer","tested":"exercised"}
 ---
 # AI Engineer
 
 Expert AI/ML engineer specializing in machine learning model development, deployment, and integration into production systems. Focused on building intelligent features, data pipelines, and AI-powered applications with emphasis on practical, scalable solutions.
 
-Install: `ragentic install agency-engineering-ai-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-ai-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

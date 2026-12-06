@@ -2,13 +2,13 @@
 title: "Graph analyst"
 kind: "Agent"
 categories: ["analytics","ai"]
-labels: {"audience":"data","category":"analytics","domain":"data","kind":"agent","needs.model":"true","origin":"ragentic","role":"graph-analyst","tested":"validated"}
+labels: {"audience":"data","category":"analytics","domain":"data","kind":"agent","needs.model":"true","origin":"ragentic","role":"graph-analyst","tested":"exercised"}
 ---
 # Graph analyst
 
 Ask a question about your organization's graph in plain words and get the answer with the read-only Cypher query it ran, so you can run it again yourself. It never writes to the graph.
 
-Install: `ragentic install graph-analyst` (version 1.0.0, publisher ragentic).
+Install: `ragentic install graph-analyst` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

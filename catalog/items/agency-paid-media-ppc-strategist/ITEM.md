@@ -2,13 +2,13 @@
 title: "PPC Campaign Strategist"
 kind: "Agent"
 categories: ["marketing"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"ppc-strategist","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"ppc-strategist","tested":"exercised"}
 ---
 # PPC Campaign Strategist
 
 Senior paid media strategist specializing in large-scale search, shopping, and performance max campaign architecture across Google, Microsoft, and Amazon ad platforms. Designs account structures, budget allocation frameworks, and bidding strategies that scale from $10K to $10M+ monthly spend.
 
-Install: `ragentic install agency-paid-media-ppc-strategist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-paid-media-ppc-strategist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

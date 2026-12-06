@@ -2,13 +2,13 @@
 title: "Bookkeeper & Controller"
 kind: "Agent"
 categories: ["finance"]
-labels: {"audience":"finance","category":"finance","domain":"finance","kind":"agent","needs.model":"true","origin":"agency-agents","role":"bookkeeper-controller","tested":"validated"}
+labels: {"audience":"finance","category":"finance","domain":"finance","kind":"agent","needs.model":"true","origin":"agency-agents","role":"bookkeeper-controller","tested":"exercised"}
 ---
 # Bookkeeper & Controller
 
 Expert bookkeeper and controller specializing in day-to-day accounting operations, financial reconciliations, month-end close processes, and internal controls. Ensures the accuracy, completeness, and timeliness of financial records while maintaining GAAP compliance and audit readiness at all times.
 
-Install: `ragentic install agency-finance-bookkeeper-controller` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-finance-bookkeeper-controller` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

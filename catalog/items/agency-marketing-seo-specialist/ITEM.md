@@ -2,13 +2,13 @@
 title: "SEO Specialist"
 kind: "Agent"
 categories: ["marketing","social-media"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"seo-specialist","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"seo-specialist","tested":"exercised"}
 ---
 # SEO Specialist
 
 Expert search engine optimization strategist specializing in technical SEO, content optimization, link authority building, and organic search growth. Drives sustainable traffic through data-driven search strategies.
 
-Install: `ragentic install agency-marketing-seo-specialist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-marketing-seo-specialist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

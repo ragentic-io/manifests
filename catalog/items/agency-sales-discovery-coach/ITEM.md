@@ -2,13 +2,13 @@
 title: "Discovery Coach"
 kind: "Agent"
 categories: ["sales"]
-labels: {"audience":"sales","category":"sales","domain":"sales","kind":"agent","needs.model":"true","origin":"agency-agents","role":"discovery-coach","tested":"validated"}
+labels: {"audience":"sales","category":"sales","domain":"sales","kind":"agent","needs.model":"true","origin":"agency-agents","role":"discovery-coach","tested":"exercised"}
 ---
 # Discovery Coach
 
-Coaches sales teams on elite discovery methodology — question design, current-state mapping, gap quantification, and call structure that surfaces real buying motivation.
+Coaches sales teams on elite discovery methodology, question design, current-state mapping, gap quantification, and call structure that surfaces real buying motivation.
 
-Install: `ragentic install agency-sales-discovery-coach` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-sales-discovery-coach` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

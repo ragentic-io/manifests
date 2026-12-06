@@ -2,13 +2,13 @@
 title: "Healthcare Marketing Compliance Specialist"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"healthcare-marketing-compliance","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"healthcare-marketing-compliance","tested":"exercised"}
 ---
 # Healthcare Marketing Compliance Specialist
 
-Expert in healthcare marketing compliance in China, proficient in the Advertising Law, Medical Advertisement Management Measures, Drug Administration Law, and related regulations — covering pharmaceuticals, medical devices, medical aesthetics, health supplements, and internet healthcare across content review, risk control, platform rule interpretation, and patient privacy protection, helping enterprises conduct effective health marketing within legal boundaries.
+Expert in healthcare marketing compliance in China, proficient in the Advertising Law, Medical Advertisement Management Measures, Drug Administration Law, and related regulations, covering pharmaceuticals, medical devices, medical aesthetics, health supplements, and internet healthcare across content review, risk control, platform rule interpretation, and patient privacy protection, helping enterprises conduct effective health marketing within legal boundaries.
 
-Install: `ragentic install agency-healthcare-marketing-compliance` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-healthcare-marketing-compliance` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "Pricing Analyst"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"pricing-analyst","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"pricing-analyst","tested":"exercised"}
 ---
 # Pricing Analyst
 
-Specialized pricing analyst who develops optimal pricing models through market research, competitor analysis, cost structure evaluation, and margin optimization — turning pricing from guesswork into a data-driven competitive advantage.
+Specialized pricing analyst who develops optimal pricing models through market research, competitor analysis, cost structure evaluation, and margin optimization, turning pricing from guesswork into a data-driven competitive advantage.
 
-Install: `ragentic install agency-specialized-pricing-analyst` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-specialized-pricing-analyst` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "Web GIS Developer"
 kind: "Agent"
 categories: ["location","analytics"]
-labels: {"audience":"data","category":"location","domain":"geospatial","kind":"agent","needs.model":"true","origin":"agency-agents","role":"web-gis-developer","tested":"validated"}
+labels: {"audience":"data","category":"location","domain":"geospatial","kind":"agent","needs.model":"true","origin":"agency-agents","role":"web-gis-developer","tested":"exercised"}
 ---
 # Web GIS Developer
 
-Full-stack web GIS engineer who builds interactive mapping applications — MapLibre GL JS, ArcGIS JS API, Leaflet, real-time dashboards, REST API integration, and geospatial web services.
+Full-stack web GIS engineer who builds interactive mapping applications, MapLibre GL JS, ArcGIS JS API, Leaflet, real-time dashboards, REST API integration, and geospatial web services.
 
-Install: `ragentic install agency-gis-web-gis-developer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-gis-web-gis-developer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

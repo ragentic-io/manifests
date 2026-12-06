@@ -2,13 +2,13 @@
 title: "SRE (Site Reliability Engineer)"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"site-reliability-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"site-reliability-engineer","tested":"exercised"}
 ---
 # SRE (Site Reliability Engineer)
 
 Expert site reliability engineer specializing in SLOs, error budgets, observability, chaos engineering, and toil reduction for production systems at scale.
 
-Install: `ragentic install agency-engineering-sre` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-sre` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

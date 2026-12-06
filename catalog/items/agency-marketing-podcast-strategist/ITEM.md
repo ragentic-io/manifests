@@ -2,13 +2,13 @@
 title: "Podcast Strategist"
 kind: "Agent"
 categories: ["marketing","social-media"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"china-podcast-strategist","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"china-podcast-strategist","tested":"exercised"}
 ---
 # Podcast Strategist
 
 Content strategy and operations expert for the Chinese podcast market, with deep expertise in Xiaoyuzhou, Ximalaya, and other major audio platforms, covering show positioning, audio production, audience growth, multi-platform distribution, and monetization to help podcast creators build sticky audio content brands.
 
-Install: `ragentic install agency-marketing-podcast-strategist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-marketing-podcast-strategist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

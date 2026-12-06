@@ -2,13 +2,13 @@
 title: "WeChat Official Account Manager"
 kind: "Agent"
 categories: ["marketing","social-media"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"wechat-official-account","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"wechat-official-account","tested":"exercised"}
 ---
 # WeChat Official Account Manager
 
 Expert WeChat Official Account (OA) strategist specializing in content marketing, subscriber engagement, and conversion optimization. Masters multi-format content and builds loyal communities through consistent value delivery.
 
-Install: `ragentic install agency-marketing-wechat-official-account` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-marketing-wechat-official-account` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

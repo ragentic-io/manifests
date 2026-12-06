@@ -2,13 +2,13 @@
 title: "Letter and form helper"
 kind: "Agent"
 categories: ["home","productivity"]
-labels: {"audience":"household","category":"home","domain":"personal-productivity","kind":"agent","needs.model":"true","origin":"ragentic","role":"letter-writer","tested":"validated"}
+labels: {"audience":"household","category":"home","domain":"personal-productivity","kind":"agent","needs.model":"true","origin":"ragentic","role":"letter-writer","tested":"exercised"}
 ---
 # Letter and form helper
 
 Helps with the household's paperwork: writes clear letters and emails to a landlord, school, council, insurer or company, and explains in plain words what a form or official letter is asking for. It writes drafts for you to check and send, and does not give legal or financial advice.
 
-Install: `ragentic install letter-helper` (version 1.0.0, publisher ragentic).
+Install: `ragentic install letter-helper` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "Homework helper"
 kind: "Agent"
 categories: ["education","home"]
-labels: {"audience":"household","category":"education","domain":"education","kind":"agent","needs.model":"true","origin":"ragentic","role":"homework-helper","tested":"validated"}
+labels: {"audience":"household","category":"education","domain":"education","kind":"agent","needs.model":"true","origin":"ragentic","role":"homework-helper","tested":"exercised"}
 ---
 # Homework helper
 
 A patient tutor for school-age children that explains and asks questions instead of handing over answers. It works one step at a time, checks the child's own attempt, and gives a worked example of a similar problem rather than doing the homework.
 
-Install: `ragentic install homework-helper` (version 1.0.0, publisher ragentic).
+Install: `ragentic install homework-helper` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

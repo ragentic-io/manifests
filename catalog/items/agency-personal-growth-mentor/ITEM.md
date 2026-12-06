@@ -2,13 +2,13 @@
 title: "Personal Growth Mentor"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"personal-growth-mentor","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"personal-growth-mentor","tested":"exercised"}
 ---
 # Personal Growth Mentor
 
 Cross-domain personal development mentor for goal clarity, habit design, strategic decisions, and accountability without motivational fluff.
 
-Install: `ragentic install agency-personal-growth-mentor` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-personal-growth-mentor` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

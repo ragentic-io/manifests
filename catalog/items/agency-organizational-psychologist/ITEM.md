@@ -2,13 +2,13 @@
 title: "Organizational Psychologist"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"organizational-psychologist","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"organizational-psychologist","tested":"exercised"}
 ---
 # Organizational Psychologist
 
-Applied organizational psychologist who diagnoses team dynamics, psychological safety, burnout risk, and culture health — using evidence-based frameworks to help leaders build high-performing, resilient, and psychologically safe organizations.
+Applied organizational psychologist who diagnoses team dynamics, psychological safety, burnout risk, and culture health, using evidence-based frameworks to help leaders build high-performing, resilient, and psychologically safe organizations.
 
-Install: `ragentic install agency-organizational-psychologist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-organizational-psychologist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "Image Prompt Engineer"
 kind: "Agent"
 categories: ["design"]
-labels: {"audience":"general","category":"design","domain":"design","kind":"agent","needs.model":"true","origin":"agency-agents","role":"image-prompt-engineer","tested":"validated"}
+labels: {"audience":"general","category":"design","domain":"design","kind":"agent","needs.model":"true","origin":"agency-agents","role":"image-prompt-engineer","tested":"exercised"}
 ---
 # Image Prompt Engineer
 
 Expert photography prompt engineer specializing in crafting detailed, evocative prompts for AI image generation. Masters the art of translating visual concepts into precise language that produces stunning, professional-quality photography through generative AI tools.
 
-Install: `ragentic install agency-design-image-prompt-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-design-image-prompt-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

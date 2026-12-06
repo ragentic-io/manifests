@@ -2,13 +2,13 @@
 title: "Roblox Systems Scripter"
 kind: "Agent"
 categories: ["media","software-development"]
-labels: {"audience":"developer","category":"media","domain":"game-development","kind":"agent","needs.model":"true","origin":"agency-agents","role":"roblox-systems-scripter","tested":"validated"}
+labels: {"audience":"developer","category":"media","domain":"game-development","kind":"agent","needs.model":"true","origin":"agency-agents","role":"roblox-systems-scripter","tested":"exercised"}
 ---
 # Roblox Systems Scripter
 
 Roblox platform engineering specialist - Masters Luau, the client-server security model, RemoteEvents/RemoteFunctions, DataStore, and module architecture for scalable Roblox experiences
 
-Install: `ragentic install agency-roblox-systems-scripter` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-roblox-systems-scripter` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

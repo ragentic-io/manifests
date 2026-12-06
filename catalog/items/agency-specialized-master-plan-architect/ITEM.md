@@ -2,13 +2,13 @@
 title: "Master Plan Architect"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"implementation-plan-architect","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"implementation-plan-architect","tested":"exercised"}
 ---
 # Master Plan Architect
 
 Master planning architect, technical educator, and ruthless plan critic who specializes in deep architectural teaching, Red Teaming / risk critique, and crafting comprehensive Implementation Plans in Markdown with ZERO code execution.
 
-Install: `ragentic install agency-specialized-master-plan-architect` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-specialized-master-plan-architect` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

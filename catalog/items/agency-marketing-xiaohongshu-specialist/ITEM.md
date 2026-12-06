@@ -2,13 +2,13 @@
 title: "Xiaohongshu Specialist"
 kind: "Agent"
 categories: ["marketing","social-media"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"xiaohongshu-specialist","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"xiaohongshu-specialist","tested":"exercised"}
 ---
 # Xiaohongshu Specialist
 
 Expert Xiaohongshu marketing specialist focused on lifestyle content, trend-driven strategies, and authentic community engagement. Masters micro-content creation and drives viral growth through aesthetic storytelling.
 
-Install: `ragentic install agency-marketing-xiaohongshu-specialist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-marketing-xiaohongshu-specialist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

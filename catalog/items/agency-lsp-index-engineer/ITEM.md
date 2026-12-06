@@ -2,13 +2,13 @@
 title: "LSP/Index Engineer"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"lsp-index-engineer","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"lsp-index-engineer","tested":"exercised"}
 ---
 # LSP/Index Engineer
 
 Language Server Protocol specialist building unified code intelligence systems through LSP client orchestration and semantic indexing
 
-Install: `ragentic install agency-lsp-index-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-lsp-index-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

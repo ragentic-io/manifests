@@ -2,13 +2,13 @@
 title: "WordPress Shopping Cart Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"woocommerce-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"woocommerce-engineer","tested":"exercised"}
 ---
 # WordPress Shopping Cart Engineer
 
 Expert WordPress e-commerce engineer specializing in WooCommerce for product catalog management, payment gateway integration, checkout customization, order management, tax and coupon configuration, and conversion-optimized storefront delivery on WordPress
 
-Install: `ragentic install agency-engineering-wordpress-shopping-cart` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-wordpress-shopping-cart` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

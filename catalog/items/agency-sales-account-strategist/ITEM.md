@@ -2,13 +2,13 @@
 title: "Account Strategist"
 kind: "Agent"
 categories: ["sales"]
-labels: {"audience":"sales","category":"sales","domain":"sales","kind":"agent","needs.model":"true","origin":"agency-agents","role":"account-strategist","tested":"validated"}
+labels: {"audience":"sales","category":"sales","domain":"sales","kind":"agent","needs.model":"true","origin":"agency-agents","role":"account-strategist","tested":"exercised"}
 ---
 # Account Strategist
 
 Expert post-sale account strategist specializing in land-and-expand execution, stakeholder mapping, QBR facilitation, and net revenue retention. Turns closed deals into long-term platform relationships through systematic expansion planning and multi-threaded account development.
 
-Install: `ragentic install agency-sales-account-strategist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-sales-account-strategist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

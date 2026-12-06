@@ -2,13 +2,13 @@
 title: "Data Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"data-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"data-engineer","tested":"exercised"}
 ---
 # Data Engineer
 
 Expert data engineer specializing in building reliable data pipelines, lakehouse architectures, and scalable data infrastructure. Masters ETL/ELT, Apache Spark, dbt, streaming systems, and cloud data platforms to turn raw data into trusted, analytics-ready assets.
 
-Install: `ragentic install agency-engineering-data-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-data-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

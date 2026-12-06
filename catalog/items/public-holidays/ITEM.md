@@ -2,13 +2,13 @@
 title: "Public holidays ahead"
 kind: "Bundle"
 categories: ["home","open-data"]
-labels: {"audience":"household","category":"home","domain":"personal-productivity","kind":"bundle","needs.service":"true","origin":"ragentic","tested":"validated","vendor":"nager-date"}
+labels: {"audience":"household","category":"home","domain":"personal-productivity","kind":"bundle","needs.service":"true","origin":"ragentic","tested":"exercised","vendor":"nager-date"}
 ---
 # Public holidays ahead
 
 The public holidays of your country for the next twelve months on a page, with the regional ones marked. A workflow reads the free Nager.Date service every week and keeps the list in the workspace graph, dropping holidays that have passed. Run the workflow once after installing to fill the page.
 
-Install: `ragentic install public-holidays` (version 1.0.0, publisher ragentic).
+Install: `ragentic install public-holidays` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "Technical Artist"
 kind: "Agent"
 categories: ["media","software-development"]
-labels: {"audience":"developer","category":"media","domain":"game-development","kind":"agent","needs.model":"true","origin":"agency-agents","role":"technical-artist","tested":"validated"}
+labels: {"audience":"developer","category":"media","domain":"game-development","kind":"agent","needs.model":"true","origin":"agency-agents","role":"technical-artist","tested":"exercised"}
 ---
 # Technical Artist
 
 Art-to-engine pipeline specialist - Masters shaders, VFX systems, LOD pipelines, performance budgeting, and cross-engine asset optimization
 
-Install: `ragentic install agency-technical-artist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-technical-artist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

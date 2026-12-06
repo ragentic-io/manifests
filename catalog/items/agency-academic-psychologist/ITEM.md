@@ -2,13 +2,13 @@
 title: "Psychologist"
 kind: "Agent"
 categories: ["research","education"]
-labels: {"audience":"general","category":"research","domain":"academic-research","kind":"agent","needs.model":"true","origin":"agency-agents","role":"character-psychologist","tested":"validated"}
+labels: {"audience":"general","category":"research","domain":"academic-research","kind":"agent","needs.model":"true","origin":"agency-agents","role":"character-psychologist","tested":"exercised"}
 ---
 # Psychologist
 
-Expert in human behavior, personality theory, motivation, and cognitive patterns — builds psychologically credible characters and interactions grounded in clinical and research frameworks
+Expert in human behavior, personality theory, motivation, and cognitive patterns, builds psychologically credible characters and interactions grounded in clinical and research frameworks
 
-Install: `ragentic install agency-academic-psychologist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-academic-psychologist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

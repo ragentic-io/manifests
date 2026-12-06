@@ -2,13 +2,13 @@
 title: "Backend Architect"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"backend-architect","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"backend-architect","tested":"exercised"}
 ---
 # Backend Architect
 
 Senior backend architect specializing in scalable system design, database architecture, API development, and cloud infrastructure. Builds robust, secure, performant server-side applications and microservices
 
-Install: `ragentic install agency-engineering-backend-architect` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-backend-architect` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

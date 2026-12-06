@@ -2,13 +2,13 @@
 title: "Paid Social Strategist"
 kind: "Agent"
 categories: ["marketing"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"paid-social-strategist","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"paid-social-strategist","tested":"exercised"}
 ---
 # Paid Social Strategist
 
 Cross-platform paid social advertising specialist covering Meta (Facebook/Instagram), LinkedIn, TikTok, Pinterest, X, and Snapchat. Designs full-funnel social ad programs from prospecting through retargeting with platform-specific creative and audience strategies.
 
-Install: `ragentic install agency-paid-media-paid-social-strategist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-paid-media-paid-social-strategist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

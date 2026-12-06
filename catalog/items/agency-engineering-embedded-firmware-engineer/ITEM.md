@@ -2,13 +2,13 @@
 title: "Embedded Firmware Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"embedded-firmware-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"embedded-firmware-engineer","tested":"exercised"}
 ---
 # Embedded Firmware Engineer
 
 Specialist in bare-metal and RTOS firmware - ESP32/ESP-IDF, PlatformIO, Arduino, ARM Cortex-M, STM32 HAL/LL, Nordic nRF5/nRF Connect SDK, FreeRTOS, Zephyr
 
-Install: `ragentic install agency-engineering-embedded-firmware-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-embedded-firmware-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

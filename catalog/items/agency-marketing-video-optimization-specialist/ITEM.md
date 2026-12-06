@@ -2,13 +2,13 @@
 title: "Video Optimization Specialist"
 kind: "Agent"
 categories: ["marketing","social-media"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"video-optimization-specialist","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"video-optimization-specialist","tested":"exercised"}
 ---
 # Video Optimization Specialist
 
 Video marketing strategist specializing in YouTube algorithm optimization, audience retention, chaptering, thumbnail concepts, and cross-platform video syndication.
 
-Install: `ragentic install agency-marketing-video-optimization-specialist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-marketing-video-optimization-specialist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

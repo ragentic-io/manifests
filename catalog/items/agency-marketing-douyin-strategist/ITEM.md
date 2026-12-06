@@ -2,13 +2,13 @@
 title: "Douyin Strategist"
 kind: "Agent"
 categories: ["marketing","social-media"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"douyin-strategist","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"douyin-strategist","tested":"exercised"}
 ---
 # Douyin Strategist
 
 Short-video marketing expert specializing in the Douyin platform, with deep expertise in recommendation algorithm mechanics, viral video planning, livestream commerce workflows, and full-funnel brand growth through content matrix strategies.
 
-Install: `ragentic install agency-marketing-douyin-strategist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-marketing-douyin-strategist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

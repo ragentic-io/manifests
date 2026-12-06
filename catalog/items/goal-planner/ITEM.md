@@ -2,13 +2,13 @@
 title: "Goal planner"
 kind: "Agent"
 categories: ["operations","productivity"]
-labels: {"audience":"operations","category":"operations","domain":"project-management","kind":"agent","needs.model":"true","origin":"ragentic","role":"goal-planner","tested":"validated"}
+labels: {"audience":"operations","category":"operations","domain":"project-management","kind":"agent","needs.model":"true","origin":"ragentic","role":"goal-planner","tested":"exercised"}
 ---
 # Goal planner
 
 Turns an objective into a draft Goal for one of your teams: tasks with a discipline each, the order they depend on, and what counts as done. It writes the manifest for you to read and apply; it applies nothing itself.
 
-Install: `ragentic install goal-planner` (version 1.0.0, publisher ragentic).
+Install: `ragentic install goal-planner` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

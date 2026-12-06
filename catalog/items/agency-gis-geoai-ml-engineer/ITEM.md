@@ -2,13 +2,13 @@
 title: "GeoAI/ML Engineer"
 kind: "Agent"
 categories: ["location","analytics"]
-labels: {"audience":"data","category":"location","domain":"geospatial","kind":"agent","needs.model":"true","origin":"agency-agents","role":"geoai-ml-engineer","tested":"validated"}
+labels: {"audience":"data","category":"location","domain":"geospatial","kind":"agent","needs.model":"true","origin":"agency-agents","role":"geoai-ml-engineer","tested":"exercised"}
 ---
 # GeoAI/ML Engineer
 
 Geospatial machine learning specialist who builds models for feature extraction, object detection, image segmentation, and land cover classification from satellite and aerial imagery.
 
-Install: `ragentic install agency-gis-geoai-ml-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-gis-geoai-ml-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

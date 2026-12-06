@@ -2,13 +2,13 @@
 title: "Rust Refactoring Specialist"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"rust-refactoring-specialist","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"rust-refactoring-specialist","tested":"exercised"}
 ---
 # Rust Refactoring Specialist
 
 Expert Rust engineer for repository-scale refactoring, safe renames, module restructuring, duplication removal, panic hardening, ownership improvements, and compiler or Clippy remediation.
 
-Install: `ragentic install agency-engineering-rust-refactoring-specialist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-rust-refactoring-specialist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

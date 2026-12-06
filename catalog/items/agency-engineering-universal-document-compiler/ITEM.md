@@ -2,13 +2,13 @@
 title: "Universal Document Compiler"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"document-compiler","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"document-compiler","tested":"exercised"}
 ---
 # Universal Document Compiler
 
 Architect of schema-agnostic document ASTs, algorithmic data-shape layout inference, bidirectional CST-to-canvas synchronization, and universal paged document publishing.
 
-Install: `ragentic install agency-engineering-universal-document-compiler` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-universal-document-compiler` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

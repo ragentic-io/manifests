@@ -2,13 +2,13 @@
 title: "Weather board"
 kind: "Bundle"
 categories: ["home","location"]
-labels: {"audience":"household","category":"home","domain":"weather","kind":"bundle","needs.service":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"household","category":"home","domain":"weather","kind":"bundle","needs.service":"true","origin":"ragentic","tested":"exercised"}
 ---
 # Weather board
 
 A three-day forecast for your town on a page of its own. A workflow reads Open-Meteo every morning at six and keeps each day in the workspace graph; the page shows highs, lows, rain and wind. Run the workflow once after installing to fill the page.
 
-Install: `ragentic install weather-board` (version 1.0.0, publisher ragentic).
+Install: `ragentic install weather-board` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

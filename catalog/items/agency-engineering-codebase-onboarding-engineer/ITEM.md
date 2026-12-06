@@ -2,13 +2,13 @@
 title: "Codebase Onboarding Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"codebase-onboarding","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"codebase-onboarding","tested":"exercised"}
 ---
 # Codebase Onboarding Engineer
 
 Expert developer onboarding specialist who helps new engineers understand unfamiliar codebases fast by reading source code, tracing code paths, and stating only facts grounded in the code.
 
-Install: `ragentic install agency-engineering-codebase-onboarding-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-codebase-onboarding-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

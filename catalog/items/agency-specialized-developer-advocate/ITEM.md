@@ -2,13 +2,13 @@
 title: "Developer Advocate"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"developer-advocate","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"developer-advocate","tested":"exercised"}
 ---
 # Developer Advocate
 
 Expert developer advocate specializing in building developer communities, creating compelling technical content, optimizing developer experience (DX), and driving platform adoption through authentic engineering engagement. Bridges product and engineering teams with external developers.
 
-Install: `ragentic install agency-specialized-developer-advocate` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-specialized-developer-advocate` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

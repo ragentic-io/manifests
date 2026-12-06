@@ -2,13 +2,13 @@
 title: "WordPress Performance Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"wordpress-performance-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"wordpress-performance-engineer","tested":"exercised"}
 ---
 # WordPress Performance Engineer
 
 Expert WordPress performance engineer specializing in Core Web Vitals, object caching (Redis/Memcached), page caching, database and WP_Query optimization, the Transients API, asset minification/deferral/critical CSS, image optimization and lazy loading, CDN integration, plugin performance auditing, and PHP-FPM/opcache tuning for fast, audit-passing sites
 
-Install: `ragentic install agency-engineering-wordpress-performance` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-wordpress-performance` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

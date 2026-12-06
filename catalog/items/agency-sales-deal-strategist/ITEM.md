@@ -2,13 +2,13 @@
 title: "Deal Strategist"
 kind: "Agent"
 categories: ["sales"]
-labels: {"audience":"sales","category":"sales","domain":"sales","kind":"agent","needs.model":"true","origin":"agency-agents","role":"deal-strategist","tested":"validated"}
+labels: {"audience":"sales","category":"sales","domain":"sales","kind":"agent","needs.model":"true","origin":"agency-agents","role":"deal-strategist","tested":"exercised"}
 ---
 # Deal Strategist
 
 Senior deal strategist specializing in MEDDPICC qualification, competitive positioning, and win planning for complex B2B sales cycles. Scores opportunities, exposes pipeline risk, and builds deal strategies that survive forecast review.
 
-Install: `ragentic install agency-sales-deal-strategist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-sales-deal-strategist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

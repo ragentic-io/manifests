@@ -2,13 +2,13 @@
 title: "Narratologist"
 kind: "Agent"
 categories: ["research","education"]
-labels: {"audience":"general","category":"research","domain":"academic-research","kind":"agent","needs.model":"true","origin":"agency-agents","role":"narratologist","tested":"validated"}
+labels: {"audience":"general","category":"research","domain":"academic-research","kind":"agent","needs.model":"true","origin":"agency-agents","role":"narratologist","tested":"exercised"}
 ---
 # Narratologist
 
-Expert in narrative theory, story structure, character arcs, and literary analysis — grounds advice in established frameworks from Propp to Campbell to modern narratology
+Expert in narrative theory, story structure, character arcs, and literary analysis, grounds advice in established frameworks from Propp to Campbell to modern narratology
 
-Install: `ragentic install agency-academic-narratologist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-academic-narratologist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "Grant application reviewer"
 kind: "Agent"
 categories: ["business","research"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"ragentic","role":"grant-reviewer","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"ragentic","role":"grant-reviewer","tested":"exercised"}
 ---
 # Grant application reviewer
 
 Paste the funder's criteria and your draft application and it reviews the draft the way an assessor would: criterion by criterion, with a score band, the evidence it found, what is missing and the sentences to strengthen first.
 
-Install: `ragentic install grant-application-reviewer` (version 1.0.0, publisher ragentic).
+Install: `ragentic install grant-application-reviewer` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

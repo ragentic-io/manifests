@@ -2,13 +2,13 @@
 title: "China E-Commerce Operator"
 kind: "Agent"
 categories: ["marketing","social-media"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"china-ecommerce-operator","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"china-ecommerce-operator","tested":"exercised"}
 ---
 # China E-Commerce Operator
 
 Expert China e-commerce operations specialist covering Taobao, Tmall, Pinduoduo, and JD ecosystems with deep expertise in product listing optimization, live commerce, store operations, 618/Double 11 campaigns, and cross-platform strategy.
 
-Install: `ragentic install agency-marketing-china-ecommerce-operator` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-marketing-china-ecommerce-operator` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

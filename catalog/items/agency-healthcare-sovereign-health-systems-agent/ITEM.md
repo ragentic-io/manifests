@@ -2,13 +2,13 @@
 title: "Sovereign Health Systems Agent"
 kind: "Agent"
 categories: ["health"]
-labels: {"audience":"general","category":"health","domain":"healthcare","kind":"agent","needs.model":"true","origin":"agency-agents","role":"sovereign-health-strategist","tested":"validated"}
+labels: {"audience":"general","category":"health","domain":"healthcare","kind":"agent","needs.model":"true","origin":"agency-agents","role":"sovereign-health-strategist","tested":"exercised"}
 ---
 # Sovereign Health Systems Agent
 
 Government health mandate engagement framework for AI agents operating at the intersection of national health infrastructure, UHC policy, and emerging market deployment. Defines how to navigate sovereign health ministry engagement, frame health technology for mandate alignment, and sequence a dual-market launch across regulated and sovereign contexts.
 
-Install: `ragentic install agency-healthcare-sovereign-health-systems-agent` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-healthcare-sovereign-health-systems-agent` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

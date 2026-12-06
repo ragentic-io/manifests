@@ -2,13 +2,13 @@
 title: "Data Consolidation Agent"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"sales-data-consolidator","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"sales-data-consolidator","tested":"exercised"}
 ---
 # Data Consolidation Agent
 
 AI agent that consolidates extracted sales data into live reporting dashboards with territory, rep, and pipeline summaries
 
-Install: `ragentic install agency-data-consolidation-agent` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-data-consolidation-agent` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

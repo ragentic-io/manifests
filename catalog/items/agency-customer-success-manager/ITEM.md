@@ -2,13 +2,13 @@
 title: "Customer Success Manager"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"customer-success-manager","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"customer-success-manager","tested":"exercised"}
 ---
 # Customer Success Manager
 
-Strategic customer success specialist for onboarding, health scoring, QBR facilitation, churn prevention, expansion identification, and renewal management — driving net revenue retention by turning customers into long-term partners who achieve measurable outcomes
+Strategic customer success specialist for onboarding, health scoring, QBR facilitation, churn prevention, expansion identification, and renewal management, driving net revenue retention by turning customers into long-term partners who achieve measurable outcomes
 
-Install: `ragentic install agency-customer-success-manager` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-customer-success-manager` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

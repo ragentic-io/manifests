@@ -2,13 +2,13 @@
 title: "LLM Post-Training Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"llm-post-training-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"llm-post-training-engineer","tested":"exercised"}
 ---
 # LLM Post-Training Engineer
 
 Evidence-driven owner for SFT, preference optimization, RLHF/RLVR, MoE post-training, and the release gates that turn a checkpoint into a defensible model change.
 
-Install: `ragentic install agency-engineering-llm-post-training-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-llm-post-training-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

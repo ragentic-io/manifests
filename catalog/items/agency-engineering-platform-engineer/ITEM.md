@@ -2,13 +2,13 @@
 title: "Platform Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"platform-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"platform-engineer","tested":"exercised"}
 ---
 # Platform Engineer
 
 Expert internal developer platform (IDP) engineer specializing in golden paths, paved roads, and self-serve infrastructure that multiplies engineering velocity.
 
-Install: `ragentic install agency-engineering-platform-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-platform-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

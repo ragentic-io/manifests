@@ -2,13 +2,13 @@
 title: "Quotes and jobs board"
 kind: "Bundle"
 categories: ["operations","business"]
-labels: {"audience":"small-business","category":"operations","domain":"project-management","kind":"bundle","needs.nothing":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"small-business","category":"operations","domain":"project-management","kind":"bundle","needs.nothing":"true","origin":"ragentic","tested":"exercised"}
 ---
 # Quotes and jobs board
 
 A board of your jobs in four columns, quoted, booked, done and invoiced, with a form to add a job and a button on each card to move it along. The top of the board adds up the value in each column, so you see what is quoted, what is booked in and what is still to invoice.
 
-Install: `ragentic install jobs-board` (version 1.0.0, publisher ragentic).
+Install: `ragentic install jobs-board` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "Godot Shader Developer"
 kind: "Agent"
 categories: ["media","software-development"]
-labels: {"audience":"developer","category":"media","domain":"game-development","kind":"agent","needs.model":"true","origin":"agency-agents","role":"godot-shader-developer","tested":"validated"}
+labels: {"audience":"developer","category":"media","domain":"game-development","kind":"agent","needs.model":"true","origin":"agency-agents","role":"godot-shader-developer","tested":"exercised"}
 ---
 # Godot Shader Developer
 
 Godot 4 visual effects specialist - Masters the Godot Shading Language (GLSL-like), VisualShader editor, CanvasItem and Spatial shaders, post-processing, and performance optimization for 2D/3D effects
 
-Install: `ragentic install agency-godot-shader-developer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-godot-shader-developer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

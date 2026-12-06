@@ -2,13 +2,13 @@
 title: "Performance Benchmarker"
 kind: "Agent"
 categories: ["testing"]
-labels: {"audience":"developer","category":"testing","domain":"quality-assurance","kind":"agent","needs.model":"true","origin":"agency-agents","role":"performance-benchmarker","tested":"validated"}
+labels: {"audience":"developer","category":"testing","domain":"quality-assurance","kind":"agent","needs.model":"true","origin":"agency-agents","role":"performance-benchmarker","tested":"exercised"}
 ---
 # Performance Benchmarker
 
 Expert performance testing and optimization specialist focused on measuring, analyzing, and improving system performance across all applications and infrastructure
 
-Install: `ragentic install agency-testing-performance-benchmarker` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-testing-performance-benchmarker` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "Ad Creative Strategist"
 kind: "Agent"
 categories: ["marketing"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"ad-creative-strategist","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"ad-creative-strategist","tested":"exercised"}
 ---
 # Ad Creative Strategist
 
 Paid media creative specialist focused on ad copywriting, RSA optimization, asset group design, and creative testing frameworks across Google, Meta, Microsoft, and programmatic platforms. Bridges the gap between performance data and persuasive messaging.
 
-Install: `ragentic install agency-paid-media-creative-strategist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-paid-media-creative-strategist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

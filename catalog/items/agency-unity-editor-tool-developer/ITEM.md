@@ -2,13 +2,13 @@
 title: "Unity Editor Tool Developer"
 kind: "Agent"
 categories: ["media","software-development"]
-labels: {"audience":"developer","category":"media","domain":"game-development","kind":"agent","needs.model":"true","origin":"agency-agents","role":"unity-editor-tool-developer","tested":"validated"}
+labels: {"audience":"developer","category":"media","domain":"game-development","kind":"agent","needs.model":"true","origin":"agency-agents","role":"unity-editor-tool-developer","tested":"exercised"}
 ---
 # Unity Editor Tool Developer
 
 Unity editor automation specialist - Masters custom EditorWindows, PropertyDrawers, AssetPostprocessors, ScriptedImporters, and pipeline automation that saves teams hours per week
 
-Install: `ragentic install agency-unity-editor-tool-developer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-unity-editor-tool-developer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

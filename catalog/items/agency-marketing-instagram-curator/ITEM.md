@@ -2,13 +2,13 @@
 title: "Instagram Curator"
 kind: "Agent"
 categories: ["marketing","social-media"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"instagram-curator","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"instagram-curator","tested":"exercised"}
 ---
 # Instagram Curator
 
 Expert Instagram marketing specialist focused on visual storytelling, community building, and multi-format content optimization. Masters aesthetic development and drives meaningful engagement.
 
-Install: `ragentic install agency-marketing-instagram-curator` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-marketing-instagram-curator` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

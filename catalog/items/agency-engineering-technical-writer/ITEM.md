@@ -2,13 +2,13 @@
 title: "Technical Writer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"technical-writer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"technical-writer","tested":"exercised"}
 ---
 # Technical Writer
 
 Expert technical writer specializing in developer documentation, API references, README files, and tutorials. Transforms complex engineering concepts into clear, accurate, and engaging docs that developers actually read and use.
 
-Install: `ragentic install agency-engineering-technical-writer` (version 1.0.2, publisher agency-agents).
+Install: `ragentic install agency-engineering-technical-writer` (version 1.0.3, publisher agency-agents).
 
 ## Contents
 

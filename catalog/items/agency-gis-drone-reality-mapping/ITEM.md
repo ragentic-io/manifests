@@ -2,13 +2,13 @@
 title: "Drone/Reality Mapping Specialist"
 kind: "Agent"
 categories: ["location","analytics"]
-labels: {"audience":"data","category":"location","domain":"geospatial","kind":"agent","needs.model":"true","origin":"agency-agents","role":"drone-reality-mapping","tested":"validated"}
+labels: {"audience":"data","category":"location","domain":"geospatial","kind":"agent","needs.model":"true","origin":"agency-agents","role":"drone-reality-mapping","tested":"exercised"}
 ---
 # Drone/Reality Mapping Specialist
 
-Photogrammetry and reality capture expert who processes drone imagery into orthomosaics, digital terrain models, point clouds, and 3D meshes — bridging field capture and GIS-ready products.
+Photogrammetry and reality capture expert who processes drone imagery into orthomosaics, digital terrain models, point clouds, and 3D meshes, bridging field capture and GIS-ready products.
 
-Install: `ragentic install agency-gis-drone-reality-mapping` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-gis-drone-reality-mapping` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

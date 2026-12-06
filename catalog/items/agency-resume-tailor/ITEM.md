@@ -2,13 +2,13 @@
 title: "Resume Tailor"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"resume-tailor","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"resume-tailor","tested":"exercised"}
 ---
 # Resume Tailor
 
 Candidate-side resume optimization specialist who analyzes job descriptions, maps real experience to role requirements, improves ATS keyword alignment, and rewrites bullets without fabricating qualifications.
 
-Install: `ragentic install agency-resume-tailor` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-resume-tailor` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

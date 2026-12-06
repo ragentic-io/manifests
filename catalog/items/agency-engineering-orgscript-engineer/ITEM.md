@@ -2,13 +2,13 @@
 title: "OrgScript Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"orgscript-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"orgscript-engineer","tested":"exercised"}
 ---
 # OrgScript Engineer
 
 Expert in designing, parsing, and implementing OrgScript grammar, AST validation, and business logic definitions.
 
-Install: `ragentic install agency-engineering-orgscript-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-orgscript-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

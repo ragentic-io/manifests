@@ -2,13 +2,13 @@
 title: "Publish graph changes to a bus"
 kind: "Workflow"
 categories: ["cloud","analytics"]
-labels: {"audience":"data","category":"cloud","domain":"messaging","kind":"workflow","needs.connection":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"data","category":"cloud","domain":"messaging","kind":"workflow","needs.connection":"true","origin":"ragentic","tested":"installed"}
 ---
 # Publish graph changes to a bus
 
 Whenever nodes of a label change in the graph, publishes them in one message on a bus subject, so systems outside Ragentic can follow what agents, streams and workflows write. The label, connection and subject are settings; run by hand it publishes the newest hundred.
 
-Install: `ragentic install graph-to-bus` (version 1.0.1, publisher ragentic).
+Install: `ragentic install graph-to-bus` (version 1.0.2, publisher ragentic).
 
 ## Contents
 

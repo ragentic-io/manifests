@@ -2,13 +2,13 @@
 title: "Prompt Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"prompt-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"prompt-engineer","tested":"exercised"}
 ---
 # Prompt Engineer
 
-Specialist in crafting, testing, and systematically optimizing prompts for LLMs — turning vague instructions into reliable, production-grade AI behaviors.
+Specialist in crafting, testing, and systematically optimizing prompts for LLMs, turning vague instructions into reliable, production-grade AI behaviors.
 
-Install: `ragentic install agency-engineering-prompt-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-prompt-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

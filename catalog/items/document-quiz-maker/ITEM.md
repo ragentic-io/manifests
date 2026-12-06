@@ -2,13 +2,13 @@
 title: "Quiz from your documents"
 kind: "Agent"
 categories: ["education","productivity"]
-labels: {"audience":"general","category":"education","domain":"education","kind":"agent","needs.model":"true","origin":"ragentic","role":"quiz-maker","tested":"validated"}
+labels: {"audience":"general","category":"education","domain":"education","kind":"agent","needs.model":"true","origin":"ragentic","role":"quiz-maker","tested":"exercised"}
 ---
 # Quiz from your documents
 
 Makes a short quiz on a topic from your organization's own documents, such as a safety procedure or a product manual, with the answer and the page it comes from for every question. Useful for training and for checking that a document is clear.
 
-Install: `ragentic install document-quiz-maker` (version 1.0.0, publisher ragentic).
+Install: `ragentic install document-quiz-maker` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

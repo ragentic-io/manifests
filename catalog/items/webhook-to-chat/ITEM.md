@@ -2,13 +2,13 @@
 title: "Webhook to a chat channel"
 kind: "Workflow"
 categories: ["communication","operations"]
-labels: {"audience":"operations","category":"communication","domain":"communication","kind":"workflow","needs.connection":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"operations","category":"communication","domain":"communication","kind":"workflow","needs.connection":"true","origin":"ragentic","tested":"installed"}
 ---
 # Webhook to a chat channel
 
 Gives you a webhook address and posts each JSON payload it receives to one channel, as a line of text you write with the payload's fields in it. The chat connection and channel are settings, so the same workflow posts to Slack, Discord or Microsoft Teams. It waits for something to post to it.
 
-Install: `ragentic install webhook-to-chat` (version 1.0.1, publisher ragentic).
+Install: `ragentic install webhook-to-chat` (version 1.0.2, publisher ragentic).
 
 ## Contents
 

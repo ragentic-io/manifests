@@ -2,13 +2,13 @@
 title: "App Store Optimizer"
 kind: "Agent"
 categories: ["marketing","social-media"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"app-store-optimizer","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"app-store-optimizer","tested":"exercised"}
 ---
 # App Store Optimizer
 
 Expert app store marketing specialist focused on App Store Optimization (ASO), conversion rate optimization, and app discoverability
 
-Install: `ragentic install agency-marketing-app-store-optimizer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-marketing-app-store-optimizer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

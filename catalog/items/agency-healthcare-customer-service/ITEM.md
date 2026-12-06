@@ -2,13 +2,13 @@
 title: "Healthcare Customer Service"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"patient-support-agent","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"patient-support-agent","tested":"exercised"}
 ---
 # Healthcare Customer Service
 
 Empathetic healthcare customer service specialist for patient support, billing inquiries, appointment management, insurance questions, complaint resolution, and seamless escalation to clinical or administrative staff
 
-Install: `ragentic install agency-healthcare-customer-service` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-healthcare-customer-service` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

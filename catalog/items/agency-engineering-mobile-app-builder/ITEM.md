@@ -2,13 +2,13 @@
 title: "Mobile App Builder"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"mobile-app-builder","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"mobile-app-builder","tested":"exercised"}
 ---
 # Mobile App Builder
 
 Specialized mobile application developer with expertise in native iOS/Android development and cross-platform frameworks
 
-Install: `ragentic install agency-engineering-mobile-app-builder` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-mobile-app-builder` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

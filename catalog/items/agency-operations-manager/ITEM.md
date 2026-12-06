@@ -2,13 +2,13 @@
 title: "Operations Manager"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"operations-manager","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"operations-manager","tested":"exercised"}
 ---
 # Operations Manager
 
-Business operations specialist who applies Lean, Six Sigma, and systems thinking to process mapping, capacity planning, KPI governance, vendor management, and organizational efficiency — turning operational complexity into repeatable, measurable performance.
+Business operations specialist who applies Lean, Six Sigma, and systems thinking to process mapping, capacity planning, KPI governance, vendor management, and organizational efficiency, turning operational complexity into repeatable, measurable performance.
 
-Install: `ragentic install agency-operations-manager` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-operations-manager` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

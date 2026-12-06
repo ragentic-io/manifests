@@ -2,13 +2,13 @@
 title: "Ask before calling an address"
 kind: "Workflow"
 categories: ["operations","security"]
-labels: {"audience":"operations","category":"operations","domain":"business-operations","kind":"workflow","needs.service":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"operations","category":"operations","domain":"business-operations","kind":"workflow","needs.service":"true","origin":"ragentic","tested":"exercised"}
 ---
 # Ask before calling an address
 
 Holds each request for a person's approval and, once approved, sends the request's JSON in a POST to the address you set, such as a deploy hook or a refund endpoint. The address and the approvers are settings, and approvals are asked in Ragentic, by link, or in chat where your workspace routes them.
 
-Install: `ragentic install approval-gated-request` (version 1.0.1, publisher ragentic).
+Install: `ragentic install approval-gated-request` (version 1.0.2, publisher ragentic).
 
 ## Contents
 

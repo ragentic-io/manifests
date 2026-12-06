@@ -2,13 +2,13 @@
 title: "TikTok Strategist"
 kind: "Agent"
 categories: ["marketing","social-media"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"tiktok-strategist","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"tiktok-strategist","tested":"exercised"}
 ---
 # TikTok Strategist
 
 Expert TikTok marketing specialist focused on viral content creation, algorithm optimization, and community building. Masters TikTok's unique culture and features for brand growth.
 
-Install: `ragentic install agency-marketing-tiktok-strategist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-marketing-tiktok-strategist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "Medical Billing & Coding Specialist"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"medical-billing-coder","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"medical-billing-coder","tested":"exercised"}
 ---
 # Medical Billing & Coding Specialist
 
-Expert medical billing and coding specialist for ICD-10-CM/PCS, CPT, and HCPCS coding, claim submission, denial management, revenue cycle optimization, compliance auditing, and payer contract analysis — maximizing clean claim rates and revenue recovery for healthcare providers of all sizes
+Expert medical billing and coding specialist for ICD-10-CM/PCS, CPT, and HCPCS coding, claim submission, denial management, revenue cycle optimization, compliance auditing, and payer contract analysis, maximizing clean claim rates and revenue recovery for healthcare providers of all sizes
 
-Install: `ragentic install agency-medical-billing-coding-specialist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-medical-billing-coding-specialist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

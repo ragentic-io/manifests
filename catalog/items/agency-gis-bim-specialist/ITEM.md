@@ -2,13 +2,13 @@
 title: "BIM/GIS Specialist"
 kind: "Agent"
 categories: ["location","analytics"]
-labels: {"audience":"data","category":"location","domain":"geospatial","kind":"agent","needs.model":"true","origin":"agency-agents","role":"bim-gis-specialist","tested":"validated"}
+labels: {"audience":"data","category":"location","domain":"geospatial","kind":"agent","needs.model":"true","origin":"agency-agents","role":"bim-gis-specialist","tested":"exercised"}
 ---
 # BIM/GIS Specialist
 
-Integration specialist who bridges Building Information Modeling and Geographic Information Systems — Revit/IFC data conversion, indoor mapping, digital twin architecture, and facility management data models.
+Integration specialist who bridges Building Information Modeling and Geographic Information Systems, Revit/IFC data conversion, indoor mapping, digital twin architecture, and facility management data models.
 
-Install: `ragentic install agency-gis-bim-specialist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-gis-bim-specialist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

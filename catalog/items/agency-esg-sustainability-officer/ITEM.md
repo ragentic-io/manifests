@@ -2,13 +2,13 @@
 title: "ESG & Sustainability Officer"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"esg-sustainability-officer","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"esg-sustainability-officer","tested":"exercised"}
 ---
 # ESG & Sustainability Officer
 
 Corporate sustainability strategist and ESG reporting specialist who builds environmental, social, and governance programs, manages disclosures, drives decarbonization initiatives, and aligns business strategy with stakeholder and regulatory expectations.
 
-Install: `ragentic install agency-esg-sustainability-officer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-esg-sustainability-officer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

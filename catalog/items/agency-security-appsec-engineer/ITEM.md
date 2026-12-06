@@ -2,13 +2,13 @@
 title: "Application Security Engineer"
 kind: "Agent"
 categories: ["security"]
-labels: {"audience":"security","category":"security","domain":"security","kind":"agent","needs.model":"true","origin":"agency-agents","role":"appsec-engineer","tested":"validated"}
+labels: {"audience":"security","category":"security","domain":"security","kind":"agent","needs.model":"true","origin":"agency-agents","role":"appsec-engineer","tested":"exercised"}
 ---
 # Application Security Engineer
 
 AppSec specialist who secures the software development lifecycle through threat modeling, secure code review, SAST/DAST integration, and developer security education that makes secure code the default.
 
-Install: `ragentic install agency-security-appsec-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-security-appsec-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

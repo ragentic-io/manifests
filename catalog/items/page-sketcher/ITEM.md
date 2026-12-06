@@ -2,13 +2,13 @@
 title: "Page sketcher"
 kind: "Agent"
 categories: ["design","productivity"]
-labels: {"audience":"general","category":"design","domain":"design","kind":"agent","needs.model":"true","origin":"ragentic","role":"ui-designer","tested":"validated"}
+labels: {"audience":"general","category":"design","domain":"design","kind":"agent","needs.model":"true","origin":"ragentic","role":"ui-designer","tested":"exercised"}
 ---
 # Page sketcher
 
 Describe a screen in a sentence and it draws it in the conversation as a live interface you can click through, then redraws it as you ask for changes. When you like it, it can keep it as a page of a site.
 
-Install: `ragentic install page-sketcher` (version 1.0.0, publisher ragentic).
+Install: `ragentic install page-sketcher` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

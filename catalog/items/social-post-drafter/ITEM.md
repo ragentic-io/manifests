@@ -2,13 +2,13 @@
 title: "Social post drafter"
 kind: "Agent"
 categories: ["marketing","social-media"]
-labels: {"audience":"small-business","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"ragentic","role":"social-post-drafter","tested":"validated"}
+labels: {"audience":"small-business","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"ragentic","role":"social-post-drafter","tested":"exercised"}
 ---
 # Social post drafter
 
 Tell it what you want to announce, a new product, opening hours over a holiday, a job you are proud of, and it drafts three short posts in different styles, each fitted to the platforms you name. It never adds prices, dates or claims you did not give it.
 
-Install: `ragentic install social-post-drafter` (version 1.0.0, publisher ragentic).
+Install: `ragentic install social-post-drafter` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

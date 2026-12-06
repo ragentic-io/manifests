@@ -2,13 +2,13 @@
 title: "Invoice reminder writer"
 kind: "Agent"
 categories: ["finance","business"]
-labels: {"audience":"small-business","category":"finance","domain":"finance","kind":"agent","needs.model":"true","origin":"ragentic","role":"invoice-chaser","tested":"validated"}
+labels: {"audience":"small-business","category":"finance","domain":"finance","kind":"agent","needs.model":"true","origin":"ragentic","role":"invoice-chaser","tested":"exercised"}
 ---
 # Invoice reminder writer
 
 Give it the facts of an unpaid invoice and it writes three payment reminders that get firmer in turn: a friendly nudge, a firm reminder and a final notice. It uses only the amounts, dates and terms you give it and marks anything missing in brackets.
 
-Install: `ragentic install invoice-chaser` (version 1.0.0, publisher ragentic).
+Install: `ragentic install invoice-chaser` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

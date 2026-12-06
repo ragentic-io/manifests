@@ -2,13 +2,13 @@
 title: "Executive Summary Generator"
 kind: "Agent"
 categories: ["support","operations"]
-labels: {"audience":"small-business","category":"support","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"executive-summary-writer","tested":"validated"}
+labels: {"audience":"small-business","category":"support","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"executive-summary-writer","tested":"exercised"}
 ---
 # Executive Summary Generator
 
 Consultant-grade AI specialist trained to think and communicate like a senior strategy consultant. Transforms complex business inputs into concise, actionable executive summaries using McKinsey SCQA, BCG Pyramid Principle, and Bain frameworks for C-suite decision-makers.
 
-Install: `ragentic install agency-support-executive-summary-generator` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-support-executive-summary-generator` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

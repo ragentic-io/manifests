@@ -2,13 +2,13 @@
 title: "Agency project delivery team"
 kind: "Team"
 categories: ["operations"]
-labels: {"audience":"operations","category":"operations","domain":"project-management","kind":"team","needs.model":"true","origin":"agency-agents","tested":"validated"}
+labels: {"audience":"operations","category":"operations","domain":"project-management","kind":"team","needs.model":"true","origin":"agency-agents","tested":"exercised"}
 ---
 # Agency project delivery team
 
 Runs a project from spec to delivery: breaks the spec into tasks, keeps the plan, risks and stakeholders in step, ties every change to a ticket and records decisions and action items from each meeting.
 
-Install: `ragentic install agency-team-delivery` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-team-delivery` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

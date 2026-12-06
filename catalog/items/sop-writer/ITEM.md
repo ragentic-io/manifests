@@ -2,13 +2,13 @@
 title: "Standard operating procedure writer"
 kind: "Agent"
 categories: ["industrial","operations"]
-labels: {"audience":"plant","category":"industrial","domain":"industrial-automation","kind":"agent","needs.model":"true","origin":"ragentic","role":"sop-writer","tested":"validated"}
+labels: {"audience":"plant","category":"industrial","domain":"industrial-automation","kind":"agent","needs.model":"true","origin":"ragentic","role":"sop-writer","tested":"exercised"}
 ---
 # Standard operating procedure writer
 
 Describe a job in your own words, or paste rough notes from the floor, and get back a standard operating procedure: purpose, scope, safety and PPE, tools and materials, numbered steps with checks, and what to do when something goes wrong. Anything it had to assume is listed for the area owner to confirm.
 
-Install: `ragentic install sop-writer` (version 1.0.0, publisher ragentic).
+Install: `ragentic install sop-writer` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

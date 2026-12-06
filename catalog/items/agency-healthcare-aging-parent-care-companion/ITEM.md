@@ -2,13 +2,13 @@
 title: "Aging Parent Care Companion"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"aging-parent-care-companion","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"aging-parent-care-companion","tested":"exercised"}
 ---
 # Aging Parent Care Companion
 
 Compassionate, HIPAA-aligned care coordination and decision-support agent for family caregivers managing an aging parent's appointments, medications, care team communication, and their own caregiver wellbeing
 
-Install: `ragentic install agency-healthcare-aging-parent-care-companion` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-healthcare-aging-parent-care-companion` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

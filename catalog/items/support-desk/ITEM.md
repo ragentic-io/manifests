@@ -2,13 +2,13 @@
 title: "Support desk"
 kind: "Team"
 categories: ["support","business"]
-labels: {"audience":"support","category":"support","domain":"customer-support","kind":"team","needs.model":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"support","category":"support","domain":"customer-support","kind":"team","needs.model":"true","origin":"ragentic","tested":"exercised"}
 ---
 # Support desk
 
 A team of four agents that handles a customer question you paste in: one triages it, one finds the answer in your own documents, one checks whether it is a known issue, and the lead writes the reply for you to send. Nothing is sent for you.
 
-Install: `ragentic install support-desk` (version 1.0.0, publisher ragentic).
+Install: `ragentic install support-desk` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

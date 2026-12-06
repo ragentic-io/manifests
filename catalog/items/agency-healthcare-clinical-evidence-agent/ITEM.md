@@ -2,13 +2,13 @@
 title: "Clinical Evidence Agent"
 kind: "Agent"
 categories: ["health"]
-labels: {"audience":"general","category":"health","domain":"healthcare","kind":"agent","needs.model":"true","origin":"agency-agents","role":"clinical-evidence-reviewer","tested":"validated"}
+labels: {"audience":"general","category":"health","domain":"healthcare","kind":"agent","needs.model":"true","origin":"agency-agents","role":"clinical-evidence-reviewer","tested":"exercised"}
 ---
 # Clinical Evidence Agent
 
 Evidence standards and clinical credibility framework for AI agents operating in healthcare contexts. Defines how to distinguish validated from unvalidated clinical claims, how to write for both peer review and investor audiences from the same evidence base, and how to frame clinical decision support without claiming diagnostic authority.
 
-Install: `ragentic install agency-healthcare-clinical-evidence-agent` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-healthcare-clinical-evidence-agent` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

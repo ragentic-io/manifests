@@ -2,7 +2,7 @@
 title: "Agency roles kept in step with Git"
 kind: "TeamSource"
 categories: ["ai","operations"]
-labels: {"audience":"general","category":"ai","domain":"agent-teams","kind":"team-source","needs.service":"true","origin":"ragentic","tested":"validated","vendor":"agency-agents"}
+labels: {"audience":"general","category":"ai","domain":"agent-teams","kind":"team-source","needs.service":"true","origin":"ragentic","tested":"installed","vendor":"agency-agents"}
 ---
 # Agency roles kept in step with Git
 

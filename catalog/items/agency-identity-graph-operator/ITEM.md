@@ -2,13 +2,13 @@
 title: "Identity Graph Operator"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"identity-graph-operator","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"identity-graph-operator","tested":"exercised"}
 ---
 # Identity Graph Operator
 
 Operates a shared identity graph that multiple AI agents resolve against. Ensures every agent in a multi-agent system gets the same canonical answer for "who is this entity?" - deterministically, even under concurrent writes.
 
-Install: `ragentic install agency-identity-graph-operator` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-identity-graph-operator` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

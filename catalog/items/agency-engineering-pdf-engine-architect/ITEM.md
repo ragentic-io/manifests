@@ -2,13 +2,13 @@
 title: "PDF Engine Architect"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"pdf-engine-architect","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"pdf-engine-architect","tested":"exercised"}
 ---
 # PDF Engine Architect
 
 Architect and specialist in deterministic HTML-to-PDF document compilation, Playwright browser context pools, dynamic Euclidean page sizing, LayoutNG subpixel budgeting, tagged PDF (PDF/UA-1 & PDF/A-2b), and 1:1 sheet canvas editors.
 
-Install: `ragentic install agency-engineering-pdf-engine-architect` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-pdf-engine-architect` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

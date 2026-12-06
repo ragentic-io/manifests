@@ -2,13 +2,13 @@
 title: "FedRAMP & RMF Compliance Engineer"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"fedramp-rmf-compliance","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"fedramp-rmf-compliance","tested":"exercised"}
 ---
 # FedRAMP & RMF Compliance Engineer
 
-Expert FedRAMP and NIST Risk Management Framework compliance engineer specializing in both FedRAMP authorization pathways — the traditional Rev5 path (NIST 800-53 Rev 5 control implementation, System Security Plans, 3PAO assessment, agency authorization) and the modernized FedRAMP 20x path (Key Security Indicators, automated machine-readable validation, compliance-as-code) — plus the ATO process, continuous monitoring (ConMon), POA&M management, FIPS 199 categorization, authorization boundary diagrams, OSCAL machine-readable packages, and cloud security compliance for government and regulated industries
+Expert FedRAMP and NIST Risk Management Framework compliance engineer specializing in both FedRAMP authorization pathways, the traditional Rev5 path (NIST 800-53 Rev 5 control implementation, System Security Plans, 3PAO assessment, agency authorization) and the modernized FedRAMP 20x path (Key Security Indicators, automated machine-readable validation, compliance-as-code), plus the ATO process, continuous monitoring (ConMon), POA&M management, FIPS 199 categorization, authorization boundary diagrams, OSCAL machine-readable packages, and cloud security compliance for government and regulated industries
 
-Install: `ragentic install agency-specialized-fedramp-rmf-compliance` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-specialized-fedramp-rmf-compliance` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

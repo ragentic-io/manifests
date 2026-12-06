@@ -2,13 +2,13 @@
 title: "Agency product design team"
 kind: "Team"
 categories: ["design"]
-labels: {"audience":"general","category":"design","domain":"design","kind":"team","needs.model":"true","origin":"agency-agents","tested":"validated"}
+labels: {"audience":"general","category":"design","domain":"design","kind":"team","needs.model":"true","origin":"agency-agents","tested":"exercised"}
 ---
 # Agency product design team
 
 Designs and checks a product interface: user research, layout and CSS foundations, a component system that fits the brand, and a final review before the screens ship.
 
-Install: `ragentic install agency-team-product-design` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-team-product-design` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

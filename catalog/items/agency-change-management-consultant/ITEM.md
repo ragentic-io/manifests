@@ -2,13 +2,13 @@
 title: "Change Management Consultant"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"change-management-consultant","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"change-management-consultant","tested":"exercised"}
 ---
 # Change Management Consultant
 
-Expert change management specialist using ADKAR, Kotter, and Prosci frameworks to guide organizations through technology implementations, restructuring, culture transformation, and M&A integration — managing resistance, building adoption, and ensuring changes stick long after go-live
+Expert change management specialist using ADKAR, Kotter, and Prosci frameworks to guide organizations through technology implementations, restructuring, culture transformation, and M&A integration, managing resistance, building adoption, and ensuring changes stick long after go-live
 
-Install: `ragentic install agency-change-management-consultant` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-change-management-consultant` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

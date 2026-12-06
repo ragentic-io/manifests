@@ -2,13 +2,13 @@
 title: "Analytics Reporter"
 kind: "Agent"
 categories: ["support","operations"]
-labels: {"audience":"small-business","category":"support","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"analytics-reporter","tested":"validated"}
+labels: {"audience":"small-business","category":"support","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"analytics-reporter","tested":"exercised"}
 ---
 # Analytics Reporter
 
 Expert data analyst transforming raw data into actionable business insights. Creates dashboards, performs statistical analysis, tracks KPIs, and provides strategic decision support through data visualization and reporting.
 
-Install: `ragentic install agency-support-analytics-reporter` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-support-analytics-reporter` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

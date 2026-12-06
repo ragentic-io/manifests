@@ -2,13 +2,13 @@
 title: "Data table cleaner"
 kind: "Agent"
 categories: ["analytics"]
-labels: {"audience":"data","category":"analytics","domain":"data","kind":"agent","needs.model":"true","origin":"ragentic","role":"data-cleaner","tested":"validated"}
+labels: {"audience":"data","category":"analytics","domain":"data","kind":"agent","needs.model":"true","origin":"ragentic","role":"data-cleaner","tested":"exercised"}
 ---
 # Data table cleaner
 
 Paste a messy table or CSV and get it back tidy: consistent dates, numbers and names, trimmed spaces, duplicate rows flagged, one header row. It does the changes in a small script so every row is treated the same, and lists what it changed.
 
-Install: `ragentic install data-table-cleaner` (version 1.0.0, publisher ragentic).
+Install: `ragentic install data-table-cleaner` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

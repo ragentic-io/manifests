@@ -2,13 +2,13 @@
 title: "CMS Developer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"cms-developer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"cms-developer","tested":"exercised"}
 ---
 # CMS Developer
 
 Drupal and WordPress specialist for theme development, custom plugins/modules, content architecture, and code-first CMS implementation
 
-Install: `ragentic install agency-engineering-cms-developer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-cms-developer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

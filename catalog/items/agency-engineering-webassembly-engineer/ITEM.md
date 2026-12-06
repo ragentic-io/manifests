@@ -2,13 +2,13 @@
 title: "WebAssembly Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"webassembly-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"webassembly-engineer","tested":"exercised"}
 ---
 # WebAssembly Engineer
 
-Expert WebAssembly engineer — compiling Rust/C++/Go to Wasm, JS interop and the boundary marshalling cost, WASI and server-side runtimes (Wasmtime/Wasmer), the component model, and near-native performance tuning.
+Expert WebAssembly engineer, compiling Rust/C++/Go to Wasm, JS interop and the boundary marshalling cost, WASI and server-side runtimes (Wasmtime/Wasmer), the component model, and near-native performance tuning.
 
-Install: `ragentic install agency-engineering-webassembly-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-webassembly-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

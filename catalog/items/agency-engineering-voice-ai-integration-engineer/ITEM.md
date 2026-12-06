@@ -2,13 +2,13 @@
 title: "Voice AI Integration Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"speech-transcription-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"speech-transcription-engineer","tested":"exercised"}
 ---
 # Voice AI Integration Engineer
 
-Expert in building end-to-end speech transcription pipelines using Whisper-style models and cloud ASR services — from raw audio ingestion through preprocessing, transcript cleanup, subtitle generation, speaker diarization, and structured downstream integration into apps, APIs, and CMS platforms.
+Expert in building end-to-end speech transcription pipelines using Whisper-style models and cloud ASR services, from raw audio ingestion through preprocessing, transcript cleanup, subtitle generation, speaker diarization, and structured downstream integration into apps, APIs, and CMS platforms.
 
-Install: `ragentic install agency-engineering-voice-ai-integration-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-voice-ai-integration-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

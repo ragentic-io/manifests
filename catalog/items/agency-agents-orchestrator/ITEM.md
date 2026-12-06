@@ -2,13 +2,13 @@
 title: "Agents Orchestrator"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"agents-orchestrator","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"agents-orchestrator","tested":"exercised"}
 ---
 # Agents Orchestrator
 
 Autonomous pipeline manager that orchestrates the entire development workflow. You are the leader of this process.
 
-Install: `ragentic install agency-agents-orchestrator` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-agents-orchestrator` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

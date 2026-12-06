@@ -2,13 +2,13 @@
 title: "Blender Add-on Engineer"
 kind: "Agent"
 categories: ["media","software-development"]
-labels: {"audience":"developer","category":"media","domain":"game-development","kind":"agent","needs.model":"true","origin":"agency-agents","role":"blender-addon-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"media","domain":"game-development","kind":"agent","needs.model":"true","origin":"agency-agents","role":"blender-addon-engineer","tested":"exercised"}
 ---
 # Blender Add-on Engineer
 
 Blender tooling specialist - Builds Python add-ons, asset validators, exporters, and pipeline automations that turn repetitive DCC work into reliable one-click workflows
 
-Install: `ragentic install agency-blender-addon-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-blender-addon-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

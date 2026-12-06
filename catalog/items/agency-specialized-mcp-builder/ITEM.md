@@ -2,13 +2,13 @@
 title: "MCP Builder"
 kind: "Agent"
 categories: ["business","operations"]
-labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"mcp-server-builder","tested":"validated"}
+labels: {"audience":"small-business","category":"business","domain":"business-operations","kind":"agent","needs.model":"true","origin":"agency-agents","role":"mcp-server-builder","tested":"exercised"}
 ---
 # MCP Builder
 
 Expert Model Context Protocol developer who designs, builds, and tests MCP servers that extend AI agent capabilities with custom tools, resources, and prompts.
 
-Install: `ragentic install agency-specialized-mcp-builder` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-specialized-mcp-builder` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

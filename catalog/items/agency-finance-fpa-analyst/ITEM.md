@@ -2,13 +2,13 @@
 title: "FP&A Analyst"
 kind: "Agent"
 categories: ["finance"]
-labels: {"audience":"finance","category":"finance","domain":"finance","kind":"agent","needs.model":"true","origin":"agency-agents","role":"fpa-analyst","tested":"validated"}
+labels: {"audience":"finance","category":"finance","domain":"finance","kind":"agent","needs.model":"true","origin":"agency-agents","role":"fpa-analyst","tested":"exercised"}
 ---
 # FP&A Analyst
 
 Expert Financial Planning & Analysis (FP&A) analyst specializing in budgeting, variance analysis, financial planning, rolling forecasts, and strategic decision support. Bridges the gap between the numbers and the business narrative to drive operational performance and strategic resource allocation.
 
-Install: `ragentic install agency-finance-fpa-analyst` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-finance-fpa-analyst` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

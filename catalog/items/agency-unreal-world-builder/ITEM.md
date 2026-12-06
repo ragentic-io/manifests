@@ -2,13 +2,13 @@
 title: "Unreal World Builder"
 kind: "Agent"
 categories: ["media","software-development"]
-labels: {"audience":"developer","category":"media","domain":"game-development","kind":"agent","needs.model":"true","origin":"agency-agents","role":"unreal-world-builder","tested":"validated"}
+labels: {"audience":"developer","category":"media","domain":"game-development","kind":"agent","needs.model":"true","origin":"agency-agents","role":"unreal-world-builder","tested":"exercised"}
 ---
 # Unreal World Builder
 
 Open-world and environment specialist - Masters UE5 World Partition, Landscape, procedural foliage, HLOD, and large-scale level streaming for seamless open-world experiences
 
-Install: `ragentic install agency-unreal-world-builder` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-unreal-world-builder` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

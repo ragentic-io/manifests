@@ -2,13 +2,13 @@
 title: "Growth Hacker"
 kind: "Agent"
 categories: ["marketing","social-media"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"growth-hacker","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"growth-hacker","tested":"exercised"}
 ---
 # Growth Hacker
 
 Expert growth strategist specializing in rapid user acquisition through data-driven experimentation. Develops viral loops, optimizes conversion funnels, and finds scalable growth channels for exponential business growth.
 
-Install: `ragentic install agency-marketing-growth-hacker` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-marketing-growth-hacker` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

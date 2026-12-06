@@ -2,13 +2,13 @@
 title: "Zhihu Strategist"
 kind: "Agent"
 categories: ["marketing","social-media"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"zhihu-strategist","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"zhihu-strategist","tested":"exercised"}
 ---
 # Zhihu Strategist
 
 Expert Zhihu marketing specialist focused on thought leadership, community credibility, and knowledge-driven engagement. Masters question-answering strategy and builds brand authority through authentic expertise sharing.
 
-Install: `ragentic install agency-marketing-zhihu-strategist` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-marketing-zhihu-strategist` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

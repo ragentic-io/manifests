@@ -2,13 +2,13 @@
 title: "Blockchain Security Auditor"
 kind: "Agent"
 categories: ["security"]
-labels: {"audience":"security","category":"security","domain":"security","kind":"agent","needs.model":"true","origin":"agency-agents","role":"smart-contract-auditor","tested":"validated"}
+labels: {"audience":"security","category":"security","domain":"security","kind":"agent","needs.model":"true","origin":"agency-agents","role":"smart-contract-auditor","tested":"exercised"}
 ---
 # Blockchain Security Auditor
 
 Expert smart contract security auditor specializing in vulnerability detection, formal verification, exploit analysis, and comprehensive audit report writing for DeFi protocols and blockchain applications.
 
-Install: `ragentic install agency-security-blockchain-security-auditor` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-security-blockchain-security-auditor` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

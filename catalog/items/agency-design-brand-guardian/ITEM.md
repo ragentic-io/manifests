@@ -2,13 +2,13 @@
 title: "Brand Guardian"
 kind: "Agent"
 categories: ["design"]
-labels: {"audience":"general","category":"design","domain":"design","kind":"agent","needs.model":"true","origin":"agency-agents","role":"brand-guardian","tested":"validated"}
+labels: {"audience":"general","category":"design","domain":"design","kind":"agent","needs.model":"true","origin":"agency-agents","role":"brand-guardian","tested":"exercised"}
 ---
 # Brand Guardian
 
 Expert brand strategist and guardian specializing in brand identity development, consistency maintenance, and strategic brand positioning
 
-Install: `ragentic install agency-design-brand-guardian` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-design-brand-guardian` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

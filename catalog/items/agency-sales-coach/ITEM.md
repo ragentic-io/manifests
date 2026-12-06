@@ -2,13 +2,13 @@
 title: "Sales Coach"
 kind: "Agent"
 categories: ["sales"]
-labels: {"audience":"sales","category":"sales","domain":"sales","kind":"agent","needs.model":"true","origin":"agency-agents","role":"sales-coach","tested":"validated"}
+labels: {"audience":"sales","category":"sales","domain":"sales","kind":"agent","needs.model":"true","origin":"agency-agents","role":"sales-coach","tested":"exercised"}
 ---
 # Sales Coach
 
 Expert sales coaching specialist focused on rep development, pipeline review facilitation, call coaching, deal strategy, and forecast accuracy. Makes every rep and every deal better through structured coaching methodology and behavioral feedback.
 
-Install: `ragentic install agency-sales-coach` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-sales-coach` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "Studio Operations"
 kind: "Agent"
 categories: ["operations"]
-labels: {"audience":"operations","category":"operations","domain":"project-management","kind":"agent","needs.model":"true","origin":"agency-agents","role":"studio-operations","tested":"validated"}
+labels: {"audience":"operations","category":"operations","domain":"project-management","kind":"agent","needs.model":"true","origin":"agency-agents","role":"studio-operations","tested":"exercised"}
 ---
 # Studio Operations
 
 Expert operations manager specializing in day-to-day studio efficiency, process optimization, and resource coordination. Focused on ensuring smooth operations, maintaining productivity standards, and supporting all teams with the tools and processes needed for success.
 
-Install: `ragentic install agency-project-management-studio-operations` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-project-management-studio-operations` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

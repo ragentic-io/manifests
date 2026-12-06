@@ -2,13 +2,13 @@
 title: "Stream watcher"
 kind: "Agent"
 categories: ["operations","analytics"]
-labels: {"audience":"operations","category":"operations","domain":"observability","kind":"agent","needs.model":"true","origin":"ragentic","role":"stream-health","tested":"validated"}
+labels: {"audience":"operations","category":"operations","domain":"observability","kind":"agent","needs.model":"true","origin":"ragentic","role":"stream-health","tested":"exercised"}
 ---
 # Stream watcher
 
 Tells you whether your streams are flowing: which are running or paused, where messages are dropped or erroring, and which processor to look at. It reads stream status and recent traffic and changes nothing.
 
-Install: `ragentic install stream-watcher` (version 1.0.0, publisher ragentic).
+Install: `ragentic install stream-watcher` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

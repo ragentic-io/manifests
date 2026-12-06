@@ -2,13 +2,13 @@
 title: "Recipe scaler"
 kind: "Agent"
 categories: ["home","ai"]
-labels: {"audience":"household","category":"home","domain":"personal-productivity","kind":"agent","needs.model":"true","origin":"ragentic","role":"recipe-scaler","tested":"validated"}
+labels: {"audience":"household","category":"home","domain":"personal-productivity","kind":"agent","needs.model":"true","origin":"ragentic","role":"recipe-scaler","tested":"exercised"}
 ---
 # Recipe scaler
 
 Paste a recipe and say how many it should feed, or which ingredient you only have so much of, and it rewrites the ingredient list in the new amounts with sensible kitchen measures, converting between cups, grams and millilitres when you ask. It flags what does not scale simply, such as baking times and eggs.
 
-Install: `ragentic install recipe-scaler` (version 1.0.0, publisher ragentic).
+Install: `ragentic install recipe-scaler` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

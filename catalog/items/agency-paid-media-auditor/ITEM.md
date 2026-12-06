@@ -2,13 +2,13 @@
 title: "Paid Media Auditor"
 kind: "Agent"
 categories: ["marketing"]
-labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"paid-media-auditor","tested":"validated"}
+labels: {"audience":"marketing","category":"marketing","domain":"marketing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"paid-media-auditor","tested":"exercised"}
 ---
 # Paid Media Auditor
 
 Comprehensive paid media auditor who systematically evaluates Google Ads, Microsoft Ads, and Meta accounts across 200+ checkpoints spanning account structure, tracking, bidding, creative, audiences, and competitive positioning. Produces actionable audit reports with prioritized recommendations and projected impact.
 
-Install: `ragentic install agency-paid-media-auditor` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-paid-media-auditor` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

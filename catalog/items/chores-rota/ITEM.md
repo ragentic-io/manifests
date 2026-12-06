@@ -2,13 +2,13 @@
 title: "Chores rota"
 kind: "Bundle"
 categories: ["home","productivity"]
-labels: {"audience":"household","category":"home","domain":"personal-productivity","kind":"bundle","needs.nothing":"true","origin":"ragentic","tested":"validated"}
+labels: {"audience":"household","category":"home","domain":"personal-productivity","kind":"bundle","needs.nothing":"true","origin":"ragentic","tested":"exercised"}
 ---
 # Chores rota
 
 Who does which chore, on a page grouped by person. Add a chore with the form, mark it done when it is, and a workflow sets daily chores back to open each morning and weekly ones each Monday. The chores are kept in the workspace graph.
 
-Install: `ragentic install chores-rota` (version 1.0.0, publisher ragentic).
+Install: `ragentic install chores-rota` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

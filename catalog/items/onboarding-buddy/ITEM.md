@@ -2,13 +2,13 @@
 title: "Onboarding buddy"
 kind: "Agent"
 categories: ["business","productivity"]
-labels: {"audience":"general","category":"business","domain":"human-resources","kind":"agent","needs.model":"true","origin":"ragentic","role":"onboarding-buddy","tested":"validated"}
+labels: {"audience":"general","category":"business","domain":"human-resources","kind":"agent","needs.model":"true","origin":"ragentic","role":"onboarding-buddy","tested":"exercised"}
 ---
 # Onboarding buddy
 
 Helps a new member find their feet: asks what their role is, then shows the workspaces, agents and documents that matter to it and suggests a first week of things to read and try. It reads what is there and changes nothing.
 
-Install: `ragentic install onboarding-buddy` (version 1.0.0, publisher ragentic).
+Install: `ragentic install onboarding-buddy` (version 1.0.1, publisher ragentic).
 
 ## Contents
 

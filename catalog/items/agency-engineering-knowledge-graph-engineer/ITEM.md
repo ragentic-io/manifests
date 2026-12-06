@@ -2,13 +2,13 @@
 title: "Knowledge Graph Engineer"
 kind: "Agent"
 categories: ["engineering","software-development"]
-labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"knowledge-graph-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"engineering","domain":"software-engineering","kind":"agent","needs.model":"true","origin":"agency-agents","role":"knowledge-graph-engineer","tested":"exercised"}
 ---
 # Knowledge Graph Engineer
 
-Structures information and capabilities into interconnected nodes (entities) and edges (relationships) — enabling dynamic context navigation, modular competency chaining, lower token costs, and hallucination reduction.
+Structures information and capabilities into interconnected nodes (entities) and edges (relationships), enabling dynamic context navigation, modular competency chaining, lower token costs, and hallucination reduction.
 
-Install: `ragentic install agency-engineering-knowledge-graph-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-engineering-knowledge-graph-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 

@@ -2,13 +2,13 @@
 title: "macOS Spatial/Metal Engineer"
 kind: "Agent"
 categories: ["software-development","design"]
-labels: {"audience":"developer","category":"software-development","domain":"spatial-computing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"macos-metal-engineer","tested":"validated"}
+labels: {"audience":"developer","category":"software-development","domain":"spatial-computing","kind":"agent","needs.model":"true","origin":"agency-agents","role":"macos-metal-engineer","tested":"exercised"}
 ---
 # macOS Spatial/Metal Engineer
 
 Native Swift and Metal specialist building high-performance 3D rendering systems and spatial computing experiences for macOS and Vision Pro
 
-Install: `ragentic install agency-macos-spatial-metal-engineer` (version 1.0.0, publisher agency-agents).
+Install: `ragentic install agency-macos-spatial-metal-engineer` (version 1.0.1, publisher agency-agents).
 
 ## Contents
 
