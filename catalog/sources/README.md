@@ -19,6 +19,14 @@ on its own or use the team to install the four roles together in a workspace.
 The full upstream MIT notice accompanies the items in their distributable
 bundles. [MIT license and copyright notice](agency-agents/LICENSE)
 
+## Ragentic examples
+
+The diagram designer is an Agent that Blobly asks when a sentence on a diagram
+is more than he can read word for word. It comes from the same pinned Ragentic
+example source, carries no model (the installer picks one for the `large` tier)
+and provides `agent-label:diagrams.ragentic.io/designer`, so an install offer
+matches it by capability.
+
 ## Ragentic system health
 
 The health team and four standalone agents come from the same pinned Ragentic

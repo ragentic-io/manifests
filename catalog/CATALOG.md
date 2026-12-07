@@ -2,7 +2,7 @@
 
 # Catalog
 
-77 applications and 484 installable items. 11 applications offer connection setup. The 66 drafts offer definition previews.
+77 applications and 485 installable items. 11 applications offer connection setup. The 66 drafts offer definition previews.
 
 ## Installable items
 
@@ -333,6 +333,7 @@
 | [Decision memo writer](items/decision-memo-writer/ITEM.md) | Agent | business-operations | ragentic |
 | [Architecture decision records](items/decision-records/ITEM.md) | Bundle | documentation | ragentic |
 | [Deepgram speech to text and text to speech](items/deepgram-speech/ITEM.md) | Connector | model-serving | ragentic |
+| [Diagram designer](items/diagram-designer/ITEM.md) | Agent | design | ragentic |
 | [Quiz from your documents](items/document-quiz-maker/ITEM.md) | Agent | education | ragentic |
 | [Downtime log with a Pareto chart](items/downtime-log/ITEM.md) | Bundle | industrial-automation | ragentic |
 | [Earthquakes near you](items/earthquakes-near-me/ITEM.md) | Bundle | geospatial | ragentic |
