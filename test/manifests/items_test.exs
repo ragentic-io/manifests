@@ -453,5 +453,20 @@ defmodule Manifests.ItemsTest do
         RagenticExamples.payload(Map.delete(entry, "strip"), yaml, cfg, examples, "abc")
       end
     end
+
+    test "the diagram designer is an Agent without a model that provides the designer label" do
+      c = Catalog.new(Path.expand("../../catalog", __DIR__))
+      item = Items.load(c, "diagram-designer")
+      assert Validate.check(item) == []
+      assert item["item"]["kind"] == "Agent"
+      assert item["item"]["provides"] == ["agent-label:diagrams.ragentic.io/designer"]
+      assert item["models"]["diagram-designer"]["tier"] == "large"
+      assert item["models"]["diagram-designer"]["tools"] == true
+
+      assert [agent] = Items.agents(item["manifests"])
+      refute Map.has_key?(agent["spec"], "model")
+      refute Map.has_key?(agent["spec"], "fallback")
+      assert agent["metadata"]["labels"]["diagrams.ragentic.io/designer"] == "true"
+    end
   end
 end
