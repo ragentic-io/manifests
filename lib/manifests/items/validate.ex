@@ -24,7 +24,7 @@ defmodule Manifests.Items.Validate do
 
   # the kinds of ragentic (Ragentic.Kind) and the old names apply still accepts
   @kinds ~w(Agent Asset BlockTemplate Board Capability CatalogSource ChatBinding ChatBot
-            Component Connector ConnectorTemplate Controller Definition Diagram Extractor
+            Component Connector ConnectorTemplate Controller Definition DesignSystem Diagram Extractor
             Artifact Glider Goal Index IndexProfile Model ModelProvider NeedleDataset NeedleModel Operator Package
             Page Persona Plat PlcSimulator Probe Repository Route Rule Runtime Schema Site Stream Team
             TeamSource Term Tool Unit Workflow Workspace App DataConnector Pipeline)

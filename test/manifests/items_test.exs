@@ -469,4 +469,36 @@ defmodule Manifests.ItemsTest do
       assert agent["metadata"]["labels"]["diagrams.ragentic.io/designer"] == "true"
     end
   end
+
+  describe "ragentic design system" do
+    test "is one DesignSystem whose files are all in the assets bucket, none inline" do
+      c = Catalog.new(Path.expand("../../catalog", __DIR__))
+      item = Items.load(c, "ragentic-design-system")
+      assert Validate.check(item) == []
+      assert item["item"]["kind"] == "DesignSystem"
+      assert item["models"] == %{}
+
+      assert [%{"kind" => "DesignSystem", "metadata" => %{"name" => "ragentic"}, "spec" => spec}] =
+               item["manifests"]
+
+      files =
+        [spec["fonts"]["body"]["src"]] ++
+          Map.values(spec["logos"]) ++ Map.values(spec["icons"])
+
+      assert length(files) == 5
+
+      for url <- files do
+        assert String.starts_with?(
+                 url,
+                 "https://assets.ragentic.io/buckets/ragentic-assets/design/ragentic/"
+               ),
+               url
+      end
+
+      # light and dark name the same colours
+      colours = ~w(bg surface line fg muted accent accentStrong onAccent ok warn info bad)
+      assert colours -- Map.keys(spec["tokens"]) == []
+      assert colours -- Map.keys(spec["dark"]) == []
+    end
+  end
 end

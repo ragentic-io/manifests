@@ -2,7 +2,7 @@
 
 # Catalog
 
-77 applications and 485 installable items. 11 applications offer connection setup. The 66 drafts offer definition previews.
+77 applications and 486 installable items. 11 applications offer connection setup. The 66 drafts offer definition previews.
 
 ## Installable items
 
@@ -424,6 +424,7 @@
 | [Qdrant vector search](items/qdrant-collections/ITEM.md) | Connector | data | ragentic |
 | [Quality check sheet](items/quality-check-sheet/ITEM.md) | Bundle | quality-assurance | ragentic |
 | [Quote writer](items/quote-writer/ITEM.md) | Agent | sales | ragentic |
+| [Ragentic design system](items/ragentic-design-system/ITEM.md) | DesignSystem | design | ragentic |
 | [Goal and task health](items/ragentic-goal-health/ITEM.md) | Agent | system-health | ragentic |
 | [System health lead](items/ragentic-health-lead/ITEM.md) | Agent | system-health | ragentic |
 | [Model provider health](items/ragentic-provider-health/ITEM.md) | Agent | system-health | ragentic |
