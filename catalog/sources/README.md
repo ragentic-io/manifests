@@ -34,6 +34,20 @@ example. The importer clears example-specific model assignments so each
 installation can use its own provider. Agents retain the example's read-only
 tool lists and report evidence gaps as Unknown. [Reviewed configuration](ragentic-examples/items.json), [Ragentic license](../../LICENSE)
 
+## Ragentic design system
+
+`ragentic-design-system` is ragentic's look as one DesignSystem manifest
+(`ragentic/portable/ragentic-design-system.yaml`): the tokens this site and
+the console wear (`assets/css/app.css`), light and dark, the type scale,
+radii and elevation. Its font, logos and icon are never in git: they are
+files in the assets bucket under
+`https://assets.ragentic.io/buckets/ragentic-assets/design/ragentic/`
+(`inter.woff2`, Inter 5.1.1 under the SIL Open Font License, with
+`inter-LICENSE.txt` beside it; `mark.svg`, `wordmark.svg`, `favicon.svg`,
+`blobly.svg`). Changing one of them means uploading a new file under a new
+name and changing the URL here, so an installed copy keeps the look it had
+until it takes the new version.
+
 ## Model providers
 
 These first-party templates use provider identifiers and endpoints from the
