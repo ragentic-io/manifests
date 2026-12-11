@@ -15,6 +15,9 @@ defmodule ManifestsWeb.Endpoint do
     websocket: [connect_info: [session: @session_options]],
     longpoll: [connect_info: [session: @session_options]]
 
+  # One JSON access line per request for the sites dashboard (Plugs.AccessLog).
+  plug ManifestsWeb.Plugs.AccessLog
+
   # Serve at "/" the static files from "priv/static" directory.
   #
   # When code reloading is disabled (e.g., in production),

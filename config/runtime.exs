@@ -23,6 +23,10 @@ end
 config :manifests, ManifestsWeb.Endpoint,
   http: [port: String.to_integer(System.get_env("PORT", "4000"))]
 
+# Browser telemetry: the Alloy Faro receiver that /faro/collect hands to
+# (FaroController). Unset, /faro/collect answers 404.
+config :manifests, :faro_upstream, System.get_env("FARO_UPSTREAM")
+
 if config_env() == :dev do
   # Reload browser tabs when matching files change.
   config :manifests, ManifestsWeb.Endpoint,
