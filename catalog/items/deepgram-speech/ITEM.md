@@ -8,7 +8,7 @@ labels: {"audience":"developer","category":"ai","domain":"model-serving","kind":
 
 Turn recordings into text and text into speech with Deepgram. Installs the Deepgram API as an app with eight operations: transcribe audio, speak text, analyse text, list and read models, and list projects, their usage and their balances. It waits for a Deepgram API key.
 
-Install: `ragentic install deepgram-speech` (version 1.0.1, publisher ragentic).
+Install: `ragentic install deepgram-speech` (version 1.0.2, publisher ragentic).
 
 ## Contents
 

@@ -387,7 +387,7 @@ defmodule ManifestsWeb.ItemsLive do
       class="rg-press group flex h-full flex-col gap-3 rounded-panel border border-line bg-paper p-4 transition hover:border-accent/50 hover:shadow-raised"
     >
       <div class="flex items-start gap-3">
-        <UI.kind_tile kind={@item.kind} />
+        <UI.kind_tile kind={@item.kind} logo={@item.logo} />
         <div class="min-w-0">
           <h3 class="text-body leading-snug font-semibold text-ink group-hover:text-accent-strong">
             {@item.title}

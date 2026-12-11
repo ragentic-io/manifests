@@ -8,7 +8,7 @@ labels: {"audience":"developer","category":"ai","domain":"model-serving","kind":
 
 Call Cohere's models from workflows and agents. Installs the Cohere API as an app with eight operations: chat, embed text, rerank documents, classify, tokenize and detokenize, and list or read models. It waits for a Cohere API key.
 
-Install: `ragentic install cohere-models` (version 1.0.1, publisher ragentic).
+Install: `ragentic install cohere-models` (version 1.0.2, publisher ragentic).
 
 ## Contents
 

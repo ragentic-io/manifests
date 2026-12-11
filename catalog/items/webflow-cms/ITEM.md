@@ -8,7 +8,7 @@ labels: {"audience":"marketing","category":"marketing","domain":"marketing","kin
 
 Manage a Webflow site's CMS content and forms. Installs Webflow's Data API (v2) as an app with thirteen operations: list and read sites, publish a site, list and read collections, list, read, create and update items, list pages, list forms, and list or read a site's form submissions. It waits for a site API token.
 
-Install: `ragentic install webflow-cms` (version 1.0.1, publisher ragentic).
+Install: `ragentic install webflow-cms` (version 1.0.2, publisher ragentic).
 
 ## Contents
 

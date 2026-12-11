@@ -8,7 +8,7 @@ labels: {"audience":"support","category":"support","domain":"customer-support","
 
 Read and answer conversations in Front. Installs Front's Core API as an app with twelve operations: list, search and read conversations and their messages, reply, add a comment, update a conversation, list inboxes and teammates, and list, read or create contacts. It waits for an API token from your Front company settings.
 
-Install: `ragentic install front-inbox` (version 1.0.1, publisher ragentic).
+Install: `ragentic install front-inbox` (version 1.0.2, publisher ragentic).
 
 ## Contents
 

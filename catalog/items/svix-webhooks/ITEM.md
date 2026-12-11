@@ -8,7 +8,7 @@ labels: {"audience":"developer","category":"software-development","domain":"deve
 
 Send webhooks to your customers through Svix. Installs the Svix API as an app with twelve operations: list, create and read applications, list, create and read endpoints, list event types, send, list and read messages, and list delivery attempts or resend one. It waits for a Svix API key and the address of your region.
 
-Install: `ragentic install svix-webhooks` (version 1.0.1, publisher ragentic).
+Install: `ragentic install svix-webhooks` (version 1.0.2, publisher ragentic).
 
 ## Contents
 

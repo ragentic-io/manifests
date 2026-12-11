@@ -8,7 +8,7 @@ labels: {"audience":"household","category":"open-data","domain":"weather","kind"
 
 Ask for a weather forecast for any place by latitude and longitude. Installs the Open-Meteo forecast API as an app with its one operation, which returns hourly and daily values for the variables you ask for. It needs no key for non-commercial use.
 
-Install: `ragentic install open-meteo-forecast` (version 1.0.1, publisher ragentic).
+Install: `ragentic install open-meteo-forecast` (version 1.0.2, publisher ragentic).
 
 ## Contents
 

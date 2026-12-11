@@ -42,6 +42,10 @@ schemas. Generate an OpenAPI graph with `mix catalog.graph <id>` after changing
 the definition. Maintain GraphQL and AsyncAPI graphs with their definitions.
 The listing front matter in `MANIFEST.md` has `title`, `catalog`, `categories`
 and optional HTTPS `logo`. Use one to four category ids from `categories.json`.
+Catalog-hosted logos live under `priv/static/assets/catalog-logos/`. The URL and
+upstream source for each are recorded in [catalog-logos.json](sources/catalog-logos.json).
+Connector items use the same URL for their listing and for the installed
+connector's `ragentic.io/logo` annotation.
 
 To scaffold an OpenAPI draft from the repository root:
 

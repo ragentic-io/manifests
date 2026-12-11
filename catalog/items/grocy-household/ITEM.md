@@ -8,7 +8,7 @@ labels: {"audience":"household","category":"home","domain":"home-automation","ki
 
 Keep track of food stock, the shopping list and chores in your own Grocy. Installs the Grocy API as an app with twelve operations: read stock and what is due or expired, read a product by id or barcode, add, consume or open stock, add to the shopping list, read and record a chore, complete a task, and read system info. It waits for your Grocy address and an API key.
 
-Install: `ragentic install grocy-household` (version 1.0.1, publisher ragentic).
+Install: `ragentic install grocy-household` (version 1.0.2, publisher ragentic).
 
 ## Contents
 

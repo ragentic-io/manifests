@@ -8,7 +8,7 @@ labels: {"audience":"small-business","category":"productivity","domain":"knowled
 
 Search, read and write documents in an Outline knowledge base. Installs the Outline API as an app with eleven operations: search documents and titles, list and read documents, create and update them, list and read collections and their document trees, and add comments. It waits for an API key and, when you host Outline yourself, its address.
 
-Install: `ragentic install outline-wiki` (version 1.0.1, publisher ragentic).
+Install: `ragentic install outline-wiki` (version 1.0.2, publisher ragentic).
 
 ## Contents
 

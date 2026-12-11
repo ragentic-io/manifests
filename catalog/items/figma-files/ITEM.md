@@ -8,7 +8,7 @@ labels: {"audience":"developer","category":"design","domain":"design","kind":"co
 
 Read Figma design files and their comments. Installs the Figma REST API as an app with twelve operations: read a file, its nodes, components, styles and versions, render images, list team projects and their files, and read or post comments. It acts as the person whose access token you give it.
 
-Install: `ragentic install figma-files` (version 1.0.1, publisher ragentic).
+Install: `ragentic install figma-files` (version 1.0.2, publisher ragentic).
 
 ## Contents
 

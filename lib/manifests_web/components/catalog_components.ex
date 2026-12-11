@@ -9,27 +9,23 @@ defmodule ManifestsWeb.CatalogComponents do
     ~H"""
     <div class={[
       @class,
-      "grid shrink-0 place-items-center overflow-hidden rounded-control border border-line bg-page"
+      "relative grid shrink-0 place-items-center overflow-hidden rounded-control border border-line bg-page"
     ]}>
+      <span class="text-body font-semibold text-ink-2" aria-hidden="true">
+        {@manifest.title
+        |> String.replace(~r/^Connection to /, "")
+        |> String.first()
+        |> String.upcase()}
+      </span>
       <img
         :if={@manifest.logo}
         src={@manifest.logo}
         alt=""
         loading="lazy"
         referrerpolicy="no-referrer"
-        class="size-full object-contain p-1"
+        class="absolute inset-0 size-full bg-white object-contain p-1"
         onerror="this.remove()"
       />
-      <span
-        :if={!@manifest.logo}
-        class="text-body font-semibold text-ink-2"
-        aria-hidden="true"
-      >
-        {@manifest.title
-        |> String.replace(~r/^Connection to /, "")
-        |> String.first()
-        |> String.upcase()}
-      </span>
     </div>
     """
   end

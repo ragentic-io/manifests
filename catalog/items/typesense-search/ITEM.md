@@ -8,7 +8,7 @@ labels: {"audience":"developer","category":"software-development","domain":"data
 
 Index documents and run searches on a Typesense server or Typesense Cloud cluster. Installs the Typesense API as an app with eleven operations: list, read and create collections, index, import, read, update and delete documents, search one collection or several, and check health. It waits for your server's address and an API key.
 
-Install: `ragentic install typesense-search` (version 1.0.1, publisher ragentic).
+Install: `ragentic install typesense-search` (version 1.0.2, publisher ragentic).
 
 ## Contents
 
