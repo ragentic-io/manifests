@@ -1,0 +1,51 @@
+id: google-sheets-mcp
+kind: ConnectorTemplate
+title: Google Sheets MCP
+description: >-
+  Read spreadsheet structure and cell ranges through Google’s self-mode MCP endpoint.
+  Installs a template in the selected workspace for you to connect with your own credential.
+categories: [productivity]
+audience: general
+domain: data
+keywords: [google, sheets, spreadsheets, cells, mcp]
+labels: {vendor: google}
+requires:
+  services:
+    - title: Google Sheets
+      url: https://developers.google.com/workspace/sheets/api/guides/configure-mcp-server
+      why: "The connector uses the provider’s hosted MCP service."
+manifests:
+  - apiVersion: ragentic.io/v1
+    kind: ConnectorTemplate
+    metadata: {name: google-sheets}
+    spec:
+      title: Google Sheets
+      category: app
+      description: Read spreadsheet structure and cell ranges through Google’s self-mode MCP endpoint.
+      keywords: [google, sheets, spreadsheets, cells]
+      docsUrl: https://developers.google.com/workspace/sheets/api/guides/configure-mcp-server
+      version: 1
+      status: published
+      base:
+        type: app
+        protocol: mcp
+        endpoint: https://sheetsmcp.googleapis.com/mcp/v1self
+      connector:
+        url: https://sheetsmcp.googleapis.com/mcp/v1self
+        transport: legacy
+        include: [get_spreadsheet, get_values]
+      auth:
+        - shape: oauth2
+          as: oauth2_authorization_code
+          flow: authorization_code
+          provider:
+            authorizationEndpoint: https://accounts.google.com/o/oauth2/v2/auth
+            tokenEndpoint: https://oauth2.googleapis.com/token
+            clientAuthentication: client_secret_post
+            scopes:
+              - offline_access
+              - https://www.googleapis.com/auth/spreadsheets.readonly
+          help: Use a Google Web application OAuth client configured for an AI-powered agent, with the product API and MCP service enabled.
+        - shape: token
+          as: static_bearer
+          help: Use a short-lived Google OAuth access token with the same product scopes.

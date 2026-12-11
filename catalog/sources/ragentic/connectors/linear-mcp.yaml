@@ -1,0 +1,42 @@
+id: linear-mcp
+kind: ConnectorTemplate
+title: Linear MCP
+description: >-
+  Read issues and projects through Linear’s hosted read-only MCP server.
+  Installs a template in the selected workspace for you to connect with your own credential.
+categories: [productivity]
+audience: general
+domain: project-management
+keywords: [linear, issues, tickets, projects, mcp]
+labels: {vendor: linear}
+requires:
+  services:
+    - title: Linear MCP
+      url: https://linear.app/docs/mcp
+      why: "The connector uses the provider’s hosted MCP service."
+manifests:
+  - apiVersion: ragentic.io/v1
+    kind: ConnectorTemplate
+    metadata: {name: linear-mcp}
+    spec:
+      title: Linear MCP
+      category: app
+      description: Read issues and projects through Linear’s hosted read-only MCP server.
+      keywords: [linear, issues, tickets, projects]
+      docsUrl: https://linear.app/docs/mcp
+      version: 1
+      status: published
+      base:
+        type: app
+        protocol: mcp
+        endpoint: https://mcp.linear.app/mcp/readonly
+      connector:
+        url: https://mcp.linear.app/mcp/readonly
+        transport: legacy
+      auth:
+        - shape: token
+          as: static_bearer
+          help: Use a Linear API key or an MCP OAuth access token.
+        - shape: oauth2
+          as: oauth2_authorization_code
+          help: Select an existing OAuth credential issued for this MCP server.

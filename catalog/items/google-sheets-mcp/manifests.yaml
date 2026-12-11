@@ -1,0 +1,43 @@
+---
+apiVersion: ragentic.io/v1
+kind: ConnectorTemplate
+metadata:
+  name: google-sheets
+  namespace: default
+spec:
+  auth:
+    - as: oauth2_authorization_code
+      flow: authorization_code
+      help: Use a Google Web application OAuth client configured for an AI-powered agent, with the product API and MCP service enabled.
+      provider:
+        authorizationEndpoint: https://accounts.google.com/o/oauth2/v2/auth
+        clientAuthentication: client_secret_post
+        scopes:
+          - offline_access
+          - https://www.googleapis.com/auth/spreadsheets.readonly
+        tokenEndpoint: https://oauth2.googleapis.com/token
+      shape: oauth2
+    - as: static_bearer
+      help: Use a short-lived Google OAuth access token with the same product scopes.
+      shape: token
+  base:
+    endpoint: https://sheetsmcp.googleapis.com/mcp/v1self
+    protocol: mcp
+    type: app
+  category: app
+  connector:
+    include:
+      - get_spreadsheet
+      - get_values
+    transport: legacy
+    url: https://sheetsmcp.googleapis.com/mcp/v1self
+  description: Read spreadsheet structure and cell ranges through Google’s self-mode MCP endpoint.
+  docsUrl: https://developers.google.com/workspace/sheets/api/guides/configure-mcp-server
+  keywords:
+    - google
+    - sheets
+    - spreadsheets
+    - cells
+  status: published
+  title: Google Sheets
+  version: 1

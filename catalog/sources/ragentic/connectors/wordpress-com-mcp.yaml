@@ -1,0 +1,43 @@
+id: wordpress-com-mcp
+kind: ConnectorTemplate
+title: WordPress.com MCP
+description: >-
+  Access WordPress.com sites and eligible Jetpack-connected sites through WordPress.com MCP.
+  Installs a template in the selected workspace for you to connect with your own credential.
+categories: [productivity]
+audience: general
+domain: documentation
+keywords: [wordpress, wordpress-com, jetpack, posts, pages, mcp]
+labels: {vendor: wordpress}
+requires:
+  services:
+    - title: WordPress.com
+      url: https://developer.wordpress.com/docs/mcp/
+      why: "The connector uses the provider’s hosted MCP service."
+manifests:
+  - apiVersion: ragentic.io/v1
+    kind: ConnectorTemplate
+    metadata: {name: wordpress-com}
+    spec:
+      title: WordPress.com
+      category: app
+      description: Access WordPress.com sites and eligible Jetpack-connected sites through WordPress.com MCP.
+      keywords: [wordpress, wordpress-com, jetpack, posts, pages]
+      docsUrl: https://developer.wordpress.com/docs/mcp/
+      version: 1
+      status: published
+      base:
+        type: app
+        protocol: mcp
+        endpoint: https://public-api.wordpress.com/wpcom/v2/mcp/v1
+      connector:
+        url: https://public-api.wordpress.com/wpcom/v2/mcp/v1
+        transport: legacy
+        retry: {attempts: 0}
+      auth:
+        - shape: oauth2
+          as: oauth2_authorization_code
+          help: Select an existing OAuth credential issued for this MCP server.
+        - shape: token
+          as: static_bearer
+          help: Use a credential obtained through WordPress.com MCP OAuth. For an application password, use the WordPress REST template.

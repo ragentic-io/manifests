@@ -1,0 +1,43 @@
+id: airtable-mcp
+kind: ConnectorTemplate
+title: Airtable MCP
+description: >-
+  Discover bases and work with Airtable records through the hosted MCP server.
+  Installs a template in the selected workspace for you to connect with your own credential.
+categories: [productivity]
+audience: general
+domain: data
+keywords: [airtable, bases, records, tables, mcp]
+labels: {vendor: airtable}
+requires:
+  services:
+    - title: Airtable
+      url: https://support.airtable.com/articles/9897799762-using-the-airtable-mcp-server
+      why: "The connector uses the provider’s hosted MCP service."
+manifests:
+  - apiVersion: ragentic.io/v1
+    kind: ConnectorTemplate
+    metadata: {name: airtable}
+    spec:
+      title: Airtable
+      category: app
+      description: Discover bases and work with Airtable records through the hosted MCP server.
+      keywords: [airtable, bases, records, tables]
+      docsUrl: https://support.airtable.com/articles/9897799762-using-the-airtable-mcp-server
+      version: 1
+      status: published
+      base:
+        type: app
+        protocol: mcp
+        endpoint: https://mcp.airtable.com/mcp
+      connector:
+        url: https://mcp.airtable.com/mcp
+        transport: legacy
+        retry: {attempts: 0}
+      auth:
+        - shape: token
+          as: static_bearer
+          help: Use an Airtable personal access token with access to the selected bases and the scopes for the tools you need.
+        - shape: oauth2
+          as: oauth2_authorization_code
+          help: Select an existing OAuth credential issued for this MCP server.

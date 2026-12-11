@@ -1,0 +1,52 @@
+id: google-calendar-mcp
+kind: ConnectorTemplate
+title: Google Calendar MCP
+description: >-
+  List calendars and read or search events through Google’s self-mode MCP endpoint.
+  Installs a template in the selected workspace for you to connect with your own credential.
+categories: [productivity]
+audience: general
+domain: collaboration
+keywords: [google, calendar, events, scheduling, mcp]
+labels: {vendor: google}
+requires:
+  services:
+    - title: Google Calendar
+      url: https://developers.google.com/workspace/calendar/api/guides/configure-mcp-server
+      why: "The connector uses the provider’s hosted MCP service."
+manifests:
+  - apiVersion: ragentic.io/v1
+    kind: ConnectorTemplate
+    metadata: {name: google-calendar}
+    spec:
+      title: Google Calendar
+      category: app
+      description: List calendars and read or search events through Google’s self-mode MCP endpoint.
+      keywords: [google, calendar, events, scheduling]
+      docsUrl: https://developers.google.com/workspace/calendar/api/guides/configure-mcp-server
+      version: 1
+      status: published
+      base:
+        type: app
+        protocol: mcp
+        endpoint: https://calendarmcp.googleapis.com/mcp/v1self
+      connector:
+        url: https://calendarmcp.googleapis.com/mcp/v1self
+        transport: legacy
+        include: [list_calendars, list_events, get_event, search_events]
+      auth:
+        - shape: oauth2
+          as: oauth2_authorization_code
+          flow: authorization_code
+          provider:
+            authorizationEndpoint: https://accounts.google.com/o/oauth2/v2/auth
+            tokenEndpoint: https://oauth2.googleapis.com/token
+            clientAuthentication: client_secret_post
+            scopes:
+              - offline_access
+              - https://www.googleapis.com/auth/calendar.calendarlist.readonly
+              - https://www.googleapis.com/auth/calendar.events.readonly
+          help: Use a Google Web application OAuth client configured for an AI-powered agent, with the product API and MCP service enabled.
+        - shape: token
+          as: static_bearer
+          help: Use a short-lived Google OAuth access token with the same product scopes.

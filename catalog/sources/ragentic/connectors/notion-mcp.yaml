@@ -1,0 +1,43 @@
+id: notion-mcp
+kind: ConnectorTemplate
+title: Notion MCP
+description: >-
+  Search and work with Notion pages and databases through the hosted MCP server.
+  Installs a template in the selected workspace for you to connect with your own credential.
+categories: [productivity]
+audience: general
+domain: knowledge-management
+keywords: [notion, pages, notes, databases, mcp]
+labels: {vendor: notion}
+requires:
+  services:
+    - title: Notion
+      url: https://developers.notion.com/guides/mcp/get-started-with-mcp
+      why: "The connector uses the provider’s hosted MCP service."
+manifests:
+  - apiVersion: ragentic.io/v1
+    kind: ConnectorTemplate
+    metadata: {name: notion}
+    spec:
+      title: Notion
+      category: app
+      description: Search and work with Notion pages and databases through the hosted MCP server.
+      keywords: [notion, pages, notes, databases]
+      docsUrl: https://developers.notion.com/guides/mcp/get-started-with-mcp
+      version: 1
+      status: published
+      base:
+        type: app
+        protocol: mcp
+        endpoint: https://mcp.notion.com/mcp
+      connector:
+        url: https://mcp.notion.com/mcp
+        transport: legacy
+        retry: {attempts: 0}
+      auth:
+        - shape: token
+          as: static_bearer
+          help: Use an MCP token created by a Business or Enterprise workspace owner, or select an existing credential issued for Notion MCP.
+        - shape: oauth2
+          as: oauth2_authorization_code
+          help: Select an existing OAuth credential issued for this MCP server.

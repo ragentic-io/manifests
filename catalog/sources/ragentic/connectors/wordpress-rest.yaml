@@ -1,0 +1,95 @@
+id: wordpress-rest
+kind: ConnectorTemplate
+title: WordPress REST
+description: >-
+  Read and search posts and pages on a self-hosted WordPress site over HTTPS.
+  Installs a template in the selected workspace for you to connect with your own credential.
+categories: [productivity]
+audience: general
+domain: documentation
+keywords: [wordpress, wp-json, posts, pages, blog, cms, rest]
+labels: {vendor: wordpress}
+requires:
+  services:
+    - title: WordPress REST
+      url: https://developer.wordpress.org/rest-api/
+      why: "The connector calls the product’s REST API."
+manifests:
+  - apiVersion: ragentic.io/v1
+    kind: ConnectorTemplate
+    metadata: {name: wordpress}
+    spec:
+      title: WordPress REST
+      category: app
+      description: Read and search posts and pages on a self-hosted WordPress site over HTTPS.
+      keywords: [wordpress, wp-json, posts, pages, blog, cms]
+      docsUrl: https://developer.wordpress.org/rest-api/
+      version: 1
+      status: published
+      base:
+        type: app
+        protocol: openapi
+        endpoint: "{{site}}"
+        specification:
+          document:
+            openapi: 3.0.3
+            info: {title: WordPress REST, version: "2"}
+            components:
+              parameters:
+                search: {name: search, in: query, schema: {type: string}}
+                page: {name: page, in: query, schema: {type: integer, minimum: 1}}
+                perPage: {name: per_page, in: query, schema: {type: integer, minimum: 1, maximum: 100}}
+                id: {name: id, in: path, required: true, schema: {type: integer, minimum: 1}}
+            paths:
+              /wp-json/wp/v2/users/me:
+                get:
+                  operationId: getCurrentUser
+                  summary: Verify which WordPress user is connected
+                  responses: {"200": {description: Current user}}
+              /wp-json/wp/v2/posts:
+                get:
+                  operationId: listPosts
+                  summary: Search or list posts
+                  parameters:
+                    - {$ref: "#/components/parameters/search"}
+                    - {$ref: "#/components/parameters/page"}
+                    - {$ref: "#/components/parameters/perPage"}
+                  responses: {"200": {description: Posts}}
+              /wp-json/wp/v2/posts/{id}:
+                get:
+                  operationId: getPost
+                  summary: Read a post by ID
+                  parameters: [{$ref: "#/components/parameters/id"}]
+                  responses: {"200": {description: Post}}
+              /wp-json/wp/v2/pages:
+                get:
+                  operationId: listPages
+                  summary: Search or list pages
+                  parameters:
+                    - {$ref: "#/components/parameters/search"}
+                    - {$ref: "#/components/parameters/page"}
+                    - {$ref: "#/components/parameters/perPage"}
+                  responses: {"200": {description: Pages}}
+              /wp-json/wp/v2/pages/{id}:
+                get:
+                  operationId: getPage
+                  summary: Read a page by ID
+                  parameters: [{$ref: "#/components/parameters/id"}]
+                  responses: {"200": {description: Page}}
+      fields:
+        - name: site
+          label: WordPress site URL
+          type: url
+          required: true
+          placeholder: https://blog.example.com
+          pattern: '^https://[^/?#@]+(/[^?#@]*)?$'
+          help: Enter the HTTPS site URL, including any installation subdirectory, before /wp-json.
+      connector: {}
+      auth:
+        - shape: token
+          as: basic
+          label: WordPress application password
+          help: Enter your WordPress username and application password as username:application-password.
+      test:
+        operation: getCurrentUser
+        expect: {ok: true}
