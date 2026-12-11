@@ -8,7 +8,7 @@ labels: {"audience":"support","category":"support","domain":"customer-support","
 
 Handle customer conversations in Chatwoot, hosted or your own. Installs the Chatwoot API as an app with thirteen operations: list, read and start conversations, list and send messages, assign, resolve or reopen a conversation, list inboxes and agents, and list, search, read or create contacts. It waits for an access token, your account id and, when you host Chatwoot yourself, its address.
 
-Install: `ragentic install chatwoot-support` (version 1.0.1, publisher ragentic).
+Install: `ragentic install chatwoot-support` (version 1.0.2, publisher ragentic).
 
 ## Contents
 

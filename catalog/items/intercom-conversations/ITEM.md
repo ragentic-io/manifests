@@ -8,7 +8,7 @@ labels: {"audience":"support","category":"support","domain":"customer-support","
 
 Work through customer conversations in Intercom. Installs the Intercom API (version 2.14) as an app with thirteen operations: list, search, read and reply to conversations, list, search, read, create and update contacts, add notes, and search help articles. It waits for an access token from an app in your Intercom workspace.
 
-Install: `ragentic install intercom-conversations` (version 1.0.1, publisher ragentic).
+Install: `ragentic install intercom-conversations` (version 1.0.2, publisher ragentic).
 
 ## Contents
 

@@ -8,7 +8,7 @@ labels: {"audience":"marketing","category":"marketing","domain":"marketing","kin
 
 Run newsletters and mailing lists on your own listmonk server. Installs the listmonk API as an app with thirteen operations: list, read and create subscribers and lists, list, read and create campaigns, start or pause a campaign, send a test, send a transactional message, and check health. It waits for your server's address and an API user with its token.
 
-Install: `ragentic install listmonk-newsletters` (version 1.0.1, publisher ragentic).
+Install: `ragentic install listmonk-newsletters` (version 1.0.2, publisher ragentic).
 
 ## Contents
 

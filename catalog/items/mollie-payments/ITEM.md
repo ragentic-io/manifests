@@ -8,7 +8,7 @@ labels: {"audience":"small-business","category":"finance","domain":"payments","k
 
 Take and follow payments through Mollie. Installs the Mollie API as an app with twelve operations: create, list, read, update and cancel payments, create, list and read refunds, list payment methods, create and list payment links, and read the primary balance. A test_ key lets you try it without moving money.
 
-Install: `ragentic install mollie-payments` (version 1.0.1, publisher ragentic).
+Install: `ragentic install mollie-payments` (version 1.0.2, publisher ragentic).
 
 ## Contents
 

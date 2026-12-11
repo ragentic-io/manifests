@@ -8,7 +8,7 @@ labels: {"audience":"developer","category":"research","domain":"research","kind"
 
 Search the web and read pages for agents. Installs the Exa API as an app with six operations: search, find similar pages, fetch page contents, answer a question with sources, and create or read a research run. It waits for an Exa API key.
 
-Install: `ragentic install exa-web-search` (version 1.0.1, publisher ragentic).
+Install: `ragentic install exa-web-search` (version 1.0.2, publisher ragentic).
 
 ## Contents
 

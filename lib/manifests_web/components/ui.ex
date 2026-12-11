@@ -323,18 +323,28 @@ defmodule ManifestsWeb.UI do
 
   @doc "The icon of a manifest kind, in a tile: what an entry is, before its title is read."
   attr :kind, :string, required: true
+  attr :logo, :string, default: nil
   attr :class, :any, default: "size-10"
 
   def kind_tile(assigns) do
     ~H"""
     <span
       class={[
-        "grid shrink-0 place-items-center rounded-control bg-accent/10 text-accent-strong",
+        "relative grid shrink-0 place-items-center overflow-hidden rounded-control bg-accent/10 text-accent-strong",
         @class
       ]}
       aria-hidden="true"
     >
       <.icon name={kind_icon(@kind)} class="size-5" />
+      <img
+        :if={@logo}
+        src={@logo}
+        alt=""
+        loading="lazy"
+        referrerpolicy="no-referrer"
+        class="absolute inset-0 size-full bg-white object-contain p-1"
+        onerror="this.remove()"
+      />
     </span>
     """
   end

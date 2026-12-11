@@ -8,7 +8,7 @@ labels: {"audience":"household","category":"home","domain":"personal-productivit
 
 Search and organise photos in your own Immich server. Installs the Immich API as an app with fourteen operations: list, read and create albums and add photos to them, search by metadata or by description, read a photo's details, list people and tags, read map markers and library statistics, and check the server version. It waits for your server's address and an API key.
 
-Install: `ragentic install immich-photos` (version 1.0.1, publisher ragentic).
+Install: `ragentic install immich-photos` (version 1.0.2, publisher ragentic).
 
 ## Contents
 

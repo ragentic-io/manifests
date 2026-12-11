@@ -130,7 +130,7 @@ defmodule ManifestsWeb.ItemLive do
       <div class="grid gap-6 lg:grid-cols-[minmax(0,1fr)_21rem] lg:gap-8">
         <div class="min-w-0 space-y-6">
           <header id="item-header" class="flex items-start gap-4">
-            <UI.kind_tile kind={@item.kind} class="size-12" />
+            <UI.kind_tile kind={@item.kind} logo={@item.logo} class="size-12" />
             <div class="min-w-0 space-y-2">
               <h1 class="text-heading font-semibold text-ink sm:text-display">
                 {ItemText.fill(@item.title, @meta["params"])}

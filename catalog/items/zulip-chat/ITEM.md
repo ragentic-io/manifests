@@ -8,7 +8,7 @@ labels: {"audience":"small-business","category":"communication","domain":"messag
 
 Read and post messages in a Zulip organization. Installs the Zulip API as an app with eleven operations: send, read, edit and react to messages, list channels, subscriptions and topics, find a channel's id, and list users or read your own profile. It waits for your organization's address and a bot or user API key.
 
-Install: `ragentic install zulip-chat` (version 1.0.1, publisher ragentic).
+Install: `ragentic install zulip-chat` (version 1.0.2, publisher ragentic).
 
 ## Contents
 

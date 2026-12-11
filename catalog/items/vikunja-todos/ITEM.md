@@ -8,7 +8,7 @@ labels: {"audience":"household","category":"productivity","domain":"personal-pro
 
 Keep household or team to-do lists in your own Vikunja. Installs the Vikunja API as an app with twelve operations: list, read and create projects, list, read, create and update tasks, read and add task comments, list labels, and read your user and the server info. It waits for your server's address and an API token.
 
-Install: `ragentic install vikunja-todos` (version 1.0.1, publisher ragentic).
+Install: `ragentic install vikunja-todos` (version 1.0.2, publisher ragentic).
 
 ## Contents
 
