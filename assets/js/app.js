@@ -25,6 +25,7 @@ import {LiveSocket} from "phoenix_live_view"
 import {hooks as colocatedHooks} from "phoenix-colocated/manifests"
 import {hooks as cinderHooks} from "phoenix-colocated/cinder"
 import topbar from "../vendor/topbar"
+import FaroSdk from "../vendor/faro-web-sdk"
 
 const csrfToken = document.querySelector("meta[name='csrf-token']").getAttribute("content")
 const liveSocket = new LiveSocket("/live", Socket, {
@@ -56,6 +57,39 @@ window.addEventListener("phx:page-loading-stop", _info => topbar.hide())
 
 // connect if there are any LiveViews on the page
 liveSocket.connect()
+
+// Browser telemetry (FaroController): page views, web vitals, JS errors and a
+// per-tab session id, sent to this origin's /faro/collect. Only when the
+// server names a collector (<meta name="faro-url">); no cookies (the session
+// id is in sessionStorage); nothing when the browser asks not to be tracked.
+const faroUrl = document.querySelector("meta[name='faro-url']")?.content
+const optedOut = navigator.doNotTrack === "1" || window.doNotTrack === "1" || navigator.globalPrivacyControl === true
+if (faroUrl && !optedOut) {
+  try {
+    const faro = FaroSdk.initializeFaro({
+      url: faroUrl,
+      app: {name: location.hostname, environment: "production"},
+      sessionTracking: {enabled: true, persistent: false},
+      trackResources: false,
+      instrumentations: FaroSdk.getWebInstrumentations({captureConsole: false}),
+    })
+    const pageView = () => {
+      faro.api.setView({name: location.pathname})
+      faro.api.pushEvent("page_view", {path: location.pathname, referrer: document.referrer || ""})
+    }
+    pageView()
+    // LiveView navigation changes the page without a load
+    let lastPath = location.pathname
+    window.addEventListener("phx:page-loading-stop", () => {
+      if (location.pathname !== lastPath) {
+        lastPath = location.pathname
+        pageView()
+      }
+    })
+  } catch (e) {
+    // telemetry never breaks the page
+  }
+}
 
 // expose liveSocket on window for web console debug logs and latency simulation:
 // >> liveSocket.enableDebug()

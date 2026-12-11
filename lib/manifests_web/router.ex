@@ -12,6 +12,10 @@ defmodule ManifestsWeb.Router do
     plug :put_secure_browser_headers
   end
 
+  pipeline :faro do
+    plug :accepts, ["json"]
+  end
+
   pipeline :api do
     plug :accepts, ["json"]
     plug :public_cors
@@ -26,6 +30,14 @@ defmodule ManifestsWeb.Router do
     get "/v1/browse-bundles/:digest", RegistryController, :browse_bundle
     get "/v1/items-index.json", RegistryController, :items_index
     get "/v1/item-bundles/:digest", RegistryController, :item_bundle
+  end
+
+  # Browser telemetry on the registry's own origin, handed to the in-cluster
+  # Faro receiver (FaroController). No session, no CSRF: the SDK posts JSON.
+  scope "/faro", ManifestsWeb do
+    pipe_through :faro
+
+    post "/collect", FaroController, :collect
   end
 
   scope "/api/v1", ManifestsWeb.Api do

@@ -6,6 +6,12 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="csrf-token" content={get_csrf_token()} />
+    <%!-- browser telemetry goes to this origin's /faro/collect (FaroController) --%>
+    <meta
+      :if={Application.get_env(:manifests, :faro_upstream)}
+      name="faro-url"
+      content="/faro/collect"
+    />
     <meta
       name="description"
       content="Agents, teams, workflows, streams, artifacts and apps for Ragentic, ready to install. Each entry says what it installs and what it needs from you."
