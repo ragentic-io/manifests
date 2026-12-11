@@ -1,0 +1,44 @@
+---
+apiVersion: ragentic.io/v1
+kind: ConnectorTemplate
+metadata:
+  name: google-slides
+  namespace: default
+spec:
+  auth:
+    - as: oauth2_authorization_code
+      flow: authorization_code
+      help: Use a Google Web application OAuth client configured for an AI-powered agent, with the product API and MCP service enabled.
+      provider:
+        authorizationEndpoint: https://accounts.google.com/o/oauth2/v2/auth
+        clientAuthentication: client_secret_post
+        scopes:
+          - offline_access
+          - https://www.googleapis.com/auth/presentations.readonly
+        tokenEndpoint: https://oauth2.googleapis.com/token
+      shape: oauth2
+    - as: static_bearer
+      help: Use a short-lived Google OAuth access token with the same product scopes.
+      shape: token
+  base:
+    endpoint: https://slidesmcp.googleapis.com/mcp/v1self
+    protocol: mcp
+    type: app
+  category: app
+  connector:
+    include:
+      - read_presentation
+      - read_slide_page
+      - read_slide_page_thumbnail
+    transport: legacy
+    url: https://slidesmcp.googleapis.com/mcp/v1self
+  description: Read presentations, individual slides and thumbnail URLs through Google’s self-mode MCP endpoint.
+  docsUrl: https://developers.google.com/workspace/slides/api/guides/configure-mcp-server
+  keywords:
+    - google
+    - slides
+    - presentations
+    - decks
+  status: published
+  title: Google Slides
+  version: 1

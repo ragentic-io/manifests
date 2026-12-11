@@ -1,0 +1,60 @@
+id: todoist-rest
+kind: ConnectorTemplate
+title: Todoist REST
+description: >-
+  Read and update Todoist tasks and projects with a personal API token.
+  Installs a template in the selected workspace for you to connect with your own credential.
+categories: [productivity]
+audience: general
+domain: personal-productivity
+keywords: [todoist, tasks, projects, rest]
+labels: {vendor: todoist}
+requires:
+  services:
+    - title: Todoist REST
+      url: https://developer.todoist.com/api/v1/
+      why: "The connector calls the product’s REST API."
+manifests:
+  - apiVersion: ragentic.io/v1
+    kind: ConnectorTemplate
+    metadata: {name: todoist}
+    spec:
+      title: Todoist REST
+      category: app
+      description: Read and update Todoist tasks and projects with a personal API token.
+      keywords: [todoist, tasks, projects]
+      docsUrl: https://developer.todoist.com/api/v1/
+      version: 1
+      status: published
+      base:
+        type: app
+        protocol: openapi
+        endpoint: https://api.todoist.com
+        specification:
+          url: https://developer.todoist.com/openapi.json
+          include: [/api/v1/tasks, "/api/v1/tasks/{task_id}", /api/v1/projects, "/api/v1/projects/{project_id}"]
+      connector:
+        include:
+          - get_tasks_api_v1_tasks_get
+          - get_task_api_v1_tasks__task_id__get
+          - create_task_api_v1_tasks_post
+          - update_task_api_v1_tasks__task_id__post
+          - get_projects_api_v1_projects_get
+          - get_project_api_v1_projects__project_id__get
+        operations:
+          get_tasks_api_v1_tasks_get:
+            pagination: {style: token, tokenParam: cursor, nextToken: next_cursor, items: results}
+          get_projects_api_v1_projects_get:
+            pagination: {style: token, tokenParam: cursor, nextToken: next_cursor, items: results}
+          create_task_api_v1_tasks_post:
+            retry: {attempts: 0}
+          update_task_api_v1_tasks__task_id__post:
+            retry: {attempts: 0}
+      auth:
+        - shape: token
+          as: static_bearer
+          help: Use a personal API token from Todoist Settings → Integrations → Developer.
+      test:
+        operation: get_projects_api_v1_projects_get
+        args: {limit: 1}
+        expect: {ok: true}

@@ -1,0 +1,46 @@
+---
+apiVersion: ragentic.io/v1
+kind: ConnectorTemplate
+metadata:
+  name: google-calendar
+  namespace: default
+spec:
+  auth:
+    - as: oauth2_authorization_code
+      flow: authorization_code
+      help: Use a Google Web application OAuth client configured for an AI-powered agent, with the product API and MCP service enabled.
+      provider:
+        authorizationEndpoint: https://accounts.google.com/o/oauth2/v2/auth
+        clientAuthentication: client_secret_post
+        scopes:
+          - offline_access
+          - https://www.googleapis.com/auth/calendar.calendarlist.readonly
+          - https://www.googleapis.com/auth/calendar.events.readonly
+        tokenEndpoint: https://oauth2.googleapis.com/token
+      shape: oauth2
+    - as: static_bearer
+      help: Use a short-lived Google OAuth access token with the same product scopes.
+      shape: token
+  base:
+    endpoint: https://calendarmcp.googleapis.com/mcp/v1self
+    protocol: mcp
+    type: app
+  category: app
+  connector:
+    include:
+      - list_calendars
+      - list_events
+      - get_event
+      - search_events
+    transport: legacy
+    url: https://calendarmcp.googleapis.com/mcp/v1self
+  description: List calendars and read or search events through Google’s self-mode MCP endpoint.
+  docsUrl: https://developers.google.com/workspace/calendar/api/guides/configure-mcp-server
+  keywords:
+    - google
+    - calendar
+    - events
+    - scheduling
+  status: published
+  title: Google Calendar
+  version: 1

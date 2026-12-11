@@ -1,0 +1,51 @@
+id: google-docs-mcp
+kind: ConnectorTemplate
+title: Google Docs MCP
+description: >-
+  Read Google documents by ID through Google’s self-mode MCP endpoint.
+  Installs a template in the selected workspace for you to connect with your own credential.
+categories: [productivity]
+audience: general
+domain: documentation
+keywords: [google, docs, documents, mcp]
+labels: {vendor: google}
+requires:
+  services:
+    - title: Google Docs
+      url: https://developers.google.com/workspace/docs/api/guides/configure-mcp-server
+      why: "The connector uses the provider’s hosted MCP service."
+manifests:
+  - apiVersion: ragentic.io/v1
+    kind: ConnectorTemplate
+    metadata: {name: google-docs}
+    spec:
+      title: Google Docs
+      category: app
+      description: Read Google documents by ID through Google’s self-mode MCP endpoint.
+      keywords: [google, docs, documents]
+      docsUrl: https://developers.google.com/workspace/docs/api/guides/configure-mcp-server
+      version: 1
+      status: published
+      base:
+        type: app
+        protocol: mcp
+        endpoint: https://docsmcp.googleapis.com/mcp/v1self
+      connector:
+        url: https://docsmcp.googleapis.com/mcp/v1self
+        transport: legacy
+        include: [read_doc]
+      auth:
+        - shape: oauth2
+          as: oauth2_authorization_code
+          flow: authorization_code
+          provider:
+            authorizationEndpoint: https://accounts.google.com/o/oauth2/v2/auth
+            tokenEndpoint: https://oauth2.googleapis.com/token
+            clientAuthentication: client_secret_post
+            scopes:
+              - offline_access
+              - https://www.googleapis.com/auth/documents.readonly
+          help: Use a Google Web application OAuth client configured for an AI-powered agent, with the product API and MCP service enabled.
+        - shape: token
+          as: static_bearer
+          help: Use a short-lived Google OAuth access token with the same product scopes.

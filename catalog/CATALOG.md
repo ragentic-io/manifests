@@ -2,7 +2,7 @@
 
 # Catalog
 
-77 applications and 486 installable items. 11 applications offer connection setup. The 66 drafts offer definition previews.
+77 applications and 501 installable items. 11 applications offer connection setup. The 66 drafts offer definition previews.
 
 ## Installable items
 
@@ -294,6 +294,7 @@
 | [ZK Steward](items/agency-zk-steward/ITEM.md) | Agent | business-operations | agency-agents |
 | [Agents and their models](items/agents-and-models/ITEM.md) | Artifact | agent-teams | ragentic |
 | [Air quality for your town](items/air-quality-board/ITEM.md) | Bundle | weather | ragentic |
+| [Airtable MCP](items/airtable-mcp/ITEM.md) | ConnectorTemplate | data | ragentic |
 | [Andon board](items/andon-board/ITEM.md) | Bundle | industrial-automation | ragentic |
 | [Appointment requests](items/appointment-requests/ITEM.md) | Bundle | business-operations | ragentic |
 | [Ask before calling an address](items/approval-gated-request/ITEM.md) | Workflow | business-operations | ragentic |
@@ -352,10 +353,17 @@
 | [Spreadsheet formula explainer](items/formula-explainer/ITEM.md) | Agent | personal-productivity | ragentic |
 | [Front desk team](items/front-desk-team/ITEM.md) | Team | customer-support | ragentic |
 | [Front shared inbox](items/front-inbox/ITEM.md) | Connector | customer-support | ragentic |
+| [GitHub MCP](items/github-mcp/ITEM.md) | ConnectorTemplate | source-control | ragentic |
 | [Open issues of a GitHub repository](items/github-open-issues/ITEM.md) | Workflow | source-control | ragentic |
 | [Release notes of a GitHub repository](items/github-releases/ITEM.md) | Bundle | continuous-delivery | ragentic |
 | [Glossary keeper](items/glossary-keeper/ITEM.md) | Agent | knowledge-management | ragentic |
+| [Gmail MCP](items/gmail-mcp/ITEM.md) | ConnectorTemplate | messaging | ragentic |
 | [Goal planner](items/goal-planner/ITEM.md) | Agent | project-management | ragentic |
+| [Google Calendar MCP](items/google-calendar-mcp/ITEM.md) | ConnectorTemplate | collaboration | ragentic |
+| [Google Docs MCP](items/google-docs-mcp/ITEM.md) | ConnectorTemplate | documentation | ragentic |
+| [Google Drive MCP](items/google-drive-mcp/ITEM.md) | ConnectorTemplate | collaboration | ragentic |
+| [Google Sheets MCP](items/google-sheets-mcp/ITEM.md) | ConnectorTemplate | data | ragentic |
+| [Google Slides MCP](items/google-slides-mcp/ITEM.md) | ConnectorTemplate | documentation | ragentic |
 | [Grant application reviewer](items/grant-application-reviewer/ITEM.md) | Agent | business-operations | ragentic |
 | [Graph analyst](items/graph-analyst/ITEM.md) | Agent | data | ragentic |
 | [Email when a graph count passes a limit](items/graph-count-alert/ITEM.md) | Workflow | observability | ragentic |
@@ -386,6 +394,7 @@
 | [Lead intake from your website form](items/lead-intake/ITEM.md) | Bundle | sales | ragentic |
 | [Letter and form helper](items/letter-helper/ITEM.md) | Agent | personal-productivity | ragentic |
 | [Simulated line heartbeat](items/line-heartbeat/ITEM.md) | Stream | industrial-automation | ragentic |
+| [Linear MCP](items/linear-mcp/ITEM.md) | ConnectorTemplate | project-management | ragentic |
 | [Listmonk newsletters](items/listmonk-newsletters/ITEM.md) | Connector | marketing | ragentic |
 | [Loan repayment calculator](items/loan-repayments/ITEM.md) | Artifact | finance | ragentic |
 | [Maintenance planner](items/maintenance-planner/ITEM.md) | Agent | industrial-automation | ragentic |
@@ -396,6 +405,7 @@
 | [Meeting time across time zones](items/meeting-time-zones/ITEM.md) | Artifact | collaboration | ragentic |
 | [Mollie payments](items/mollie-payments/ITEM.md) | Connector | payments | ragentic |
 | [The moon tonight](items/moon-tonight/ITEM.md) | Bundle | education | ragentic |
+| [Notion MCP](items/notion-mcp/ITEM.md) | ConnectorTemplate | knowledge-management | ragentic |
 | [OEE dashboard with simulated stations](items/oee-dashboard/ITEM.md) | Bundle | industrial-automation | ragentic |
 | [OKR tracker](items/okr-tracker/ITEM.md) | Artifact | project-management | ragentic |
 | [Onboarding buddy](items/onboarding-buddy/ITEM.md) | Agent | human-resources | ragentic |
@@ -447,6 +457,7 @@
 | [Shift handover summariser](items/shift-handover-summariser/ITEM.md) | Agent | industrial-automation | ragentic |
 | [Shopping list](items/shopping-list/ITEM.md) | Bundle | personal-productivity | ragentic |
 | [Simulated press PLC with an HMI page](items/simulated-press-plc/ITEM.md) | Bundle | industrial-automation | ragentic |
+| [Slack MCP](items/slack-mcp/ITEM.md) | ConnectorTemplate | messaging | ragentic |
 | [Slugify tool](items/slugify-tool/ITEM.md) | Tool | developer-tooling | ragentic |
 | [Social post drafter](items/social-post-drafter/ITEM.md) | Agent | marketing | ragentic |
 | [Standard operating procedure writer](items/sop-writer/ITEM.md) | Agent | industrial-automation | ragentic |
@@ -471,6 +482,8 @@
 | [Test messages for any bus](items/test-message-source/ITEM.md) | Stream | messaging | ragentic |
 | [Three-part summariser](items/three-part-summariser/ITEM.md) | Agent | personal-productivity | ragentic |
 | [Today at home](items/today-at-home/ITEM.md) | Bundle | personal-productivity | ragentic |
+| [Todoist MCP](items/todoist-mcp/ITEM.md) | ConnectorTemplate | personal-productivity | ragentic |
+| [Todoist REST](items/todoist-rest/ITEM.md) | ConnectorTemplate | personal-productivity | ragentic |
 | [Trip packing list](items/trip-packing-list/ITEM.md) | Agent | personal-productivity | ragentic |
 | [Turso databases](items/turso-databases/ITEM.md) | Connector | data | ragentic |
 | [Twilio text messages](items/twilio-sms/ITEM.md) | Connector | messaging | ragentic |
@@ -487,6 +500,8 @@
 | [Webhook to a chat channel](items/webhook-to-chat/ITEM.md) | Workflow | communication | ragentic |
 | [Webhook JSON to graph nodes](items/webhook-to-graph/ITEM.md) | Workflow | data | ragentic |
 | [Latest value per key in a key-value store](items/webhook-to-kv/ITEM.md) | Workflow | data | ragentic |
+| [WordPress.com MCP](items/wordpress-com-mcp/ITEM.md) | ConnectorTemplate | documentation | ragentic |
+| [WordPress REST](items/wordpress-rest/ITEM.md) | ConnectorTemplate | documentation | ragentic |
 | [Workflow doctor](items/workflow-doctor/ITEM.md) | Agent | observability | ragentic |
 | [Runbook writer for a workflow](items/workflow-runbook-writer/ITEM.md) | Agent | incident-management | ragentic |
 | [Workflow runs board](items/workflow-runs-board/ITEM.md) | Artifact | observability | ragentic |

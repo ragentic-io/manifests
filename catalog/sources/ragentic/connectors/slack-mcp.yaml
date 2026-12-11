@@ -1,0 +1,43 @@
+id: slack-mcp
+kind: ConnectorTemplate
+title: Slack MCP
+description: >-
+  Search and read Slack as an authorized user, with tools determined by the Slack app’s scopes.
+  Installs a template in the selected workspace for you to connect with your own credential.
+categories: [communication]
+audience: general
+domain: messaging
+keywords: [slack, chat, channels, messages, mcp]
+labels: {vendor: slack}
+requires:
+  services:
+    - title: Slack MCP
+      url: https://docs.slack.dev/ai/slack-mcp-server/
+      why: "The connector uses the provider’s hosted MCP service."
+manifests:
+  - apiVersion: ragentic.io/v1
+    kind: ConnectorTemplate
+    metadata: {name: slack-mcp}
+    spec:
+      title: Slack MCP
+      category: app
+      description: Search and read Slack as an authorized user, with tools determined by the Slack app’s scopes.
+      keywords: [slack, chat, channels, messages]
+      docsUrl: https://docs.slack.dev/ai/slack-mcp-server/
+      version: 1
+      status: published
+      base:
+        type: app
+        protocol: mcp
+        endpoint: https://mcp.slack.com/mcp
+      connector:
+        url: https://mcp.slack.com/mcp
+        transport: legacy
+        retry: {attempts: 0}
+      auth:
+        - shape: token
+          as: static_bearer
+          help: Use a user access token from an approved internal or Marketplace Slack app.
+        - shape: oauth2
+          as: oauth2_authorization_code
+          help: Select an existing OAuth credential issued for this MCP server.

@@ -1,0 +1,43 @@
+id: todoist-mcp
+kind: ConnectorTemplate
+title: Todoist MCP
+description: >-
+  Work with tasks and projects through Todoist’s hosted MCP server.
+  Installs a template in the selected workspace for you to connect with your own credential.
+categories: [productivity]
+audience: general
+domain: personal-productivity
+keywords: [todoist, tasks, projects, mcp]
+labels: {vendor: todoist}
+requires:
+  services:
+    - title: Todoist MCP
+      url: https://developer.todoist.com/api/v1/#tag/Todoist-MCP
+      why: "The connector uses the provider’s hosted MCP service."
+manifests:
+  - apiVersion: ragentic.io/v1
+    kind: ConnectorTemplate
+    metadata: {name: todoist-mcp}
+    spec:
+      title: Todoist MCP
+      category: app
+      description: Work with tasks and projects through Todoist’s hosted MCP server.
+      keywords: [todoist, tasks, projects]
+      docsUrl: https://developer.todoist.com/api/v1/#tag/Todoist-MCP
+      version: 1
+      status: published
+      base:
+        type: app
+        protocol: mcp
+        endpoint: https://ai.todoist.net/mcp
+      connector:
+        url: https://ai.todoist.net/mcp
+        transport: legacy
+        retry: {attempts: 0}
+      auth:
+        - shape: oauth2
+          as: oauth2_authorization_code
+          help: Select an existing OAuth credential issued for this MCP server.
+        - shape: token
+          as: static_bearer
+          help: Use a credential obtained through Todoist MCP OAuth. For a Todoist personal API token, use the Todoist REST template.

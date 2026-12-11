@@ -1,0 +1,51 @@
+id: gmail-mcp
+kind: ConnectorTemplate
+title: Gmail MCP
+description: >-
+  Search and read Gmail threads, messages and labels through Google’s self-mode MCP endpoint.
+  Installs a template in the selected workspace for you to connect with your own credential.
+categories: [communication]
+audience: general
+domain: messaging
+keywords: [gmail, google, mail, email, inbox, mcp]
+labels: {vendor: google}
+requires:
+  services:
+    - title: Gmail MCP
+      url: https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server
+      why: "The connector uses the provider’s hosted MCP service."
+manifests:
+  - apiVersion: ragentic.io/v1
+    kind: ConnectorTemplate
+    metadata: {name: gmail-mcp}
+    spec:
+      title: Gmail MCP
+      category: app
+      description: Search and read Gmail threads, messages and labels through Google’s self-mode MCP endpoint.
+      keywords: [gmail, google, mail, email, inbox]
+      docsUrl: https://developers.google.com/workspace/gmail/api/guides/configure-mcp-server
+      version: 1
+      status: published
+      base:
+        type: app
+        protocol: mcp
+        endpoint: https://gmailmcp.googleapis.com/mcp/v1self
+      connector:
+        url: https://gmailmcp.googleapis.com/mcp/v1self
+        transport: legacy
+        include: [search_threads, get_thread, get_message, list_labels]
+      auth:
+        - shape: oauth2
+          as: oauth2_authorization_code
+          flow: authorization_code
+          provider:
+            authorizationEndpoint: https://accounts.google.com/o/oauth2/v2/auth
+            tokenEndpoint: https://oauth2.googleapis.com/token
+            clientAuthentication: client_secret_post
+            scopes:
+              - offline_access
+              - https://www.googleapis.com/auth/gmail.readonly
+          help: Use a Google Web application OAuth client configured for an AI-powered agent, with the product API and MCP service enabled.
+        - shape: token
+          as: static_bearer
+          help: Use a short-lived Google OAuth access token with the same product scopes.

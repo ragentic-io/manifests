@@ -1,0 +1,42 @@
+id: github-mcp
+kind: ConnectorTemplate
+title: GitHub MCP
+description: >-
+  Read GitHub repositories, issues and pull requests through GitHub’s hosted read-only MCP server.
+  Installs a template in the selected workspace for you to connect with your own credential.
+categories: [software-development]
+audience: general
+domain: source-control
+keywords: [github, git, issues, repositories, mcp]
+labels: {vendor: github}
+requires:
+  services:
+    - title: GitHub MCP
+      url: https://github.com/github/github-mcp-server/blob/main/docs/remote-server.md
+      why: "The connector uses the provider’s hosted MCP service."
+manifests:
+  - apiVersion: ragentic.io/v1
+    kind: ConnectorTemplate
+    metadata: {name: github-mcp}
+    spec:
+      title: GitHub MCP
+      category: app
+      description: Read GitHub repositories, issues and pull requests through GitHub’s hosted read-only MCP server.
+      keywords: [github, git, issues, repositories]
+      docsUrl: https://github.com/github/github-mcp-server/blob/main/docs/remote-server.md
+      version: 1
+      status: published
+      base:
+        type: app
+        protocol: mcp
+        endpoint: https://api.githubcopilot.com/mcp/readonly
+      connector:
+        url: https://api.githubcopilot.com/mcp/readonly
+        transport: legacy
+      auth:
+        - shape: token
+          as: static_bearer
+          help: Use a GitHub personal access token with access to the repositories and operations you need.
+        - shape: oauth2
+          as: oauth2_authorization_code
+          help: Select an existing OAuth credential issued for this MCP server.

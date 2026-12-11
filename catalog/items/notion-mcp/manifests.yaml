@@ -1,0 +1,34 @@
+---
+apiVersion: ragentic.io/v1
+kind: ConnectorTemplate
+metadata:
+  name: notion
+  namespace: default
+spec:
+  auth:
+    - as: static_bearer
+      help: Use an MCP token created by a Business or Enterprise workspace owner, or select an existing credential issued for Notion MCP.
+      shape: token
+    - as: oauth2_authorization_code
+      help: Select an existing OAuth credential issued for this MCP server.
+      shape: oauth2
+  base:
+    endpoint: https://mcp.notion.com/mcp
+    protocol: mcp
+    type: app
+  category: app
+  connector:
+    retry:
+      attempts: 0
+    transport: legacy
+    url: https://mcp.notion.com/mcp
+  description: Search and work with Notion pages and databases through the hosted MCP server.
+  docsUrl: https://developers.notion.com/guides/mcp/get-started-with-mcp
+  keywords:
+    - notion
+    - pages
+    - notes
+    - databases
+  status: published
+  title: Notion
+  version: 1
