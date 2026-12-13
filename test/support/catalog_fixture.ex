@@ -23,11 +23,13 @@ defmodule Manifests.CatalogFixture do
         File.write!(Path.join([dir, folder, "#{digest}.json"]), bytes)
         File.mkdir_p!(Path.join([dir, "apps", app.id]))
 
+        logo = if app[:logo], do: "\nlogo: #{Jason.encode!(app.logo)}", else: ""
+
         File.write!(Path.join([dir, "apps", app.id, "MANIFEST.md"]), """
         ---
         title: #{Jason.encode!(app[:title] || "App #{app.id}")}
         catalog: "#{catalog}"
-        categories: #{Jason.encode!(app[:categories] || [])}
+        categories: #{Jason.encode!(app[:categories] || [])}#{logo}
         ---
         # #{app.id}
         """)
@@ -51,6 +53,7 @@ defmodule Manifests.CatalogFixture do
           end
 
         entry = if app[:labels], do: Map.put(entry, "labels", app.labels), else: entry
+        entry = if app[:logo], do: Map.put(entry, "logo", app.logo), else: entry
         {catalog, entry}
       end
 
@@ -154,11 +157,12 @@ defmodule Manifests.CatalogFixture do
         "publisher" => item[:publisher] || "ragentic",
         "provides" => item[:provides] || []
       },
-      "manifests" => agents,
+      "manifests" => item[:manifests] || agents,
       "models" => tiers,
       "provenance" => %{},
       "rights" => %{"license" => "MIT"}
     }
+    |> then(&if(item[:logo], do: put_in(&1, ["item", "logo"], item.logo), else: &1))
     |> then(&if(item[:labels], do: put_in(&1, ["item", "labels"], item.labels), else: &1))
   end
 end

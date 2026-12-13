@@ -42,10 +42,9 @@ schemas. Generate an OpenAPI graph with `mix catalog.graph <id>` after changing
 the definition. Maintain GraphQL and AsyncAPI graphs with their definitions.
 The listing front matter in `MANIFEST.md` has `title`, `catalog`, `categories`
 and optional HTTPS `logo`. Use one to four category ids from `categories.json`.
-Catalog-hosted logos live under `priv/static/assets/catalog-logos/`. The URL and
-upstream source for each are recorded in [catalog-logos.json](sources/catalog-logos.json).
-Connector items use the same URL for their listing and for the installed
-connector's `ragentic.io/logo` annotation.
+The [logo inventory](sources/catalog-logos.json) records each branded listing.
+An application logo belongs in the listing and its published or draft index.
+Changing it leaves the application bundle and digest unchanged.
 
 To scaffold an OpenAPI draft from the repository root:
 
@@ -83,6 +82,44 @@ Use `Agent` for a standalone role, `Team` for a group with declared members and 
 
 Every entry carries filter labels. For example, `kind=team,domain=system-health` selects the health team and `domain=package-management,ecosystem=rust` selects the Rust package registry. Edit application labels in `manifest.metadata.labels` and installable labels in `item.labels`. [Label vocabulary](labels/TAXONOMY.md)
 
+## Reviewing logos
+
+From a clean checkout, run `python3 -I scripts/check_logos.py`. This reads only
+local files and uses the Python standard library. The inventory covers 77 apps
+and 26 connector items today. Coverage follows the actual IDs across all three
+indexes. Omit the logo everywhere for an unbranded listing. The UI keeps an
+app monogram or item kind icon visible when an image is absent or fails.
+
+1. Review the origin and usage rights. Record the original HTTPS `source`,
+   including any version query. CI validates the URL syntax offline. A maintainer
+   must review the artwork, source attribution and permission to use it.
+2. Save a 96×96, non-interlaced RGBA8 PNG in
+   `priv/static/assets/catalog-logos/<id>.png`. Strip extra metadata. The
+   validator allows the existing orientation marker. Each file must be at most
+   16 KiB and all files together at most 1 MiB, counting each path once.
+   Set `url` to `https://manifests.ragentic.io/assets/catalog-logos/<id>.png`.
+   Only the existing Figma drawing under `assets/figma/` can use its hosted
+   URL as its source. Its exact SVG bytes are pinned separately in the validator.
+3. Record `bytes` and lowercase `sha256` of the checked-in file, after conversion.
+   Use `wc -c < "$file"` and `sha256sum "$file"`. Review any change before
+   updating these values. CI never rewrites them or retrieves upstream artwork.
+4. For a shared URL, set `shared_asset_of` to the owning ID and match all four
+   fields. Azure Resource Manager shares Azure DevOps Git's image, and GitHub
+   Packages shares the GitHub image. Separate files with identical bytes must
+   declare `same_bytes_as`, as Twilio does for SendGrid. Keep each source URL.
+5. For a Connector item, set the authored YAML `logo` and each installed
+   Connector's `metadata.annotations["ragentic.io/logo"]` to the same URL.
+   Run `mix catalog.import ragentic` after an authored change. Review the
+   imported `item.json`, `manifests.yaml` and exact source hash. Run
+   `mix catalog.build` after listing changes. The item logo and annotation
+   are both part of the hashed item payload. Inventory checksums stay outside
+   all bundles.
+
+The logo check compares the inventory, app front matter, item metadata, indexes
+and installed JSON objects. The build check compares those objects with the
+parsed installation YAML. ExUnit also checks the authored YAML before import,
+digest behavior and the browse and detail fallbacks.
+
 ## Validation and publication
 
 Run these from the repository root:
@@ -92,6 +129,8 @@ mix catalog.import ragentic
 python3 scripts/inventory.py
 mix catalog.build
 python3 scripts/check-curation.py
+python3 -I -B -m unittest discover -s scripts -p 'test_check_logos.py'
+python3 -I scripts/check_logos.py
 mix catalog.build --check
 mix catalog.validate
 mix precommit
