@@ -42,6 +42,10 @@ jobs:
       - uses: actions/checkout@v4
       - name: Check curated inventory
         run: python3 scripts/check-curation.py
+      - name: Verify catalog logos offline
+        run: |
+          python3 -I -B -m unittest discover -s scripts -p 'test_check_logos.py'
+          python3 -I scripts/check_logos.py
       - uses: erlef/setup-beam@v1
         with:
           elixir-version: "1.20.4"
